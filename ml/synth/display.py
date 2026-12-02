@@ -1,0 +1,323 @@
+"""Synthetic battery displays (power stations, power banks) and text lines for the digit reader.
+
+`display_sample(rng)` returns an RGB crop that looks like a phone photo of a device display
+framed by the in-app guide, and the label: the most prominent number on the display plus '%'
+when the percent sign is shown. Smaller secondary numbers (watts, hours) are distractors and are
+not part of the label.
+
+`line_sample(rng)` returns a single text line (screenshot battery percent, schedule headers like
+"08:00 - 12:00" or "1.1") with the label restricted to the digit charset; letters are distractors.
+
+Run `python -m synth.display --preview 64` from ml/ to write a preview sheet to data/synth_preview/.
+"""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+
+from common import aug
+from synth import fonts as fontlib
+from synth.render import draw_percent_icon, draw_seven_segment, font, to_np
+
+CHARSET = "0123456789%.:-"
+
+ROOT = Path(__file__).resolve().parents[2]
+
+LED_COLORS = [(255, 60, 40), (60, 255, 90), (70, 170, 255), (245, 245, 255), (255, 180, 40), (80, 240, 240)]
+BODY_COLORS = [(25, 25, 27), (45, 47, 50), (230, 230, 228), (200, 202, 205), (120, 122, 126),
+               (235, 120, 30), (40, 60, 90), (90, 30, 30), (60, 70, 55)]
+
+
+def _rand_value(rng: np.random.Generator) -> int:
+    r = rng.random()
+    if r < 0.08:
+        return 100
+    if r < 0.15:
+        return int(rng.integers(0, 10))
+    return int(rng.integers(0, 100))
+
+
+def _pick(rng, seq):
+    return seq[int(rng.integers(len(seq)))]
+
+
+def _style(rng: np.random.Generator) -> dict:
+    kind = _pick(rng, ["lcd", "lcd", "lcd_backlit", "led", "led", "font_dark", "font_light"])
+    if kind == "lcd":
+        base = np.array([165, 175, 160]) + rng.integers(-35, 35, 3)
+        bg = tuple(int(v) for v in np.clip(base, 60, 235))
+        on = tuple(int(v) for v in np.clip(np.array(bg) * rng.uniform(0.05, 0.3), 0, 255))
+        ghost_a = rng.uniform(0.0, 0.18)
+        emissive = False
+    elif kind == "lcd_backlit":
+        bg = _pick(rng, [(40, 90, 200), (230, 235, 240), (250, 170, 60), (60, 160, 90), (20, 20, 22)])
+        on = (255, 255, 255) if sum(bg) < 400 else (25, 25, 30)
+        ghost_a = rng.uniform(0.0, 0.15)
+        emissive = sum(bg) < 400
+    elif kind == "led":
+        bg = tuple(int(v) for v in rng.integers(0, 30, 3))
+        on = _pick(rng, LED_COLORS)
+        ghost_a = rng.uniform(0.0, 0.12)
+        emissive = True
+    elif kind == "font_dark":
+        bg = tuple(int(v) for v in rng.integers(0, 35, 3))
+        on = _pick(rng, LED_COLORS + [(240, 240, 240)] * 3)
+        ghost_a = 0.0
+        emissive = True
+    else:
+        bg = tuple(int(v) for v in rng.integers(200, 250, 3))
+        on = tuple(int(v) for v in rng.integers(0, 60, 3))
+        ghost_a = 0.0
+        emissive = False
+    ghost = tuple(int(b + (o - b) * ghost_a) for b, o in zip(bg, on)) if ghost_a > 0.02 else None
+    return {"kind": kind, "bg": bg, "on": on, "ghost": ghost, "emissive": emissive}
+
+
+def _draw_number_segments(draw, rng, x, y, h, text, n_cells, st) -> float:
+    """Draw right-aligned text into n_cells seven-segment cells. Returns total width."""
+    w = h * rng.uniform(0.45, 0.62)
+    t = h * rng.uniform(0.09, 0.16)
+    gap = t * rng.uniform(0.05, 0.3)
+    slant = rng.uniform(0, 0.12) if rng.random() < 0.6 else 0.0
+    spacing = w * rng.uniform(0.18, 0.4)
+    bevel = rng.random() < 0.7
+    cells = text.rjust(n_cells)
+    cx = x
+    for ch in cells:
+        draw_seven_segment(draw, cx, y, w, h, ch, st["on"], st["ghost"], thickness=t, gap=gap,
+                           slant=slant, bevel=bevel, rng=rng)
+        cx += w + spacing
+    return cx - x - spacing
+
+
+def _draw_text(draw, rng, x, y, h, text, fpath, color, weight=None) -> float:
+    f = font(fpath, max(6, int(h)), weight)
+    bbox = draw.textbbox((0, 0), text, font=f)
+    draw.text((x - bbox[0], y - bbox[1]), text, font=f, fill=color)
+    return bbox[2] - bbox[0]
+
+
+def _text_size(draw, h, text, fpath, weight=None):
+    f = font(fpath, max(6, int(h)), weight)
+    b = draw.textbbox((0, 0), text, font=f)
+    return b[2] - b[0], b[3] - b[1]
+
+
+def _secondary(rng: np.random.Generator) -> str:
+    return _pick(rng, [
+        f"{int(rng.integers(0, 2400))}W", f"{int(rng.integers(0, 99))}.{int(rng.integers(0, 10))}H",
+        f"{int(rng.integers(0, 60))}H", "IN", "OUT", "AC", "USB", "DC", f"{int(rng.integers(0, 2400))}",
+        f"{int(rng.integers(1, 24))}:{int(rng.integers(0, 60)):02d}", f"{int(rng.integers(0, 99))}min",
+    ])
+
+
+def _battery_icon(draw, x, y, w, h, color, level, rng) -> None:
+    t = max(1, int(h * 0.12))
+    draw.rectangle([x, y, x + w, y + h], outline=color, width=t)
+    draw.rectangle([x + w, y + h * 0.3, x + w + t * 2, y + h * 0.7], fill=color)
+    n = int(rng.integers(3, 6))
+    lit = int(round(level / 100 * n))
+    bw = (w - 2 * t - (n + 1) * t) / n
+    for i in range(lit):
+        bx = x + 2 * t + i * (bw + t)
+        draw.rectangle([bx, y + 2 * t, bx + bw, y + h - 2 * t], fill=color)
+
+
+def render_display(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    """Clean render of a display panel (before the photo pipeline)."""
+    st = _style(rng)
+    value = _rand_value(rng)
+    text = str(value)
+    use_segments = st["kind"] in ("lcd", "lcd_backlit", "led") and rng.random() < 0.8
+    seg_fonts = fontlib.list_fonts("segment")
+    reg_fonts = fontlib.list_fonts("regular") + fontlib.list_fonts("lcd")
+    show_pct = rng.random() < 0.75
+
+    W, H = 480, 240
+    img = Image.new("RGB", (W, H), st["bg"])
+    draw = ImageDraw.Draw(img)
+    main_h = H * rng.uniform(0.38, 0.62)
+    x0 = W * rng.uniform(0.05, 0.3)
+    y0 = (H - main_h) * rng.uniform(0.15, 0.85)
+
+    if use_segments and rng.random() < 0.75:
+        n_cells = 3 if (value == 100 or rng.random() < 0.6) else 2
+        width = _draw_number_segments(draw, rng, x0, y0, main_h, text, n_cells, st)
+    else:
+        fp = _pick(rng, seg_fonts if (use_segments and seg_fonts) else reg_fonts)
+        if fp.name.startswith("DSEG") and st["ghost"] is not None:
+            ghost_text = "8" * max(len(text), 3 if rng.random() < 0.5 else len(text))
+            gw, _ = _text_size(draw, main_h, ghost_text, fp)
+            tw, _ = _text_size(draw, main_h, text.rjust(len(ghost_text), "!"), fp)
+            _draw_text(draw, rng, x0, y0, main_h, ghost_text, fp, st["ghost"])
+            # DSEG uses '!' as a blank cell with the same advance width as a digit
+            width = _draw_text(draw, rng, x0, y0, main_h, text.rjust(len(ghost_text), "!"), fp, st["on"])
+        else:
+            width = _draw_text(draw, rng, x0, y0, main_h, text, fp, st["on"], weight=int(rng.integers(300, 800)))
+
+    label = text
+    if show_pct:
+        px = x0 + width + main_h * rng.uniform(0.05, 0.2)
+        ph = main_h * rng.uniform(0.35, 0.8)
+        py = y0 + (main_h - ph) * (rng.uniform(0, 1) if rng.random() < 0.5 else 1.0)
+        if rng.random() < 0.5:
+            draw_percent_icon(draw, px, py, ph, st["on"], thickness=main_h * rng.uniform(0.04, 0.09))
+        else:
+            _draw_text(draw, rng, px, py, ph, "%", _pick(rng, reg_fonts), st["on"], weight=int(rng.integers(400, 800)))
+        label = text + "%"
+
+    # distractors: smaller secondary readings and icons, never larger than 45 % of the main height
+    for _ in range(int(rng.integers(0, 4))):
+        sh = main_h * rng.uniform(0.15, 0.42)
+        sx = rng.uniform(0, W * 0.85)
+        sy = _pick(rng, [rng.uniform(0, max(1, y0 - sh)), rng.uniform(min(H - sh, y0 + main_h), H - sh)])
+        if rng.random() < 0.3:
+            _battery_icon(draw, sx, sy, sh * 2.0, sh, st["on"], value, rng)
+        else:
+            _draw_text(draw, rng, sx, sy, sh, _secondary(rng), _pick(rng, reg_fonts), st["on"])
+
+    out = img
+    if st["emissive"]:
+        glow = img.filter(ImageFilter.GaussianBlur(radius=float(rng.uniform(2, 8))))
+        a = np.asarray(img, np.float32)
+        g = np.asarray(glow, np.float32)
+        out = Image.fromarray(np.clip(a + g * rng.uniform(0.2, 0.7), 0, 255).astype(np.uint8))
+    return to_np(out), label
+
+
+def display_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    """Display panel placed in a device body, as framed by the user, then 'photographed'."""
+    import cv2
+    panel, label = render_display(rng)
+    body = _pick(rng, BODY_COLORS)
+    fill = rng.uniform(0.6, 0.97)
+    aspect = rng.uniform(1.6, 3.6)
+    # the photo pipeline runs at roughly 1.5-3x the model resolution: realistic and fast
+    target_h = int(rng.integers(96, 200))
+    s = target_h * fill / panel.shape[0]
+    panel = cv2.resize(panel, (max(4, int(panel.shape[1] * s)), max(4, int(panel.shape[0] * s))),
+                       interpolation=cv2.INTER_AREA)
+    ph, pw = panel.shape[:2]
+    ch = int(ph / fill)
+    cw = int(max(pw / fill, ch * aspect))
+    canvas = np.empty((ch, cw, 3), np.uint8)
+    canvas[:] = np.clip(np.array(body) + rng.normal(0, 4, (ch, cw, 3)), 0, 255).astype(np.uint8)
+    oy = int(rng.integers(0, ch - ph + 1))
+    ox = int(rng.integers(0, cw - pw + 1))
+    canvas[oy:oy + ph, ox:ox + pw] = panel
+    img = aug.photo_pipeline(canvas, rng, perspective=0.05, screen=False, border_value=tuple(int(v) for v in body))
+    return img, label
+
+
+WORDS = ["Заряд", "Батарея", "Battery", "remaining", "Черга", "Підчерга", "Queue", "год", "хв", "до",
+         "з", "Group", "Група", "ГПВ", "Power", "Level", "Рівень", "заряду", "left", "Charging", "Заряджається"]
+
+
+def _line_text(rng: np.random.Generator) -> tuple[str, str]:
+    """Returns (rendered text, label in CHARSET)."""
+    kind = _pick(rng, ["pct", "pct", "pct_sp", "pct_word", "time_range", "time", "queue", "queue_word",
+                       "date", "hour", "number"])
+    v = _rand_value(rng)
+    if kind == "pct":
+        s = f"{v}%"
+    elif kind == "pct_sp":
+        s = f"{v} %"
+    elif kind == "pct_word":
+        s = _pick(rng, [f"{_pick(rng, WORDS)} {v}%", f"{v}% {_pick(rng, WORDS)}", f"{v} % {_pick(rng, WORDS)}"])
+    elif kind == "time_range":
+        a, b = sorted(rng.integers(0, 49, 2))
+        sep = _pick(rng, [" - ", "-", " – ", "–"])
+        s = f"{a // 2:02d}:{(a % 2) * 30:02d}{sep}{b // 2:02d}:{(b % 2) * 30:02d}"
+    elif kind == "time":
+        s = f"{int(rng.integers(0, 25)):02d}:{_pick(rng, ['00', '30'])}"
+    elif kind == "queue":
+        s = f"{int(rng.integers(1, 7))}.{int(rng.integers(1, 3))}"
+    elif kind == "queue_word":
+        s = f"{_pick(rng, ['Черга', 'Підчерга', 'Група', 'Queue'])} {int(rng.integers(1, 7))}.{int(rng.integers(1, 3))}"
+    elif kind == "date":
+        s = f"{int(rng.integers(1, 29)):02d}.{int(rng.integers(1, 13)):02d}.{_pick(rng, ['2025', '2026', '2027'])}"
+    elif kind == "hour":
+        s = f"{int(rng.integers(0, 25)):02d}"
+    else:
+        s = str(int(rng.integers(0, 10000)))
+    s = s.replace("–", "-")
+    label = "".join(c for c in s if c in CHARSET)
+    return s, label
+
+
+def line_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    s, label = _line_text(rng)
+    fp = _pick(rng, fontlib.list_fonts("regular") + fontlib.list_fonts("lcd"))
+    dark_bg = rng.random() < 0.45
+    bg = tuple(int(v) for v in (rng.integers(0, 50, 3) if dark_bg else rng.integers(190, 256, 3)))
+    fg = tuple(int(v) for v in (rng.integers(190, 256, 3) if dark_bg else rng.integers(0, 80, 3)))
+    if rng.random() < 0.15:  # colored table headers in schedule images
+        bg = tuple(int(v) for v in rng.integers(40, 230, 3))
+        fg = (255, 255, 255) if sum(bg) < 380 else (20, 20, 20)
+    h = int(rng.integers(18, 60))
+    tmp = Image.new("RGB", (10, 10))
+    tw, th = _text_size(ImageDraw.Draw(tmp), h, s, fp)
+    pad_x = max(int(rng.integers(2, 20)), int(0.07 * tw))
+    pad_y = max(int(rng.integers(2, 14)), int(0.06 * tw * 0.3))
+    img = Image.new("RGB", (tw + 2 * pad_x, th + 2 * pad_y + int(h * 0.3)), bg)
+    d = ImageDraw.Draw(img)
+    _draw_text(d, rng, pad_x, pad_y, h, s, fp, fg, weight=int(rng.integers(300, 800)))
+    arr = to_np(img)
+    if rng.random() < 0.4:  # screenshot: mostly clean, sometimes rescaled and recompressed
+        if rng.random() < 0.5:
+            arr = aug.jpeg(arr, rng, 40, 95)
+    else:
+        arr = aug.photo_pipeline(arr, rng, perspective=0.025, screen=True, border_value=bg, max_rot=1.5)
+    return arr, label
+
+
+def letterbox_gray(img: np.ndarray, out_h: int = 64, out_w: int = 192) -> np.ndarray:
+    """Resize keeping aspect ratio into out_h x out_w, pad with the median border value.
+
+    Returns uint8 HxW. The app (app/src/ml) implements exactly the same preprocessing.
+    """
+    import cv2
+    g = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY) if img.ndim == 3 else img
+    h, w = g.shape
+    s = min(out_h / h, out_w / w)
+    nh, nw = max(1, round(h * s)), max(1, round(w * s))
+    r = cv2.resize(g, (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
+    border = np.concatenate([r[0], r[-1], r[:, 0], r[:, -1]])
+    fill = int(np.median(border))
+    top = (out_h - nh) // 2
+    left = (out_w - nw) // 2
+    return cv2.copyMakeBorder(r, top, out_h - nh - top, left, out_w - nw - left,
+                              cv2.BORDER_CONSTANT, value=fill)
+
+
+def _preview(n: int, seed: int) -> None:
+    rng = np.random.default_rng(seed)
+    out = ROOT / "data" / "synth_preview"
+    out.mkdir(parents=True, exist_ok=True)
+    tiles, labels = [], []
+    for i in range(n):
+        img, lab = display_sample(rng) if i % 2 == 0 else line_sample(rng)
+        tiles.append(letterbox_gray(img))
+        labels.append(lab)
+    cols = 4
+    rows = (n + cols - 1) // cols
+    sheet = Image.new("L", (cols * 200, rows * 86), 255)
+    d = ImageDraw.Draw(sheet)
+    lab_font = font(fontlib.list_fonts("regular")[0], 14)
+    for i, (t, lab) in enumerate(zip(tiles, labels)):
+        x, y = (i % cols) * 200, (i // cols) * 86
+        sheet.paste(Image.fromarray(t), (x + 4, y + 2))
+        d.text((x + 4, y + 67), lab, fill=0, font=lab_font)
+    sheet.save(out / "display_lines.png")
+    print("wrote", out / "display_lines.png")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--preview", type=int, default=32)
+    ap.add_argument("--seed", type=int, default=0)
+    a = ap.parse_args()
+    _preview(a.preview, a.seed)

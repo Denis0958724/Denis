@@ -1,0 +1,16 @@
+# Model 2a: LED charge indicator reader (count lit segments and, when visible, the total)
+name: charge_led
+seed: 20261204
+input: {height: 80, width: 240}
+data:
+  shards: led_v1             # python -m synth.make_shards led --h 80 --w 240
+  val_fraction: 0.05         # last shards' tail used as synthetic val
+model:
+  arch: mobilenet_v3_small
+  dropout: 0.2
+train:
+  batch_size: 128
+  epochs: 12
+  lr: 0.002
+  weight_decay: 0.01
+  amp: true

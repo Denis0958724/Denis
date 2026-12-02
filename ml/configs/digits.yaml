@@ -1,0 +1,17 @@
+# Digit reader (part of charge_reader: displays and screenshots; reused by schedule_image_parser for headers)
+name: digits
+seed: 20261202
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards: digits_v1          # data/synth/digits_v1/shard_*.npz (python -m synth.make_shards digits)
+  display_fraction: 0.6      # used for the synthetic validation set
+  val_size: 3000
+  val_seed: 777
+train:
+  batch_size: 256
+  steps: 20000
+  lr: 0.002
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 2000
