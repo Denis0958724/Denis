@@ -273,6 +273,30 @@
       "positive": "Вкажіть число не менше нуля"
     }
   },
+  "schedule": {
+    "segmentToday": "Сьогодні",
+    "segmentTomorrow": "Завтра",
+    "segmentWeek": "Тиждень",
+    "emptyDay": "На цей день графіка ще немає.",
+    "emptyWeek": "Даних на тиждень поки немає.",
+    "changedAt": "Змінено о {{time}}",
+    "summaryOff": "Без світла {{duration}}",
+    "summaryMaybe": "Можливо {{duration}}",
+    "kindForecast": "Прогноз",
+    "previousOutages": "Попередні відключення:",
+    "windowsTitle": "Вікна на добу",
+    "versionsCount": "Версій за день: {{count}}",
+    "showHistory": "Історія змін",
+    "versionCurrent": "Поточна · {{time}}",
+    "versionOld": "Оновлення · {{time}}",
+    "status_waiting": "Очікується",
+    "status_emergency": "Екстрені",
+    "status_schedule": "За графіком",
+    "backToWeek": "До списку тижня",
+    "photoButton": "Фото графіка",
+    "photoSoonTitle": "Розпізнавання фото графіка готується",
+    "photoSoonBody": "Незабаром тут можна буде сфотографувати таблицю з каналу чи сайту оператора."
+  },
   "stub": {
     "inProgress": "Екран у роботі"
   }

@@ -273,6 +273,30 @@
       "positive": "Enter a number of zero or more"
     }
   },
+  "schedule": {
+    "segmentToday": "Today",
+    "segmentTomorrow": "Tomorrow",
+    "segmentWeek": "Week",
+    "emptyDay": "No schedule for this day yet.",
+    "emptyWeek": "No weekly data yet.",
+    "changedAt": "Changed at {{time}}",
+    "summaryOff": "Power off {{duration}}",
+    "summaryMaybe": "Possible {{duration}}",
+    "kindForecast": "Forecast",
+    "previousOutages": "Previous outages:",
+    "windowsTitle": "Daily windows",
+    "versionsCount": "Versions today: {{count}}",
+    "showHistory": "Change history",
+    "versionCurrent": "Current · {{time}}",
+    "versionOld": "Revision · {{time}}",
+    "status_waiting": "Waiting",
+    "status_emergency": "Emergency",
+    "status_schedule": "Scheduled",
+    "backToWeek": "Back to week",
+    "photoButton": "Photo of schedule",
+    "photoSoonTitle": "Schedule photo reading is coming soon",
+    "photoSoonBody": "Soon you will be able to take a photo of an operator's schedule table here."
+  },
   "stub": {
     "inProgress": "Screen in progress"
   }

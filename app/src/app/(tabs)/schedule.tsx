@@ -1,16 +1,206 @@
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
+import { Banner, OfflineBanner } from '@/components/ui/Banner';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
 import { Screen } from '@/components/ui/Screen';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
+import { useIsOffline } from '@/features/network/useNetwork';
+import { DayScheduleView } from '@/features/schedule/screen/DayScheduleView';
+import { formatShortDate, pickDayForSegment, type ScheduleSegment } from '@/features/schedule/screen/helpers';
+import { useScheduleHistory } from '@/features/schedule/screen/historyApi';
+import { PhotoScheduleCard } from '@/features/schedule/screen/PhotoScheduleCard';
+import { WeekScheduleView } from '@/features/schedule/screen/WeekScheduleView';
+import { findProvider, regionName, sourceLabel, useRegions } from '@/features/schedule/sync/useRegions';
+import { useSchedule } from '@/features/schedule/sync/useSchedule';
+import { useSettings } from '@/features/settings/store';
+import { kyivMinutes, kyivToday, kyivTomorrow } from '@/features/today/time';
+import { useMinuteNow } from '@/features/today/useNow';
+import { fmtHm } from '@/planner';
+import { space } from '@/theme/tokens';
 
 export default function ScheduleScreen() {
   const { t } = useTranslation();
+  const lang = useSettings((s) => s.language);
+  const now = useMinuteNow();
+  const offline = useIsOffline();
+  const schedule = useSchedule();
+  const { regions } = useRegions();
+
+  const [segment, setSegment] = useState<ScheduleSegment>('today');
+  const [pickedWeekDate, setPickedWeekDate] = useState<string | null>(null);
+
+  const { days, location } = schedule;
+  const todayIso = kyivToday(now);
+  const tomorrowIso = kyivTomorrow(now);
+  const nowMinutes = kyivMinutes(now);
+
+  const { region, provider } = findProvider(regions, location?.region ?? null, location?.provider);
+  const locationLabel =
+    region && location ? t('today.location', { region: regionName(region, lang), queue: location.queue }) : null;
+  const source = sourceLabel(provider, lang);
+  const updatedIso = schedule.response?.updated_at ?? schedule.receivedAt;
+  const updated = updatedIso ? fmtHm(Date.parse(updatedIso)) : null;
+  const receivedAt = schedule.receivedAt ? fmtHm(Date.parse(schedule.receivedAt)) : null;
+
+  const activeDayPick = useMemo(() => {
+    if (segment === 'week') {
+      const target = pickedWeekDate ?? todayIso;
+      return { day: days.find((d) => d.date === target) ?? null, targetDate: target };
+    }
+    return pickDayForSegment(days, segment, now);
+  }, [days, segment, pickedWeekDate, todayIso, now]);
+
+  const historyDate = segment !== 'week' || pickedWeekDate ? activeDayPick.targetDate : null;
+  const historyQuery = useScheduleHistory(location, historyDate);
+
+  if (!location) {
+    return (
+      <Screen>
+        <Text variant="h1" accessibilityRole="header">
+          {t('tabs.schedule')}
+        </Text>
+        <Card size="block">
+          <Text variant="h2">{t('today.noLocationTitle')}</Text>
+          <Text tone="text2">{t('today.noLocationBody')}</Text>
+          <Button label={t('today.chooseLocation')} onPress={() => router.push('/onboarding')} style={styles.cta} />
+        </Card>
+      </Screen>
+    );
+  }
+
+  const showError = schedule.error !== null && !offline && !schedule.refreshing;
+
+  const handleSegmentChange = (next: ScheduleSegment) => {
+    setSegment(next);
+    if (next !== 'week') setPickedWeekDate(null);
+  };
+
+  const handleSelectWeekDate = (date: string) => {
+    if (date === todayIso) {
+      setPickedWeekDate(null);
+      setSegment('today');
+    } else if (date === tomorrowIso) {
+      setPickedWeekDate(null);
+      setSegment('tomorrow');
+    } else {
+      setPickedWeekDate(date);
+    }
+  };
+
   return (
     <Screen wide>
-      <Text variant="h1" accessibilityRole="header">
-        {t('tabs.schedule')}
-      </Text>
-      <Text tone="text2">{t('stub.inProgress')}</Text>
+      {offline ? (
+        <OfflineBanner text={receivedAt ? t('network.offline', { time: receivedAt }) : t('network.offlineNoData')} />
+      ) : null}
+
+      <View style={styles.headerRow}>
+        <View style={styles.titleBlock}>
+          <Text variant="h1" accessibilityRole="header">
+            {t('tabs.schedule')}
+          </Text>
+          {locationLabel ? (
+            <Text variant="caption" tone="text2">
+              {locationLabel}
+            </Text>
+          ) : null}
+        </View>
+        <Button
+          variant="text"
+          label={t('common.refresh')}
+          onPress={schedule.refresh}
+          busy={schedule.refreshing}
+        />
+      </View>
+
+      {showError ? (
+        <Banner
+          title={t('today.errorTitle')}
+          body={days.length > 0 ? t('today.errorBody') : t('today.errorNoData')}
+          actionLabel={t('common.refresh')}
+          onAction={schedule.refresh}
+        />
+      ) : null}
+
+      <SegmentedControl<ScheduleSegment>
+        accessibilityLabel={t('tabs.schedule')}
+        value={segment}
+        onChange={handleSegmentChange}
+        segments={[
+          { value: 'today', label: t('schedule.segmentToday') },
+          { value: 'tomorrow', label: t('schedule.segmentTomorrow') },
+          { value: 'week', label: t('schedule.segmentWeek') },
+        ]}
+      />
+
+      {schedule.loading ? (
+        <View style={styles.skeletons} aria-busy>
+          <Skeleton height={120} rounded="card" />
+          <Skeleton height={220} rounded="card" />
+        </View>
+      ) : segment === 'week' && !pickedWeekDate ? (
+        <WeekScheduleView
+          days={days}
+          todayIso={todayIso}
+          tomorrowIso={tomorrowIso}
+          lang={lang}
+          nowMinutes={nowMinutes}
+          onSelectDate={handleSelectWeekDate}
+        />
+      ) : (
+        <View style={styles.dayWrap}>
+          {segment === 'week' && pickedWeekDate ? (
+            <Button
+              variant="text"
+              label={t('schedule.backToWeek')}
+              onPress={() => setPickedWeekDate(null)}
+              style={styles.cta}
+            />
+          ) : null}
+          <DayScheduleView
+            day={activeDayPick.day}
+            targetDate={activeDayPick.targetDate}
+            dayTitle={
+              segment === 'today'
+                ? t('schedule.segmentToday')
+                : segment === 'tomorrow'
+                  ? t('schedule.segmentTomorrow')
+                  : formatShortDate(activeDayPick.targetDate, lang)
+            }
+            lang={lang}
+            nowMinutes={activeDayPick.targetDate === todayIso ? nowMinutes : undefined}
+            versions={historyQuery.data?.versions}
+            onRefresh={schedule.refresh}
+            refreshing={schedule.refreshing}
+          />
+        </View>
+      )}
+
+      <PhotoScheduleCard />
+
+      {updated ? (
+        <Text variant="caption" tone="text2" tabular>
+          {source ? t('today.source', { source, time: updated }) : t('today.updatedAt', { time: updated })}
+        </Text>
+      ) : null}
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: space.sm,
+  },
+  titleBlock: { flex: 1, gap: space.xxs },
+  cta: { alignSelf: 'flex-start' },
+  skeletons: { gap: space.md },
+  dayWrap: { gap: space.sm },
+});
