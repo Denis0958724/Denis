@@ -64,9 +64,9 @@ export interface PersonalEstimates {
   capacityScale: number;
   /** Multiplier of the catalog charge rate. */
   chargeRateScale: number;
-  /** Measured average draw in watts, if known. */
+  /** Measured average draw in watts, if it could be told apart from the capacity (usually it cannot). */
   drawW?: number;
-  /** One standard deviation of the forecast error, in hours. */
+  /** Relative error of the run time forecast: 0.12 means plus or minus 12 percent (multiply by the hours). */
   sigma: number;
   /** Number of measurements the estimate is based on. */
   n: number;

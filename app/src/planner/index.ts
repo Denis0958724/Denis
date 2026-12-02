@@ -5,3 +5,6 @@ export { fmtHm, fmtIso, kyivDate, wallToMs, kyivOffsetMin } from './time';
 export { PLANNER_CONFIG } from './config';
 export { buildNotificationSchedule, reconcileNotifications, MAX_NOTIFICATIONS } from './notifications';
 export type { PlannedNotification, NotificationPrefs, NotificationInput } from './notifications';
+export { estimatePersonal, withPersonalEstimates, rejectReason, forecastSpreadHours, PERSONAL_CONFIG } from './personal/estimate';
+export type { EnergySample, RejectReason } from './personal/estimate';
+export { dischargeSampleFromReadings, chargeSampleFromReadings, subtreeDrawW, insidePlannedOutage, levelErrorFor } from './personal/samples';

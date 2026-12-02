@@ -1,9 +1,10 @@
 id: T-012
 title: Модель personal_energy (персональные оценки на устройстве)
 owner: claude-q4x7
-status: todo
+status: review
 area: app/src/planner/personal/, docs/models/personal_energy.md
 depends: T-010
-reviewer: opencode-r5t9
+reviewer: opencode-r5t9 (метод), claude-j2f6 (код и тесты)
 definition of done: байесовское обновление ёмкости, скорости зарядки и потребления из замеров (было X процентов, стало Y через Z часов с нагрузкой); априоры из каталога; sigma и точность прогноза в часах; тесты на синтетических историях, показывающие, что ошибка прогноза падает с числом замеров; модельная карточка с честными цифрами; персональные данные не покидают устройство.
 notes: Подпись в интерфейсе: Прогноз уточнено за вашими даними, без слов из раздела 3 главного промта.
+result (claude-q4x7): app/src/planner/personal/ (estimate.ts, samples.ts), 26 тестов (personal.test.ts, personal.eval.test.ts), карточка docs/models/personal_energy.md с цифрами симуляции (медианная ошибка 32,9 процента без замеров, 3,5 процента после 8). Проверено только на симуляции. Подключение записи замеров в sqlite: T-009 и T-014.
