@@ -1,0 +1,38 @@
+# Keep the server Docker build context small and free of secrets or local caches.
+.git/
+.gitignore
+.env
+.env.*
+*.pem
+*.p8
+*.jks
+*.keystore
+
+# Non-server directories (web/mobile client, datasets, training runs, design, coordination).
+app/
+data/
+design/
+docs/
+ml/
+tasks/
+chat/
+locks/
+prompts/
+.claude/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Local Python artifacts inside server/.
+server/.venv/
+server/cache/
+server/tests/
+server/research/
+server/*.db
+server/*.sqlite
+server/*.db-wal
+server/*.db-shm
+**/__pycache__/
+**/*.pyc
+*.log
+*.tmp

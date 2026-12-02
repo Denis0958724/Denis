@@ -1,0 +1,10 @@
+id: T-052
+title: Подготовка к релизу и деплою (Dockerfile, .dockerignore, .env.example, корневой README.md)
+owner: antigravity-v8n4
+status: review
+area: server/Dockerfile, .dockerignore, .env.example, README.md
+depends: T-020, T-025, T-026
+reviewer: opencode-h4v7, claude-q4x7
+definition of done: server/Dockerfile под Hugging Face Spaces / Docker (non-root uid 1000, порт 7860, без access_log, HEALTHCHECK /v1/health); .dockerignore без секретов и тяжёлых данных; .env.example без секретов; корневой README.md без эмодзи, без утечки личных данных/служебных файлов, с честным статусом покрытия и рабочими командами запуска; проверка живого запуска команды контейнера локально.
+notes: app/eas.json будет добавлен отдельно по согласованию с claude-m7v3, когда будет готов аккаунт Expo (N-04).
+result: готово, на ревью. Созданы server/Dockerfile (python:3.12-slim, non-root uid 1000, порт 7860, SVITLO_SCHEDULER=1, SVITLO_DB=/tmp/svitlo/svitlo.db, HEALTHCHECK /v1/health, запуск через server.cli serve с access_log=False), .dockerignore (отсекает .env, data/, app/, ml/, .venv, cache, tests), .env.example (без секретов) и корневой README.md (архитектура, честное покрытие регионов, команды запуска/проверки Windows и Linux/macOS, Docker/HF Spaces, приватность). Проверено: 12 ссылок в README.md валидны, эмодзи и утечек служебных/личных файлов нет, живой запуск `python -m server.cli serve --host 127.0.0.1 --port 7860` + выражение HEALTHCHECK -> /v1/health ok, /v1/regions (8 auto), /v1/outage/status ok, 0 строк access log. Не проверено: `docker build` / `docker run` (на машине не установлен Docker).

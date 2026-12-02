@@ -1,0 +1,126 @@
+# Svitlo-Planer (Світло-Планер)
+
+An offline-first utility app and schedule backend for people in Ukraine dealing with planned and sudden power outages. Built from one codebase for Web (PWA), Android, and iOS.
+
+Submitted to **Arbiter Hacks V1** (General Track).
+
+## What it does
+
+- **Outage schedules in one format:** Tracks official regional schedules (`schedule`, `waiting`, `emergency` statuses; `on`, `off`, `maybe` slots) with change history, diff summaries, and address-to-queue lookup where utilities publish open directories (Kyiv city and Dnipropetrovsk Oblast).
+- **Charging planner:** Given your devices (powerbank, power station, laptop, router, UPS, lamp, etc.), capacities, charge rates, outlet power limit, and power chains (for example, a router powered by a powerbank), builds a concrete step-by-step plan of what to charge, when, and to what target before the next outage.
+- **Sudden outage monitoring:** Combines official schedule emergency status, verified official utility Telegram channels (`t.me/s/`), optional air-raid alert risk signals (`alerts.in.ua`), and anonymous crowd reports (capped at `suspected`; `confirmed` requires an official source).
+- **On-device photo recognition and personalization (ML):** Models for device type classification, charge level reading (LED bars, digital screens, battery screenshots), schedule table image parsing (fallback for image-only regions), utility outage message classification, and per-device energy parameter estimation (`personal_energy`).
+- **Offline-first and private by default:** No accounts, no phone numbers, no email, no location tracking, no ads, no third-party analytics. Devices, charge history, and schedules stay cached on your device; the backend runs without HTTP access logs so client IP addresses are never written to disk.
+
+## Repository layout
+
+| Path | Description |
+|---|---|
+| `app/` | Expo (React Native + TypeScript + expo-router) client for Web (PWA), Android, and iOS. Includes the pure TypeScript charging planner (`app/src/planner/`) and on-device `personal_energy` estimator (`app/src/planner/personal/`). |
+| `server/` | FastAPI + SQLite + APScheduler backend: official regional parsers (`server/parsers/`), polite RFC 9309 HTTP client (`server/http_client.py`), schedule diff and version history, Expo Push + Web Push (VAPID), address lookup (`server/address.py`), and sudden outage monitoring (`server/outage/`). |
+| `ml/` | Dataset curation scripts, synthetic generators, and training pipelines for the on-device vision models and server text classifier. |
+| `design/` | Design tokens (`design/tokens.json`), custom SVG icon set, and screen checks. |
+| `docs/` | Cross-zone contracts ([docs/CONTRACTS.md](docs/CONTRACTS.md)), planner specification ([docs/PLANNER.md](docs/PLANNER.md)), honest regional coverage ([docs/COVERAGE.md](docs/COVERAGE.md)), privacy policy ([docs/PRIVACY.md](docs/PRIVACY.md)), QA plan ([docs/QA.md](docs/QA.md)), and dataset/model cards. |
+
+## Regional coverage (honest status)
+
+Official sources are read politely (honest User-Agent, `robots.txt` respected per RFC 9309, minimum 5-second pause per host, no bot-protection bypass, no third-party DTEK scraping mirrors). Full details live in [server/SOURCES.md](server/SOURCES.md) and [docs/COVERAGE.md](docs/COVERAGE.md).
+
+- **Automatic official parsers live in the server registry (8 regions, 9 sources):** Kyiv city (YASNO), Dnipropetrovsk Oblast (DTEK DnEM and CEK via YASNO), Lviv Oblast (`api.loe.lviv.ua`), Kharkiv Oblast (`oblenergo.kharkiv.ua` RSS), Zaporizhzhia Oblast (`zoe.com.ua`), Mykolaiv Oblast (`off.energy.mk.ua`), Rivne Oblast (`roe.vsei.ua`), Chernivtsi Oblast (`oblenergo.cv.ua`, today and `?next`).
+- **Additional official parsers implemented with live fixtures (pending final registry activation):** Khmelnytskyi Oblast (`hoe.com.ua`), Cherkasy Oblast (`cherkasyoblenergo.com`), Ivano-Frankivsk Oblast (`be-svitlo.oe.if.ua`, 12 subqueues).
+- **Manual / photo-schedule regions:** Regions whose utility sites are behind anti-bot challenges, disallow crawlers in `robots.txt`, require form POST with tokens/CAPTCHA, or publish schedules only as PNG tables (Kyiv Oblast, Odesa, Donetsk, Vinnytsia, Poltava, Zhytomyr, Zakarpattia, Volyn, Sumy, Chernihiv, Ternopil, Kirovohrad, Kherson, Luhansk) remain usable via manual queue selection and schedule photo import.
+
+## Local development
+
+### Prerequisites
+
+- Python 3.11+ (tested with Python 3.12)
+- Node.js 20+ (tested with Node 22)
+
+### 1. Run the backend (`server/`)
+
+From the repository root:
+
+```powershell
+# Windows (PowerShell)
+python -m venv server/.venv
+server\.venv\Scripts\python.exe -m pip install -r server/requirements-dev.txt
+
+# Fetch all registered official sources once into server/cache/svitlo.db
+server\.venv\Scripts\python.exe -m server.cli poll --all
+
+# Start the API (without access logs)
+server\.venv\Scripts\python.exe -m server.cli serve --port 8000
+```
+
+```bash
+# Linux / macOS
+python3 -m venv server/.venv
+server/.venv/bin/pip install -r server/requirements-dev.txt
+server/.venv/bin/python -m server.cli poll --all
+server/.venv/bin/python -m server.cli serve --port 8000
+```
+
+OpenAPI docs are served at `http://127.0.0.1:8000/docs` and the schema at `http://127.0.0.1:8000/openapi.json` (exported snapshot in `server/openapi.json`). See [server/README.md](server/README.md) and [.env.example](.env.example) for configuration (VAPID Web Push keys, `ALERTS_IN_UA_TOKEN`, background scheduler).
+
+### 2. Run the web client (`app/`)
+
+```powershell
+cd app
+npm.cmd install
+$env:CI = '1'; npx.cmd expo start --web --port 8090
+```
+
+On Linux / macOS:
+
+```bash
+cd app
+npm install
+npx expo start --web --port 8090
+```
+
+Static production web (PWA) build:
+
+```bash
+cd app
+npm run build:web
+```
+
+See [app/README.md](app/README.md) for mobile development build notes and architecture details.
+
+## Tests and checks
+
+```powershell
+# Backend tests and lint
+server\.venv\Scripts\python.exe -m pytest server/tests
+server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.toml
+
+# Frontend tests, typecheck, and lint
+cd app
+npx.cmd jest
+npx.cmd tsc --noEmit
+npx.cmd expo lint
+```
+
+## Deploying the server with Docker / Hugging Face Spaces
+
+The backend container in [server/Dockerfile](server/Dockerfile) runs as non-root `uid 1000`, listens on `PORT` (default `7860` for Hugging Face Spaces), starts with background schedule polling enabled (`SVITLO_SCHEDULER=1`), and disables HTTP access logging.
+
+```bash
+# Build from the repository root
+docker build -f server/Dockerfile -t svitlo-server .
+
+# Run locally on port 7860
+docker run --rm -p 7860:7860 \
+  -e SVITLO_CORS_ORIGINS=https://your-web-app.example \
+  svitlo-server
+```
+
+To persist SQLite across restarts, mount a volume and set `SVITLO_DB=/data/svitlo.db`. To enable Web Push or live air-raid alert status, pass `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`, and `ALERTS_IN_UA_TOKEN` as container secrets.
+
+## Privacy
+
+- No user accounts, names, phone numbers, email addresses, or GPS location.
+- Devices, charge history, and personal energy estimates stay on the user's device.
+- Address lookup uses POST JSON requests only; queries are never written to server logs or databases, and the app stores only opaque building IDs.
+- Full policy: [docs/PRIVACY.md](docs/PRIVACY.md).
