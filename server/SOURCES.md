@@ -33,10 +33,10 @@
 | м. Київ (`kyiv-city`) | ДТЕК Київські електромережі | открытый JSON YASNO, регион 25, оператор 902 | JSON | да, 200 | auto | работает, `kyiv_yasno` |
 | Київська (`kyiv-oblast`) | ДТЕК Київські регіональні електромережі | `dtek-krem.com.ua/ua/shutdowns` | JSON в HTML | да: заглушка Incapsula | manual | закрыто защитой |
 | Дніпропетровська (`dnipropetrovsk`) | ДТЕК Дніпровські електромережі; ЦЕК | открытый JSON YASNO, регион 3, операторы 301 и 303 | JSON | да, 200 | auto | работает, два источника |
-| Харківська (`kharkiv`) | Харківобленерго | `oblenergo.kharkiv.ua/uk/rss.xml` | текст в RSS | да, 200 | auto | парсер на ревью |
+| Харківська (`kharkiv`) | Харківобленерго | `oblenergo.kharkiv.ua/uk/rss.xml` | текст в RSS | да, 200 | auto | работает, `kharkiv_rss` |
 | Одеська (`odesa`) | ДТЕК Одеські електромережі | `dtek-oem.com.ua/ua/shutdowns` | JSON в HTML | да, 200 | manual | `robots.txt`: `User-agent: *` `Disallow: /` |
-| Львівська (`lviv`) | Львівобленерго | `api.loe.lviv.ua/api/menus?page=1&type=photo-grafic` | JSON с текстом и PNG | да, 200 | auto | парсер на ревью |
-| Запорізька (`zaporizhzhia`) | Запоріжжяобленерго | `zoe.com.ua/outage/` | текст в HTML | да, 200 | auto | парсер на ревью |
+| Львівська (`lviv`) | Львівобленерго | `api.loe.lviv.ua/api/menus?page=1&type=photo-grafic` | JSON с текстом и PNG | да, 200 | auto | работает, `lviv_loe` |
+| Запорізька (`zaporizhzhia`) | Запоріжжяобленерго | `zoe.com.ua/outage/` | текст в HTML | да, 200 | auto | работает, `zaporizhzhia_zoe` |
 | Донецька (`donetsk`) | ДТЕК Донецькі електромережі | `dtek-dem.com.ua/ua/shutdowns` | не получено | да: заглушка Incapsula | manual | закрыто защитой; публикуются ли графики, не подтверждено |
 | Вінницька (`vinnytsia`) | Вінницяобленерго | `disconnection.voe.com.ua` | не получено | да: 403, Cloudflare challenge | manual | суточный график закрыт защитой |
 | Полтавська (`poltava`) | Полтаваобленерго | `poe.pl.ua/disconnection/power-outages/` | HTML-таблица через отправку формы | страница да; данные нет | manual | данные только через POST, не проверено |
@@ -45,20 +45,21 @@
 | Закарпатська (`zakarpattia`) | Закарпаттяобленерго | `api-outage-zakarpat-energy.inneti.net/api/options?option_key=pw_gpv_image_today` | JSON со ссылкой на PNG | да, 200 | photo | нужна модель разбора картинок |
 | Житомирська (`zhytomyr`) | Житомиробленерго | `ztoe.com.ua/unhooking-search.php` | не проверено | нет | manual | `robots.txt`: `Disallow: /unhooking-search` |
 | Черкаська (`cherkasy`) | Черкасиобленерго | новость дня на `cherkasyoblenergo.com` | текст в HTML | да, 200 | auto | парсера нет; обновления содержат только изменившиеся подочереди |
-| Рівненська (`rivne`) | Рівнеобленерго | `roe.vsei.ua/disconnections` | HTML-таблица | да, 200 | auto | парсер на ревью |
-| Миколаївська (`mykolaiv`) | Миколаївобленерго | `off.energy.mk.ua/api/v2/schedule/active` | JSON | да, 200 | auto | парсер на ревью |
+| Рівненська (`rivne`) | Рівнеобленерго | `roe.vsei.ua/disconnections` | HTML-таблица | да, 200 | auto | работает, `rivne_roe` |
+| Миколаївська (`mykolaiv`) | Миколаївобленерго | `off.energy.mk.ua/api/v2/schedule/active` | JSON | да, 200 | auto | работает, `mykolaiv_mk` |
 | Сумська (`sumy`) | Сумиобленерго | `t.me/s/SumyEnergo` | картинка с текстом | да, 200 | photo | API сайта отвечает 403; нужно чтение текста с картинки |
 | Тернопільська (`ternopil`) | Тернопільобленерго | `api-poweron.toe.com.ua/api/a_gpv_g` | JSON | частично: пустой ответ | manual | данные только со служебным заголовком, не используем |
 | Волинська (`volyn`) | Волиньобленерго | `api-voe-poweron.inneti.net/api/options?option_key=pw_gpv_image_today` | JSON со ссылкой на PNG | да, 200 | photo | нужна модель разбора картинок |
 | Чернігівська (`chernihiv`) | Чернігівобленерго | `t.me/s/chernigivoblenergo` | картинка с текстом | да, 200 | photo | сайт не ответил (ошибка TLS) |
-| Чернівецька (`chernivtsi`) | Чернівціобленерго | `oblenergo.cv.ua/shutdowns/` | HTML, 48 получасовых ячеек | да, 200 | auto | парсер на ревью; 12 групп «1»-«12» |
+| Чернівецька (`chernivtsi`) | Чернівціобленерго | `oblenergo.cv.ua/shutdowns/` | HTML, 48 получасовых ячеек | да, 200 | auto | работает, `chernivtsi_cv`; 12 групп «1»-«12» |
 | Кіровоградська (`kirovohrad`) | Кіровоградобленерго | районные каналы, например `t.me/s/SvitloKropyvnytskyiMisto` | текст поста | да, 200 | manual | JSON сайта только через POST с токеном; официальность каналов не подтверждена |
 | Херсонська (`kherson`) | Херсонобленерго | не найдено | нет | да | manual | раздел отключений на сайте выключен |
 | Луганська (`luhansk`) | Луганське енергетичне об'єднання | не найдено | нет | да: 403 | manual | сайт закрыт Cloudflare |
 | АР Крим (`crimea`) | нет | нет | нет | нет | нет | временно оккупированная территория, украинские операторы графики не публикуют |
 
-Итог по срезу: 2 региона работают, ещё 6 ждут ревью парсеров, для 3 автоматический источник
-найден, но парсера нет, 4 региона отдают картинки, остальные остаются на ручном вводе.
+Итог на 3 декабря 2026, 00:10: 8 регионов работают (живой опрос всех девяти источников прошёл,
+интервалы сверены с тем, что видно на сайтах операторов), для 3 автоматический источник найден,
+но парсера нет, 4 региона отдают картинки, остальные остаются на ручном вводе.
 
 ## Что важно для продукта
 

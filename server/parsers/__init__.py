@@ -2,17 +2,36 @@
 
 To add a region: create `server/parsers/<region>_<source>.py` with a SourceInfo and a parser
 object, put raw examples into `server/tests/fixtures/<region>/`, add tests, list the parser here.
+A parser is listed here only after review (see server/README.md, "Как добавить источник").
+
+Not listed on purpose: kyiv_oblast_dtek and odesa_dtek. They read a third-party mirror of
+DTEK sites; see server/SOURCES.md, "Сторонние зеркала данных ДТЕК".
 """
 
 from __future__ import annotations
 
-from server.parsers import dnipropetrovsk_yasno, kyiv_yasno
+from server.parsers import (
+    chernivtsi_cv,
+    dnipropetrovsk_yasno,
+    kharkiv_rss,
+    kyiv_yasno,
+    lviv_loe,
+    mykolaiv_mk,
+    rivne_roe,
+    zaporizhzhia_zoe,
+)
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 ALL_PARSERS: list[SourceParser] = [
     kyiv_yasno.parser,
     dnipropetrovsk_yasno.dnem_parser,
     dnipropetrovsk_yasno.cek_parser,
+    kharkiv_rss.parser,
+    lviv_loe.parser,
+    zaporizhzhia_zoe.parser,
+    mykolaiv_mk.parser,
+    rivne_roe.parser,
+    chernivtsi_cv.parser,
 ]
 
 PARSERS_BY_ID: dict[str, SourceParser] = {parser.info.source_id: parser for parser in ALL_PARSERS}

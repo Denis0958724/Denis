@@ -71,8 +71,14 @@ def test_regions_list(client: TestClient) -> None:
     assert [p["id"] for p in dnipro["providers"]] == ["dtek-dnipropetrovsk", "cek-dnipropetrovsk"]
     assert dnipro["providers"][1]["queues"][:2] == ["1.1", "1.2"]
 
-    assert regions["lviv"]["coverage"] == "manual"
-    assert regions["lviv"]["providers"] == []
+    assert regions["kherson"]["coverage"] == "manual"
+    assert regions["kherson"]["providers"] == []
+    assert regions["lviv"]["coverage"] == "auto"
+    assert regions["lviv"]["providers"][0]["id"] == "oblenergo-lviv"
+    auto = sorted(region["id"] for region in body["regions"] if region["coverage"] == "auto")
+    assert auto == [
+        "chernivtsi", "dnipropetrovsk", "kharkiv", "kyiv-city", "lviv", "mykolaiv", "rivne", "zaporizhzhia",
+    ]
     assert regions["crimea"]["available"] is False
 
 
@@ -138,7 +144,7 @@ def test_errors_use_contract_shape(client: TestClient) -> None:
     assert unknown.status_code == 404
     assert unknown.json() == {"error": {"code": "unknown_region", "message": "unknown region 'atlantis'"}}
 
-    no_source = client.get("/v1/schedule", params={"region": "lviv", "queue": "1.1"})
+    no_source = client.get("/v1/schedule", params={"region": "kherson", "queue": "1.1"})
     assert no_source.status_code == 404
     assert no_source.json()["error"]["code"] == "no_auto_source"
 
