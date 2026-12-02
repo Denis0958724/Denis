@@ -15,7 +15,14 @@ from typing import Any
 
 from server.config import KYIV_TZ
 from server.models import DaySchedule, ScheduleKind, ScheduleStatus, SlotState, normalize_slots
-from server.parsers._text_utils import extract_intervals, html_to_lines, parse_kyiv_dmy_hm, parse_uk_date
+from server.parsers._text_utils import (
+    STANDARD_12_QUEUES,
+    detect_special_day_notice,
+    extract_intervals,
+    html_to_lines,
+    parse_kyiv_dmy_hm,
+    parse_uk_date,
+)
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 INFO = SourceInfo(
@@ -39,7 +46,6 @@ _EMERGENCY_RE = re.compile(
     re.IGNORECASE,
 )
 _CANCELLED_RE = re.compile(r"скасован", re.IGNORECASE)
-_DEFAULT_QUEUES = ("1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2")
 
 
 def _parse_menu_html(
@@ -103,22 +109,41 @@ def _parse_menu_html(
             )
         )
 
-    if not schedules and _EMERGENCY_RE.search(full_text) and not _CANCELLED_RE.search(full_text):
-        for queue in _DEFAULT_QUEUES:
-            schedules.append(
-                DaySchedule(
-                    region=info.region,
-                    provider=info.provider,
-                    queue=queue,
-                    date=day,
-                    status=ScheduleStatus.emergency,
-                    slots=[],
-                    source_url=info.url,
-                    fetched_at=fetched_at,
-                    kind=ScheduleKind.official,
-                    source_updated_at=source_updated_at,
+    if not schedules:
+        is_emergency = bool(_EMERGENCY_RE.search(full_text) and not _CANCELLED_RE.search(full_text))
+        if is_emergency:
+            for queue in STANDARD_12_QUEUES:
+                schedules.append(
+                    DaySchedule(
+                        region=info.region,
+                        provider=info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.emergency,
+                        slots=[],
+                        source_url=info.url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                        source_updated_at=source_updated_at,
+                    )
                 )
-            )
+        elif detect_special_day_notice(full_text) == "gpv_cancelled":
+            full_on = normalize_slots([], fill=SlotState.on)
+            for queue in STANDARD_12_QUEUES:
+                schedules.append(
+                    DaySchedule(
+                        region=info.region,
+                        provider=info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.schedule,
+                        slots=full_on,
+                        source_url=info.url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                        source_updated_at=source_updated_at,
+                    )
+                )
     return schedules
 
 

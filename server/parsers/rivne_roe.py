@@ -65,6 +65,8 @@ class _TableExtractor(HTMLParser):
             text = re.sub(r"\s+", " ", "".join(self._cell).replace("\xa0", " ")).strip()
             self._row.append(text)
             self._cell = None
+        elif lower in {"p", "div", "li"} and self._cell is not None:
+            self._cell.append(" ; ")
         elif lower == "tr" and self._row is not None and self._table is not None:
             if any(self._row):
                 self._table.append(self._row)

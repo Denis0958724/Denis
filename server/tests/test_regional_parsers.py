@@ -804,3 +804,43 @@ def test_chernivtsi_next_day_tab_and_duplicate_dedup() -> None:
     assert len(both) == 24
     assert {d for d, _ in both} == {date(2026, 12, 2), date(2026, 12, 3)}
     assert both[(date(2026, 12, 3), "1")].source_url == chernivtsi_cv.NEXT_URL
+
+
+def test_rivne_multi_paragraph_cell_and_lviv_gpv_cancelled() -> None:
+    # Rivne: multiple <p> intervals inside one <td> must not concatenate digits across tags.
+    html = (
+        "<html><body><table>"
+        "<tr><th>Підчерга</th><th>1.1</th><th>1.2</th><th>2.1</th><th>2.2</th><th>3.1</th><th>3.2</th></tr>"
+        "<tr><td>03.12.2026</td>"
+        "<td><p>08:00-11:00</p><p>15:00-18:00</p></td>"
+        "<td>10:00 - 12:00<br>18:00 - 20:00</td>"
+        "<td>без відключень</td><td>-</td><td></td><td>06:00-08:00</td></tr>"
+        "</table></body></html>"
+    )
+    rivne = _by_day_queue(rivne_roe.parser.parse(html.encode(), FETCHED))
+    q11_off = [(s.start, s.end) for s in rivne[(date(2026, 12, 3), "1.1")].slots if s.state == SlotState.off]
+    assert q11_off == [("08:00", "11:00"), ("15:00", "18:00")]
+    q12_off = [(s.start, s.end) for s in rivne[(date(2026, 12, 3), "1.2")].slots if s.state == SlotState.off]
+    assert q12_off == [("10:00", "12:00"), ("18:00", "20:00")]
+
+    # Lviv: explicit GPV cancellation on Today card -> 12 queues all 00:00-24:00 on.
+    lviv_cancel = {
+        "hydra:member": [
+            {
+                "menuItems": [
+                    {
+                        "name": "Today",
+                        "rawHtml": "<p>Графік на 03.12.2026</p>"
+                        "<p>Графіки погодинних відключень (ГПВ) на 03.12.2026 скасовано.</p>",
+                    }
+                ]
+            }
+        ]
+    }
+    lviv_res = _by_day_queue(lviv_loe.parser.parse(json.dumps(lviv_cancel).encode(), FETCHED))
+    assert len(lviv_res) == 12
+    assert all(
+        s.status == ScheduleStatus.schedule
+        and [(sl.start, sl.end, sl.state) for sl in s.slots] == [("00:00", "24:00", SlotState.on)]
+        for s in lviv_res.values()
+    )
