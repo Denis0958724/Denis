@@ -15,7 +15,13 @@ from datetime import datetime
 
 from server.config import KYIV_TZ
 from server.models import DaySchedule, ScheduleKind, ScheduleStatus, SlotState, normalize_slots
-from server.parsers._text_utils import extract_intervals, html_to_lines, parse_uk_date
+from server.parsers._text_utils import (
+    STANDARD_12_QUEUES,
+    detect_special_day_notice,
+    extract_intervals,
+    html_to_lines,
+    parse_uk_date,
+)
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 INFO = SourceInfo(
@@ -94,52 +100,106 @@ class KharkivRssParser(SourceParser):
         for item in items:
             title = (item.findtext("title") or "").strip()
             description = item.findtext("description") or ""
-            combined_hint = f"{title} {description[:500]}".lower()
-            if "графік" not in combined_hint and "гпв" not in combined_hint:
-                continue
-
             lines = html_to_lines(description)
-            queues = _extract_queues(lines, self.info.source_id)
-            if len(queues) < 3:
-                continue
-
             pub_dt = _parse_pub_date(item.findtext("pubDate"))
             ref_date = (pub_dt or fetched_at).astimezone(KYIV_TZ).date()
-            day = parse_uk_date(title, ref_date)
-            if day is None:
-                # Look in the lead paragraph (skip the Drupal metadata lines with DD.MM.YYYY - 12:00).
-                body_lead = " ".join(line for line in lines if "у харківській" in line.lower() or "гпв" in line.lower())
-                day = parse_uk_date(body_lead, ref_date)
-            if day is None:
+
+            queues = _extract_queues(lines, self.info.source_id)
+            if len(queues) >= 3:
+                combined_hint = f"{title} {description[:500]}".lower()
+                if "графік" not in combined_hint and "гпв" not in combined_hint:
+                    continue
+                day = parse_uk_date(title, ref_date)
+                if day is None:
+                    body_lead = " ".join(
+                        line for line in lines if "у харківській" in line.lower() or "гпв" in line.lower()
+                    )
+                    day = parse_uk_date(body_lead, ref_date)
+                if day is None:
+                    continue
+                prev = best_by_day.get(day)
+                if prev is not None:
+                    prev_dt = prev[0]
+                    if prev_dt is not None and (pub_dt is None or pub_dt <= prev_dt):
+                        continue
+
+                day_schedules: list[DaySchedule] = []
+                for queue, raw_slots in queues.items():
+                    try:
+                        slots = normalize_slots(raw_slots, fill=SlotState.on)
+                    except ValueError as exc:
+                        raise ParseError(
+                            f"{self.info.source_id}: overlapping slots in {queue} on {day}: {exc}"
+                        ) from exc
+                    day_schedules.append(
+                        DaySchedule(
+                            region=self.info.region,
+                            provider=self.info.provider,
+                            queue=queue,
+                            date=day,
+                            status=ScheduleStatus.schedule,
+                            slots=slots,
+                            source_url=self.info.url,
+                            fetched_at=fetched_at,
+                            kind=ScheduleKind.official,
+                            source_updated_at=pub_dt,
+                        )
+                    )
+                best_by_day[day] = (pub_dt, day_schedules)
                 continue
 
+            # Operational emergency (GAV) or GPV-cancelled notice without queue hours.
+            notice_text = f"{title}\n" + "\n".join(lines)
+            notice = detect_special_day_notice(notice_text)
+            if notice is None:
+                continue
+            day = parse_uk_date(title, ref_date)
+            if day is None:
+                body_lead = " ".join(
+                    line for line in lines if "у харківській" in line.lower() or "відключ" in line.lower()
+                )
+                day = parse_uk_date(body_lead, ref_date) or (pub_dt.date() if pub_dt else None)
+            if day is None:
+                continue
             prev = best_by_day.get(day)
             if prev is not None:
                 prev_dt = prev[0]
                 if prev_dt is not None and (pub_dt is None or pub_dt <= prev_dt):
                     continue
-
-            day_schedules: list[DaySchedule] = []
-            for queue, raw_slots in queues.items():
-                try:
-                    slots = normalize_slots(raw_slots, fill=SlotState.on)
-                except ValueError as exc:
-                    raise ParseError(f"{self.info.source_id}: overlapping slots in {queue} on {day}: {exc}") from exc
-                day_schedules.append(
+            if notice == "emergency":
+                special_schedules = [
+                    DaySchedule(
+                        region=self.info.region,
+                        provider=self.info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.emergency,
+                        slots=[],
+                        source_url=self.info.url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                        source_updated_at=pub_dt,
+                    )
+                    for queue in STANDARD_12_QUEUES
+                ]
+            else:
+                full_on = normalize_slots([], fill=SlotState.on)
+                special_schedules = [
                     DaySchedule(
                         region=self.info.region,
                         provider=self.info.provider,
                         queue=queue,
                         date=day,
                         status=ScheduleStatus.schedule,
-                        slots=slots,
+                        slots=full_on,
                         source_url=self.info.url,
                         fetched_at=fetched_at,
                         kind=ScheduleKind.official,
                         source_updated_at=pub_dt,
                     )
-                )
-            best_by_day[day] = (pub_dt, day_schedules)
+                    for queue in STANDARD_12_QUEUES
+                ]
+            best_by_day[day] = (pub_dt, special_schedules)
 
         if not best_by_day:
             raise ParseError(f"{self.info.source_id}: no GPV schedule items found in RSS")

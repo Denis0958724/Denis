@@ -7,8 +7,74 @@ import re
 from datetime import date as date_type
 from datetime import datetime
 from html.parser import HTMLParser
+from typing import Literal
 
 from server.config import KYIV_TZ
+
+STANDARD_12_QUEUES: tuple[str, ...] = (
+    "1.1",
+    "1.2",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.2",
+    "6.1",
+    "6.2",
+)
+
+# Operational emergency / GAV notices (require active verb or explicit "schedules do not apply"
+# so promotional posts like "отримувати інформацію про аварійні відключення у чат-боті" do not trigger).
+_EMERGENCY_ACTIVE_RE = re.compile(
+    r"(?:"
+    r"(?:застосован\w*|запровадж\w*|введен\w*|діють)\s+"
+    r"(?:спеціальн\w*\s+)?(?:графік\w*\s+аварійн\w*\s+відключень|аварійн\w*\s+(?:відключ\w*|знеструмл\w*)"
+    r"|екстрен\w*\s+(?:відключ\w*|знеструмл\w*)|(?<![\w])с?гав(?![\w]))"
+    r"|(?:аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*)\s+(?:діють|застосован\w*|запровадж\w*)"
+    r"|графік\w*(?:\s+погодинних\s+відключень)?\s+(?:не\s+діють|не\s+працюють)"
+    r")",
+    re.IGNORECASE,
+)
+
+# Emergency / GAV cancellation (restoration back to hourly schedules, NOT GPV cancellation).
+_EMERGENCY_CANCELLED_RE = re.compile(
+    r"(?:"
+    r"(?:скасован\w*|відмінен\w*)\s+(?:спеціальн\w*\s+)?"
+    r"(?:графік\w*\s+аварійн\w*|аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*|(?<![\w])с?гав(?![\w]))"
+    r"|(?:графік\w*\s+аварійн\w*|аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*|(?<![\w])с?гав(?![\w]))"
+    r"(?:\d\.\d|[^.\n]){0,60}(?:скасован\w*|відмінен\w*)"
+    r")",
+    re.IGNORECASE,
+)
+
+# Hourly GPV schedule explicitly cancelled for the day (no planned outages).
+_GPV_CANCELLED_RE = re.compile(
+    r"(?:"
+    r"(?:скасован\w*|відмінен\w*)\s+(?:графік\w*\s+погодинних\s+відключень|(?<![\w])гпв(?![\w]))"
+    r"|(?:графік\w*\s+погодинних\s+відключень|(?<![\w])гпв(?![\w]))"
+    r"(?:\d\.\d|[^.\n]){0,60}(?:скасован\w*|відмінен\w*|не\s+застосову\w*)"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def detect_special_day_notice(text: str) -> Literal["emergency", "gpv_cancelled"] | None:
+    """Detect whether an operational utility notice announces active emergency shutdowns or GPV cancellation.
+
+    Safety rules:
+    - Emergency (GAV / екстрені відключення) is ALWAYS checked before GPV cancellation so a post like
+      "ГПВ скасовано, діють аварійні відключення" never falsely reports power on.
+    - "ГАВ скасовано" (emergency ended, back to GPV) returns None so the underlying GPV applies.
+    - Non-operational mentions (e.g. chatbot promo posts) return None.
+    """
+    if _EMERGENCY_ACTIVE_RE.search(text) and not _EMERGENCY_CANCELLED_RE.search(text):
+        return "emergency"
+    if _GPV_CANCELLED_RE.search(text) and not _EMERGENCY_ACTIVE_RE.search(text):
+        return "gpv_cancelled"
+    return None
 
 UK_MONTHS: dict[str, int] = {
     "січня": 1,

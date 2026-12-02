@@ -20,11 +20,17 @@ import re
 from dataclasses import dataclass
 from datetime import date as date_type
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from server.config import KYIV_TZ
 from server.models import DaySchedule, ScheduleKind, ScheduleStatus, SlotState, normalize_slots
-from server.parsers._text_utils import extract_intervals, html_to_lines, parse_uk_date
+from server.parsers._text_utils import (
+    STANDARD_12_QUEUES,
+    detect_special_day_notice,
+    extract_intervals,
+    html_to_lines,
+    parse_uk_date,
+)
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 LIST_URL = "https://www.cherkasyoblenergo.com/api/v1/posts/main?lang=uk&limit=20"
@@ -63,6 +69,7 @@ class _ParsedPost:
     is_update: bool
     queues: dict[str, list[tuple[int, int]]]
     source_url: str
+    special: Literal["emergency", "gpv_cancelled"] | None = None
 
 
 def _parse_iso_kyiv(value: Any) -> datetime | None:
@@ -81,7 +88,13 @@ def _is_gpv_title(title: str) -> bool:
     lower = title.lower()
     if "обмеження потужності" in lower or "(гоп)" in lower:
         return False
-    return "гпв" in lower or "погодинних відключень" in lower
+    return (
+        "гпв" in lower
+        or "погодинних відключень" in lower
+        or "аварійних відключень" in lower
+        or "екстрені відключення" in lower
+        or "(гав)" in lower
+    )
 
 
 def select_gpv_slugs(raw_list: bytes, *, max_posts: int = 6) -> list[str]:
@@ -126,8 +139,6 @@ def _parse_post_object(post: dict[str, Any], fetched_at: datetime, source_id: st
     day = parse_uk_date(title, ref_date)
     if day is None:
         day = parse_uk_date(lines[0], ref_date)
-    if day is None:
-        return None
 
     queues: dict[str, list[tuple[int, int]]] = {}
     for raw_line in lines:
@@ -151,12 +162,28 @@ def _parse_post_object(post: dict[str, Any], fetched_at: datetime, source_id: st
         elif any(hint in lower for hint in _NO_OUTAGE_HINTS):
             queues[queue] = []
 
-    if not queues:
-        return None
-
-    is_update = "оновлен" in title.lower() or "оновлен" in lines[0].lower()
     slug = str(post.get("slug") or "").strip()
     source_url = DETAIL_URL_TEMPLATE.format(slug=slug) if slug else INFO.url
+
+    if not queues:
+        notice = detect_special_day_notice(f"{title}\n" + "\n".join(lines))
+        if notice is None:
+            return None
+        resolved_day = day or (pub_at.date() if pub_at else None)
+        if resolved_day is None:
+            return None
+        return _ParsedPost(
+            day=resolved_day,
+            published_at=pub_at,
+            is_update=True,
+            queues={},
+            source_url=source_url,
+            special=notice,
+        )
+
+    if day is None:
+        return None
+    is_update = "оновлен" in title.lower() or "оновлен" in lines[0].lower()
     return _ParsedPost(day=day, published_at=pub_at, is_update=is_update, queues=queues, source_url=source_url)
 
 
@@ -224,7 +251,7 @@ class CherkasyOblenergoParser(SourceParser):
 
         schedules: list[DaySchedule] = []
         for day in sorted(by_day):
-            # Replay chronologically so partial updates apply cleanly on top of the day's base post.
+            # Replay chronologically so partial updates and emergency/cancel notices apply in order.
             day_posts = sorted(
                 by_day[day],
                 key=lambda p: (
@@ -232,6 +259,43 @@ class CherkasyOblenergoParser(SourceParser):
                     1 if p.is_update else 0,
                 ),
             )
+            latest = day_posts[-1]
+            if not latest.queues and latest.special == "emergency":
+                schedules.extend(
+                    DaySchedule(
+                        region=self.info.region,
+                        provider=self.info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.emergency,
+                        slots=[],
+                        source_url=latest.source_url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                        source_updated_at=latest.published_at,
+                    )
+                    for queue in STANDARD_12_QUEUES
+                )
+                continue
+            if not latest.queues and latest.special == "gpv_cancelled":
+                full_on = normalize_slots([], fill=SlotState.on)
+                schedules.extend(
+                    DaySchedule(
+                        region=self.info.region,
+                        provider=self.info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.schedule,
+                        slots=full_on,
+                        source_url=latest.source_url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                        source_updated_at=latest.published_at,
+                    )
+                    for queue in STANDARD_12_QUEUES
+                )
+                continue
+
             base_idx = next((i for i, p in enumerate(day_posts) if not p.is_update and len(p.queues) >= 6), None)
             if base_idx is None:
                 continue
@@ -242,6 +306,8 @@ class CherkasyOblenergoParser(SourceParser):
             source_url = base_post.source_url
 
             for patch in day_posts[base_idx + 1 :]:
+                if not patch.queues:
+                    continue
                 if patch.published_at and (latest_updated is None or patch.published_at > latest_updated):
                     latest_updated = patch.published_at
                 source_url = patch.source_url

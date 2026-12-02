@@ -15,10 +15,17 @@ import re
 from dataclasses import dataclass, field
 from datetime import date as date_type
 from datetime import datetime
+from typing import Literal
 
 from server.config import KYIV_TZ
 from server.models import DaySchedule, ScheduleKind, ScheduleStatus, SlotState, normalize_slots
-from server.parsers._text_utils import extract_intervals, html_to_lines, parse_uk_date
+from server.parsers._text_utils import (
+    STANDARD_12_QUEUES,
+    detect_special_day_notice,
+    extract_intervals,
+    html_to_lines,
+    parse_uk_date,
+)
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 INFO = SourceInfo(
@@ -57,6 +64,7 @@ class _Block:
     day: date_type
     is_additive: bool = False
     is_update: bool = False
+    special: Literal["emergency", "gpv_cancelled"] | None = None
     queues: dict[str, list[tuple[int, int]]] = field(default_factory=dict)
 
 
@@ -103,17 +111,21 @@ def _extract_blocks(lines: list[str], ref_date: date_type, source_id: str) -> li
             current.is_additive = True
             continue
 
-        if _BLOCK_HEADER_RE.search(line):
+        notice = detect_special_day_notice(line)
+        if _BLOCK_HEADER_RE.search(line) or notice is not None:
             day = parse_uk_date(line, ref_date)
+            if day is None and notice is not None and not blocks:
+                day = ref_date
             if day is not None:
                 current = _Block(
                     day=day,
                     is_additive=bool(_ADDITIVE_RE.search(line)),
                     is_update=bool(_UPDATE_RE.search(line)),
+                    special=notice,
                 )
                 blocks.append(current)
 
-    return [b for b in blocks if b.queues]
+    return [b for b in blocks if b.queues or b.special is not None]
 
 
 class KhmelnytskyiHoeParser(SourceParser):
@@ -138,6 +150,41 @@ class KhmelnytskyiHoeParser(SourceParser):
         schedules: list[DaySchedule] = []
         for day in sorted(by_day_blocks):
             day_blocks = by_day_blocks[day]
+            latest = day_blocks[-1]
+            if not latest.queues and latest.special == "emergency":
+                schedules.extend(
+                    DaySchedule(
+                        region=self.info.region,
+                        provider=self.info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.emergency,
+                        slots=[],
+                        source_url=self.info.url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                    )
+                    for queue in STANDARD_12_QUEUES
+                )
+                continue
+            if not latest.queues and latest.special == "gpv_cancelled":
+                full_on = normalize_slots([], fill=SlotState.on)
+                schedules.extend(
+                    DaySchedule(
+                        region=self.info.region,
+                        provider=self.info.provider,
+                        queue=queue,
+                        date=day,
+                        status=ScheduleStatus.schedule,
+                        slots=full_on,
+                        source_url=self.info.url,
+                        fetched_at=fetched_at,
+                        kind=ScheduleKind.official,
+                    )
+                    for queue in STANDARD_12_QUEUES
+                )
+                continue
+
             # Require at least one full/non-additive base block before applying partial additive patches.
             base_idx = next((i for i, b in enumerate(day_blocks) if not b.is_additive and len(b.queues) >= 6), None)
             if base_idx is None:
@@ -147,6 +194,8 @@ class KhmelnytskyiHoeParser(SourceParser):
                 q: list(intervals) for q, intervals in day_blocks[base_idx].queues.items()
             }
             for patch in day_blocks[base_idx + 1 :]:
+                if not patch.queues:
+                    continue
                 if patch.is_additive:
                     for queue, extra in patch.queues.items():
                         base_intervals = merged_queues.get(queue, [])
@@ -154,7 +203,6 @@ class KhmelnytskyiHoeParser(SourceParser):
                 elif len(patch.queues) >= 6 and not patch.is_update:
                     merged_queues = {q: list(intervals) for q, intervals in patch.queues.items()}
                 else:
-                    # Replacement update (either full or partial queues).
                     for queue, replacement in patch.queues.items():
                         merged_queues[queue] = list(replacement)
 

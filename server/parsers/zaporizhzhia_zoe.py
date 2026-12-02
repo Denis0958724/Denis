@@ -13,7 +13,13 @@ from datetime import datetime, timedelta
 
 from server.config import KYIV_TZ
 from server.models import DaySchedule, ScheduleKind, ScheduleStatus, SlotState, normalize_slots
-from server.parsers._text_utils import extract_intervals, html_to_lines, parse_uk_date
+from server.parsers._text_utils import (
+    STANDARD_12_QUEUES,
+    detect_special_day_notice,
+    extract_intervals,
+    html_to_lines,
+    parse_uk_date,
+)
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 INFO = SourceInfo(
@@ -88,20 +94,76 @@ class ZaporizhzhiaZoeParser(SourceParser):
 
         ref_date = fetched_at.astimezone(KYIV_TZ).date()
         by_day: dict[date_type, list[DaySchedule]] = {}
+        seen_past_day = False
 
         for article_html in articles:
             lines = html_to_lines(article_html)
             if not lines:
                 continue
+            heading = lines[0]
             queues = _extract_queues(lines, self.info.source_id)
+
             if len(queues) < 3:
+                notice = detect_special_day_notice("\n".join(lines))
+                if notice is None:
+                    continue
+                day = parse_uk_date(heading, ref_date) or parse_uk_date(" ".join(lines[:3]), ref_date)
+                if day is None:
+                    # Undated emergency/cancel banner applies to today only when at the top of the feed
+                    # (before any older archive date or today's GPV has been seen).
+                    if seen_past_day or ref_date in by_day:
+                        continue
+                    day = ref_date
+                if day in by_day:
+                    continue
+                updated_at = _parse_updated_time(heading, day, fetched_at)
+                if notice == "emergency":
+                    by_day[day] = [
+                        DaySchedule(
+                            region=self.info.region,
+                            provider=self.info.provider,
+                            queue=queue,
+                            date=day,
+                            status=ScheduleStatus.emergency,
+                            slots=[],
+                            source_url=self.info.url,
+                            fetched_at=fetched_at,
+                            kind=ScheduleKind.official,
+                            source_updated_at=updated_at,
+                        )
+                        for queue in STANDARD_12_QUEUES
+                    ]
+                else:
+                    full_on = normalize_slots([], fill=SlotState.on)
+                    by_day[day] = [
+                        DaySchedule(
+                            region=self.info.region,
+                            provider=self.info.provider,
+                            queue=queue,
+                            date=day,
+                            status=ScheduleStatus.schedule,
+                            slots=full_on,
+                            source_url=self.info.url,
+                            fetched_at=fetched_at,
+                            kind=ScheduleKind.official,
+                            source_updated_at=updated_at,
+                        )
+                        for queue in STANDARD_12_QUEUES
+                    ]
+                if day < ref_date:
+                    seen_past_day = True
+                if len(by_day) >= _MAX_DATES:
+                    break
                 continue
 
-            heading = lines[0]
             day = parse_uk_date(heading, ref_date)
             if day is None:
                 day = parse_uk_date(" ".join(lines[:3]), ref_date)
-            if day is None or day in by_day:
+            if day is None:
+                continue
+            if day < ref_date:
+                seen_past_day = True
+            if day in by_day:
                 continue
 
             updated_at = _parse_updated_time(heading, day, fetched_at)

@@ -21,7 +21,7 @@ from server.parsers import (
     rivne_roe,
     zaporizhzhia_zoe,
 )
-from server.parsers._text_utils import extract_intervals, infer_year, parse_uk_date
+from server.parsers._text_utils import detect_special_day_notice, extract_intervals, infer_year, parse_uk_date
 from server.parsers.base import ParseError, SourceParser
 from server.regions import REGIONS_BY_ID
 from server.storage import Storage
@@ -510,3 +510,107 @@ def test_lviv_ignores_status_date_when_heading_has_no_date_and_handles_cancelled
     }
     with pytest.raises(ParseError):
         lviv_loe.parser.parse(json.dumps(cancelled_gav).encode(), FETCHED)
+
+
+def test_detect_special_day_notice_real_utility_phrasings() -> None:
+    # Real ZOE emergency bulletin (Zaporizhzhyaoblenergo_news/3682).
+    assert (
+        detect_special_day_notice(
+            "УВАГА! По Запорізькій області запроваджено графіки аварійних відключень (ГАВ)."
+        )
+        == "emergency"
+    )
+    # Real Ukrenergo emergency bulletin (Ukrenergo/5705).
+    assert (
+        detect_special_day_notice(
+            "Станом на цю годину у столиці вимушено запроваджені аварійні відключення електроенергії."
+        )
+        == "emergency"
+    )
+    # Real ZOE restoration (GAV cancelled, GPV continues -> NOT emergency and NOT GPV cancel).
+    assert (
+        detect_special_day_notice(
+            "За вказівкою НЕК «Укренерго» графіки аварійних відключень (ГАВ) скасовані у повному обсязі. "
+            "Продовжують діяти графіки погодинних відключень (ГПВ)."
+        )
+        is None
+    )
+    # Real Cherkasy chatbot promo post mentioning emergency outages -> must NOT trigger emergency.
+    assert (
+        detect_special_day_notice(
+            "За допомогою чат-ботів споживачі можуть оперативно отримувати інформацію про аварійні відключення."
+        )
+        is None
+    )
+    # GPV explicitly cancelled without emergency -> gpv_cancelled.
+    assert detect_special_day_notice("Графіки погодинних відключень (ГПВ) на 3 грудня скасовано.") == "gpv_cancelled"
+    # Combined "GPV cancelled + emergency active" -> emergency ALWAYS wins (fail closed).
+    assert (
+        detect_special_day_notice("ГПВ скасовано, по області застосовано аварійні відключення (ГАВ).") == "emergency"
+    )
+
+
+def test_text_parsers_handle_emergency_and_gpv_cancellation() -> None:
+    # 1. Zaporizhzhia: top undated emergency banner overrides older same-day GPV.
+    zoe_em = (
+        "<html><body>"
+        "<article><h2>ЗАСТОСОВАНО ГРАФІКИ АВАРІЙНИХ ВІДКЛЮЧЕНЬ! (оновлено о 10:49)</h2>"
+        "<p>По Запорізькій області запроваджено графіки аварійних відключень (ГАВ).</p></article>"
+        "<article><h2>2 ГРУДНЯ ПО ЗАПОРІЗЬКІЙ ОБЛАСТІ ДІЯТИМУТЬ ГПВ</h2>"
+        "<p>1.1: 08:00 - 12:00</p><p>1.2: 12:00 - 16:00</p><p>2.1: 16:00 - 20:00</p></article>"
+        "</body></html>"
+    )
+    zoe_res = _by_day_queue(zaporizhzhia_zoe.parser.parse(zoe_em.encode(), FETCHED))
+    assert len(zoe_res) == 12
+    assert all(s.status == ScheduleStatus.emergency and s.slots == [] for s in zoe_res.values())
+
+    # 2. Kharkiv RSS: newer emergency item overrides older GPV item for Dec 3; promo item does not.
+    kh_rss = (
+        '<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel>'
+        "<item><title>Чат-бот Харківобленерго</title>"
+        "<pubDate>Wed, 02 Dec 2026 22:00:00 +0000</pubDate>"
+        "<description>Отримуйте інформацію про аварійні відключення в чат-боті.</description></item>"
+        "<item><title>У Харківській області 3 грудня запроваджено аварійні відключення</title>"
+        "<pubDate>Wed, 02 Dec 2026 21:00:00 +0000</pubDate>"
+        "<description>За командою Укренерго діють графіки аварійних відключень (ГАВ).</description></item>"
+        "<item><title>У Харківській області 3 грудня діятимуть графіки погодинних відключень</title>"
+        "<pubDate>Wed, 02 Dec 2026 19:00:00 +0000</pubDate>"
+        "<description><![CDATA[<p>1.1 09:00-12:00</p><p>1.2 12:00-15:00</p><p>2.1 15:00-18:00</p>]]></description>"
+        "</item></channel></rss>"
+    )
+    kh_res = _by_day_queue(kharkiv_rss.parser.parse(kh_rss.encode(), FETCHED))
+    assert len(kh_res) == 12
+    assert all(s.status == ScheduleStatus.emergency and s.slots == [] for s in kh_res.values())
+
+    # 3. Khmelnytskyi HOE: newer GPV-cancelled block overrides earlier base schedule -> 24h on.
+    hoe_cancel = (
+        "<html><body>"
+        "<p>За розпорядженням НЕК «Укренерго» графіки погодинних відключень (ГПВ) на 03.12.2026 скасовано.</p>"
+        "<p>За розпорядженням НЕК «Укренерго» 03.12.2026 р. ГПВ.</p>"
+        "<p>Підчерга 1.1 - 08:00-12:00</p><p>Підчерга 1.2 - 08:00-12:00</p>"
+        "<p>Підчерга 2.1 - 08:00-12:00</p><p>Підчерга 2.2 - 08:00-12:00</p>"
+        "<p>Підчерга 3.1 - 08:00-12:00</p><p>Підчерга 3.2 - 08:00-12:00</p>"
+        "</body></html>"
+    )
+    hoe_res = _by_day_queue(khmelnytskyi_hoe.parser.parse(hoe_cancel.encode(), FETCHED))
+    assert len(hoe_res) == 12
+    assert all(
+        s.status == ScheduleStatus.schedule
+        and [(sl.start, sl.end, sl.state) for sl in s.slots] == [("00:00", "24:00", SlotState.on)]
+        for s in hoe_res.values()
+    )
+
+    # 4. Cherkasy: newer emergency post overrides earlier Dec 3 base schedule.
+    dec3_base = json.loads((FIXTURES / "cherkasy/post_dec3_20261202.json").read_text("utf-8"))
+    dec3_em = {
+        "data": {
+            "title": "По Черкаській області застосовано графіки аварійних відключень (ГАВ)",
+            "slug": "gav-3-hrudnya",
+            "publishedAt": "2026-12-03T07:30:00",
+            "content": "<p>3 грудня з 07:25 по Черкаській області застосовані графіки аварійних відключень (ГАВ).</p>",
+        }
+    }
+    ck_raw = json.dumps({"posts": [dec3_base, dec3_em]}).encode()
+    ck_res = _by_day_queue(cherkasy_oblenergo.parser.parse(ck_raw, FETCHED))
+    assert len(ck_res) == 12
+    assert all(s.status == ScheduleStatus.emergency and s.slots == [] for s in ck_res.values())
