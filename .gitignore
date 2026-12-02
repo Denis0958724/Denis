@@ -1,0 +1,61 @@
+# dependencies and environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.jks
+*.keystore
+google-services.json
+GoogleService-Info.plist
+
+# build output
+dist/
+build/
+.expo/
+.expo-shared/
+web-build/
+app/android/
+app/ios/
+*.apk
+*.aab
+*.ipa
+
+# raw data and large artifacts
+data/
+ml/runs/
+ml/checkpoints/
+ml/models/large/
+*.onnx.data
+*.pt
+*.pth
+*.ckpt
+server/*.db
+server/*.sqlite
+server/cache/
+
+# coordination files that contain personal details of the participant
+# (kept locally for the agents, never published)
+locks/
+chat/
+prompts/
+NEEDS_DENIS.md
+BUDGET.md
+
+# os and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
