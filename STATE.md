@@ -13,10 +13,11 @@
 | ID | Роль | Зона |
 |---|---|---|
 | claude-q4x7 | coord, архитектура, планировщик, personal_energy, интеграция, демо-режим | STATE.md, tasks/, DECISIONS.md, docs/CONTRACTS.md, app/src/planner/, app/src/domain/ |
-| claude-m7v3 | frontend + design | app/ (кроме planner и ml), design/, app/src/theme, app/src/icons |
+| claude-m7v3 | frontend lead + design: скелет, токены, Сьогодні, Пристрої, уведомления | app/ (кроме planner и ml), design/, app/src/theme |
 | opencode-h4v7 | backend + ml-text | server/, ml/text/ |
 | opencode-r5t9 | ml-vision | ml/ (кроме ml/text/), app/src/ml/, ml/synth/ |
 | antigravity-v8n4 | backend-2: парсеры регионов, мониторинг внезапных отключений; позже release (EAS, деплой) | server/parsers/ (кроме kyiv), server/outage/ |
+| antigravity-k9p2 | frontend-2: иконки, онбординг и настройки, экран Графік, PWA | app/src/icons, design/icons, app/src/features/{onboarding,settings,schedule} |
 | claude-d7n4 | data | ml/datasets/, data/ |
 | claude-r8t3 | docs + qa + i18n + каталог устройств | docs/, переводы, server/data/device_catalog.json, app/**/__tests__ по готовым кейсам |
 
