@@ -1,4 +1,719 @@
 file,decision,new_class,reviewer,reason
+data/device_type/processed/commons/battery_12v/wm_101624171.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_102637567.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_10365516.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_103976496.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_103976505.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_107191137.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_10742581.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_107670008.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_107698846.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_110577685.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_111828616.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_11338303.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_114513059.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_114513060.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_122591997.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_123639473.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_124282297.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_12468108.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_12536249.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_126773830.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_12758056.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_129195034.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_130249013.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_1314240.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_131811198.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_132165202.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_132671854.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_133262818.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_133576165.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_135487571.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_147311826.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_147318309.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_154126174.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_15705994.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_159779423.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_159783243.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_16006870.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_162237719.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_162237720.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_163663532.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_16902553.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_16902555.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_16902556.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_169948100.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_17186359.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_17186360.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_17813693.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_17848600.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_18093349.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_182826178.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_18314016.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_18519831.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_18519833.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_186908564.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_18729005.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_195963536.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_1969919.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_20788499.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_20788555.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_20788628.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_21795360.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_21861528.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_21861529.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_21861530.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_22052951.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_22336061.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_22553243.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_22576367.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_22576369.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_22576370.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_23691423.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_23692756.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_23785045.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_24041708.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_2459188.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_24744802.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_25572627.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_25682524.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_25720039.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_26127769.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_26464098.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_26574404.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_28709084.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_28709129.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_28881742.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_28882073.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_28882075.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_29327249.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_30855242.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_3091396.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_31021861.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_3247500.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_34371498.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_34582881.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_35075310.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_35937096.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_35937097.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_37092116.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_39162644.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_401224.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_401226.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_41643822.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_41744802.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_4407147.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_44952495.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_45544103.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_46356726.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_48127474.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_50272349.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_50321635.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_50434218.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_50480385.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_51125134.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_52768285.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_54216833.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_54216842.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_54356980.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_55727314.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_57173691.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_5923418.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_5979545.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_62156527.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_62640427.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_65072661.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_65075115.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_65508532.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_67349360.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_6883474.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_6883557.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_6963588.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_73916349.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_74406207.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_74406211.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_76238275.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_78451579.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_78493583.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_78790712.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_79675717.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_80293266.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_80293269.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_80571676.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_80571678.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_80571681.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_80700509.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_80700521.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_80700530.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_81154945.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_8287045.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_88267844.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_88900380.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_88900462.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_90832631.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_91201916.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_92656529.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_93677878.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/battery_12v/wm_93954755.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/battery_12v/wm_94322046.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_94367909.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_94370168.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_94468026.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_94495488.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_95501413.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_9557333.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_9557339.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_9557347.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
+data/device_type/processed/commons/battery_12v/wm_9642732.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
+data/device_type/processed/commons/battery_12v/wm_97105125.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/power_station/wm_149394579.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_154031417.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_156379443.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_162071042.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_163946047.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_163946048.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_163946049.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_163946051.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_167231397.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_167231403.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_181821884.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_181821885.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_181821886.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_181821889.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_181821890.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_181821891.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_181821893.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_181821894.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_181821895.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_194771986.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_197410553.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_33399174.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_33399175.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/power_station/wm_85973972.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
+data/device_type/processed/commons/power_station/wm_93125884.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_101127905.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_104383400.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_104383405.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_104865497.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_106317816.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_107692044.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_109682707.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_109712314.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_109712315.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_109928497.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_109928498.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_112481680.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_114096478.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_114642176.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_114642177.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_114642178.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_116680351.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_119881540.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_120807317.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_123735628.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_123735629.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_123735720.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_123735721.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_124161735.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_124161736.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_124161737.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_124161739.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_125272358.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559287.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559288.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559289.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559290.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559292.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559294.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559296.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559297.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559300.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559301.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559302.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559303.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559305.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559308.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559310.jpg,reject,,claude-d7n4,packaging or phone dominates
+data/device_type/processed/commons/powerbank/wm_128559311.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559314.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559315.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128559316.jpg,reject,,claude-d7n4,packaging or phone dominates
+data/device_type/processed/commons/powerbank/wm_128559317.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563401.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563402.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563403.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563406.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563407.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563409.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563410.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563411.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_128563412.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563413.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563415.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563416.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563417.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563418.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563419.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128563420.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_129299280.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_129756194.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_129756196.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_129996971.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130056392.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130056482.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130056547.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130155537.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130155540.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130563808.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130563809.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130563810.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_130594706.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_134554104.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_134554105.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_134554106.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_134554110.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_142765078.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_151470857.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_151622701.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_151622702.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_151781319.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_152098416.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_153844851.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_153844988.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_153845165.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_153845221.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_154209309.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_154209346.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_154209369.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_162576339.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_164111743.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_16497052.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_16497053.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_165093176.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_165093216.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_165107429.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_165293833.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_165293834.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_171433732.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_176431402.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_176582661.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_176582662.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_176582663.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_178836443.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_186116641.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_193204981.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_21010632.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_28144364.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_29683229.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_32451433.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_34113391.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_36712319.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_36712320.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_37569614.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_38637067.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_40587561.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_41145987.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_43031680.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_45194541.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_45194543.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_45194545.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_45194546.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_45994761.jpg,reject,,claude-d7n4,packaging or phone dominates
+data/device_type/processed/commons/powerbank/wm_47018456.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_47018458.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_47018460.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_50750154.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
+data/device_type/processed/commons/powerbank/wm_54674705.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_55641393.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_56938473.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_58208182.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_58342337.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_58908041.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_59366628.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_60450433.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_62535787.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_65183212.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_65595940.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_67338086.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_68208372.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_68594583.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_70056991.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_70774328.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_72735520.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_73460576.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_73549479.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_75441671.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_75564195.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78758772.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78758793.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78758802.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78758815.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78758825.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78758839.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78980626.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78980628.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78980631.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78980633.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_80293147.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_80349510.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_80409416.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_80409700.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_81009911.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_81141470.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_82442289.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_84739715.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_84739716.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_84739717.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_86794061.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_88053970.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_89076811.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_89415310.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_89415311.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_89415312.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_90790584.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_95712951.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_95775565.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_95775574.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_96048784.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_96048787.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_96048789.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_96048790.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_97892874.jpg,relabel,other,claude-d7n4,"wireless charging pad, not a power bank"
+data/device_type/processed/commons/powerbank/wm_97892878.jpg,relabel,other,claude-d7n4,"wireless charging pad, not a power bank"
+data/device_type/processed/commons/powerbank/wm_98422696.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_98424241.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_102737333.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_105725092.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_109630377.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_124340097.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_1246345.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_126603755.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_126603756.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_126603757.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_137079425.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_137781523.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_140050306.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_140050307.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_149505443.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_149505444.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_149505445.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_149505448.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_150137685.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_151442296.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_151788457.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_159705773.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_163284079.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_163671541.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_18157044.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_182880205.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_182938183.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_187017.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_187019.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_189036922.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_197811893.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_197811894.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2030876.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_228436.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_24507569.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_24507575.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_24823377.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_24936822.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2537170.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_25634209.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2650057.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2900809.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_4141634.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_45643132.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_46885656.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_53047809.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_55788272.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_62403083.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_62560236.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_65756346.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_65909702.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_66321587.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_67036839.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_7311570.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_78391373.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_79624806.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_90186971.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_99887971.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/router/wm_100394261.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_100394289.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_100394313.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_10046592.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_102331432.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_10275390.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_10275400.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_104775005.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_105223355.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_1060478.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_107911631.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_109464523.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_11141318.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_11304287.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_116883240.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_118818216.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_119046180.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_120887073.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_120887081.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12137339.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12153504.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_122216970.jpg,reject,,claude-d7n4,"person on a roof, screenshot, unreadable strip"
+data/device_type/processed/commons/router/wm_12237887.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12258277.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12260897.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_123232859.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_12393186.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_1250646.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12788323.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12800956.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_12800970.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_129334455.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_129724392.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_129724393.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_129724398.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_131348516.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_13335507.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133361116.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133361700.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133364207.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133379263.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133379322.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133453045.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133493588.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133493845.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_13359900.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_133669584.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_141674935.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_146910811.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_148316361.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_148316372.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_148316377.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_148316378.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_149093540.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_151727319.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_154031419.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_154031420.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_155384312.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_157742453.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_158657869.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_159846489.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_16153238.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_16153239.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_162573537.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_16825958.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_17254195.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_1744827.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_17703358.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_17904210.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_17907707.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_182966653.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_182966678.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_182966698.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_182966721.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_182966774.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_18355999.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_18774788.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_18790740.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_18790742.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_18885398.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_19010418.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_196777512.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_20057946.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_20057952.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_202340826.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_202340857.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_202340895.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_202340914.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_202340942.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_202340962.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_20347088.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_20488258.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_2054519.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_21597126.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_22769058.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_2380849.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_24018488.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_241417.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_24611203.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_2609446.jpg,relabel,other,claude-d7n4,"USB Wi-Fi adapter or antenna, not a router"
+data/device_type/processed/commons/router/wm_2609470.jpg,relabel,other,claude-d7n4,"USB Wi-Fi adapter or antenna, not a router"
+data/device_type/processed/commons/router/wm_27060120.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_29702100.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_29702101.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_30152295.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_30333507.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_30759086.jpg,reject,,claude-d7n4,"person on a roof, screenshot, unreadable strip"
+data/device_type/processed/commons/router/wm_30770535.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_30914902.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_31310190.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_31310213.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_3240436.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_3331941.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_35037231.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_3619685.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_3635197.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_36941459.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_37247988.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_37698039.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_38288123.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_38618885.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_38823324.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_39833557.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_4115180.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_41570642.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_41571064.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_42495281.jpg,relabel,other,claude-d7n4,"USB Wi-Fi adapter or antenna, not a router"
+data/device_type/processed/commons/router/wm_42495645.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_46055575.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_46055590.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_46881247.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_48782745.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_5022019.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_5026330.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_5027685.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_5028418.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_5028428.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_51980503.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_52366162.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_527251.jpg,relabel,other,claude-d7n4,"USB Wi-Fi adapter or antenna, not a router"
+data/device_type/processed/commons/router/wm_54659127.jpg,reject,,claude-d7n4,"person on a roof, screenshot, unreadable strip"
+data/device_type/processed/commons/router/wm_55170792.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_55170806.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_55170810.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_55170855.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_5693315.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_58839932.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_6212546.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_62137799.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_63436.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_6371854.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_64768848.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_65510906.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_6972270.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_70062502.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_70113959.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_70113962.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_70406956.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_70778377.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_7127963.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_72157933.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_73157742.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_73157785.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_73157814.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_73449698.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_73450100.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_73450136.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_73450150.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_74645954.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_74645957.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_74645960.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_74645962.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_74645967.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_74645973.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_74645975.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_74645976.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_77462955.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_7780822.jpg,relabel,other,claude-d7n4,"USB Wi-Fi adapter or antenna, not a router"
+data/device_type/processed/commons/router/wm_7855725.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_79140430.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_79983648.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8029808.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_80885273.jpg,reject,,claude-d7n4,"diagram, scene, payphone, bus device, packaging, wall device unclear or underside label"
+data/device_type/processed/commons/router/wm_8107837.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8118669.jpg,reject,,claude-d7n4,"pole-mounted outdoor unit, underside label, unclear close-up"
+data/device_type/processed/commons/router/wm_8122815.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8130850.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_81458358.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_81632448.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_82873721.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_82873722.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_82873723.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_83459840.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8375351.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8375352.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8375353.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_8390903.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_85147.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/router/wm_85249841.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
+data/device_type/processed/commons/router/wm_9914976.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_105816308.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_107052317.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_108588702.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_114097818.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_115752357.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_115752366.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_115752367.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_118004158.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_12251639.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_142456794.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_142456857.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_14675961.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_14695803.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_15129971.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_152971095.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_153991631.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_17445201.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_175875136.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_176691457.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_176896331.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_196564378.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_196821791.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_202790921.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_2202029.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_29778770.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_30148869.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_30148870.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_31269644.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_31562761.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_32081835.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_32667497.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_33606405.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_34140519.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_35304117.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_35895413.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_35935800.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_36778239.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_37363259.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_39937014.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_42195601.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407366.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407369.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407372.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407374.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407386.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407396.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407398.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407404.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407406.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407407.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407409.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_4407412.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_47702576.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_47703116.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_49047967.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_55594023.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_589085.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_5995224.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_61300874.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_61300875.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_62417709.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_6387165.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_66729174.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_67575449.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_76149580.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_8123053.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_81601656.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_88769239.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_88769255.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_88769302.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_88834596.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_89024539.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/ups/wm_92947507.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_94317410.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
+data/device_type/processed/commons/ups/wm_95291042.jpg,reject,,claude-d7n4,"network card, internals, display close-up, battery packs, oscilloscope, packaging or other scene"
+data/device_type/processed/commons/ups/wm_96810828.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
 data/device_type/processed/openimages/laptop/oi_00710a1936574ff7_0.jpg,keep,,claude-d7n4,
 data/device_type/processed/openimages/laptop/oi_00ce5b1c6bf73481_0.jpg,keep,,claude-d7n4,
 data/device_type/processed/openimages/laptop/oi_00dac2ec09eeb21a_0.jpg,keep,,claude-d7n4,

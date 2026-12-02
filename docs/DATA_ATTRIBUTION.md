@@ -1,6 +1,6 @@
 # Атрибуция данных
 
-Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 01:16 (Киев).
+Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 01:59 (Киев).
 
 Для обучения моделей использованы только изображения с открытыми лицензиями (CC0, CC BY, CC BY-SA, public domain), официальные публичные уведомления облэнерго (графики отключений), фото участника и синтетика, сгенерированная нашими скриптами. Изображения из Open Images V7 распространяются Google с пометкой CC BY 2.0; аннотации Open Images - CC BY 4.0. Если вы автор файла и указание неверно, напишите в issues репозитория.
 
@@ -125,13 +125,61 @@
 
 | Лицензия | Файлов |
 |---|---|
-| CC-BY-2.0 | 687 |
-| CC-BY-4.0 | 90 |
+| CC-BY-2.0 | 726 |
+| CC-BY-2.0-DE | 1 |
+| CC-BY-2.5 | 3 |
+| CC-BY-3.0 | 9 |
+| CC-BY-4.0 | 103 |
+| CC-BY-SA-2.0 | 25 |
+| CC-BY-SA-3.0 | 97 |
+| CC-BY-SA-3.0-DE | 4 |
+| CC-BY-SA-4.0 | 241 |
+| CC0-1.0 | 24 |
+| PD | 41 |
 
 ### device_type: [CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/)
 
 | Файл | Автор | Источник |
 |---|---|---|
+| wm_114513060.jpg | Stephan Ridgway from Brisbane, Australia | https://commons.wikimedia.org/wiki/File:Auxiliary_Battery_%26_CTEK_charger.jpg |
+| wm_130249013.jpg | Laineema | https://commons.wikimedia.org/wiki/File:Panasonic_caos_Battery_%E8%87%AA%E5%8B%95%E8%BB%8A%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_(14101874829).jpg |
+| wm_186908564.jpg | Shixart1985 | https://commons.wikimedia.org/wiki/File:Car_battery_placed_on_a_dirty_hood_of_a_vehicle_in_a_parking_area.jpg |
+| wm_22052951.jpg | Yamaha Watercraft Group | https://commons.wikimedia.org/wiki/File:Yuasa_WaveRunner_Battery.jpg |
+| wm_22336061.jpg | Emilian Robert Vicol | https://commons.wikimedia.org/wiki/File:VRLA_Valve-Regulated-Lead-Acid-Batteries_82645.jpg |
+| wm_34371498.jpg | Israel Defense Forces | https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_Detonator_Room_in_Secret_Hezbollah_Bunker.jpg |
+| wm_33399174.jpg | The Conmunity - Pop Culture Geek from Los Angeles, CA, USA | https://commons.wikimedia.org/wiki/File:CES_2012_-_Goal_Zero_(6937868869).jpg |
+| wm_33399175.jpg | The Conmunity - Pop Culture Geek from Los Angeles, CA, USA | https://commons.wikimedia.org/wiki/File:CES_2012_-_Goal_Zero_(6791752228).jpg |
+| wm_109928497.jpg | Steve Nagata | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL301-K_20120530.jpg |
+| wm_109928498.jpg | Steve Nagata | https://commons.wikimedia.org/wiki/File:USB_plugs_on_Panasonic_QE-PL301-K_20120530.jpg |
+| wm_128563412.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716815187).jpg |
+| wm_128563413.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720048992).jpg |
+| wm_128563415.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720047900).jpg |
+| wm_128563416.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716820049).jpg |
+| wm_128563417.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720049988).jpg |
+| wm_128563418.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720052690).jpg |
+| wm_128563419.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716822557).jpg |
+| wm_128563420.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716823735).jpg |
+| wm_162576339.jpg | MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN | https://commons.wikimedia.org/wiki/File:Anker_PowerExpand%2B_(7-in-1)_(51425651516).jpg |
+| wm_176431402.jpg | GillyBerlin | https://commons.wikimedia.org/wiki/File:Mobiles_Akku_Pack_von_Duracell.jpg |
+| wm_28144364.jpg | Intel Free Press | https://commons.wikimedia.org/wiki/File:Powerstick_USB_Portable_Charger.jpg |
+| wm_34113391.jpg | Vernon Chan | https://commons.wikimedia.org/wiki/File:Batterie_externe_Xiaomi_10400_mAh.jpg |
+| wm_68594583.jpg | Tony Webster from Minneapolis, Minnesota, United States | https://commons.wikimedia.org/wiki/File:Anker_Astro_E7_Battery_USB_Charging_Power_Pack_(17490679595).jpg |
+| wm_189036922.jpg | The Marmot | https://commons.wikimedia.org/wiki/File:5.11Tactical_Flashlight_(7274746602).jpg |
+| wm_129334455.jpg | Master Of Bad Composition and Framing | https://commons.wikimedia.org/wiki/File:Broadcom-fxo-wifi-router-13_23161493174_o.jpg |
+| wm_129724392.jpg | Tolbxela | https://commons.wikimedia.org/wiki/File:Kabel_Modem_Hitron_CVE-30360.jpg |
+| wm_129724393.jpg | Tolbxela | https://commons.wikimedia.org/wiki/File:Kabel_Modem_Hitron_CVE-30360_-_8563158548.jpg |
+| wm_129724398.jpg | Tolbxela | https://commons.wikimedia.org/wiki/File:Kabel_Modem_Hitron_CVE-30360_-_8562051971.jpg |
+| wm_162573537.jpg | MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN | https://commons.wikimedia.org/wiki/File:FON._(5253235797).jpg |
+| wm_196777512.jpg | Alan Levine | https://commons.wikimedia.org/wiki/File:Home_server_equipment.jpg |
+| wm_20057952.jpg | Mhamzahkhan at Flickr | https://commons.wikimedia.org/wiki/File:O2_Wireless_Box_II.jpg |
+| wm_30333507.jpg | Paul Sableman | https://commons.wikimedia.org/wiki/File:GoogleFiberNetworkBox.jpg |
+| wm_5026330.jpg | Eduardo Torres Lorenzana | https://commons.wikimedia.org/wiki/File:Router_infinitum.jpg |
+| wm_5027685.jpg | alex muñoz1 https://flickr.com/people/31545191@N05/ | https://commons.wikimedia.org/wiki/File:RUTEADOR_WIRELESS.JPG |
+| wm_5028428.jpg | juan angeles cruz | https://commons.wikimedia.org/wiki/File:Jcacrouter_air.JPG |
+| wm_70406956.jpg | https://homethods.com/ | https://commons.wikimedia.org/wiki/File:Google_WiFi_router.png |
+| wm_77462955.jpg | audioreservoir | https://commons.wikimedia.org/wiki/File:Thomson_SpeedTouch_510_20130812.jpg |
+| wm_175875136.jpg | aaltonen | https://commons.wikimedia.org/wiki/File:IBM_Linux_Lab_at_UMass_Amherst_-_IMG_0693.jpg |
+| wm_42195601.jpg | MiNe | https://commons.wikimedia.org/wiki/File:APC_BR700G-TW_20140114.jpg |
 | oi_00710a1936574ff7_0.jpg | raneko | https://www.flickr.com/photos/raneko/2981134363 |
 | oi_00ce5b1c6bf73481_0.jpg | Jan-Willem Reusink | https://www.flickr.com/photos/jimmybenson/5836912364 |
 | oi_00dac2ec09eeb21a_0.jpg | Keith Williamson | https://www.flickr.com/photos/elwillo/4105353870 |
@@ -820,10 +868,51 @@
 | oi_d1d061f57a7bd9a7_il.jpg | yamamoto yousuke | https://www.flickr.com/photos/yousukezan/3692544901 |
 | oi_ee8c78541a4ecc7b_il.jpg | Pelle Sten | https://www.flickr.com/photos/pellesten/3958758733 |
 
+### device_type: CC-BY-2.0-DE
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_125272358.jpg | Mateus2019 | https://commons.wikimedia.org/wiki/File:Samsung_powerbank_EB-U1200_Fast_Charge_(2022)_%E2%80%94_Mattes_2022-11-09.jpg |
+
+### device_type: [CC-BY-2.5](https://creativecommons.org/licenses/by/2.5/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_2900809.jpg | http://en.wikipedia.org/wiki/Image:1899_Eveready_flashlight.jpg y http://www.flashlightmuseum.com/flashlight_view.cfm?item_number=EV00655 | https://commons.wikimedia.org/wiki/File:1899_Eveready_flashlight.jpg |
+| wm_12393186.jpg | Lijorijo at Malayalam Wikipedia | https://commons.wikimedia.org/wiki/File:BSNL-ADSL_Modem.JPG |
+| wm_14695803.jpg | The original uploader was Danny.umd at Chinese Wikipedia. | https://commons.wikimedia.org/wiki/File:Cc25-2006-08-02-UPS.jpg |
+
+### device_type: [CC-BY-3.0](https://creativecommons.org/licenses/by/3.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_6883557.jpg | Frettie | https://commons.wikimedia.org/wiki/File:Detail_of_automobile_battery_pack_in_1,2_HTP_in_%C5%A0koda_Fabia_I.jpg |
+| wm_72735520.jpg | KarleHorn | https://commons.wikimedia.org/wiki/File:Powerbank_acme.JPG |
+| wm_12800956.jpg | PatricioAlexanderWiki | https://commons.wikimedia.org/wiki/File:WBM760A.png |
+| wm_12800970.jpg | PatricioAlexanderWiki | https://commons.wikimedia.org/wiki/File:TM402G.png |
+| wm_17907707.jpg | Polluks | https://commons.wikimedia.org/wiki/File:B2n.jpg |
+| wm_37247988.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:TeleWell_TW-EA510.JPG |
+| wm_5022019.jpg | Mgpa | https://commons.wikimedia.org/wiki/File:Routersig.JPG |
+| wm_6371854.jpg | Histeriaaaa | https://commons.wikimedia.org/wiki/File:MODEN.M.jpg |
+| wm_8130850.jpg | MaryMozqueda / Mary Mozqueda | https://commons.wikimedia.org/wiki/File:Modem_telefonico.jpg |
+
 ### device_type: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
 
 | Файл | Автор | Источник |
 |---|---|---|
+| wm_133576165.jpg | Naturpuur | https://commons.wikimedia.org/wiki/File:Bergbaumuseum_(ehemals_Rudolfschacht)_Bad_Bleiberg,_K%C3%A4rnten_05.jpg |
+| wm_197410553.jpg | P1898 | https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg |
+| wm_151470857.jpg | Logant547 | https://commons.wikimedia.org/wiki/File:USB-C_cable_connected_to_a_powerbank.jpg |
+| wm_80409416.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_and_cable.jpg |
+| wm_80409700.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_lit.jpg |
+| wm_197811893.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:Circa_1960_Daimon_8028_flashlight_manufactured_by_Daimon_Werke_Berlin_Germany_view_2.jpg |
+| wm_197811894.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:Circa_1960_Daimon_8028_flashlight_manufactured_by_Daimon_Werke_Berlin_Germany_view_1.jpg |
+| wm_53047809.jpg | FMVBIBLO | https://commons.wikimedia.org/wiki/File:Fluorescent_BF-641.JPG |
+| wm_146910811.jpg | Kuohuanhuan | https://commons.wikimedia.org/wiki/File:CBN_CG3368_cable_modem.jpg |
+| wm_159846489.jpg | Pancho507 | https://commons.wikimedia.org/wiki/File:Arris_TG2482_cable_modem.jpg |
+| wm_38823324.jpg | Douglas Perkins | https://commons.wikimedia.org/wiki/File:Libre_Router.jpg |
+| wm_64768848.jpg | Guido Sorarù | https://commons.wikimedia.org/wiki/File:Router_modem.jpg |
+| wm_81458358.jpg | VulcanSphere | https://commons.wikimedia.org/wiki/File:ARRIS_CM820B_DOCSIS_Cable_Modem.jpg |
 | giz_015cd397_677.jpg | GIZ Data Lab | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_1490c0e3_651.jpg | GIZ Data Lab | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_1490c0e3_652.jpg | GIZ Data Lab | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
@@ -914,6 +1003,468 @@
 | giz_e4e4cddd_593.jpg | GIZ Data Lab | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_e4edb2c4_363.jpg | GIZ Data Lab | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_ee1afe01_6.jpg | GIZ Data Lab | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
+
+### device_type: [CC-BY-SA-2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_128559287.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_005_(6084664520).jpg |
+| wm_128559288.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_003_(6084664446).jpg |
+| wm_128559289.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_001_(6084664362).jpg |
+| wm_128559290.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_002_(6084664398).jpg |
+| wm_128559292.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_004_(6084664484).jpg |
+| wm_128559294.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_006_(6084118935).jpg |
+| wm_128559296.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_007_(6084118979).jpg |
+| wm_128559297.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_008_(6084664650).jpg |
+| wm_128559300.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_009_(6084119121).jpg |
+| wm_128559301.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_010_(6084664896).jpg |
+| wm_128559302.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_011_(6084119443).jpg |
+| wm_128559303.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_012_(6084119615).jpg |
+| wm_128559305.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_013_(6084119701).jpg |
+| wm_128559311.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_017_(6180729118).jpg |
+| wm_128559314.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_018_(6180729212).jpg |
+| wm_128559315.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_019_(6180203513).jpg |
+| wm_128559317.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_020_(6180203623).jpg |
+| wm_37569614.jpg | nijanthan_v | https://commons.wikimedia.org/wiki/File:Xiaomi_PowerBank.jpg |
+| wm_38637067.jpg | Guy Sie | https://commons.wikimedia.org/wiki/File:Xiaomi_Powerbank.jpg |
+| wm_163671541.jpg | Mike W. from Vancouver, Canada | https://commons.wikimedia.org/wiki/File:Hand_Pressing_Flashlight_-1_(1272953239).jpg |
+| wm_131348516.jpg | Haydn Blackey from Cardiff, Wales | https://commons.wikimedia.org/wiki/File:Mesh_WiFi_System_Router_(50551414866).jpg |
+| wm_141674935.jpg | Kent Madsen | https://commons.wikimedia.org/wiki/File:YouSee_Modem,_on_a_wall.jpg |
+| wm_5028418.jpg | juan angeles cruz | https://commons.wikimedia.org/wiki/File:Jcacmodem_megacable.JPG |
+| wm_8107837.jpg | YO Pictureve | https://commons.wikimedia.org/wiki/File:Modem_telmex_infinitum.jpg |
+| wm_115752357.jpg | Jon Parise | https://commons.wikimedia.org/wiki/File:RIT_CSH_-_MCP%27s_UPS_(183856016).jpg |
+
+### device_type: [CC-BY-SA-3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_12468108.jpg | 4028mdk09 | https://commons.wikimedia.org/wiki/File:Wartungsfreie_Autobatterie_Opel.JPG |
+| wm_17186359.jpg | Criveros0248 | https://commons.wikimedia.org/wiki/File:Battery_1.jpg |
+| wm_17186360.jpg | Criveros0248 | https://commons.wikimedia.org/wiki/File:Battery_2.jpg |
+| wm_22576367.jpg | Bfoley | https://commons.wikimedia.org/wiki/File:Step_One.JPG |
+| wm_22576369.jpg | Bfoley | https://commons.wikimedia.org/wiki/File:Step_Three.JPG |
+| wm_22576370.jpg | Bfoley | https://commons.wikimedia.org/wiki/File:Step_Two.JPG |
+| wm_25720039.jpg | BrittanyJ | https://commons.wikimedia.org/wiki/File:12V_7.5_Ah_Lead_Acid_Battery.JPG |
+| wm_26574404.jpg | Dudinyúl | https://commons.wikimedia.org/wiki/File:12V_VRLA_Battery.jpg |
+| wm_28709084.jpg | Tntflash | https://commons.wikimedia.org/wiki/File:Lead_Acid_Battery.jpg |
+| wm_28709129.jpg | Tntflash | https://commons.wikimedia.org/wiki/File:Lead_Acid_6_cell_Battery.jpg |
+| wm_28881742.jpg | Tntflash | https://commons.wikimedia.org/wiki/File:Lead_Acid.jpg |
+| wm_28882073.jpg | Tntflash | https://commons.wikimedia.org/wiki/File:20131001_105550_Lead_Acid.jpg |
+| wm_28882075.jpg | Tntflash | https://commons.wikimedia.org/wiki/File:20131001_110026_Lead_Acid.jpg |
+| wm_29327249.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Kymco_KTX7A-BS_20130930.jpg |
+| wm_31021861.jpg | User:Bullenwächter | https://commons.wikimedia.org/wiki/File:Puffed_up_AGM_battery.jpg |
+| wm_3247500.jpg | bela Nemeth | https://commons.wikimedia.org/wiki/File:Akumulator.jpg |
+| wm_16497052.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerAstro.jpg |
+| wm_16497053.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerSlimtalk.jpg |
+| wm_193204981.jpg | ItzANormalFioko | https://commons.wikimedia.org/wiki/File:Powerbank_Trust_24677-02.jpg |
+| wm_29683229.jpg | photo: Qurren (talk) Taken with Canon IXY 10S (Digital IXUS 210) | https://commons.wikimedia.org/wiki/File:Muji_Rechargeable_Battery_for_Smartphone_5000mAh_MB50-MJ.jpg |
+| wm_32451433.jpg | Ilya Plekhanov | https://commons.wikimedia.org/wiki/File:Power_bank.JPG |
+| wm_18157044.jpg | Pastorius | https://commons.wikimedia.org/wiki/File:BaterkaEmos.jpg |
+| wm_228436.jpg | User:Jarlhelm | https://commons.wikimedia.org/wiki/File:Dynamo_flashlight.JPG |
+| wm_24507569.jpg | Lionel Allorge | https://commons.wikimedia.org/wiki/File:Keychain_dynamo_flashlight_1.jpg |
+| wm_24507575.jpg | Lionel Allorge | https://commons.wikimedia.org/wiki/File:Keychain_dynamo_flashlight_2.jpg |
+| wm_24823377.jpg | FMVBIBLO | https://commons.wikimedia.org/wiki/File:%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%82%B9%E8%9B%8D%E5%85%89%E7%81%AF_%E3%83%8A%E3%82%B7%E3%83%A7%E3%83%8A%E3%83%AB_BF-641.JPG |
+| wm_24936822.jpg | Hanabishi | https://commons.wikimedia.org/wiki/File:Halogenlight.JPG |
+| wm_2537170.jpg | Ntoshi | https://commons.wikimedia.org/wiki/File:A_pen-shaped_flashlight.JPG |
+| wm_25634209.jpg | Peter Southwood | https://commons.wikimedia.org/wiki/File:Beam_angle_comparison_between_two_dive_lights_with_the_same_LED_P4177471.JPG |
+| wm_2650057.jpg | C'est moi-wp-es | https://commons.wikimedia.org/wiki/File:Lamp12345.jpg |
+| wm_4141634.jpg | Torindkflt | https://commons.wikimedia.org/wiki/File:Handheld_Flashlight_Radio.jpg |
+| wm_62560236.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:LH-150A.JPG |
+| wm_65909702.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:LH-15A.JPG |
+| wm_67036839.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:V-002R.JPG |
+| wm_7311570.jpg | Doug Coldwell | https://commons.wikimedia.org/wiki/File:1899_flashlight.jpg |
+| wm_10275390.jpg | Feureau | https://commons.wikimedia.org/wiki/File:Linksys_ADSL_Modem_AM300.jpg |
+| wm_10275400.jpg | Feureau | https://commons.wikimedia.org/wiki/File:Linksys_ADSL_Modem_AM300_ethernet,_USB,_and_phone_line_ports.jpg |
+| wm_104775005.jpg | e3uematsu | https://commons.wikimedia.org/wiki/File:NEC_ADSL_modem_WD735GV.JPG |
+| wm_1060478.jpg | Leipnizkeks | https://commons.wikimedia.org/wiki/File:MicroLink_ADSL_Router.jpg |
+| wm_133669584.jpg | Magicman0361 | https://commons.wikimedia.org/wiki/File:Cisco_cable_modem_(cropped).JPG |
+| wm_16825958.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:DrayTek_Vigor2110n.jpg |
+| wm_17254195.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Tecom_AR4031B_of_CHTN_2005-05-3rd.jpg |
+| wm_17904210.jpg | The original uploader was Maduixa at Serbian Wikipedia. | https://commons.wikimedia.org/wiki/File:Thomson_cable_modem_20070224.jpg |
+| wm_18355999.jpg | The original uploader was Kodjou at Chinese Wikipedia. | https://commons.wikimedia.org/wiki/File:Alcatel_T07AW_of_Chunghwa_Telecom_2007-02-27.jpg |
+| wm_18790740.jpg | Asagiri96mc | https://commons.wikimedia.org/wiki/File:P32Softbank_007Z_001.JPG |
+| wm_18790742.jpg | Asagiri96mc | https://commons.wikimedia.org/wiki/File:Softbank_007Z_002.JPG |
+| wm_18885398.jpg | Compex Systems | https://commons.wikimedia.org/wiki/File:MP543A.jpg |
+| wm_19010418.jpg | Aravind Sivaraj | https://commons.wikimedia.org/wiki/File:BSNL_Chennai_Broadband%27s_Wi-Fi_modem_from_Nokia_Siemens_Networks.jpg |
+| wm_20057946.jpg | GoddersUK | https://commons.wikimedia.org/wiki/File:O2_Wireless_Box_IV.jpg |
+| wm_20347088.jpg | Magicman0361 | https://commons.wikimedia.org/wiki/File:Cisco_Modem.JPG |
+| wm_20488258.jpg | Mk2010 | https://commons.wikimedia.org/wiki/File:Huawei_HG520V_Home_Gateway.jpg |
+| wm_2054519.jpg | The original uploader was Douglas Whitaker at English Wikipedia. | https://commons.wikimedia.org/wiki/File:ADSLmodemWestell6100.jpg |
+| wm_24018488.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Cisco_AP_in_NTNU_20130119.jpg |
+| wm_27060120.jpg | Ken218 | https://commons.wikimedia.org/wiki/File:O2_Wireless_Box_V.jpg |
+| wm_29702100.jpg | Vivien Guéant | https://commons.wikimedia.org/wiki/File:Routeur_CityPlay_SIVU.jpg |
+| wm_29702101.jpg | Vivien Guéant | https://commons.wikimedia.org/wiki/File:Routeur_CityPlay_SIVU_(derri%C3%A8re).jpg |
+| wm_30152295.jpg | Chihaya Sta | https://commons.wikimedia.org/wiki/File:Au_HOME_SPOT_CUBE.jpg |
+| wm_30770535.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:2013_Taipei_IT_Month_CNS_bbTV_Motorola_HMC3000_20131130.jpg |
+| wm_30914902.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Taipei_IT_Month_CNS_Motorola_SBG6580_20131206.jpg |
+| wm_3240436.jpg | Asim18 | https://commons.wikimedia.org/wiki/File:Adsl_connections.jpg |
+| wm_3331941.jpg | Appaloosa | https://commons.wikimedia.org/wiki/File:Thomson_THG540.jpg |
+| wm_3619685.jpg | Appaloosa | https://commons.wikimedia.org/wiki/File:Thomson_Speedtouch_516i.jpg |
+| wm_38618885.jpg | Kjetil Ree | https://commons.wikimedia.org/wiki/File:Cisco_Model_EPC3010.jpg |
+| wm_4115180.jpg | Qurren | https://commons.wikimedia.org/wiki/File:NTT_East_ADSL_modem-NVIII.jpg |
+| wm_41571064.jpg | de:Benutzer:Appaloosa | https://commons.wikimedia.org/wiki/File:Starterbox.jpg |
+| wm_5693315.jpg | Denis Gavrik | https://commons.wikimedia.org/wiki/File:Acorplan120m.jpg |
+| wm_58839932.jpg | EEIM | https://commons.wikimedia.org/wiki/File:Ruteador_etb_Bogot%C3%A1.jpg |
+| wm_63436.jpg | Heidas | https://commons.wikimedia.org/wiki/File:T-DSL_Modem.jpg |
+| wm_70778377.jpg | Heidas | https://commons.wikimedia.org/wiki/File:T-DSL_Modem_-_original_photo.jpg |
+| wm_79983648.jpg | Antoybwl | https://commons.wikimedia.org/wiki/File:Cubo_lite.jpg |
+| wm_8029808.jpg | Ynhockey | https://commons.wikimedia.org/wiki/File:Daewoo_modem.png |
+| wm_8122815.jpg | Cesar Eduardo Ballesteros Aguirre | https://commons.wikimedia.org/wiki/File:Modem_inalambrico.JPG |
+| wm_82873721.jpg | Centrair | https://commons.wikimedia.org/wiki/File:Telaum_MNG-6530_SKB_(2).jpg |
+| wm_82873722.jpg | Centrair | https://commons.wikimedia.org/wiki/File:Telaum_MNG-6530_SKB_(3).jpg |
+| wm_82873723.jpg | Centrair | https://commons.wikimedia.org/wiki/File:Telaum_MNG-6530_SKB_(1).jpg |
+| wm_8375351.jpg | Lcj at Polish Wikipedia | https://commons.wikimedia.org/wiki/File:Modem_kablowy_voip.png |
+| wm_8375352.jpg | The original uploader was Lcj at Polish Wikipedia. | https://commons.wikimedia.org/wiki/File:Modemy_kablowe.png |
+| wm_8375353.jpg | The original uploader was Lcj at Polish Wikipedia. | https://commons.wikimedia.org/wiki/File:Modemy_voip2.png |
+| wm_8390903.jpg | The original uploader was Lcj at Polish Wikipedia. | https://commons.wikimedia.org/wiki/File:Cable_modem_Motorola_V.png |
+| wm_9914976.jpg | Soloviev at Polish Wikipedia | https://commons.wikimedia.org/wiki/File:Modem_Sagem_Fast_800-neostrada.jpg |
+| wm_30148869.jpg | LukaszKatlewa | https://commons.wikimedia.org/wiki/File:EVER_ups_eco_pro_700_cds.jpg |
+| wm_30148870.jpg | ever | https://commons.wikimedia.org/wiki/File:EVER_ups_sinline_3000.jpg |
+| wm_32081835.jpg | AnthDaniel | https://commons.wikimedia.org/wiki/File:UPSAPC.jpg |
+| wm_4407366.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_01.jpg |
+| wm_4407369.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_02.jpg |
+| wm_4407372.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_03.jpg |
+| wm_4407374.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_04.jpg |
+| wm_4407386.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_05.jpg |
+| wm_4407396.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_06.jpg |
+| wm_4407398.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_07.jpg |
+| wm_4407404.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_08.jpg |
+| wm_4407406.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_09.jpg |
+| wm_4407407.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_10.jpg |
+| wm_4407409.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_11.jpg |
+| wm_4407412.jpg | Hundehalter | https://commons.wikimedia.org/wiki/File:Apc_ups_rs500_12.jpg |
+| wm_589085.jpg | No machine-readable author provided. Amakuru assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:UPSRearView.jpg |
+| wm_8123053.jpg | Cesar Eduardo Ballesteros Aguirre | https://commons.wikimedia.org/wiki/File:Regulador_con_bateria.JPG |
+
+### device_type: CC-BY-SA-3.0-DE
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_11338303.jpg | Banner Batterien | https://commons.wikimedia.org/wiki/File:1976_verschweisst.jpg |
+| wm_23785045.jpg | Benutzer:BaWü1949 | https://commons.wikimedia.org/wiki/File:Batterieisolierung.jpg |
+| wm_55727314.jpg | Giselher Nitz | https://commons.wikimedia.org/wiki/File:DryfitA300Blei-Gel-Akkumulator.jpeg |
+| wm_22769058.jpg | Sphairon Access Services GmbH, Michael Sladek | https://commons.wikimedia.org/wiki/File:TL7201_white.jpg |
+
+### device_type: [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_101624171.jpg | MAmberg | https://commons.wikimedia.org/wiki/File:Batterie_schr%C3%A4g.jpg |
+| wm_107670008.jpg | Own work | https://commons.wikimedia.org/wiki/File:Tundra_EFB2.png |
+| wm_107698846.jpg | Rombat france | https://commons.wikimedia.org/wiki/File:Batterie_TUNDRA_EFB.jpg |
+| wm_123639473.jpg | SATELIT BM | https://commons.wikimedia.org/wiki/File:RCA_Aki_Basah_70_Amper_12_Volt_DC.jpg |
+| wm_124282297.jpg | SATELIT BM | https://commons.wikimedia.org/wiki/File:Aki_Sepeda_Motor_10_Amper_12_Volt_DC_Merk_Yuasa.jpg |
+| wm_126773830.jpg | Aug wiki 1257 | https://commons.wikimedia.org/wiki/File:PE6V4.5_Battery_(AA_for_scale).jpg |
+| wm_135487571.jpg | 92GTA | https://commons.wikimedia.org/wiki/File:996R_FIAMM_battery.jpg |
+| wm_154126174.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Super_Start_Platinum_Car_Battery.jpg |
+| wm_159779423.jpg | Paxtonphan | https://commons.wikimedia.org/wiki/File:12V_VRLA_Gel_Battery.jpg |
+| wm_162237719.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Super_Start_Extreme_Car_Battery.jpg |
+| wm_162237720.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Super_Start_Premium_Car_Battery.jpg |
+| wm_182826178.jpg | The ed17 | https://commons.wikimedia.org/wiki/File:Remy_charg-o-matic_car_battery.jpg |
+| wm_41643822.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Taiwan_Yuasa_Battery_YTX7A-BS_20150717.jpg |
+| wm_46356726.jpg | Jack.randle | https://commons.wikimedia.org/wiki/File:Powerstart_Automotive_Battery.jpeg |
+| wm_50272349.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Diamond_Energie_car_battery.jpg |
+| wm_50480385.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Taiwan_Yuasa_Battery_YT12A-BS_20160801.jpg |
+| wm_52768285.jpg | BatteryKing | https://commons.wikimedia.org/wiki/File:CBL26-12.jpg |
+| wm_65072661.jpg | Cjp24 | https://commons.wikimedia.org/wiki/File:Lead-acid_battery_for_motorcycle.jpg |
+| wm_67349360.jpg | Oreno-kgippl | https://commons.wikimedia.org/wiki/File:Oreno_Batteries.jpg |
+| wm_74406207.jpg | RG72 | https://commons.wikimedia.org/wiki/File:Akumulilo_01.jpg |
+| wm_76238275.jpg | Юрій Добрянський | https://commons.wikimedia.org/wiki/File:HRL1234W.jpg |
+| wm_80571676.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:HAGEN_drysafe_HDS_1220-9982.jpg |
+| wm_80571678.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:HAGEN_drysafe_HDS_1220-9983.jpg |
+| wm_80571681.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:HAGEN_drysafe_HDS_1220-9984.jpg |
+| wm_88900380.jpg | Rjluna2 | https://commons.wikimedia.org/wiki/File:Apc_rbc32_observe.jpg |
+| wm_88900462.jpg | Rjluna2 | https://commons.wikimedia.org/wiki/File:Apc_rbc32_reverse.jpg |
+| wm_90832631.jpg | Cjp24 | https://commons.wikimedia.org/wiki/File:Lead-acid_automotive_battery,_55_Ah.jpg |
+| wm_93677878.jpg | Rainer Kamenz | https://commons.wikimedia.org/wiki/File:Starterbatterie_Blei-Calcium.jpg |
+| wm_154031417.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Anker_SOLIX_C300X_Portable_Power_Station.jpg |
+| wm_156379443.jpg | Qurren | https://commons.wikimedia.org/wiki/File:Jackery_Explorer_1000_New_JE-1000D.jpg |
+| wm_162071042.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:EGO_Nexus_Power_Station.jpg |
+| wm_163946047.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:DJI_Power_500_Power_Station.jpg |
+| wm_163946048.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Yoshino_B6000_SST_Power_Station.jpg |
+| wm_163946049.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Yoshino_B2000_SST_Power_Station.jpg |
+| wm_163946051.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Yoshino_B330_SST_Power_Station.jpg |
+| wm_167231397.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Jackery_Explorer_100_Plus.jpg |
+| wm_167231403.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Jackery_Explorer_300_Plus.jpg |
+| wm_181821884.jpg | -stk | https://commons.wikimedia.org/wiki/File:Allpowers_S300_portable_solar_generator_P1110365.jpg |
+| wm_181821885.jpg | -stk | https://commons.wikimedia.org/wiki/File:Allpowers_S300_portable_solar_generator_P1110366.jpg |
+| wm_181821886.jpg | -stk | https://commons.wikimedia.org/wiki/File:Allpowers_S300_portable_solar_generator_P1110363.jpg |
+| wm_181821889.jpg | -stk | https://commons.wikimedia.org/wiki/File:Allpowers_S300_portable_solar_generator_P1110367.jpg |
+| wm_194771986.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Predator_350_Watt_Power_Station.jpg |
+| wm_93125884.jpg | CyberOyaji | https://commons.wikimedia.org/wiki/File:Anker_PowerHouse.jpg |
+| wm_101127905.jpg | Project Kei | https://commons.wikimedia.org/wiki/File:Mobile_Battery_Solar_Charger.jpg |
+| wm_104383400.jpg | XyLiuuu | https://commons.wikimedia.org/wiki/File:ZhenDong3.jpg |
+| wm_104383405.jpg | XyLiuuu | https://commons.wikimedia.org/wiki/File:ZhenDong2.jpg |
+| wm_109682707.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210904191417pixelated20210905.jpg |
+| wm_109712314.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210904184208pixelated20210905.jpg |
+| wm_109712315.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210904175940pixelated20210905.jpg |
+| wm_114096478.jpg | DIVYALAKSHWIN | https://commons.wikimedia.org/wiki/File:Power_bank.,.jpg |
+| wm_114642176.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankMP5200Mypower20220125000.jpg |
+| wm_114642177.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankMP5200Mypower20220125001.jpg |
+| wm_114642178.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankMP5200Mypower20220125002.jpg |
+| wm_116680351.jpg | Reladex | https://commons.wikimedia.org/wiki/File:Oraimo.jpg |
+| wm_119881540.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-PG850.jpg |
+| wm_120807317.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P1100C.jpg |
+| wm_123735628.jpg | KKPCW（Kyu3） | https://commons.wikimedia.org/wiki/File:Stick-shaped_mobile_battery_made_by_Sony_-_1.jpg |
+| wm_123735629.jpg | KKPCW（Kyu3） | https://commons.wikimedia.org/wiki/File:Stick-shaped_mobile_battery_made_by_Sony_-_2.jpg |
+| wm_123735720.jpg | KKPCW（Kyu3） | https://commons.wikimedia.org/wiki/File:Wireless_mobile_battery_that_doubles_as_a_smartphone_stand_-_1.jpg |
+| wm_123735721.jpg | KKPCW（Kyu3） | https://commons.wikimedia.org/wiki/File:Wireless_mobile_battery_that_doubles_as_a_smartphone_stand_-_2.jpg |
+| wm_124161735.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-01.jpg |
+| wm_124161736.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-03.jpg |
+| wm_124161737.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-02.jpg |
+| wm_124161739.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-04.jpg |
+| wm_129299280.jpg | KKPCW（Kyu3） | https://commons.wikimedia.org/wiki/File:Anker_521_Power_Bank.jpg |
+| wm_129996971.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Anker_Powercore_5000mAh.jpg |
+| wm_130056392.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SONY_CP-VC10_POWER_BANK.jpg |
+| wm_130056482.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-PG850_(2).jpg |
+| wm_130056547.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P1100C_(2).jpg |
+| wm_130155537.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:IconBIT_FTB7800X-9497.jpg |
+| wm_130155540.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:IconBIT_FTB7800X-9498.jpg |
+| wm_130563808.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Green_Cell_PowerPlay_20_(1).jpg |
+| wm_130563809.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Green_Cell_PowerPlay_20_(3).jpg |
+| wm_130563810.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Green_Cell_PowerPlay_20_(2).jpg |
+| wm_130594706.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Green_Cell_PowerPlay_20_(4).jpg |
+| wm_134554104.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 22:27, 17 July 2023 (UTC) | https://commons.wikimedia.org/wiki/File:Xtorm_Li-ion_Battery_(POWER_BANK),_Provenierswijk,_Rotterdam_(2023)_03.jpg |
+| wm_134554105.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 22:27, 17 July 2023 (UTC) | https://commons.wikimedia.org/wiki/File:Xtorm_Li-ion_Battery_(POWER_BANK),_Provenierswijk,_Rotterdam_(2023)_02.jpg |
+| wm_134554106.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 22:27, 17 July 2023 (UTC) | https://commons.wikimedia.org/wiki/File:Xtorm_Li-ion_Battery_(POWER_BANK),_Provenierswijk,_Rotterdam_(2023)_01.jpg |
+| wm_134554110.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 22:27, 17 July 2023 (UTC) | https://commons.wikimedia.org/wiki/File:Xtorm_Li-ion_Battery_(POWER_BANK),_Provenierswijk,_Rotterdam_(2023)_04.jpg |
+| wm_142765078.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Fujifilm_Instax_Mini_Link_2_and_powerbank_on_the_table_at_WirForce_20231126.jpg |
+| wm_151622701.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:MiPowerBankPro10000mAhQC30Xiaomi20240820000.jpg |
+| wm_151781319.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:Mi50WPowerBank20000mAhXiaomi20240823000.jpg |
+| wm_152098416.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:Mi50WPowerBank20000mAhXiaomi20240902000.jpg |
+| wm_153844851.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Voltcraft_PB-16-5849.jpg |
+| wm_153844988.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Voltcraft_PB-16-5850.jpg |
+| wm_153845165.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Voltcraft_PB-16-5851.jpg |
+| wm_153845221.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Voltcraft_PB-16-5852.jpg |
+| wm_154209309.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Anker_AstroMini_(2nd_Gen,_79AN7913S)-5924.jpg |
+| wm_154209346.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Anker_AstroMini_(2nd_Gen,_79AN7913S)-5925.jpg |
+| wm_165093176.jpg | Lê Huỳnh Bộ | https://commons.wikimedia.org/wiki/File:C%E1%BB%A5c_x%E1%BA%A1c_pin_d%E1%BB%B1_ph%C3%B2ng_c%E1%BB%A7a_b%E1%BB%87nh_vi%E1%BB%87n_%C4%91a_khoa_Th%C3%A1i_B%C3%ACnh_D%C6%B0%C6%A1ng_H%E1%BB%99i_An.jpg |
+| wm_165093216.jpg | Lê Huỳnh Bộ | https://commons.wikimedia.org/wiki/File:C%E1%BB%A5c_x%E1%BA%A1c_d%E1%BB%B1_ph%C3%B2ng_b%E1%BB%87nh_vi%E1%BB%87n_%C4%91a_khoa_Th%C3%A1i_B%C3%ACnh_D%C6%B0%C6%A1ng_H%E1%BB%99i_An.jpg |
+| wm_165293833.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:ICoobyPowerBank5200mAhlingdong20250515001.jpg |
+| wm_165293834.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:ICoobyPowerBank5200mAhlingdong20250515000.jpg |
+| wm_176582661.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P4520_(3).jpg |
+| wm_176582662.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P4520.jpg |
+| wm_176582663.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P4520_(2).jpg |
+| wm_178836443.jpg | Gpkp | https://commons.wikimedia.org/wiki/File:Sony_powerbank.jpg |
+| wm_186116641.jpg | Shwangtianyuan | https://commons.wikimedia.org/wiki/File:A_Romoss_power_bank-20210312.jpg |
+| wm_36712319.jpg | Josef Martan | https://commons.wikimedia.org/wiki/File:Capacity_bag.jpg |
+| wm_36712320.jpg | Josef Martan | https://commons.wikimedia.org/wiki/File:Power_banka.jpg |
+| wm_41145987.jpg | RosaNL | https://commons.wikimedia.org/wiki/File:Powerbank.png |
+| wm_43031680.jpg | Full Moon Technology | https://commons.wikimedia.org/wiki/File:Power_Bank_2600mAh_de_Full_Moon.jpg |
+| wm_47018456.jpg | © Konstantin Silka | https://commons.wikimedia.org/wiki/File:Powerbanks_(above).JPG |
+| wm_47018458.jpg | © Konstantin Silka | https://commons.wikimedia.org/wiki/File:Powerbank.JPG |
+| wm_47018460.jpg | Konstantin Silka | https://commons.wikimedia.org/wiki/File:Powerbanks.JPG |
+| wm_54674705.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Portable_power_bank.jpg |
+| wm_55641393.jpg | Chiara Weiß (WMDE) | https://commons.wikimedia.org/wiki/File:Powerbank_Wikipedia.jpg |
+| wm_56938473.jpg | ToomasOtsatalo | https://commons.wikimedia.org/wiki/File:Akupank_07.03.17.jpg |
+| wm_60450433.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Varta_57961_powerbank.jpg |
+| wm_62535787.jpg | Gijs Bolmeijer | https://commons.wikimedia.org/wiki/File:Draagbare_oplader_van_een_treinverkoper.jpg |
+| wm_65595940.jpg | YipC | https://commons.wikimedia.org/wiki/File:Xiaomi_10000_mAh_Power_Bank.jpg |
+| wm_67338086.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Charging_smartphone_with_powerbank_20180312.jpg |
+| wm_68208372.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Portable_powerbanks_20180410.jpg |
+| wm_70056991.jpg | Matti Blume | https://commons.wikimedia.org/wiki/File:OutDoor_2018,_Friedrichshafen_(1X7A0135).jpg |
+| wm_70774328.jpg | Zicawei | https://commons.wikimedia.org/wiki/File:ADATApowerbanks.jpg |
+| wm_73460576.jpg | Matti Blume | https://commons.wikimedia.org/wiki/File:Huawei,_IFA_2018,_Berlin_(P1070185).jpg |
+| wm_73549479.jpg | Viktor Šufajzl | https://commons.wikimedia.org/wiki/File:Powerbanky.jpg |
+| wm_75441671.jpg | BoldLuis | https://commons.wikimedia.org/wiki/File:RechargeableHandWarmer.jpg |
+| wm_75564195.jpg | 之乎 | https://commons.wikimedia.org/wiki/File:Anker_Fusion_White.jpg |
+| wm_78758772.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Aukey_Portable_Battery_Charger_1_2019-05-06.jpg |
+| wm_78758793.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Aukey_Portable_Battery_Charger_2_2019-05-06.jpg |
+| wm_78758802.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Aukey_Portable_Battery_Charger_3_2019-05-06.jpg |
+| wm_78758815.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Aukey_Portable_Battery_Charger_4_2019-05-06.jpg |
+| wm_78758825.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Aukey_Portable_Battery_Charger_5_2019-05-06.jpg |
+| wm_78758839.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Aukey_Portable_Battery_Charger_6_2019-05-06.jpg |
+| wm_78980626.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Human_Creations_Portable_USB_charger_1_2019-05-15.jpg |
+| wm_78980628.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Human_Creations_Portable_USB_charger_2_2019-05-15.jpg |
+| wm_78980631.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Human_Creations_Portable_USB_charger_3_2019-05-15.jpg |
+| wm_78980633.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Human_Creations_Portable_USB_charger_4_2019-05-15.jpg |
+| wm_80293147.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:ADATA_D8000L_20190706.jpg |
+| wm_81141470.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:TankerPowerbankTPQC10000.jpg |
+| wm_82442289.jpg | JETE Official | https://commons.wikimedia.org/wiki/File:Power_Bank_Phantom_13000mAh.jpg |
+| wm_88053970.jpg | Overflorian | https://commons.wikimedia.org/wiki/File:Batterie_externe_Jungle_Bus.jpg |
+| wm_89076811.jpg | Kth696586 | https://commons.wikimedia.org/wiki/File:%EC%82%BC%EC%84%B1%EB%B3%B4%EC%A1%B0%EB%B0%B0%ED%84%B0%EB%A6%AC.jpg |
+| wm_89415310.jpg | Bindydad123 | https://commons.wikimedia.org/wiki/File:Pineng_PN-963_Power_Bank_(2).jpg |
+| wm_89415311.jpg | Bindydad123 | https://commons.wikimedia.org/wiki/File:Pineng_PN-963_Power_Bank_(3).jpg |
+| wm_89415312.jpg | Bindydad123 | https://commons.wikimedia.org/wiki/File:Pineng_PN-963_Power_Bank_(1).jpg |
+| wm_90790584.jpg | Obuezie | https://commons.wikimedia.org/wiki/File:Oraimo_power_bank.jpg |
+| wm_95775565.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Enko_Powerbank_4000mAh-4643.jpg |
+| wm_95775574.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Enko_Powerbank_4000mAh-4644.jpg |
+| wm_96048784.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:JETech_Powerbank_10000mAh-5076.jpg |
+| wm_96048787.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:JETech_Powerbank_10000mAh-5077.jpg |
+| wm_96048789.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:JETech_Powerbank_10000mAh-5078.jpg |
+| wm_96048790.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:JETech_Powerbank_10000mAh-5079.jpg |
+| wm_97892874.jpg | Wkoubnv | https://commons.wikimedia.org/wiki/File:KWS211_1.jpg |
+| wm_97892878.jpg | Wkoubnv | https://commons.wikimedia.org/wiki/File:KWS211_5.jpg |
+| wm_98422696.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210102.jpg |
+| wm_98424241.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210102Back.jpg |
+| wm_102737333.jpg | Franz van Duns | https://commons.wikimedia.org/wiki/File:2021-03-30_Hand-crank_operated_generator_(dynamo_torch)_plus_backup.jpg |
+| wm_126603756.jpg | Schekinov Alexey Victorovich | https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D0%B0%D1%80%D0%B8%D0%BA_SUPER_HEADLAMP._%D0%92%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD.jpg |
+| wm_126603757.jpg | Schekinov Alexey Victorovich | https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D0%B0%D1%80%D0%B8%D0%BA_SUPER_HEADLAMP._%D0%92%D1%8B%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD.jpg |
+| wm_140050306.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_-_led_diodov%C3%A1_01.jpg |
+| wm_140050307.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_-_led_diodov%C3%A1_02.jpg |
+| wm_149505443.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_02.jpg |
+| wm_149505444.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_03.jpg |
+| wm_149505445.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_01.jpg |
+| wm_149505448.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_04.jpg |
+| wm_150137685.jpg | Museuvalenciaetnologia | https://commons.wikimedia.org/wiki/File:66_LINTERNA.jpg |
+| wm_159705773.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Eveready_Flashlight.jpg |
+| wm_182880205.jpg | ØTA71 | https://commons.wikimedia.org/wiki/File:Dynamo_flashlight_with_pedal_crank.jpg |
+| wm_182938183.jpg | Globeam Sachin Gupta | https://commons.wikimedia.org/wiki/File:510Ua%2BKYA%2BL._SL1280.jpg |
+| wm_45643132.jpg | RenseNBM | https://commons.wikimedia.org/wiki/File:Dyno_torch,_World_War_Two.JPG |
+| wm_55788272.jpg | Ksteinharter | https://commons.wikimedia.org/wiki/File:3_Flashlights_white.jpg |
+| wm_62403083.jpg | PJ | https://commons.wikimedia.org/wiki/File:0flashlight.jpg |
+| wm_79624806.jpg | Tomaskase1 | https://commons.wikimedia.org/wiki/File:Baterka.jpg |
+| wm_90186971.jpg | Francis Flinch | https://commons.wikimedia.org/wiki/File:3x_AA_to_D_battery_converter,_MY_DAY_vintage_flashlight,_Sofirn_SP36_flashlight.jpg |
+| wm_102331432.jpg | Project Kei | https://commons.wikimedia.org/wiki/File:Home_Gateway_and_Wi-Fi_Router.jpg |
+| wm_107911631.jpg | Ariconte | https://commons.wikimedia.org/wiki/File:ArrisCM8200.jpg |
+| wm_109464523.jpg | Minette Lontsie | https://commons.wikimedia.org/wiki/File:Internet_Box_MTN.jpg |
+| wm_116883240.jpg | Mrbeastmodeallday | https://commons.wikimedia.org/wiki/File:Home_wifi.jpg |
+| wm_118818216.jpg | Jonathan Schilling | https://commons.wikimedia.org/wiki/File:Arris_TM_1602_cable_modem_branded_with_Optimum.jpg |
+| wm_133361116.jpg | Jonathan Schilling | https://commons.wikimedia.org/wiki/File:Arris_TM_1602_cable_modem,_branded_with_US_internet_service_provider_%27Optimum%27_(cropped).jpg |
+| wm_133361700.jpg | File:Arris SB6190 1 2018-11-25.jpg: PLEASE COMPLETE AUTHOR INFORMATION derivative work: Pittigrilli | https://commons.wikimedia.org/wiki/File:Arris_Surfboard_SB_6190_cable_modem_(2018)_with_connectors_on_rear.jpg |
+| wm_133453045.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_cable_modem,_2018_(edited,_no_BG).jpg |
+| wm_133493588.jpg | Jonathan Schilling | https://commons.wikimedia.org/wiki/File:Arris_TM1602_cable_modem_branded_by_Optimum_(cable_provider).jpg |
+| wm_133493845.jpg | Jonathan Schilling | https://commons.wikimedia.org/wiki/File:Arris_TM_1602_cable_modem,_branded_with_US_TV_and_internet_service_provider_%27Optimum%27_(edited,_no_BG).jpg |
+| wm_148316361.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Arcor-DSL_Speed-Modem_50_Z-1300.jpg |
+| wm_148316372.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Arcor-DSL_Speed-Modem_50_Z-1301.jpg |
+| wm_148316377.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Arcor-DSL_Speed-Modem_50_Z-1302.jpg |
+| wm_148316378.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Arcor-DSL_Speed-Modem_50_Z-1304.jpg |
+| wm_149093540.jpg | Boltasu | https://commons.wikimedia.org/wiki/File:Ruter_Wi-Fi_Tenda.jpg |
+| wm_154031419.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Eero_Pro_6E.jpg |
+| wm_154031420.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Eero_Max_7.jpg |
+| wm_155384312.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Eero_Outdoor_7.jpg |
+| wm_157742453.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Orbi_770_Series_Wi-Fi_Router.jpg |
+| wm_158657869.jpg | TheAdderAndRemover | https://commons.wikimedia.org/wiki/File:Eero_6%2B_Image.jpg |
+| wm_182966653.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Easybox_904_xDSL-7414.jpg |
+| wm_182966678.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Easybox_904_xDSL-7415.jpg |
+| wm_182966698.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Easybox_904_xDSL-7416.jpg |
+| wm_182966721.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Easybox_904_xDSL-7417.jpg |
+| wm_182966774.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Easybox_904_xDSL-7418.jpg |
+| wm_202340826.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Vodafone_TG6442VF-0267.jpg |
+| wm_202340857.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Vodafone_TG6442VF-0268.jpg |
+| wm_202340895.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Vodafone_TG6442VF-0269.jpg |
+| wm_202340914.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Vodafone_TG6442VF-0270.jpg |
+| wm_202340942.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Vodafone_TG6442VF-0271.jpg |
+| wm_202340962.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Vodafone_TG6442VF-0272.jpg |
+| wm_35037231.jpg | MASA | https://commons.wikimedia.org/wiki/File:Router_of_K-Opticom.jpg |
+| wm_37698039.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Motorola_SB6121_1_2015-01-05.JPG |
+| wm_38288123.jpg | 최광모 | https://commons.wikimedia.org/wiki/File:20150208ipTIME_A2004NS_Wireless_router.jpg |
+| wm_39833557.jpg | Milicevic01 | https://commons.wikimedia.org/wiki/File:Cisco_EPC3928S-cable_modem.JPG |
+| wm_42495281.jpg | Rouletabille | https://commons.wikimedia.org/wiki/File:SpeedTouch_USB.JPG |
+| wm_42495645.jpg | Rouletabille | https://commons.wikimedia.org/wiki/File:BeWAN_ADSL_ETHERNET_ST.JPG |
+| wm_46881247.jpg | PToker | https://commons.wikimedia.org/wiki/File:Eltek_V7921-A2.png |
+| wm_48782745.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Motorola_Arris_Surfboard_SB6141_1_2016-05-14.jpg |
+| wm_51980503.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:DrayTek_VigorAP_902_20161001.jpg |
+| wm_55170792.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Cisco_EPC3212-8764.jpg |
+| wm_55170806.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Cisco_EPC3212-8765.jpg |
+| wm_62137799.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Network_cables_plugged_to_router_20170903.jpg |
+| wm_65510906.jpg | Mattias.Campe | https://commons.wikimedia.org/wiki/File:Cablemodem-frontAnBack-telenet.png |
+| wm_70113959.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Arcor-DSL_Speed-Modem_200-92175.jpg |
+| wm_73157742.jpg | EEIM | https://commons.wikimedia.org/wiki/File:Caja_ubee_2_negra.jpg |
+| wm_73157785.jpg | EEIM | https://commons.wikimedia.org/wiki/File:Caja_Technicolor_negra.jpg |
+| wm_73157814.jpg | EEIM | https://commons.wikimedia.org/wiki/File:Caja_Technicolor_2_negra.jpg |
+| wm_73449698.jpg | Reise Reise | https://commons.wikimedia.org/wiki/File:Alice_IAD_WLAN_4421_(1).jpg |
+| wm_73450100.jpg | Reise Reise | https://commons.wikimedia.org/wiki/File:Alice_IAD_WLAN_4421_(2).jpg |
+| wm_73450136.jpg | Reise Reise | https://commons.wikimedia.org/wiki/File:Alice_IAD_WLAN_4421_(3).jpg |
+| wm_74645954.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_1_2018-11-25.jpg |
+| wm_74645960.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_3_2018-11-25.jpg |
+| wm_74645962.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_4_2018-11-25.jpg |
+| wm_74645967.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_5_2018-11-25.jpg |
+| wm_74645973.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_6_2018-11-25.jpg |
+| wm_74645975.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_7_2018-11-25.jpg |
+| wm_74645976.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_8_2018-11-25.jpg |
+| wm_81632448.jpg | Pierpao | https://commons.wikimedia.org/wiki/File:Tre_router_telecom_alice_tim.jpg |
+| wm_83459840.jpg | Air fans | https://commons.wikimedia.org/wiki/File:Modem_Fastweb.jpg |
+| wm_105816308.jpg | Estabiliza | https://commons.wikimedia.org/wiki/File:SPSSOHO_B_LPA-2516.jpg |
+| wm_114097818.jpg | Sarathkumaran Ranganathan | https://commons.wikimedia.org/wiki/File:UPS_2.jpg |
+| wm_142456794.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Eaton_Phoenixtec_GM1500LV_front_view_at_Coolpc_booth_20231217.jpg |
+| wm_142456857.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Eaton_Phoenixtec_GM1500LV_left_side_at_Coolpc_booth_20231217.jpg |
+| wm_176691457.jpg | Gpkp | https://commons.wikimedia.org/wiki/File:Acetech_2025,_Bangalore_International_Exhibition_Centre_(419).jpg |
+| wm_176896331.jpg | Gpkp | https://commons.wikimedia.org/wiki/File:Schneider_Electric_APC_Back-UPS_1100VA_(India)_2025.jpg |
+| wm_202790921.jpg | AEC (Allis Electric Co., Ltd.) | https://commons.wikimedia.org/wiki/File:AEC_ETHERNO_30_kVA_UPS.jpg |
+| wm_35895413.jpg | Digitaliser | https://commons.wikimedia.org/wiki/File:Champion_Online_UPS.jpg |
+| wm_35935800.jpg | Oriolsoler8 | https://commons.wikimedia.org/wiki/File:Sai_online.jpg |
+| wm_49047967.jpg | Stevebwallace | https://commons.wikimedia.org/wiki/File:CyberPower_UPS_Systems.jpg |
+| wm_55594023.jpg | Tahir mq | https://commons.wikimedia.org/wiki/File:Uninterruptible_power_supply.jpg |
+| wm_88769239.jpg | Rjluna2 | https://commons.wikimedia.org/wiki/File:Apc_backup-ups_xs_1000_label2.jpg |
+| wm_88769255.jpg | Rjluna2 | https://commons.wikimedia.org/wiki/File:Apc_backup-ups_xs_1000_observe.jpg |
+| wm_88769302.jpg | Rjluna2 | https://commons.wikimedia.org/wiki/File:Apc_backup-ups_xs_1000_reverse.jpg |
+| wm_89024539.jpg | Project Kei | https://commons.wikimedia.org/wiki/File:UPS_mini_350T.jpg |
+
+### device_type: [CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_12536249.jpg | w.s | https://commons.wikimedia.org/wiki/File:Eco-iqpower.jpg |
+| wm_132671854.jpg | Álvaro de la Paz Franco | https://commons.wikimedia.org/wiki/File:Bater%C3%ADa_de_marca_LTH_02.jpg |
+| wm_65075115.jpg | B137 | https://commons.wikimedia.org/wiki/File:Safety_comes_last.jpg |
+| wm_45194543.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_ports.png |
+| wm_45194545.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_bottom.png |
+| wm_45194546.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_top.png |
+| wm_58208182.jpg | Pinguinguy | https://commons.wikimedia.org/wiki/File:Scutes_Deluxe_USB_Powerbank.jpg |
+| wm_58342337.jpg | Pinguinguy | https://commons.wikimedia.org/wiki/File:Eboot_Solar_powerbank_usb_front.jpg |
+| wm_81009911.jpg | lslqtz | https://commons.wikimedia.org/wiki/File:Charging_a_diy_power_bank.jpg |
+| wm_84739715.jpg | Cybularny | https://commons.wikimedia.org/wiki/File:Powerbank_Xiaomi,_2.jpg |
+| wm_84739716.jpg | Cybularny | https://commons.wikimedia.org/wiki/File:Powerbank_Xiaomi,_1.jpg |
+| wm_84739717.jpg | Cybularny | https://commons.wikimedia.org/wiki/File:Powerbank_Xiaomi,_3.jpg |
+| wm_137079425.jpg | Gits Molding Corporation, fabricant | https://commons.wikimedia.org/wiki/File:(US)_FLASHLIGHT,_TL-122-B,_2002.1978.jpg |
+| wm_151788457.jpg | Suginami | https://commons.wikimedia.org/wiki/File:A_keychain_flashlight_made_in_China.jpg |
+| wm_163284079.jpg | Suginami | https://commons.wikimedia.org/wiki/File:A_flash_besides_wall.jpg |
+| wm_120887073.jpg | Syced | https://commons.wikimedia.org/wiki/File:ELECOM_WRC-300FEBK_WPS_WiFi_router.jpg |
+| wm_120887081.jpg | Syced | https://commons.wikimedia.org/wiki/File:ELECOM_WRC-300FEBK_WPS_WiFi_router_2.jpg |
+| wm_13335507.jpg | NextNet AS | https://commons.wikimedia.org/wiki/File:Banzai_4g_mobil_ruter.jpg |
+| wm_16153238.jpg | Tors | https://commons.wikimedia.org/wiki/File:Telekom_Teledat_431_LAN_Front.jpg |
+| wm_16153239.jpg | Tors | https://commons.wikimedia.org/wiki/File:Telekom_Teledat_431_LAN_Back.jpg |
+| wm_46055575.jpg | Ordercrazy | https://commons.wikimedia.org/wiki/File:Easybox_803_A_R%C3%BCckseite.jpg |
+| wm_46055590.jpg | Ordercrazy | https://commons.wikimedia.org/wiki/File:Easybox_803_A_Vorderseite.jpg |
+| wm_196564378.jpg | MSDN.WhiteKnight | https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg |
+| wm_66729174.jpg | Georg Pik | https://commons.wikimedia.org/wiki/File:UPS_and_voltage_regulators,_Russia.jpg |
+
+### device_type: PD
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_10365516.jpg | Thomas Wydra | https://commons.wikimedia.org/wiki/File:Starterbatterie.jpg |
+| wm_12758056.jpg | Jennycraig0825 | https://commons.wikimedia.org/wiki/File:SLAs.jpg |
+| wm_18314016.jpg | Towel401 (talk) (Transferred by terraflorin/Originally uploaded by Towel401) | https://commons.wikimedia.org/wiki/File:ExplodedBattery.jpeg |
+| wm_1969919.jpg | No machine-readable author provided. Sthistleton~commonswiki assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:UL20712.jpg |
+| wm_401224.jpg | No machine-readable author provided. Shaddack assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Photo-CarBattery.jpg |
+| wm_401226.jpg | No machine-readable author provided. Shaddack assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Photo-CarBattery-top.jpg |
+| wm_5923418.jpg | My self | https://commons.wikimedia.org/wiki/File:Ebonita4.jpg |
+| wm_80700509.jpg | Martin Brown | https://commons.wikimedia.org/wiki/File:ELECTRIC_VEHICLE_PROJECT_OFFICE_-_ELECTRIC_VEHICLE_BATTERIES_-_NARA_-_17446569.jpg |
+| wm_80700521.jpg | Martin Brown | https://commons.wikimedia.org/wiki/File:ELECTRIC_VEHICLE_PROJECT_OFFICE_-_ELECTRIC_VEHICLE_BATTERIES_-_NARA_-_17446570.jpg |
+| wm_80700530.jpg | Martin Brown | https://commons.wikimedia.org/wiki/File:ELECTRIC_VEHICLE_PROJECT_OFFICE_-_ELECTRIC_VEHICLE_BATTERIES_-_NARA_-_17446571.jpg |
+| wm_58908041.jpg | Ronggy | https://commons.wikimedia.org/wiki/File:USB_power_bank.jpg |
+| wm_1246345.jpg | User:KeepOnTruckin | https://commons.wikimedia.org/wiki/File:Penlight.JPG |
+| wm_187017.jpg | Jonas Bergsten | https://commons.wikimedia.org/wiki/File:4xcolor_mini_maglite_20050614.jpg |
+| wm_187019.jpg | Jonas Bergsten | https://commons.wikimedia.org/wiki/File:Belt_holster_mini_maglite_20050614.jpg |
+| wm_2030876.jpg | Harry20 at German Wikipedia (Original text: de:Benutzer:Harry20 | https://commons.wikimedia.org/wiki/File:3_Lampen--_49_LED,_30_LED,_7_LED%2B_Kryptonbirne1.jpg |
+| wm_10046592.jpg | www.sapido.us | https://commons.wikimedia.org/wiki/File:GR1102_06.png |
+| wm_11141318.jpg | Larocomp | https://commons.wikimedia.org/wiki/File:SBV6120E.jpg |
+| wm_11304287.jpg | Bogdan1997 at Serbian Wikipedia | https://commons.wikimedia.org/wiki/File:ADSL_modem_Huawei_MT882.jpg |
+| wm_12137339.jpg | Rewt at English Wikipedia | https://commons.wikimedia.org/wiki/File:3GN.jpg |
+| wm_12153504.jpg | Larocomp | https://commons.wikimedia.org/wiki/File:EPC3925.jpg |
+| wm_12237887.jpg | Ulrich Spalthoff (Benutzer:Spauli) | https://commons.wikimedia.org/wiki/File:Kabelmodem_foto.jpg |
+| wm_12258277.jpg | Lijorijo at Malayalam Wikipedia | https://commons.wikimedia.org/wiki/File:ADSLmodemNokiasiemns1600.jpg |
+| wm_1250646.jpg | Karol Pilch | https://commons.wikimedia.org/wiki/File:TP_Neostrada_Thomson_SpeedTouch_546.jpg |
+| wm_12788323.jpg | Giuly at de.wikipedia | https://commons.wikimedia.org/wiki/File:Motorola_SBV5121E.jpg |
+| wm_133364207.jpg | Giuly | https://commons.wikimedia.org/wiki/File:Motorola_SBV5131E_cable_modem_(cropped_and_removed_background).jpg |
+| wm_133379263.jpg | Larocomp | https://commons.wikimedia.org/wiki/File:Motorola_SurfBoard_SBV_6120E_cable_modem.jpg |
+| wm_133379322.jpg | Larocomp | https://commons.wikimedia.org/wiki/File:Motorola_SurfBoard_SBV_6120E_cable_modem_(edited,_without_BG,_upright).jpg |
+| wm_13359900.jpg | Cariafraweb | https://commons.wikimedia.org/wiki/File:HSDPA_cellular_router.jpg |
+| wm_1744827.jpg | User:Warko | https://commons.wikimedia.org/wiki/File:ZyXEL_Prestige_600_series_20070304.jpg |
+| wm_2380849.jpg | Chaitanya.lala at English Wikipedia | https://commons.wikimedia.org/wiki/File:UTSI_ASDL3.jpg |
+| wm_241417.jpg | unknown | https://commons.wikimedia.org/wiki/File:Cable.modem.arp.500pix.jpg |
+| wm_2609446.jpg | Eduardo Lara | https://commons.wikimedia.org/wiki/File:Speedtouch_330_usb.jpg |
+| wm_2609470.jpg | Eduardo Lara | https://commons.wikimedia.org/wiki/File:Speedtouch_dimensao.jpg |
+| wm_31310190.jpg | Giuly | https://commons.wikimedia.org/wiki/File:Motorola_SBV5131E.jpg |
+| wm_527251.jpg | No machine-readable author provided. XAVeRY assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Speedtouch330_silver_poland.jpg |
+| wm_6212546.jpg | 子房 | https://commons.wikimedia.org/wiki/File:Nowtv_settopbox_hd.jpg |
+| wm_7127963.jpg | Nobsy at German Wikipedia | https://commons.wikimedia.org/wiki/File:NTBBA.jpg |
+| wm_7780822.jpg | OFFset32 at Polish Wikipedia | https://commons.wikimedia.org/wiki/File:Sagemfast800.jpg |
+| wm_85147.jpg | unknown | https://commons.wikimedia.org/wiki/File:Planet_WAP-4000.JPG |
+| wm_15129971.jpg | The original uploader was Quark48 at German Wikipedia. | https://commons.wikimedia.org/wiki/File:Offline-usv.jpg |
+| wm_6387165.jpg | Zafijan | https://commons.wikimedia.org/wiki/File:UPS_Image.JPG |
 
 ## schedule_images
 
