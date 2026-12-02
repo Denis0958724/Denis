@@ -4,9 +4,9 @@ Privacy & retention rules:
 - Only (region, queue, state, device_id_hash, created_at) are stored for user reports.
 - IP addresses and User-Agent strings are never stored or logged.
 - Reports older than `retention_hours` (default 24h) are pruned automatically.
-- Rate limits are enforced per device_id_hash (cooldown + hourly cap).
-- Crowd confirmation requires `confirm_threshold` (default 5) distinct device_id_hash entries
-  reporting "off" within `window_minutes` (default 10), using each device's latest state.
+- Total rows in `outage_reports` are capped at `max_reports` (default 200,000).
+- Rate limits are enforced per device_id_hash (cooldown + hourly cap), in addition to
+  the per-client in-memory IP limiter in router.py.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ from pathlib import Path
 
 from server.config import KYIV_TZ
 from server.outage.models import ReportState, TextMessageType
+
+DEFAULT_MAX_REPORTS = 200_000
 
 OUTAGE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS outage_reports (
@@ -56,6 +58,10 @@ class RateLimitExceeded(Exception):
         self.retry_after_seconds = max(1, int(retry_after_seconds))
 
 
+class OutageStoreFull(Exception):
+    """Raised when outage_reports reached its safety row cap."""
+
+
 @dataclass(frozen=True)
 class CrowdSummary:
     off_devices: int
@@ -90,6 +96,7 @@ class OutageStore:
         cooldown_seconds: int = 120,
         max_per_hour: int = 10,
         retention_hours: int = 24,
+        max_reports: int = DEFAULT_MAX_REPORTS,
     ) -> None:
         self._path = str(db_path)
         if self._path != ":memory:":
@@ -97,6 +104,7 @@ class OutageStore:
         self._cooldown_seconds = max(0, int(cooldown_seconds))
         self._max_per_hour = max(1, int(max_per_hour))
         self._retention_hours = max(1, int(retention_hours))
+        self._max_reports = max(1, int(max_reports))
         self._conn = sqlite3.connect(self._path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._lock = threading.RLock()
@@ -108,6 +116,11 @@ class OutageStore:
     def close(self) -> None:
         with self._lock:
             self._conn.close()
+
+    def count_reports(self) -> int:
+        with self._lock:
+            row = self._conn.execute("SELECT COUNT(*) AS n FROM outage_reports").fetchone()
+            return int(row["n"]) if row else 0
 
     def prune_old_reports(self, now: datetime | None = None) -> int:
         cutoff = (now or _now()) - timedelta(hours=self._retention_hours)
@@ -130,7 +143,6 @@ class OutageStore:
         cutoff_retention = ts - timedelta(hours=self._retention_hours)
 
         with self._lock:
-            # Prune expired rows opportunistically to enforce 24h retention.
             self._conn.execute("DELETE FROM outage_reports WHERE created_at < ?", (cutoff_retention.isoformat(),))
 
             last_row = self._conn.execute(
@@ -152,6 +164,10 @@ class OutageStore:
                 oldest = datetime.fromisoformat(hour_row["oldest"])
                 retry = int(((oldest + timedelta(hours=1)) - ts).total_seconds()) + 1
                 raise RateLimitExceeded(max(1, retry))
+
+            total_row = self._conn.execute("SELECT COUNT(*) AS n FROM outage_reports").fetchone()
+            if total_row is not None and int(total_row["n"]) >= self._max_reports:
+                raise OutageStoreFull("outage_reports table reached capacity")
 
             self._conn.execute(
                 "INSERT INTO outage_reports (region, queue, state, device_id_hash, created_at) "
@@ -177,7 +193,6 @@ class OutageStore:
                 (region, queue, since.isoformat()),
             ).fetchall()
 
-        # Keep the latest report per distinct device_id_hash within the window.
         latest_by_device: dict[str, tuple[str, datetime]] = {}
         latest_any: datetime | None = None
         for row in rows:

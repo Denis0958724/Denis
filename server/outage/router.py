@@ -9,11 +9,12 @@ from fastapi import APIRouter, Query, Request, Response
 from server.api import ApiError, ErrorResponse
 from server.config import KYIV_TZ
 from server.models import DaySchedule
-from server.outage.aggregator import CONFIRM_REPORT_THRESHOLD, SUSPECT_REPORT_THRESHOLD, evaluate_outage_status
+from server.outage.aggregator import DEFAULT_WINDOW_MINUTES, REPORT_SUSPECT_THRESHOLD, evaluate_outage_status
 from server.outage.alerts import AlertsClient, build_alerts_client
 from server.outage.models import OutageReportRequest, OutageStatusResponse
-from server.outage.reports import OutageStore, RateLimitExceeded
+from server.outage.reports import OutageStore, OutageStoreFull, RateLimitExceeded
 from server.parsers import parsers_for_region
+from server.ratelimit import SlidingWindowLimiter
 from server.regions import REGIONS_BY_ID
 from server.storage import Storage
 
@@ -24,6 +25,7 @@ router = APIRouter(
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
         429: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
     },
 )
 
@@ -33,24 +35,25 @@ def _now() -> datetime:
 
 
 class OutageService:
-    """Coordinates OutageStore, AlertsClient, and schedule Storage for the outage API."""
+    """Coordinates OutageStore, AlertsClient, IP limiter, and schedule Storage for the outage API."""
 
     def __init__(
         self,
         store: OutageStore,
         alerts: AlertsClient | None = None,
         *,
-        window_minutes: int = 10,
+        window_minutes: int = DEFAULT_WINDOW_MINUTES,
         lookback_hours: int = 6,
-        confirm_threshold: int = CONFIRM_REPORT_THRESHOLD,
-        suspect_threshold: int = SUSPECT_REPORT_THRESHOLD,
+        report_threshold: int = REPORT_SUSPECT_THRESHOLD,
+        client_limit: int = 6,
+        client_window_seconds: float = 600.0,
     ) -> None:
         self.store = store
         self.alerts = alerts or build_alerts_client()
         self.window_minutes = window_minutes
         self.lookback_hours = lookback_hours
-        self.confirm_threshold = confirm_threshold
-        self.suspect_threshold = suspect_threshold
+        self.report_threshold = report_threshold
+        self.client_limiter = SlidingWindowLimiter(limit=client_limit, window_seconds=client_window_seconds)
 
     async def aclose(self) -> None:
         await self.alerts.aclose()
@@ -96,10 +99,11 @@ class OutageService:
             today_schedule=today_schedule,
             channel_signals=signals,
             crowd=crowd,
-            alert_active=region in alert_snap.active_regions,
+            alert_level=alert_snap.region_alerts.get(region),
+            alert_available=alert_snap.available,
             alert_observed_at=alert_snap.fetched_at,
-            confirm_threshold=self.confirm_threshold,
-            suspect_threshold=self.suspect_threshold,
+            report_threshold=self.report_threshold,
+            window_minutes=self.window_minutes,
         )
 
     def submit_report(self, report: OutageReportRequest, *, now: datetime | None = None) -> None:
@@ -117,13 +121,20 @@ def _require_region(region: str) -> None:
         raise ApiError(404, "unknown_region", f"unknown region {region!r}")
 
 
+def _validate_queue(storage: Storage | None, region: str, queue: str) -> None:
+    if storage is None:
+        return
+    known: set[str] = set()
+    for parser in parsers_for_region(region):
+        known.update(storage.known_queues(region, parser.info.provider))
+    if known and queue not in known:
+        raise ApiError(422, "unknown_queue", f"unknown queue {queue!r} for region {region!r}")
+
+
 def _service(request: Request) -> OutageService:
     svc = getattr(request.app.state, "outage_service", None)
     if svc is None:
-        settings = getattr(request.app.state, "settings", None)
-        db_path = settings.db_path if settings is not None else ":memory:"
-        svc = OutageService(OutageStore(db_path))
-        request.app.state.outage_service = svc
+        raise ApiError(503, "outage_not_configured", "outage monitoring service is not configured on this server")
     return svc
 
 
@@ -141,9 +152,19 @@ async def get_outage_status(
 
 @router.post("/report", status_code=204)
 def post_outage_report(request: Request, body: OutageReportRequest) -> Response:
+    svc = _service(request)
+    client = request.client.host if request.client else "unknown"
+    if not svc.client_limiter.allow(client):
+        raise ApiError(429, "too_many_requests", "too many outage reports from this client, try again later")
+
     _require_region(body.region)
+    storage: Storage | None = getattr(request.app.state, "storage", None)
+    _validate_queue(storage, body.region, body.queue)
+
     try:
-        _service(request).submit_report(body)
+        svc.submit_report(body)
     except RateLimitExceeded as exc:
         raise ApiError(429, "rate_limited", str(exc)) from exc
+    except OutageStoreFull as exc:
+        raise ApiError(503, "outage_reports_full", "the server cannot accept new outage reports now") from exc
     return Response(status_code=204)

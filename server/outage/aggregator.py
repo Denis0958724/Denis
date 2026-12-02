@@ -1,16 +1,27 @@
-"""Deterministic outage status aggregation from schedules, channels, crowd reports, and alerts."""
+"""Deterministic outage status aggregation from schedules, channels, crowd reports, and alerts.
+
+Truthfulness rule (T-026 review):
+- `state="confirmed"` comes ONLY from an official source (ScheduleStatus.emergency or an unresolved
+  official channel emergency post).
+- Pseudonymous user reports alone yield at most `state="suspected"` (threshold: >= 5 distinct
+  device_id_hash entries reporting "off" within the 10-minute window, outnumbering "on"), because
+  account-free reports cannot prove independence.
+- All user-visible source labels come from `server/i18n/{uk,en}.json`.
+"""
 
 from __future__ import annotations
 
 from datetime import datetime
 
 from server.config import KYIV_TZ
+from server.i18n import t
 from server.models import DaySchedule, ScheduleStatus
+from server.outage.alerts import AlertLevel
 from server.outage.models import OutageSourceOut, OutageState, OutageStatusResponse, RiskLevel
 from server.outage.reports import ChannelSignal, CrowdSummary
 
-CONFIRM_REPORT_THRESHOLD = 5
-SUSPECT_REPORT_THRESHOLD = 3
+REPORT_SUSPECT_THRESHOLD = 5
+DEFAULT_WINDOW_MINUTES = 10
 
 
 def _signal_applies_to_queue(signal: ChannelSignal, queue: str) -> bool:
@@ -25,10 +36,11 @@ def evaluate_outage_status(
     today_schedule: DaySchedule | None = None,
     channel_signals: list[ChannelSignal] | None = None,
     crowd: CrowdSummary | None = None,
-    alert_active: bool = False,
+    alert_level: AlertLevel | None = None,
+    alert_available: bool = True,
     alert_observed_at: datetime | None = None,
-    confirm_threshold: int = CONFIRM_REPORT_THRESHOLD,
-    suspect_threshold: int = SUSPECT_REPORT_THRESHOLD,
+    report_threshold: int = REPORT_SUSPECT_THRESHOLD,
+    window_minutes: int = DEFAULT_WINDOW_MINUTES,
 ) -> OutageStatusResponse:
     """Combine all available signals into a single honest OutageStatusResponse."""
     ts = now.astimezone(KYIV_TZ).replace(microsecond=0)
@@ -44,8 +56,8 @@ def evaluate_outage_status(
         sources.append(
             OutageSourceOut(
                 kind="schedule_emergency",
-                label_uk="Графік оператора: екстрені відключення",
-                label_en="Operator schedule: emergency shutdowns",
+                label_uk=t("uk", "outage.source.schedule_emergency"),
+                label_en=t("en", "outage.source.schedule_emergency"),
                 observed_at=observed,
                 url=today_schedule.source_url,
             )
@@ -74,12 +86,13 @@ def evaluate_outage_status(
     if latest_emergency is not None and (
         latest_restoration_at is None or latest_emergency.published_at > latest_restoration_at
     ):
+        post_time = latest_emergency.published_at.astimezone(KYIV_TZ).strftime("%H:%M")
         confirmed_since.append(latest_emergency.published_at)
         sources.append(
             OutageSourceOut(
                 kind="official_channel",
-                label_uk=latest_emergency.label_uk,
-                label_en=latest_emergency.label_en,
+                label_uk=t("uk", "outage.source.official_channel", name=latest_emergency.label_uk, time=post_time),
+                label_en=t("en", "outage.source.official_channel", name=latest_emergency.label_en, time=post_time),
                 observed_at=latest_emergency.published_at,
                 url=latest_emergency.url,
             )
@@ -87,41 +100,49 @@ def evaluate_outage_status(
     elif has_recent_change:
         elevated_reason = True
 
-    # 3. Aggregated pseudonymous user reports within the 10-minute window.
-    if crowd is not None and crowd.off_devices > crowd.on_devices:
+    # 3. Aggregated pseudonymous user reports: maximum state is "suspected", never "confirmed".
+    if crowd is not None and crowd.off_devices >= report_threshold and crowd.off_devices > crowd.on_devices:
         observed = crowd.earliest_off_at or crowd.latest_report_at or ts
-        if crowd.off_devices >= confirm_threshold:
-            confirmed_since.append(observed)
-            sources.append(
-                OutageSourceOut(
-                    kind="user_reports",
-                    label_uk=f"Повідомлення користувачів черги {queue}: {crowd.off_devices} за 10 хв",
-                    label_en=f"User reports in queue {queue}: {crowd.off_devices} in 10 min",
-                    observed_at=observed,
-                )
+        suspected_since.append(observed)
+        sources.append(
+            OutageSourceOut(
+                kind="user_reports",
+                label_uk=t(
+                    "uk",
+                    "outage.source.user_reports",
+                    queue=queue,
+                    count=crowd.off_devices,
+                    minutes=window_minutes,
+                ),
+                label_en=t(
+                    "en",
+                    "outage.source.user_reports",
+                    queue=queue,
+                    count=crowd.off_devices,
+                    minutes=window_minutes,
+                ),
+                observed_at=observed,
             )
-        elif crowd.off_devices >= suspect_threshold:
-            suspected_since.append(observed)
-            sources.append(
-                OutageSourceOut(
-                    kind="user_reports",
-                    label_uk=f"Повідомлення користувачів черги {queue}: {crowd.off_devices} за 10 хв",
-                    label_en=f"User reports in queue {queue}: {crowd.off_devices} in 10 min",
-                    observed_at=observed,
-                )
-            )
+        )
 
-    # 4. Active air-raid alert in the region.
-    if alert_active:
+    # 4. Air-raid alert status in the region.
+    alert_active: bool | None
+    if not alert_available:
+        alert_active = None
+    elif alert_level in {"full", "partial"}:
+        alert_active = True
+        alert_key = "outage.source.air_alert" if alert_level == "full" else "outage.source.air_alert_partial"
         sources.append(
             OutageSourceOut(
                 kind="air_alert",
-                label_uk="Повітряна тривога в регіоні",
-                label_en="Air-raid alert active in region",
+                label_uk=t("uk", alert_key),
+                label_en=t("en", alert_key),
                 observed_at=(alert_observed_at or ts).astimezone(KYIV_TZ).replace(microsecond=0),
                 url="https://alerts.in.ua/",
             )
         )
+    else:
+        alert_active = False
 
     state: OutageState
     since: datetime | None
@@ -136,9 +157,9 @@ def evaluate_outage_status(
         since = None
 
     risk: RiskLevel
-    if state == "confirmed" or alert_active:
+    if state == "confirmed" or alert_level == "full":
         risk = "high"
-    elif state == "suspected" or elevated_reason:
+    elif state == "suspected" or alert_level == "partial" or elevated_reason:
         risk = "elevated"
     else:
         risk = "low"

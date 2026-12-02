@@ -28,14 +28,22 @@ class OutageStatusResponse(BaseModel):
     state: OutageState
     since: datetime | None = None
     sources: list[OutageSourceOut] = Field(default_factory=list)
-    alert_active: bool = False
+    alert_active: bool | None = Field(
+        default=False,
+        description="True if an air-raid alert is active, False if not, null if the alert service is unavailable",
+    )
     risk: RiskLevel = "low"
     updated_at: datetime
 
 
 class OutageReportRequest(BaseModel):
     region: str
-    queue: str = Field(min_length=1, max_length=16)
+    queue: str = Field(
+        min_length=1,
+        max_length=16,
+        pattern=r"^[1-9]\d?(?:\.[12])?$",
+        description="Queue identifier such as '3.1' or '12'",
+    )
     state: ReportState
     device_id_hash: str = Field(
         min_length=16,

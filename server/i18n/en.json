@@ -14,5 +14,10 @@
   "push.body.none": "no outages planned",
   "push.body.maybe": "possible outage {maybe}",
   "push.emergency": "Emergency shutdowns are in force. The schedule {day} for queue {queue} does not apply.",
-  "push.waiting": "The schedule {day} for queue {queue} is still being confirmed."
+  "push.waiting": "The schedule {day} for queue {queue} is still being confirmed.",
+  "outage.source.schedule_emergency": "Operator schedule: emergency shutdowns",
+  "outage.source.official_channel": "Official channel {name} ({time})",
+  "outage.source.user_reports": "User reports for queue {queue}: {count} in {minutes} min",
+  "outage.source.air_alert": "Air-raid alert in the region",
+  "outage.source.air_alert_partial": "Partial air-raid alert in parts of the region"
 }

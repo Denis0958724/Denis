@@ -362,8 +362,8 @@ class ChannelMonitor:
                 signal_type=result.type,
                 published_at=post.published_at,
                 url=post.url,
-                label_uk=f"Офіційний канал {channel_info.name_uk}",
-                label_en=f"Official channel {channel_info.name_en}",
+                label_uk=channel_info.name_uk,
+                label_en=channel_info.name_en,
                 confidence=result.confidence,
             )
             if self._store.save_channel_signal(signal):

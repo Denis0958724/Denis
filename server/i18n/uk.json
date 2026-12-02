@@ -14,5 +14,10 @@
   "push.body.none": "відключень не заплановано",
   "push.body.maybe": "можливі відключення {maybe}",
   "push.emergency": "Діють екстрені відключення. Графік {day} для черги {queue} не застосовується.",
-  "push.waiting": "Графік {day} для черги {queue} ще уточнюється."
+  "push.waiting": "Графік {day} для черги {queue} ще уточнюється.",
+  "outage.source.schedule_emergency": "Графік оператора: екстрені відключення",
+  "outage.source.official_channel": "Офіційний канал {name} ({time})",
+  "outage.source.user_reports": "Повідомлення користувачів черги {queue}: {count} за {minutes} хв",
+  "outage.source.air_alert": "Повітряна тривога в області",
+  "outage.source.air_alert_partial": "Повітряна тривога в окремих районах області"
 }
