@@ -11,10 +11,14 @@ import httpx
 
 from server.config import KYIV_TZ
 from server.http_client import PoliteFetcher, SourceBlocked
+from server.models import DaySchedule
 from server.parsers.base import ParseError, SourceParser
 from server.storage import ChangeEvent, Storage
 
 logger = logging.getLogger(__name__)
+
+# A source may ask for several addresses per poll, but not for an unlimited number.
+MAX_URLS_PER_POLL = 24
 
 
 @dataclass
@@ -28,15 +32,19 @@ class PollResult:
     not_modified: bool = False
 
 
-def ingest(parser: SourceParser, raw: bytes, fetched_at: datetime, storage: Storage) -> tuple[int, list[ChangeEvent]]:
-    """Parse raw source content and store it. Returns (number of schedules, change events)."""
-    schedules = parser.parse(raw, fetched_at)
+def store_schedules(schedules: list[DaySchedule], fetched_at: datetime, storage: Storage) -> list[ChangeEvent]:
     events: list[ChangeEvent] = []
     for schedule in schedules:
         event = storage.save_schedule(schedule, now=fetched_at)
         if event is not None:
             events.append(event)
-    return len(schedules), events
+    return events
+
+
+def ingest(parser: SourceParser, raw: bytes, fetched_at: datetime, storage: Storage) -> tuple[int, list[ChangeEvent]]:
+    """Parse raw content of a one-address source and store it. Returns (schedules, change events)."""
+    schedules = parser.parse(raw, fetched_at)
+    return len(schedules), store_schedules(schedules, fetched_at, storage)
 
 
 async def poll_source(parser: SourceParser, fetcher: PoliteFetcher, storage: Storage) -> PollResult:
@@ -45,10 +53,22 @@ async def poll_source(parser: SourceParser, fetcher: PoliteFetcher, storage: Sto
     started = time.monotonic()
     result = PollResult(source_id=source_id, ok=False)
     try:
-        fetched = await fetcher.get(parser.info.url)
-        result.http_status = fetched.status
-        result.not_modified = fetched.not_modified
-        result.schedules, result.events = ingest(parser, fetched.content, fetched.fetched_at, storage)
+        urls = parser.urls()
+        if not urls or len(urls) > MAX_URLS_PER_POLL:
+            raise ParseError(f"{source_id}: a poll must have 1 to {MAX_URLS_PER_POLL} addresses, got {len(urls)}")
+        responses: list[tuple[str, bytes]] = []
+        fetched_at = started_at
+        not_modified = True
+        for url in urls:
+            fetched = await fetcher.get(url)
+            result.http_status = fetched.status
+            not_modified = not_modified and fetched.not_modified
+            fetched_at = fetched.fetched_at
+            responses.append((url, fetched.content))
+        result.not_modified = not_modified
+        schedules = parser.parse_many(responses, fetched_at)
+        result.schedules = len(schedules)
+        result.events = store_schedules(schedules, fetched_at, storage)
         result.ok = True
     except SourceBlocked as exc:
         result.error = f"blocked: {exc}"

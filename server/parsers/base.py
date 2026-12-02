@@ -29,10 +29,26 @@ class SourceInfo:
 
 
 class SourceParser(ABC):
-    """One source of schedules. Parsing is pure: bytes in, normalized schedules out."""
+    """One source of schedules. Parsing is pure: bytes in, normalized schedules out.
+
+    Most sources are one address: implement `parse`. A source that needs several requests
+    (for example one per queue) overrides `urls` and, if the answers must be read together,
+    `parse_many`. All addresses of one poll are requested one after another through the
+    polite fetcher; if any of them fails, the whole poll fails and nothing is stored.
+    """
 
     info: SourceInfo
 
     @abstractmethod
     def parse(self, raw: bytes, fetched_at: datetime) -> list[DaySchedule]:
         raise NotImplementedError
+
+    def urls(self) -> list[str]:
+        return [self.info.url]
+
+    def parse_many(self, responses: list[tuple[str, bytes]], fetched_at: datetime) -> list[DaySchedule]:
+        """Schedules from all answers of one poll, given as (url, body) in the order of `urls()`."""
+        schedules: list[DaySchedule] = []
+        for _url, raw in responses:
+            schedules.extend(self.parse(raw, fetched_at))
+        return schedules

@@ -5,11 +5,13 @@ from collections.abc import Callable
 
 import httpx
 import pytest
+from helpers import make_schedule
 
 from server.config import Settings
 from server.http_client import PoliteFetcher, SourceBlocked, looks_like_bot_protection
-from server.ingest import poll_source
+from server.ingest import MAX_URLS_PER_POLL, poll_source
 from server.parsers import kyiv_yasno
+from server.parsers.base import SourceInfo, SourceParser
 from server.storage import Storage
 
 Handler = Callable[[httpx.Request], httpx.Response]
@@ -214,3 +216,74 @@ async def test_poll_logs_block_parse_and_network_failures(storage: Storage) -> N
     assert status["last_attempt_ok"] is False
     assert status["last_success_at"] is None
     assert storage.current_schedules("kyiv-city") == []
+
+
+# ---- sources that need several requests per poll ---------------------------
+
+
+class _PerQueueParser(SourceParser):
+    """A source with one address per queue, like the Ivano-Frankivsk API."""
+
+    info = SourceInfo(
+        source_id="test_per_queue",
+        region="kyiv-city",
+        provider="dtek-kyiv",
+        provider_name_uk="Тест",
+        provider_name_en="Test",
+        url="https://example.org/schedule?queue=1.1",
+        public_url="https://example.org/",
+        label_uk="Тест",
+        label_en="Test",
+    )
+
+    def __init__(self, queues: list[str]) -> None:
+        self._queues = queues
+
+    def urls(self) -> list[str]:
+        return [f"https://example.org/schedule?queue={queue}" for queue in self._queues]
+
+    def parse(self, raw: bytes, fetched_at):
+        queue, start, end = raw.decode().split()
+        return [make_schedule([(start, end)], queue=queue, fetched_at=fetched_at)]
+
+
+@pytest.mark.anyio
+async def test_poll_reads_every_address_and_stores_all_queues(storage: Storage) -> None:
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        queue = request.url.params["queue"]
+        seen.append(queue)
+        return httpx.Response(200, text=f"{queue} 16:00 20:00")
+
+    fetcher = _fetcher(handler, respect_robots=False)
+    result = await poll_source(_PerQueueParser(["1.1", "1.2", "2.1"]), fetcher, storage)
+    await fetcher.aclose()
+
+    assert result.ok and result.schedules == 3 and len(result.events) == 3
+    assert seen == ["1.1", "1.2", "2.1"]
+    assert storage.known_queues("kyiv-city", "dtek-kyiv") == ["1.1", "1.2", "2.1"]
+
+
+@pytest.mark.anyio
+async def test_poll_stores_nothing_when_one_address_fails(storage: Storage) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.params["queue"] == "1.2":
+            return httpx.Response(502)
+        return httpx.Response(200, text=f"{request.url.params['queue']} 16:00 20:00")
+
+    fetcher = _fetcher(handler, respect_robots=False)
+    result = await poll_source(_PerQueueParser(["1.1", "1.2", "2.1"]), fetcher, storage)
+    await fetcher.aclose()
+
+    assert not result.ok and result.error == "http: 502"
+    assert storage.current_schedules("kyiv-city") == []
+
+
+@pytest.mark.anyio
+async def test_poll_refuses_too_many_addresses(storage: Storage) -> None:
+    fetcher = _fetcher(lambda request: httpx.Response(200, text="x"), respect_robots=False)
+    queues = [f"{n}.1" for n in range(MAX_URLS_PER_POLL + 1)]
+    result = await poll_source(_PerQueueParser(queues), fetcher, storage)
+    await fetcher.aclose()
+    assert not result.ok and (result.error or "").startswith("parse:")
