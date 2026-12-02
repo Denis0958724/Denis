@@ -25,7 +25,8 @@ export function collectSlots(days: ScheduleDay[]): RawSlot[] {
   for (const day of days) {
     if (day.status !== 'schedule') continue;
     const prev = byDate.get(day.date);
-    if (!prev || prev.fetched_at < day.fetched_at) byDate.set(day.date, day);
+    // Compare instants, not strings: offsets differ across a daylight saving change.
+    if (!prev || Date.parse(prev.fetched_at) < Date.parse(day.fetched_at)) byDate.set(day.date, day);
   }
   const slots: RawSlot[] = [];
   for (const day of byDate.values()) {
@@ -81,6 +82,10 @@ export interface PowerStatus {
   until: number | null;
   /** The first change after now, if the schedule shows one. */
   next: { state: SlotState; at: number } | null;
+  /** When the light is next due: the start of the first "on" run after now (null if unknown or already on). */
+  nextOn: number | null;
+  /** When the next outage may start: the start of the first "off" or "maybe" run after now (null if none in the data). */
+  nextNotOn: { state: SlotState; at: number } | null;
   /** End of the known schedule, or null when there is none. */
   dataEndsAt: number | null;
 }
@@ -100,16 +105,29 @@ export function getPowerStatus(days: ScheduleDay[], now: number): PowerStatus {
   const dataEndsAt = runs.length > 0 ? runs[runs.length - 1].end : null;
   const index = runs.findIndex((r) => r.start <= now && now < r.end);
   if (index < 0) {
-    return { state: 'unknown', since: null, until: null, next: null, dataEndsAt };
+    return { state: 'unknown', since: null, until: null, next: null, nextOn: null, nextNotOn: null, dataEndsAt };
   }
   const current = runs[index];
   const following = runs[index + 1];
   const contiguous = following !== undefined && Math.abs(following.start - current.end) <= MIN_MS;
+  let nextOn: number | null = null;
+  let nextNotOn: { state: SlotState; at: number } | null = null;
+  for (let k = index + 1; k < runs.length; k++) {
+    if (Math.abs(runs[k].start - runs[k - 1].end) > MIN_MS) break;
+    if (runs[k].state === 'on') {
+      if (nextOn === null) nextOn = runs[k].start;
+    } else if (nextNotOn === null) {
+      nextNotOn = { state: runs[k].state, at: runs[k].start };
+    }
+    if (nextOn !== null && nextNotOn !== null) break;
+  }
   return {
     state: current.state,
     since: current.start,
     until: contiguous ? current.end : null,
     next: contiguous && following ? { state: following.state, at: following.start } : null,
+    nextOn: current.state === 'on' ? null : nextOn,
+    nextNotOn,
     dataEndsAt,
   };
 }

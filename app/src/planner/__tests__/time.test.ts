@@ -30,3 +30,42 @@ describe('Europe/Kyiv time helpers', () => {
     expect(fmtHm(ms)).toBe('01:30');
   });
 });
+
+describe('kyivOffsetMin matches the tz database', () => {
+  const formatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Europe/Kyiv',
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+  const reference = (ms: number): number => {
+    const parts = formatter.formatToParts(new Date(ms));
+    const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
+    const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour') % 24, get('minute'), get('second'));
+    return Math.round((asUtc - Math.floor(ms / 1000) * 1000) / 60000);
+  };
+
+  test('every 3 hours from 2024 to 2029', () => {
+    const from = Date.UTC(2024, 0, 1);
+    const to = Date.UTC(2030, 0, 1);
+    for (let ms = from; ms < to; ms += 3 * 3_600_000) {
+      expect(kyivOffsetMin(ms)).toBe(reference(ms));
+    }
+  });
+
+  test('every 15 minutes around each change of the clocks', () => {
+    for (let year = 2024; year <= 2029; year++) {
+      for (const month of [2, 9]) {
+        const lastDay = new Date(Date.UTC(year, month + 1, 0));
+        const change = Date.UTC(year, month, lastDay.getUTCDate() - lastDay.getUTCDay(), 1, 0, 0);
+        for (let ms = change - 3 * 3_600_000; ms <= change + 3 * 3_600_000; ms += 15 * 60_000) {
+          expect(kyivOffsetMin(ms)).toBe(reference(ms));
+        }
+      }
+    }
+  });
+});

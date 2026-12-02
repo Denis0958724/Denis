@@ -62,7 +62,7 @@ interface PlannerInput {
 | `unplug` | `plan.reason.outletBusy` {device} |
 | `switch_to_economy` | `plan.reason.economyExtends` {protected, time}, `plan.reason.economyKeeps` {protected} |
 
-Предупреждения (`warnings[].key`): `plan.warning.noBackup` {device}, `staleLevel` {device, hours}, `horizonShort` {until}, `powerCycle` {device}, `willNotLast` {device, time}, `partialCharge` {device, level, time}, `noSchedule`, `scheduleMismatch`.
+Предупреждения (`warnings[].key`): `plan.warning.noBackup` {device}, `staleLevel` {device, hours}, `horizonShort` {until}, `powerCycle` {device}, `willNotLast` {device, time}, `partialCharge` {device, level, time}, `overload` {device, loadW, outputW}, `noSchedule`, `scheduleMismatch`.
 
 Предлагаемые украинские строки (вычитывает r8t3, вносит владелец локалей; английские по смыслу):
 
@@ -92,7 +92,8 @@ interface PlannerInput {
     "willNotLast": "{{device}} не протримається довше {{time}}",
     "partialCharge": "{{device}}: до {{time}} встигне зарядитися лише до {{level}} %",
     "noSchedule": "Графіка на сьогодні немає",
-    "scheduleMismatch": "Світло є, хоча за графіком його не мало б бути"
+    "scheduleMismatch": "Світло є, хоча за графіком його не мало б бути",
+    "overload": "{{device}} не потягне навантаження {{loadW}} Вт, максимум {{outputW}} Вт"
   }
 }
 ```

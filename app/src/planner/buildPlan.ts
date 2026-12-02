@@ -10,9 +10,9 @@ import type {
   ReasonParams,
 } from '../domain/types';
 import { PLANNER_CONFIG as C, etaOut } from './config';
-import { runEngine, type EngineResult, type SimDevice } from './engine';
-import { buildTimeline, type Segment } from './timeline';
-import { fmtHm, fmtIso, HOUR_MS, kyivDate, MIN_MS, parseIso } from './time';
+import { overloadedDevices, runEngine, type EngineResult, type SimDevice } from './engine';
+import { buildTimeline, getPowerStatus, type Segment } from './timeline';
+import { fmtHm, fmtIso, HOUR_MS, kyivDate, MIN_MS, parseIso, whenParams } from './time';
 
 function compareId(a: { id: string }, b: { id: string }): number {
   return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
@@ -98,6 +98,7 @@ function prepareDevices(devices: readonly Device[]): Prepared {
       chargeInputW: Math.max(0, d.chargeInputW),
       chargeRateWh: Math.max(0, d.chargeInputW) * rateScale * C.etaCharge,
       drawW: Math.max(0, d.personal?.drawW ?? d.drawW ?? 0),
+      maxOutW: d.outputW !== undefined && d.outputW > 0 ? d.outputW : null,
       parent: parentIndex[i],
     };
   });
@@ -110,6 +111,31 @@ function allOn(from: number, to: number): Segment[] {
 
 function allOff(from: number, to: number): Segment[] {
   return [{ start: from, end: to, on: false, hasMaybe: false, allMaybe: false, openEnd: true }];
+}
+
+/**
+ * The light is on although the slot says "maybe": the light is confirmed until the end of that slot,
+ * and the rest of the schedule stays as it is.
+ */
+function liftMaybe(segments: Segment[], now: number, until: number | null): Segment[] {
+  const first = segments[0];
+  const cut = Math.min(until ?? first.end, first.end);
+  const lifted: Segment = { start: now, end: cut, on: true, hasMaybe: true, allMaybe: false, openEnd: cut === first.end && first.openEnd };
+  const rest: Segment[] = [];
+  if (cut < first.end) rest.push({ ...first, start: cut });
+  rest.push(...segments.slice(1));
+  const merged: Segment[] = [];
+  for (const s of [lifted, ...rest]) {
+    const last = merged[merged.length - 1];
+    if (last && last.on && s.on && last.end === s.start) {
+      last.end = s.end;
+      last.openEnd = s.openEnd;
+      last.hasMaybe = last.hasMaybe || s.hasMaybe;
+    } else {
+      merged.push({ ...s });
+    }
+  }
+  return merged;
 }
 
 function copyWithEnergy(sim: readonly SimDevice[], energies: readonly number[]): SimDevice[] {
@@ -128,7 +154,13 @@ export function buildPlan(input: PlannerInput): Plan {
   const todayDate = kyivDate(now);
   const todayDays = input.days.filter((d) => d.date === todayDate);
   const emergencyStatus = todayDays.some((d) => d.status === 'emergency') && !todayDays.some((d) => d.status === 'schedule');
-  const scheduled = buildTimeline(input.days, now, horizonEnd);
+  // A limit of 0 or less means nothing was entered, not "no socket".
+  const outletLimit = input.prefs.outletLimitW !== undefined && input.prefs.outletLimitW > 0 ? input.prefs.outletLimitW : undefined;
+  let scheduled = buildTimeline(input.days, now, horizonEnd);
+  if (input.powerNow === 'on' && scheduled.length > 0 && !scheduled[0].on) {
+    const status = getPowerStatus(input.days, now);
+    if (status.state === 'maybe') scheduled = liftMaybe(scheduled, now, status.until);
+  }
   const schedState: 'on' | 'off' | 'none' = scheduled.length === 0 ? 'none' : scheduled[0].on ? 'on' : 'off';
 
   let mode: PlanMode;
@@ -155,10 +187,17 @@ export function buildPlan(input: PlannerInput): Plan {
     segments = scheduled;
   }
   if (mode !== 'emergency' && segments.length > 0 && segments[segments.length - 1].end < horizonEnd - MIN_MS && schedState !== 'none') {
-    warnings.push({ key: 'plan.warning.horizonShort', params: { until: fmtHm(segments[segments.length - 1].end) } });
+    const end = segments[segments.length - 1].end;
+    const when = whenParams(end - MIN_MS, now);
+    warnings.push({
+      key: 'plan.warning.horizonShort',
+      params: { until: fmtHm(end) === '00:00' ? '24:00' : fmtHm(end), ...(when.context ? { context: when.context } : {}) },
+    });
   }
 
   // Roll stale levels forward with the schedule (drain only, no charging that was never seen).
+  // Every device is rolled from the same snapshot, so the result does not depend on the device order.
+  const snapshot = sim.map((x) => x.energyWh);
   for (let i = 0; i < n; i++) {
     const d = source[i];
     if (sim[i].capWh === null) continue;
@@ -166,9 +205,8 @@ export function buildPlan(input: PlannerInput): Plan {
     if (now - levelAt <= C.staleLevelMs) continue;
     const past = buildTimeline(input.days, levelAt, now);
     if (past.length > 0) {
-      const initial = sim.map((x) => x.energyWh);
       const result = runEngine({
-        devices: copyWithEnergy(sim, initial),
+        devices: copyWithEnergy(sim, snapshot),
         segments: past,
         charge: false,
         targetLevel: () => 0,
@@ -176,7 +214,9 @@ export function buildPlan(input: PlannerInput): Plan {
       });
       sim[i] = { ...sim[i], energyWh: result.energyWh[i] };
     }
-    warnings.push({ key: 'plan.warning.staleLevel', params: { device: d.name, hours: Math.round((now - levelAt) / HOUR_MS) } });
+    if (now - levelAt >= HOUR_MS) {
+      warnings.push({ key: 'plan.warning.staleLevel', params: { device: d.name, hours: Math.round((now - levelAt) / HOUR_MS) } });
+    }
   }
 
   const drainW = (i: number): number => {
@@ -199,7 +239,7 @@ export function buildPlan(input: PlannerInput): Plan {
   const main = runEngine({
     devices: sim,
     segments,
-    outletLimitW: input.prefs.outletLimitW,
+    outletLimitW: outletLimit,
     charge: true,
     targetLevel,
     shed: none,
@@ -231,13 +271,13 @@ export function buildPlan(input: PlannerInput): Plan {
       reasonParams = {};
     } else if (dependent >= 0 && offStart !== null) {
       reasonKey = 'plan.reason.feedsDevice';
-      reasonParams = { device: source[dependent].name, time: fmtHm(offStart) };
+      reasonParams = { device: source[dependent].name, ...whenParams(offStart, now) };
     } else if (offStart !== null && startLevel < 0.2) {
       reasonKey = 'plan.reason.lowLevel';
-      reasonParams = { level: pct(startLevel), time: fmtHm(offStart) };
+      reasonParams = { level: pct(startLevel), ...whenParams(offStart, now) };
     } else if (offStart !== null) {
       reasonKey = 'plan.reason.nextOffWindow';
-      reasonParams = { time: fmtHm(offStart) };
+      reasonParams = { ...whenParams(offStart, now) };
     } else {
       reasonKey = 'plan.reason.baseline';
       reasonParams = {};
@@ -277,7 +317,11 @@ export function buildPlan(input: PlannerInput): Plan {
     const next = segments[p.segmentIndex + 1];
     warnings.push({
       key: 'plan.warning.partialCharge',
-      params: { device: source[p.deviceIndex].name, level: pct(p.level), time: next && !next.on ? fmtHm(next.start) : '' },
+      params: {
+        device: source[p.deviceIndex].name,
+        level: pct(p.level),
+        ...(next && !next.on ? whenParams(next.start, now) : { time: '' }),
+      },
     });
   }
 
@@ -287,6 +331,12 @@ export function buildPlan(input: PlannerInput): Plan {
     if (main.demand[i] && noBackup(i) && main.deadAt.has(i)) {
       warnings.push({ key: 'plan.warning.noBackup', params: { device: source[i].name } });
     }
+  }
+  for (const o of overloadedDevices(sim, none)) {
+    warnings.push({
+      key: 'plan.warning.overload',
+      params: { device: source[o.deviceIndex].name, loadW: Math.round(o.loadW), outputW: Math.round(o.outputW) },
+    });
   }
   const critical: number[] = [];
   for (let i = 0; i < n; i++) {
@@ -306,18 +356,26 @@ export function buildPlan(input: PlannerInput): Plan {
       const attempt = runEngine({
         devices: sim,
         segments,
-        outletLimitW: input.prefs.outletLimitW,
+        outletLimitW: outletLimit,
         charge: true,
         targetLevel,
         shed: shedIds,
       });
-      const improved = critical.some((c) => (attempt.deadAt.get(c) ?? Number.POSITIVE_INFINITY) > (main.deadAt.get(c) ?? 0) + 5 * MIN_MS);
-      if (improved) {
-        economy = attempt;
-        const focus = critical[0];
-        const newDeath = attempt.deadAt.get(focus);
-        const firstOff = segments.find((s) => !s.on);
-        const at = firstOff ? Math.max(now, firstOff.start) : now;
+      // An outage window gets its own action when a critical device dies in it and switching off helps there.
+      let improved = false;
+      segments.forEach((seg, si) => {
+        if (seg.on || seg.end <= now) return;
+        const dying = critical.filter((c) => main.deadBySegment.has(`${si}:${c}`));
+        if (dying.length === 0) return;
+        const helped = dying.filter((c) => {
+          const after = attempt.deadBySegment.get(`${si}:${c}`);
+          return after === undefined || after > (main.deadBySegment.get(`${si}:${c}`) ?? 0) + 5 * MIN_MS;
+        });
+        if (helped.length === 0) return;
+        improved = true;
+        const focus = helped[0];
+        const newDeath = attempt.deadBySegment.get(`${si}:${focus}`);
+        const at = Math.max(now, seg.start);
         for (const id of [...shedIds].sort()) {
           actions.push({
             id: `economy:${id}:${fmtIso(at)}`,
@@ -328,17 +386,17 @@ export function buildPlan(input: PlannerInput): Plan {
             reasonParams:
               newDeath === undefined
                 ? { protected: source[focus].name }
-                : { protected: source[focus].name, time: fmtHm(newDeath) },
+                : { protected: source[focus].name, ...whenParams(newDeath, now) },
           });
         }
-      }
+      });
+      if (improved) economy = attempt;
     }
-  }
-  const finalDeaths = economy ?? main;
+  }  const finalDeaths = economy ?? main;
   for (const c of critical) {
     const death = finalDeaths.deadAt.get(c);
     if (death !== undefined) {
-      warnings.push({ key: 'plan.warning.willNotLast', params: { device: source[c].name, time: fmtHm(death) } });
+      warnings.push({ key: 'plan.warning.willNotLast', params: { device: source[c].name, ...whenParams(death, now) } });
     }
   }
 

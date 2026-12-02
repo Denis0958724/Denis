@@ -86,7 +86,7 @@ describe('normal mode', () => {
 
   test('a day without a published schedule shortens the horizon and says so', () => {
     const plan = buildPlan(input({ days: evening, devices: [station, router] }));
-    expect(plan.warnings).toContainEqual({ key: 'plan.warning.horizonShort', params: { until: '00:00' } });
+    expect(plan.warnings).toContainEqual({ key: 'plan.warning.horizonShort', params: { until: '24:00' } });
   });
 });
 

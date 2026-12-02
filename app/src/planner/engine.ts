@@ -16,6 +16,8 @@ export interface SimDevice {
   /** Energy that reaches the battery per hour at full input power, Wh/h. */
   chargeRateWh: number;
   drawW: number;
+  /** Maximum power the device can give to others, W, or null when unknown. */
+  maxOutW: number | null;
   /** Index of the device that powers this one without mains, or -1. */
   parent: number;
 }
@@ -45,6 +47,26 @@ export interface PartialRecord {
   target: number;
 }
 
+/** Devices whose connected loads together draw more than the device can give. */
+export function overloadedDevices(
+  devices: readonly SimDevice[],
+  shed: ReadonlySet<string>,
+): { deviceIndex: number; loadW: number; outputW: number }[] {
+  const draw = devices.map((d) => (shed.has(d.id) ? 0 : d.drawW));
+  const below = new Array<number>(devices.length).fill(0);
+  for (let i = devices.length - 1; i >= 0; i--) {
+    const parent = devices[i].parent;
+    if (parent >= 0) below[parent] += draw[i] + below[i];
+  }
+  const result: { deviceIndex: number; loadW: number; outputW: number }[] = [];
+  devices.forEach((d, i) => {
+    if (d.maxOutW !== null && d.maxOutW > 0 && below[i] > d.maxOutW + 1e-9) {
+      result.push({ deviceIndex: i, loadW: below[i], outputW: d.maxOutW });
+    }
+  });
+  return result;
+}
+
 export interface EngineOptions {
   devices: readonly SimDevice[];
   segments: readonly Segment[];
@@ -57,7 +79,10 @@ export interface EngineOptions {
 }
 
 export interface EngineResult {
+  /** First time each device with demand lost power. */
   deadAt: Map<number, number>;
+  /** The same per outage window, keyed "segmentIndex:deviceIndex". */
+  deadBySegment: Map<string, number>;
   charges: ChargeRecord[];
   unplugs: UnplugRecord[];
   partials: PartialRecord[];
@@ -78,44 +103,56 @@ export function runEngine(opts: EngineOptions): EngineResult {
     if (parent >= 0 && demand[i]) demand[parent] = true;
   }
 
+  const overloaded = new Array<boolean>(n).fill(false);
+  for (const o of overloadedDevices(devs, opts.shed)) overloaded[o.deviceIndex] = true;
+
   const deadAt = new Map<number, number>();
+  const deadBySegment = new Map<string, number>();
+  let currentSegment = 0;
   const exhaustAt = new Map<number, number>();
   const charges = new Map<string, ChargeRecord>();
   const unplugs: UnplugRecord[] = [];
   const partials: PartialRecord[] = [];
   let prevPayer: number[] = new Array<number>(n).fill(-1);
 
-  function evalPower(): { has: boolean[]; payer: number[] } {
+  function evalPower(): { has: boolean[]; payer: number[]; pass: number[] } {
     const has = new Array<boolean>(n).fill(false);
     const payer = new Array<number>(n).fill(-1);
+    // Product of the efficiencies of the devices a load passes through before it reaches its battery.
+    const pass = new Array<number>(n).fill(1);
     for (let i = 0; i < n; i++) {
       const parent = devs[i].parent;
-      if (parent >= 0 && has[parent] && devs[parent].capWh !== null) {
+      if (parent >= 0 && has[parent] && devs[parent].capWh !== null && !overloaded[parent]) {
         has[i] = true;
         payer[i] = payer[parent];
+        pass[i] = pass[parent] * (payer[parent] === parent ? 1 : etaOut(devs[parent].kind));
       } else if (devs[i].capWh !== null && energy[i] > C.epsWh) {
         has[i] = true;
         payer[i] = i;
       }
     }
-    return { has, payer };
+    return { has, payer, pass };
   }
 
   function markDeaths(t: number, has: boolean[]): void {
     for (let i = 0; i < n; i++) {
-      if (!demand[i] || has[i] || deadAt.has(i)) continue;
+      if (!demand[i] || has[i]) continue;
+      const key = `${currentSegment}:${i}`;
+      if (deadBySegment.has(key)) continue;
       const before = prevPayer[i];
       const exhausted = before >= 0 ? exhaustAt.get(before) : undefined;
-      deadAt.set(i, exhausted !== undefined && exhausted <= t && exhausted >= t - 2 * C.stepMs ? exhausted : t);
+      const when = exhausted !== undefined && exhausted <= t && exhausted >= t - 2 * C.stepMs ? exhausted : t;
+      deadBySegment.set(key, when);
+      if (!deadAt.has(i)) deadAt.set(i, when);
     }
   }
 
   function offStep(t: number, dt: number): void {
-    const { has, payer } = evalPower();
+    const { has, payer, pass } = evalPower();
     markDeaths(t, has);
     const load = new Array<number>(n).fill(0);
     for (let i = 0; i < n; i++) {
-      if (has[i]) load[payer[i]] += draw[i];
+      if (has[i]) load[payer[i]] += draw[i] / pass[i];
     }
     const dtH = dt / HOUR_MS;
     for (let i = 0; i < n; i++) {
@@ -206,6 +243,7 @@ export function runEngine(opts: EngineOptions): EngineResult {
 
   for (let si = 0; si < opts.segments.length; si++) {
     const seg = opts.segments[si];
+    currentSegment = si;
     prevCharging = new Set<number>();
     waiting = new Set<number>();
     let t = seg.start;
@@ -232,6 +270,7 @@ export function runEngine(opts: EngineOptions): EngineResult {
 
   return {
     deadAt,
+    deadBySegment,
     charges: [...charges.values()],
     unplugs,
     partials,

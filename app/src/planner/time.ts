@@ -1,44 +1,30 @@
-// Europe/Kyiv time helpers built on Intl, so the planner has no tz dependency.
+// Europe/Kyiv time helpers with no tz dependency.
 
 const HOUR_MS = 3_600_000;
 const MIN_MS = 60_000;
 
-let formatter: Intl.DateTimeFormat | null = null;
+const transitions = new Map<number, [start: number, end: number]>();
 
-function getFormatter(): Intl.DateTimeFormat {
-  if (formatter) return formatter;
-  const options: Intl.DateTimeFormatOptions = {
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  };
-  try {
-    formatter = new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'Europe/Kyiv' });
-  } catch {
-    formatter = new Intl.DateTimeFormat('en-US', { ...options, timeZone: 'Europe/Kiev' });
-  }
-  return formatter;
+/** Last Sunday of the month at 01:00 UTC, when the EU (and Ukraine) switch the clocks. */
+function lastSundayUtc(year: number, month: number): number {
+  const lastDay = new Date(Date.UTC(year, month + 1, 0));
+  return Date.UTC(year, month, lastDay.getUTCDate() - lastDay.getUTCDay(), 1, 0, 0);
 }
 
-/** Offset of Europe/Kyiv from UTC at the given instant, in minutes. */
+/**
+ * Offset of Europe/Kyiv from UTC at the given instant, in minutes: 180 in summer time, 120 otherwise.
+ * Computed from the EU rules instead of Intl, which is slow (about 0.2 ms a call) and not complete on every
+ * phone. The planner calls this hundreds of times per plan. A test compares it with Intl on thousands of instants.
+ */
 export function kyivOffsetMin(ms: number): number {
-  const parts = getFormatter().formatToParts(new Date(ms));
-  const get = (type: string): number => Number(parts.find((p) => p.type === type)?.value ?? 0);
-  const asUtc = Date.UTC(
-    get('year'),
-    get('month') - 1,
-    get('day'),
-    get('hour') % 24,
-    get('minute'),
-    get('second'),
-  );
-  return Math.round((asUtc - Math.floor(ms / 1000) * 1000) / MIN_MS);
+  const year = new Date(ms).getUTCFullYear();
+  let pair = transitions.get(year);
+  if (!pair) {
+    pair = [lastSundayUtc(year, 2), lastSundayUtc(year, 9)];
+    transitions.set(year, pair);
+  }
+  return ms >= pair[0] && ms < pair[1] ? 180 : 120;
 }
-
 /** Converts a Kyiv wall-clock date ("YYYY-MM-DD") and time ("HH:MM", "24:00" allowed) to an instant. */
 export function wallToMs(date: string, hm: string): number {
   const [y, m, d] = date.split('-').map(Number);
@@ -93,4 +79,20 @@ export function parseIso(iso: string): number {
   return ms;
 }
 
+function dayNumber(date: string): number {
+  const [y, m, d] = date.split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+}
+
+/**
+ * Parameters for a time shown to the user. `time` is "HH:MM" in Kyiv; `context` is set when the moment
+ * is not today, so the text can say "tomorrow" (i18next picks the key with the `_tomorrow` or `_later`
+ * suffix; the planner itself knows no language).
+ */
+export function whenParams(ms: number, nowMs: number): { time: string; context?: 'tomorrow' | 'later' } {
+  const days = dayNumber(kyivDate(ms)) - dayNumber(kyivDate(nowMs));
+  const time = fmtHm(ms);
+  if (days <= 0) return { time };
+  return { time, context: days === 1 ? 'tomorrow' : 'later' };
+}
 export { HOUR_MS, MIN_MS };
