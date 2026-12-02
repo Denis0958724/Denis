@@ -2,7 +2,7 @@
 
 export type GlyphPart =
   | { t: 'path'; d: string }
-  | { t: 'circle'; cx: number; cy: number; r: number }
+  | { t: 'circle'; cx: number; cy: number; r: number; dot?: boolean }
   | { t: 'rect'; x: number; y: number; width: number; height: number; rx: number }
   | { t: 'line'; x1: number; y1: number; x2: number; y2: number };
 
@@ -35,7 +35,14 @@ export const glyphs: Record<IconName, GlyphPart[]> = {
     },
     {
       "t": "path",
-      "d": "M12 9.5v4.5M12 17h0"
+      "d": "M12 9.5v4.5"
+    },
+    {
+      "t": "circle",
+      "cx": 12,
+      "cy": 17,
+      "r": 0.875,
+      "dot": true
     }
   ],
   "bell": [
@@ -126,8 +133,25 @@ export const glyphs: Record<IconName, GlyphPart[]> = {
       "rx": 2.5
     },
     {
-      "t": "path",
-      "d": "M7.5 12h0M10.5 12h0M13.5 12h0"
+      "t": "circle",
+      "cx": 7.5,
+      "cy": 12,
+      "r": 0.875,
+      "dot": true
+    },
+    {
+      "t": "circle",
+      "cx": 10.5,
+      "cy": 12,
+      "r": 0.875,
+      "dot": true
+    },
+    {
+      "t": "circle",
+      "cx": 13.5,
+      "cy": 12,
+      "r": 0.875,
+      "dot": true
     }
   ],
   "device-router": [
@@ -144,8 +168,18 @@ export const glyphs: Record<IconName, GlyphPart[]> = {
       "d": "M7 12V5.5M17 12V5.5"
     },
     {
-      "t": "path",
-      "d": "M7 16h0M10 16h0"
+      "t": "circle",
+      "cx": 7,
+      "cy": 16,
+      "r": 0.875,
+      "dot": true
+    },
+    {
+      "t": "circle",
+      "cx": 10,
+      "cy": 16,
+      "r": 0.875,
+      "dot": true
     }
   ],
   "device-smartphone": [

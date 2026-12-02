@@ -26,7 +26,11 @@ export function Icon({ name, size = 24, color, strokeWidth = 1.75 }: IconProps) 
           case 'path':
             return <Path key={i} d={p.d} {...common} />;
           case 'circle':
-            return <Circle key={i} cx={p.cx} cy={p.cy} r={p.r} {...common} />;
+            return p.dot ? (
+              <Circle key={i} cx={p.cx} cy={p.cy} r={p.r} fill={color} />
+            ) : (
+              <Circle key={i} cx={p.cx} cy={p.cy} r={p.r} {...common} />
+            );
           case 'rect':
             return <Rect key={i} x={p.x} y={p.y} width={p.width} height={p.height} rx={p.rx} {...common} />;
           case 'line':
