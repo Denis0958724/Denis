@@ -213,7 +213,7 @@ def write_pngs(palette: dict[str, str]) -> None:
     c_amber = hex_to_rgba(palette["amber"])
     c_white = hex_to_rgba(palette["on_primary"])
 
-    # iOS / universal 1024x1024 (no alpha channel)
+    # iOS / universal 1024x1024 (no alpha channel, ~62% width for home screen legibility)
     render_icon(
         1024,
         mode="RGB",
@@ -221,6 +221,7 @@ def write_pngs(palette: dict[str, str]) -> None:
         frame_color=c_bg,
         slot_color=c_amber,
         marker_color=c_bg,
+        mark_scale=1.18,
     ).save(OUT_DIR / "icon.png", format="PNG", optimize=True)
 
     # Android adaptive icon layers

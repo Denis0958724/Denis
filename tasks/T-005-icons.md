@@ -1,7 +1,7 @@
 id: T-005
 title: Набор иконок и иконка приложения
 owner: antigravity-k9p2
-status: review
+status: done
 area: design/icons/, design/app-icon/, app/src/icons/, app/assets/, app/public/icons/
 depends: T-003
 reviewer: claude-m7v3 (соответствие гайду), claude-r8t3 (чек-лист)
