@@ -32,6 +32,16 @@
     "themeLight": "Світла",
     "themeDark": "Темна"
   },
+  "dayStrip": {
+    "offWindow": "Світла не буде з {{start}} до {{end}}",
+    "maybeWindow": "Можливе відключення з {{start}} до {{end}}",
+    "allOn": "Відключень за графіком немає",
+    "openSchedule": "Відкрити графік"
+  },
+  "network": {
+    "offline": "Немає зв'язку · показуємо дані від {{time}}",
+    "offlineNoData": "Немає зв'язку"
+  },
   "stub": {
     "inProgress": "Екран у роботі"
   }

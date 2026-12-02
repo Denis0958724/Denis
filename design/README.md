@@ -28,6 +28,14 @@ In the light theme `powerOn` (#D9961A) against `bg` and `surface` is 2.3-2.5:1, 
 - on the day strip a `powerOn` segment always sits next to `powerOff` segments (8.2:1 against the background) inside a track with a 1 px `border`;
 - the state is never shown by color alone: every strip has a text label and an accessibility label, the schedule list repeats the windows in words, and `maybe` is hatched.
 
+## text3 is for inactive things only
+
+`text3` on `bg` is 3.0:1, enough only for large or non-essential text. The line "Джерело ... · оновлено 14:05" is small and important (honesty principle), so it uses `text2` (5.8:1), not `text3` as the guide's 6.1 suggests. `text3` stays for disabled controls and placeholders.
+
+## Components
+
+Base components live in `app/src/components/ui/`: `Text`, `Button` (primary, secondary, text), `Card` (card and block sizes, soft tones, left accent), `SegmentedControl`, `DayStrip` (24 h strip: on, off, hatched maybe, now line, 00-24 labels), `ChargeBar` (horizontal, optional range), `Banner` and `OfflineBanner`, `ListRow`, `Skeleton` (static, no shimmer), `Screen` (safe area, centered column up to 720 px, 1080 for wide screens). A live gallery is at `/dev-ui` in development builds.
+
 ## Theme selection
 
 Modes: `auto` (default), `light`, `dark`. `auto` is dark when the system asks for dark and also between 21:00 and 07:00, even if the system is light: at night during an outage the OLED screen should spend as little battery as possible.

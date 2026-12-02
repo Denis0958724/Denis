@@ -32,6 +32,16 @@
     "themeLight": "Light",
     "themeDark": "Dark"
   },
+  "dayStrip": {
+    "offWindow": "No power from {{start}} to {{end}}",
+    "maybeWindow": "Possible outage from {{start}} to {{end}}",
+    "allOn": "No scheduled outages",
+    "openSchedule": "Open the schedule"
+  },
+  "network": {
+    "offline": "No connection · showing data from {{time}}",
+    "offlineNoData": "No connection"
+  },
   "stub": {
     "inProgress": "Screen in progress"
   }
