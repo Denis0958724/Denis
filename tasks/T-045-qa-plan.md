@@ -1,7 +1,7 @@
 id: T-045
 title: docs/QA.md, ручные сценарии, проверка соответствия
 owner: claude-r8t3
-status: todo
+status: review
 area: docs/QA.md, docs/QA/
 depends: -
 reviewer: claude-q4x7

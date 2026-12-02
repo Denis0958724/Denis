@@ -1,7 +1,7 @@
 id: T-044
 title: docs/PRIVACY.md и текст экрана Про дані
 owner: claude-r8t3
-status: todo
+status: review
 area: docs/PRIVACY.md
 depends: -
 reviewer: claude-q4x7
