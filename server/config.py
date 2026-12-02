@@ -26,7 +26,10 @@ def _env_list(name: str, default: list[str]) -> list[str]:
 
 @dataclass(frozen=True)
 class Settings:
-    db_path: Path = field(default_factory=lambda: Path(os.environ.get("SVITLO_DB", SERVER_DIR / "svitlo.db")))
+    # server/cache/ is in .gitignore together with the -wal and -shm files SQLite keeps next to the database.
+    db_path: Path = field(
+        default_factory=lambda: Path(os.environ.get("SVITLO_DB", SERVER_DIR / "cache" / "svitlo.db"))
+    )
     user_agent: str = field(
         default_factory=lambda: os.environ.get(
             "SVITLO_USER_AGENT",

@@ -14,7 +14,7 @@ Python 3.11+, FastAPI, SQLite (стандартный `sqlite3`), APScheduler, h
 python -m venv server/.venv
 server\.venv\Scripts\python.exe -m pip install -r server/requirements-dev.txt
 
-# один раз прочитать все источники в базу server/svitlo.db
+# один раз прочитать все источники в базу server/cache/svitlo.db
 server\.venv\Scripts\python.exe -m server.cli poll --all
 
 # API без фонового опроса
@@ -41,7 +41,7 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 
 | Переменная | По умолчанию | Смысл |
 |---|---|---|
-| `SVITLO_DB` | `server/svitlo.db` | файл базы SQLite |
+| `SVITLO_DB` | `server/cache/svitlo.db` | файл базы SQLite (папка в `.gitignore`) |
 | `SVITLO_SCHEDULER` | `0` | `1` включает фоновый опрос источников |
 | `SVITLO_MIN_HOST_INTERVAL` | `5` | минимальная пауза между запросами к одному хосту, секунды |
 | `SVITLO_RESPECT_ROBOTS` | `1` | читать и соблюдать `robots.txt` |
