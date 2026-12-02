@@ -8,7 +8,7 @@ Steps (run from project root with ml/.venv/Scripts/python.exe -I):
 
 Inputs come from oi_fetch_labels.py and oi_fetch_boxes.py (data/_meta/openimages/).
 Rules (ml/DATA_CONTRACT.md): crop by box with 15 % margin, long side <= 1024, short side >= 160,
-no people (human-verified labels and boxes of people, plus an OpenCV face detector on the crop),
+no people (human-verified labels and boxes of people, plus the YuNet face detector on the crop),
 license and author per image from Open Images metadata.
 """
 import argparse
@@ -34,6 +34,7 @@ KYIV = timezone(timedelta(hours=2))
 MIN_BOX_SIDE = 0.20  # normalized, before margin
 MARGIN = 0.15
 MAX_PER_AUTHOR = 3   # per class, for diversity
+FACE_REJECT = 0.7    # YuNet score; any face at or above it rejects the crop
 
 
 def load_cfg():
@@ -169,12 +170,12 @@ def cmd_download(args) -> int:
 
 
 def cmd_process(args) -> int:
-    import cv2
     import imagehash
-    import numpy as np
     from PIL import Image, ImageOps
 
-    cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    sys.path.insert(0, str(ROOT / "ml" / "datasets" / "_tools"))
+    from faces import max_face_score  # noqa: E402
+
     PROC.mkdir(parents=True, exist_ok=True)
     out_rows, drops = [], defaultdict(int)
     now = datetime.now(KYIV).isoformat(timespec="seconds")
@@ -198,9 +199,8 @@ def cmd_process(args) -> int:
             continue
         if max(crop.size) > 1024:
             crop.thumbnail((1024, 1024), Image.LANCZOS)
-        gray = cv2.cvtColor(np.asarray(crop), cv2.COLOR_RGB2GRAY)
-        faces = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=6, minSize=(40, 40))
-        if len(faces):
+        face = max_face_score(crop)
+        if face >= FACE_REJECT:
             drops["face_detected"] += 1
             continue
         dst_dir = PROC / r["class"]

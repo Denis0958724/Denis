@@ -1,0 +1,595 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-03",
+  "notes": "Official Telegram channels of Ukrainian power utilities. proof_url is a page of the utility's (or its group's) official website that links to t.me/<telegram>; proof_ok/proof_checked_at come from scripts/verify_channels.py. Bots (names ending in bot) are not channels and are not listed. use=false: verified but not collected. region uses the ids agreed for D4 (kyiv-city, kyiv-oblast, dnipropetrovsk, ...; 'ukraine' = national); server_region_id is the id spelled as in server/regions.py.",
+  "channels": [
+    {
+      "provider": "ukrenergo",
+      "region": "ukraine",
+      "server_region_id": null,
+      "telegram": "Ukrenergo",
+      "name_uk": "НЕК Укренерго",
+      "proof_url": "https://ua.energy/",
+      "proof_type": "utility_website",
+      "use": true,
+      "note": "footer social links of ua.energy",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "dtek",
+      "region": "ukraine",
+      "server_region_id": null,
+      "telegram": "dtek_ua",
+      "name_uk": "ДТЕК (група)",
+      "proof_url": "https://grids.dtek.com/",
+      "proof_type": "utility_website",
+      "use": true,
+      "note": "corporate DTEK channel; linked from dtek.com and grids.dtek.com (DTEK Grids); covers Kyiv, Kyiv region, Dnipro, Odesa, Donetsk networks",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "zaporizhzhiaoblenergo",
+      "region": "zaporizhzhia",
+      "server_region_id": "zaporizhzhia-oblast",
+      "telegram": "Zaporizhzhyaoblenergo_news",
+      "name_uk": "АТ Запоріжжяобленерго",
+      "proof_url": "https://www.zoe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "note": "schema.org Organization sameAs on zoe.com.ua",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "mykolaivoblenergo",
+      "region": "mykolaiv",
+      "server_region_id": "mykolaiv-oblast",
+      "telegram": "mk_energy_ua",
+      "name_uk": "АТ Миколаївобленерго",
+      "proof_url": "https://www.energy.mk.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "note": "top bar social links",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "cherkasyoblenergo",
+      "region": "cherkasy",
+      "server_region_id": "cherkasy-oblast",
+      "telegram": "pat_cherkasyoblenergo",
+      "name_uk": "АТ Черкасиобленерго",
+      "proof_url": "https://www.cherkasyoblenergo.com/",
+      "proof_type": "utility_website",
+      "use": true,
+      "note": "schema.org Organization sameAs",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "chernivtsioblenergo",
+      "region": "chernivtsi",
+      "server_region_id": "chernivtsi-oblast",
+      "telegram": "oe_cv_ua",
+      "name_uk": "АТ Чернівціобленерго",
+      "proof_url": "https://oblenergo.cv.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "note": "block labelled 'Офіційний телеграм канал АТ ЧЕРНІВЦІОБЛЕНЕРГО' (data-href)",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloKropyvnytskyiMisto",
+      "name_uk": "Кіровоградобленерго: Кропивницькі міські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "unit": "Кропивницькі міські ЕМ",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloKropyvnytskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Кропивницькі ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "unit": "Кропивницькі ЕМ",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00",
+      "note": "collected, but cross-posts the same notices as @SvitloKropyvnytskyiMisto (95-100% identical texts); cross-channel duplicates are dropped in prelabel_rules.py"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloOleksandriyskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Олександрійські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "unit": "Олександрійські ЕМ",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00",
+      "note": "collected, but cross-posts the same notices as @SvitloKropyvnytskyiMisto (95-100% identical texts); cross-channel duplicates are dropped in prelabel_rules.py"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloSvitlovodskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Світловодські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "unit": "Світловодські ЕМ",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00",
+      "note": "collected, but cross-posts the same notices as @SvitloKropyvnytskyiMisto (95-100% identical texts); cross-channel duplicates are dropped in prelabel_rules.py"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "znamelektro",
+      "name_uk": "Кіровоградобленерго: Знам'янські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "unit": "Знам'янські ЕМ",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00",
+      "note": "collected, but cross-posts the same notices as @SvitloKropyvnytskyiMisto (95-100% identical texts); cross-channel duplicates are dropped in prelabel_rules.py"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloBlagovishenskogoRajonu",
+      "name_uk": "Кіровоградобленерго: Благовіщенські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Благовіщенські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloBobrynetskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Бобринецькі ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Бобринецькі ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloGaivoronskiyRaionu",
+      "name_uk": "Кіровоградобленерго: Гайворонські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Гайворонські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloHolovanivskohoRayonu",
+      "name_uk": "Кіровоградобленерго: Голованівські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Голованівські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloDobrovelychkivskogoRaionu",
+      "name_uk": "Кіровоградобленерго: Добровеличківські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Добровеличківські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloDolinskogoRaionu",
+      "name_uk": "Кіровоградобленерго: Долинські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Долинські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloKompanievskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Компаніївські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Компаніївські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloMalovyskivskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Маловисківські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Маловисківські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "rem_ng",
+      "name_uk": "Кіровоградобленерго: Кам'янецькі ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Кам'янецькі ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloNovoarhangelsk_REM",
+      "name_uk": "Кіровоградобленерго: Новоархангельські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Новоархангельські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "novomyrhorod1",
+      "name_uk": "Кіровоградобленерго: Новомиргородські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Новомиргородські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloNovoukrainskogoRaionu",
+      "name_uk": "Кіровоградобленерго: Новоукраїнські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Новоукраїнські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloOleksandrivskogoRaionu",
+      "name_uk": "Кіровоградобленерго: Олександрівські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": true,
+      "unit": "Олександрівські ЕМ",
+      "note": "own content (3 of 20 head-page texts shared with the other district channels): collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloOnufriivskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Онуфріївські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Онуфріївські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    },
+    {
+      "provider": "kirovohradoblenergo",
+      "region": "kirovohrad",
+      "server_region_id": "kirovohrad-oblast",
+      "telegram": "SvitloPetrivskohoRaionu",
+      "name_uk": "Кіровоградобленерго: Петрівські ЕМ",
+      "proof_url": "https://kiroe.com.ua/",
+      "proof_type": "utility_website",
+      "use": false,
+      "unit": "Петрівські ЕМ",
+      "note": "verified; head page (20 posts, 2026-11-30..12-02) is identical to @SvitloKropyvnytskyiMisto, so not collected",
+      "proof_ok": true,
+      "proof_checked_at": "2026-12-03T00:05:50+02:00"
+    }
+  ],
+  "skipped": [
+    {
+      "provider": "dtek-kyiv",
+      "region": "kyiv-city",
+      "reason": "dtek-kem.com.ua robots.txt disallows all non-search-engine bots; no channel link on dtek.com, grids.dtek.com or yasno.ua (bots only). Kyiv is covered by @dtek_ua and @Ukrenergo posts and grids.dtek.com press releases.",
+      "official_site": "https://www.dtek-kem.com.ua/",
+      "bots_linked": [
+        "DTEKKyivskielectromerezhibot"
+      ]
+    },
+    {
+      "provider": "dtek-kyiv-region",
+      "region": "kyiv-oblast",
+      "reason": "dtek-krem.com.ua answers robots.txt with an Incapsula bot challenge: not crawled. Only a bot is linked from @dtek_ua.",
+      "official_site": "https://www.dtek-krem.com.ua/",
+      "bots_linked": [
+        "DTEKKyivRegionElektromerezhiBot"
+      ]
+    },
+    {
+      "provider": "dtek-dnipro",
+      "region": "dnipropetrovsk",
+      "reason": "dtek-dnem.com.ua answers robots.txt with an Incapsula bot challenge: not crawled. Only a bot is linked from @dtek_ua and grids.dtek.com.",
+      "official_site": "https://www.dtek-dnem.com.ua/",
+      "bots_linked": [
+        "DTEKDniprovskiElektromerezhiBot"
+      ]
+    },
+    {
+      "provider": "dtek-odesa",
+      "region": "odesa",
+      "reason": "dtek-oem.com.ua robots.txt disallows all non-search-engine bots. Only a bot is linked from @dtek_ua.",
+      "official_site": "https://www.dtek-oem.com.ua/",
+      "bots_linked": [
+        "DTEKOdeskiElektromerezhiBot"
+      ]
+    },
+    {
+      "provider": "dtek-donetsk",
+      "region": "donetsk",
+      "reason": "dtek-dem.com.ua robots.txt disallows all non-search-engine bots.",
+      "official_site": "https://www.dtek-dem.com.ua/"
+    },
+    {
+      "provider": "yasno",
+      "region": "kyiv-city",
+      "reason": "yasno.ua (home, news, contacts, about) links only a bot, no channel.",
+      "official_site": "https://yasno.ua/",
+      "bots_linked": [
+        "Yasnoonlinebot"
+      ]
+    },
+    {
+      "provider": "cek",
+      "region": "dnipropetrovsk",
+      "reason": "No Telegram link on cek.dp.ua (home + 7 pages). Website news collected instead (fetch_websites.py, site 'cek').",
+      "official_site": "https://cek.dp.ua/"
+    },
+    {
+      "provider": "kharkivoblenergo",
+      "region": "kharkiv",
+      "reason": "oblenergo.kharkov.ua answers robots.txt with HTTP 403 and a Cloudflare challenge: host not crawled, channel not verifiable.",
+      "official_site": "https://www.oblenergo.kharkov.ua/"
+    },
+    {
+      "provider": "lvivoblenergo",
+      "region": "lviv",
+      "reason": "loe.lviv.ua and poweron.loe.lviv.ua are JavaScript apps; no t.me link in the HTML or the main JS bundle.",
+      "official_site": "https://loe.lviv.ua/"
+    },
+    {
+      "provider": "poltavaoblenergo",
+      "region": "poltava",
+      "reason": "Only a bot is linked (home and 6 'about' pages). Website news collected instead (site 'poe').",
+      "official_site": "https://www.poe.pl.ua/",
+      "bots_linked": [
+        "PltOblEnergo_bot"
+      ]
+    },
+    {
+      "provider": "vinnytsiaoblenergo",
+      "region": "vinnytsia",
+      "reason": "Only a bot and an invite link (t.me/+...) without a public username (no web preview) are linked. Website news collected instead (site 'voe').",
+      "official_site": "https://www.voe.com.ua/",
+      "bots_linked": [
+        "pat_voe_bot"
+      ]
+    },
+    {
+      "provider": "volynoblenergo",
+      "region": "volyn",
+      "reason": "Only bots are linked. Website news collected instead (site 'volyn').",
+      "official_site": "https://energy.volyn.ua/",
+      "bots_linked": [
+        "EnergyVolynBot",
+        "pokazy_lutsk_bot"
+      ]
+    },
+    {
+      "provider": "zhytomyroblenergo",
+      "region": "zhytomyr",
+      "reason": "Only a bot is linked (via JS button). Website news not collected (no publication date found on news.php pages).",
+      "official_site": "https://www.ztoe.com.ua/",
+      "bots_linked": [
+        "ZhtoeBot"
+      ]
+    },
+    {
+      "provider": "zakarpattiaoblenergo",
+      "region": "zakarpattia",
+      "reason": "Only a bot is linked. Website news collected instead (site 'zakarpat').",
+      "official_site": "https://zakarpat.energy/",
+      "bots_linked": [
+        "zakarpatenergybot"
+      ]
+    },
+    {
+      "provider": "prykarpattiaoblenergo",
+      "region": "ivano-frankivsk",
+      "reason": "Only a bot is linked. Website news collected instead (site 'prykarpattia', first list page only).",
+      "official_site": "https://www.oe.if.ua/",
+      "bots_linked": [
+        "oeifuabot"
+      ]
+    },
+    {
+      "provider": "rivneoblenergo",
+      "region": "rivne",
+      "reason": "Only a bot is promoted (news article about the bot). Website news collected instead (site 'roe').",
+      "official_site": "https://www.roe.vsei.ua/"
+    },
+    {
+      "provider": "sumyoblenergo",
+      "region": "sumy",
+      "reason": "soe.com.ua is a JavaScript app; no t.me link in the served HTML.",
+      "official_site": "https://www.soe.com.ua/"
+    },
+    {
+      "provider": "ternopiloblenergo",
+      "region": "ternopil",
+      "reason": "toe.com.ua answers robots.txt with HTTP 403 and a Cloudflare challenge: host not crawled.",
+      "official_site": "https://www.toe.com.ua/"
+    },
+    {
+      "provider": "khmelnytskoblenergo",
+      "region": "khmelnytskyi",
+      "reason": "Only a bot is linked (chat-bots page). Website news collected instead (site 'hoe').",
+      "official_site": "https://www.hoe.com.ua/",
+      "bots_linked": [
+        "KhmEnergobot"
+      ]
+    },
+    {
+      "provider": "chernihivoblenergo",
+      "region": "chernihiv",
+      "reason": "chernihivoblenergo.com.ua: connection reset on robots.txt; energy.cn.ua: timeout. Not verifiable.",
+      "official_site": "https://chernihivoblenergo.com.ua/"
+    },
+    {
+      "provider": "khersonoblenergo",
+      "region": "kherson",
+      "reason": "No Telegram link on ksoe.com.ua (www. host has a TLS name mismatch). Website news not collected (robots.txt disallows query URLs, list order unclear).",
+      "official_site": "https://ksoe.com.ua/"
+    },
+    {
+      "provider": "zaporizhzhiaoblenergo (zoe_alarm)",
+      "region": "zaporizhzhia",
+      "reason": "@zoe_alarm is mentioned in a post of the official channel, not on the website: not used (main channel already collected)."
+    },
+    {
+      "provider": "ministry-of-energy (energyofukraine)",
+      "region": "ukraine",
+      "reason": "Official government channel linked from @Ukrenergo posts, but not a power utility: not used."
+    }
+  ],
+  "websites": [
+    {
+      "site": "voe",
+      "provider": "vinnytsiaoblenergo",
+      "region": "vinnytsia",
+      "list_url": "https://www.voe.com.ua/news"
+    },
+    {
+      "site": "hoe",
+      "provider": "khmelnytskoblenergo",
+      "region": "khmelnytskyi",
+      "list_url": "https://www.hoe.com.ua/post/novini-kompaniji"
+    },
+    {
+      "site": "roe",
+      "provider": "rivneoblenergo",
+      "region": "rivne",
+      "list_url": "https://www.roe.vsei.ua/news/"
+    },
+    {
+      "site": "zakarpat",
+      "provider": "zakarpattiaoblenergo",
+      "region": "zakarpattia",
+      "list_url": "https://zakarpat.energy/about/news/"
+    },
+    {
+      "site": "volyn",
+      "provider": "volynoblenergo",
+      "region": "volyn",
+      "list_url": "https://energy.volyn.ua/pro-tovarystvo/novyny/"
+    },
+    {
+      "site": "poe",
+      "provider": "poltavaoblenergo",
+      "region": "poltava",
+      "list_url": "https://www.poe.pl.ua/category/press/news/"
+    },
+    {
+      "site": "cek",
+      "provider": "cek",
+      "region": "dnipropetrovsk",
+      "list_url": "https://cek.dp.ua/index.php/pres-tsentr/novyny-tovarystva.html"
+    },
+    {
+      "site": "prykarpattia",
+      "provider": "prykarpattiaoblenergo",
+      "region": "ivano-frankivsk",
+      "list_url": "https://oe.if.ua/uk/articles"
+    },
+    {
+      "site": "dtek-grids",
+      "provider": "dtek",
+      "region": "auto (kyiv-city, kyiv-oblast, dnipropetrovsk, odesa, donetsk or ukraine from the text)",
+      "list_url": "https://grids.dtek.com/media-center/press/"
+    }
+  ]
+}

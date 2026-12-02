@@ -30,6 +30,7 @@ SOURCES = [  # priority order: earlier wins on duplicates
     ROOT / "data" / "_meta" / "own_photos" / "processed.csv",
     ROOT / "data" / "_meta" / "commons" / "processed.csv",
     ROOT / "data" / "_meta" / "openimages" / "processed.csv",
+    ROOT / "data" / "_meta" / "openimages" / "il_processed.csv",
 ]
 COLS = ["file", "source_url", "license", "author", "collected_at", "class", "annotation_file",
         "split", "is_synthetic", "notes", "group"]
@@ -69,6 +70,9 @@ def main() -> int:
         with src.open(encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 rv = review.get(r["file"])
+                if "needs_review=1" in r.get("notes", "") and not rv:
+                    drops["needs_review_unreviewed"] += 1
+                    continue
                 if rv:
                     if rv["decision"] == "reject":
                         drops["review_reject"] += 1
@@ -145,7 +149,41 @@ def main() -> int:
     print("licenses:", dict(Counter(r["license"] for r in rows)))
     print("dropped:", dict(drops))
     print(f"wrote {out} ({len(rows)} rows)")
+    write_stats(rows, drops)
     return 0
+
+
+def write_stats(rows, drops) -> None:
+    """ml/datasets/device_type/STATS.md: numbers for the dataset card, regenerated every build."""
+    from datetime import datetime, timedelta, timezone
+
+    def source_of(r):
+        # data/device_type/<raw|processed>/<source>/<class>/<file>
+        parts = r["file"].split("/")
+        return parts[3] if len(parts) > 4 else (note_get(r["notes"], "source") or "other")
+
+    now = datetime.now(timezone(timedelta(hours=2))).strftime("%Y-%m-%d %H:%M")
+    by_cs = defaultdict(Counter)
+    by_src = defaultdict(Counter)
+    groups = defaultdict(set)
+    for r in rows:
+        by_cs[r["class"]][r["split"]] += 1
+        by_src[r["class"]][source_of(r)] += 1
+        groups[r["split"]].add(r["group"])
+    srcs = sorted({s for c in by_src.values() for s in c})
+    L = [f"# D1 device_type: статистика", "",
+         f"Генерируется `scripts/build_manifest.py`. Обновлено: {now} (Киев). Всего: {len(rows)}.", "",
+         "| Класс | train | val | test | всего | " + " | ".join(srcs) + " |",
+         "|---|---|---|---|---|" + "---|" * len(srcs)]
+    for c in CLASSES:
+        t = by_cs[c]
+        L.append(f"| {c} | {t['train']} | {t['val']} | {t['test']} | {sum(t.values())} | "
+                 + " | ".join(str(by_src[c][s]) for s in srcs) + " |")
+    L += ["", "Групп (авторов или съёмок) по сплитам: "
+          + ", ".join(f"{k} {len(v)}" for k, v in sorted(groups.items())), "",
+          "Лицензии: " + ", ".join(f"{k} {v}" for k, v in sorted(Counter(r['license'] for r in rows).items())), "",
+          "Отброшено при сборке: " + (", ".join(f"{k} {v}" for k, v in sorted(drops.items())) or "ничего"), ""]
+    (DS / "STATS.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,849 @@
+file,decision,new_class,reviewer,reason
+data/device_type/processed/openimages/laptop/oi_00710a1936574ff7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_00ce5b1c6bf73481_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_00dac2ec09eeb21a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_01ef8868bd26174d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_028bb449479a524c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_02a1642322984086_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_02e54c15b4de6caa_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_0304668404617688_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_0542ad187dbe501c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_065233abf3d5f49b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_06c1e18724c6342c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_073d5a2ddf92bee9_0.jpg,relabel,tablet,claude-d7n4,tablet with keyboard cover (contract D1)
+data/device_type/processed/openimages/laptop/oi_0b53192adeaf23f4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_0ba4b6e44a5c7cb6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_0e42771d81015544_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_0f8350b767b336cc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1207b95fcec2bef2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1243b1085126d7b2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1281150e94531a18_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_12aa80feb281a18f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_15acf8f2af7c4047_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_172392706b219021_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_18162770369faea2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1943cb1cf88fbc28_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_19f56cde25e396a8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1ac9e1ec8800385b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1c2c9515a41e6443_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1c5f00761fdeb1e7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1cc481dfd3b507de_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1d4d1125e507f3b8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1d6c74f947de2634_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1dddec4cece56491_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_1e3e75a00fd157b5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_21bb3dec26c929d4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_238d846370b5bf6a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_243e5c6677ba43f7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_24a8d4acbb6d2690_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_2629307fc2873a18_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_279d9b59b1b6292a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_27e0a45879e9c53b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_293ee52435cf9093_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_32eaaa78db759d67_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_35f4d459724f5518_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_36555b710c77879f_0.jpg,reject,,claude-d7n4,"person or personal content visible, or unrecognizable"
+data/device_type/processed/openimages/laptop/oi_372d28ae187eb22c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_39f8ffc4fd097fa1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_3a0bcec5f0bb8aba_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_3e202289b81548fd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_3f1eeaab67300756_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_41457894f1c4f1e0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4194fbaa2aaacdb1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_41addf4dc5bf55f6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_43b30bddcdf220c3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_449175d0ba9971c8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4a337f5d55d88e85_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4b2d38a331a4e544_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4bf30dc2fec7bb8e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4c27d574c04b4ca5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4c340bcca53e64ac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_4e031ae808d60586_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_5095a455db3a5e6e_0.jpg,reject,,claude-d7n4,"person or personal content visible, or unrecognizable"
+data/device_type/processed/openimages/laptop/oi_51d2004f778dd342_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_5217f2792a83aae6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_551dd59efb859bb2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_55c7ec0853aeaa7c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_564c12b4511e0118_0.jpg,reject,,claude-d7n4,"device not visible, or photo of a person on screen"
+data/device_type/processed/openimages/laptop/oi_56711520d3a2c83f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_57a0ca5fde870767_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_5a98c396c65a5bf1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_64a4c6886d38112e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_66cec752eb07caae_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_679c721729791571_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_67aa06cda243c64f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_68457703fe0ebb6f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_6d205c89bf70df76_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_6e08e3345fbd588d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_6e8bd98a1447df0c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_6fa2275669da57c9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_725a7bf371a913f7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_7415b301a48c8e7a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_762bd7318e6d0aa7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_767f2a603c9a61a6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_77959a5faa8067fd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_77f9bc0fef524fb6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_7a583929833e2577_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_80c2d0dcf5b021a4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_82b99f0017f56c8e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_82e83d5cff331b46_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_8aad7a9d880f36dd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_8bc8fdfe9cda9747_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_8ff4f3723b668a3c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_919495af8a9cbddd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_922d75028df7cd74_0.jpg,reject,,claude-d7n4,"ambiguous device or disassembled, not a user scenario"
+data/device_type/processed/openimages/laptop/oi_936a6d462e9d4873_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_945370c09943286d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_96ffca90bc592f54_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_98abbeba5722b4dd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_9cd1c3e27ba4cdbe_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_9dcbc4203a91db24_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_9fa197c3e59649ac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_a12b3d1917e35f18_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_a2bba7f3daf3dc07_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_a2eabd2fec40d78c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_a31ced17de444d58_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_a31e7001ac7ae445_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_a4c1eb52762285a8_0.jpg,reject,,claude-d7n4,other object dominates the crop
+data/device_type/processed/openimages/laptop/oi_a57f0546ee5e444b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_ad195b9c6ae0975b_0.jpg,reject,,claude-d7n4,"person or personal content visible, or unrecognizable"
+data/device_type/processed/openimages/laptop/oi_ae08a7dedc3289e1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_b10a9a49f06292b5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_b29f5b68e1fa6bb4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_b2a169de9b439860_0.jpg,reject,,claude-d7n4,"device not visible, or photo of a person on screen"
+data/device_type/processed/openimages/laptop/oi_b3edbc35572d9204_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_b66924ad1e4182fb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_b6ab01e24cac855b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_bb7e6a863a6e9c0b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_c03498f8886bd10b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_c093189df8fa69aa_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_c2c2ce16a239f7f6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_c48b992969316588_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_c8b9223d4946790c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_ca3aca109796e025_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_cb3ad284ee09d4f7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_cc211ac71acdc846_0.jpg,reject,,claude-d7n4,"ambiguous device or disassembled, not a user scenario"
+data/device_type/processed/openimages/laptop/oi_cd1a96e14ad08101_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_cde8f74128e664ad_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d096324943146ae0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d0bc22277953ba23_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d1191da504e41b47_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d484f90a4f5a0f84_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d49126af990e11ae_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d84d4bc3975dacb2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_d99569b526ba6be3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_dca9923a8de941ad_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_dd16729f53bb8114_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_dd88e3e0d91ed8f8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_dddc95ee2959d5be_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e0542390ae354c06_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e1c494fc090ce2cc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e4dad6bda6ca2462_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e5a32c0baa07ab72_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e5fa528b72161f8d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e6187a60839e5137_0.jpg,reject,,claude-d7n4,"person or personal content visible, or unrecognizable"
+data/device_type/processed/openimages/laptop/oi_e62d5ed93ccad0e4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_e9458c10d8789384_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_eaca18ce09d9ecc8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_ed3820a0a766486a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_ee691c912c8ac20d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_eeb3c47999096e71_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_f44a457b4921e618_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_f9e6bd81405e6109_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/laptop/oi_fd2bdee8384e1dc1_0.jpg,relabel,tablet,claude-d7n4,tablet with keyboard cover (contract D1)
+data/device_type/processed/openimages/other/oi_0063966a0f0f2090_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0140fa378e886ede_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_01cac873de08ca00_0.jpg,reject,,claude-d7n4,person visible
+data/device_type/processed/openimages/other/oi_0242b82d966c25c8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_02f0f2a3f2b25572_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_030c85820ca5e0c3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_04017f80b149f4eb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0517e96ceef0a327_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0618ea73f7e125f9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_07d2a7e5d98e6f27_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_080ccba100652bad_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_091fd9ffc085e9d6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0959604a69fbd9e6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_09fd0b82a6dfb6b3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0b582795311bf811_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0d4688895f2d54c4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_0f0b1eb966a1b56f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_104691e47c185ee1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_10c1adeecfd4948c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_114c8fe563848439_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_117aa95431f23a3e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_12542e8b3726255c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_128f92487d754a0c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_12f0cf20f039f67a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_17825e787d460960_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_17efc3aab6bad3fd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_18984d13b12ecda8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_1921d1bc26178f51_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_1bf68c932ab6b5e0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_1ca929b4e68417c3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_208dd266104bf75d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_24fd1035babdfb65_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_264d14d191c7866c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_26dcc5a786b544dc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_27f428ad7357ac40_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_29d3e68384fca434_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_2a32fe0791c22b38_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_2cc301d85bb26881_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_2dd89a0ac8f9d12a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_2f9bddbb8a615162_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_3091b7669475c8c2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_31f0f83da15b8a2d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_32a6645c84af664d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_330699ef79132ebe_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_338dee2d4abe2aec_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_34aae7b2696900f5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_3533eda1686bad39_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_363041d4dd91c152_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_36a94963587fca6e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_372d28ae187eb22c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_3a5b95182d62ee0e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_3c3340c31a9c802b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_3fcd4d7ee5c3b03d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_42b627d053171f67_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_43e76e7fefc42267_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_44717d1fcf9b12da_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_464ccfbe4a06a24b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_4719544bc44759ee_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_497257d370413b35_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_4b402fd33c54f5b5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_4d17d9b8606656b0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_4de553816e4fe58b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_50803c8f3fba178c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_53ebcb6c5e0c1da5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_554140b113c2f1c9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_583aabea1eb37fbe_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_59179c3ffeedccc9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_59bc342c5b8ea36f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_59fa629053699194_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_5b3e87b396dc6ec4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_5b95f54ef91a59fc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_5de050d4efe6cba0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_5e20edfd4836b87f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_5ea014639c430dff_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_5feb08a8c1ab5a05_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_627a6e044a0a432c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_63440fea27e742be_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_637f56acdd45f98f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_658b4c5c273add12_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_65ddeb1f39155936_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_6667b88eb54fa9cc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_69077e15c33b96ce_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_6d6a54d2fed6bdcf_0.jpg,reject,,claude-d7n4,part of a laptop or unclear whether laptop
+data/device_type/processed/openimages/other/oi_72ea3c2746f8a103_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_751335d8cb402fd5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_761342210270582a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_771e03f2003e4c45_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_7793fb9cf268d1ac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_785bc62e3692d0df_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_8003116ed8f8b366_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_80623d4e39757039_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_85b26d3d2bf1e089_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_8971a3d70ba8d450_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_89c29c39b977edb9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_89e98c853a50ef08_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_8a29d6965000cf03_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_8c26b7a2c9a203d6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_937b899caa759af2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_945f2198ca45373a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_988e1dfc458ed973_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_9e3e7a2dbae19402_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_9ed152f9d6428302_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_9fac70cb57a6e9cc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_a0e2bddc52ae8ab6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_a1f08a4c1e0ac568_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_a49e81d0037d8b51_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_a541e5c0ed4d239a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_a591e916714989a1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_aaef38629ef16892_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_ac13aa1fa5ef1c0a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_adb17fbb4752e35f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_ae960117e356747a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b17198e762430762_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b1b8526d271ef90f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b38cdb7ae9b41000_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b8486407b6f456d7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b89375a55b66ba22_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b8c072c807faae1d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_b8e2a00481f411c9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_ba725819b2a1195a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_bc1012fc025ffc99_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_bf532703c5ef6415_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_c13d734b970bd041_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_c6095b99def61ed3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_cdd61138ab78b6ad_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_d3f4e5e0c6c51a23_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_d5cc64fe786e67f1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_d6615f1b33a17019_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_d728b8b8ae65fea8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_d836d57e22aa2252_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_d84d4bc3975dacb2_0.jpg,reject,,claude-d7n4,part of a laptop or unclear whether laptop
+data/device_type/processed/openimages/other/oi_d9e2dd6b5c97b664_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_dad18196a8edb853_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_dbd6d8c18fee3ef1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_e0b89185459f5478_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_e21c1bd6b976b21d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_e36980a2f8023bee_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_e379f85b86fef111_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_e862a001f5ea4d75_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_eaca18ce09d9ecc8_0.jpg,reject,,claude-d7n4,part of a laptop or unclear whether laptop
+data/device_type/processed/openimages/other/oi_eb41c9cf4450f592_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_ee116f670cbb78a9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_ef47f44e13ab3903_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f2f10ca5c62fc942_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f45a6e2106e198e8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f4cf9dc875ce67d7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f58bed86119080a4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f7381375d1ce08a7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f832819c27315a8c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_f879d67476e2c607_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_fb7106984ef512bf_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_fbd2a4632e37a2b8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/other/oi_fcbc49fa276dcc5b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_0082df1b488dcabd_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_00c3ebb7831b832f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_00fede327abc6c18_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0120b84a2e19a85e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_01dc587fb3ec875c_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_024fca00487940cb_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_02901f3c554e8691_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0315a2207a4a32cb_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0498ee07d4ad67cc_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_062bc30eeb6ea7a5_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_062deedbd6a26c57_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_06863a4066023baf_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_081b92e464e09e42_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0963708ac52fd48e_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_096596e6a92cd011_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_09717f43b9f73f14_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0ae7e00c79e5350f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0af888298b06c828_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_0b2ecd8bae092a65_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_0b383202cd889275_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_0c22f1679209868a_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_106edf48e1ec08fd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_13a34c70ed0e1c63_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_14080a71cbc9b3b9_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_15273d41efb0e5af_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_180217113d6bd33d_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_1899972c7930185c_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_1a45d15b113e61d7_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_1a726743a48d47aa_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_1a9473b5ea406df5_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_1b57b3fff1dc3e32_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_1f40f41fc5c3f025_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_1f690843cac29d68_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_205372c2fe57450c_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_22516fe01b986916_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_229bca8f93e0fbc8_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_24a5e6a84e527e19_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_2676892f96516a4b_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_275a2115647e95e9_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_277c414990187a93_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_28e4d546d60027c9_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_2914a357e04fdc8f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_2bf47a3721bb3736_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_2fceae74bc5ef825_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_317eef4f43a07c77_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_33dd3a6e57832f65_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_384bdc29b57e6b0b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_386e09380c247554_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_39d34e191e79fb88_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_3cd68505e2bed6a3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_423e721a1e7f5707_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_4362a1de39f730b5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_440e6966a346efa4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_44748a6603eb43c5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_458d0f778a7a4f71_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_481ab75cc4a75d08_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_48942b0a3a3665e8_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_48d8defb75b89b2f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_4b059ddbfa39c768_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_4b9ef8783f6f3718_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_4ed44e632cb0c45f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_5118d20f5a18a40c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_51ce9c5c1aaef5da_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_521557c2ab7e5954_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_53a7547a04aec587_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_543ab7122e871f5a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_562f00aa1dd87a75_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_5916e48f5355ef43_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_59c408dfbce5bd07_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_5be627e9d6acb5f6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_5c322435f1557ba7_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_5f5ff3def5f0e8cc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_60e630feaf3c3aa5_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_6225679c42aa0f99_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_64a362184b44346a_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_652df81aa0fae21f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_681aad871877e514_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_6a9a6c7d8f6c579b_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_6b357e7ed060fed5_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_6ec0e68b980a4b64_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_73e3c421e37c42de_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_79ef5fcc1ee1ecc5_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_7a1cc523811f5d93_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_7a9617f873d8819c_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_7b5c316017bd6031_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_7b79d03adc3ad835_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_7e2b808bd3ece4a4_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_7f646892c2c8463e_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_80d05f276880a4a3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_8212981e06ffbdb0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_83c55378d6e803f7_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_8748f6b11370a121_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_88dfec83ed349c41_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_8cfa6abf75cc22eb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_8d2c02f4d965bd6a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_8ea13fdd0f428b28_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_96744f538a0965d7_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_9a97631a02c3e328_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_9c94b2caaef449b4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_9e3358d0c0843c3f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_a24716c54779b1cd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_a7e317fdf420f8b2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_a9f4d253336d220a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_aa22f166a67848e9_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_aeb0781af4d36448_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_af59d33c8fffb51f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_af9e816e7af83ac2_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_b02d630220b50b34_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_b06e6616aa7f7bb5_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_b089be7efade9fd1_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_b14aa3cb11c7c552_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_b2afa84bca04c83c_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_b3530d1a32025a01_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_b76ea95d18be36a4_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_bbf7e9473786badb_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_bcb77e49e6cb46e7_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_bdeb6d8f1eb71316_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_be3a47c20a709b07_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_c62e8aa3b36a7417_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_c90070c66c550929_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_ca34e830f093d088_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_cb26c384885165c6_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_ccd9383a2be6e7d8_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_cfd0c9a8638d71ef_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_d0e0256e986a4a76_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_d1447b3acb892219_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_d1936ad821fc144f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_d7aacf982f5d7594_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_d7ec583e7b533be6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_d90c351131ef2d83_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_d95286b65ecc3d16_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_dd6f32c10207af33_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_e0c9aa5d7899564a_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_e3ac47a33f81cfec_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, street lantern) or other object"
+data/device_type/processed/openimages/rechargeable_lamp/oi_e4bd3b1c73e89d7f_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_e6508678cae0be52_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_e7288ed46470fc08_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_ef9a96dcd8f40852_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/rechargeable_lamp/oi_efe1f66f3eb2bf76_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_f3df363bf88aa056_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_f4048f7f4a858a67_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_f869f1916253a792_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/rechargeable_lamp/oi_f9a601b6bba58d74_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (paper, sky, candle, street lantern, jack-o-lantern)"
+data/device_type/processed/openimages/rechargeable_lamp/oi_fb5b7471fb2d9f50_0.jpg,reject,,claude-d7n4,"not an electric rechargeable lamp (decorative, candle, kerosene, street, stage light) or weapon-mounted light"
+data/device_type/processed/openimages/smartphone/oi_000384bb6da4764b_0.jpg,relabel,other,claude-d7n4,keypad phone is other; tablet
+data/device_type/processed/openimages/smartphone/oi_000f78a66fd29c49_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_001f581f2f2db648_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_007b3d748a2d2396_0.jpg,reject,,claude-d7n4,unclear device or not a phone
+data/device_type/processed/openimages/smartphone/oi_00925884488870b6_0.jpg,reject,,claude-d7n4,"unclear object, not a phone"
+data/device_type/processed/openimages/smartphone/oi_00ed1b52b70aa48f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_01431486733c0303_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_018e2c6e08e585cb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_02081b875a3147da_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_029d67b2503beb63_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_04c90cc20d8e5a2b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_04cdaa5cff6efc2c_0.jpg,reject,,claude-d7n4,personal messages on screen or unclear object
+data/device_type/processed/openimages/smartphone/oi_050148202f67b675_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_0527064b8176737d_0.jpg,reject,,claude-d7n4,unclear device or not a phone
+data/device_type/processed/openimages/smartphone/oi_05a4b86627af46a0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_061d8e57615d98c4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_062ab6064e37a775_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_066e1c1a72aa9ba5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_0766e9690e125eed_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_07c3f89f7d00db3f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_08c64d1605f91976_0.jpg,relabel,other,claude-d7n4,"keypad or cordless phone, calculator: class other (contract D1)"
+data/device_type/processed/openimages/smartphone/oi_091fd0f4661b5d8c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_0b9fb84dbb5571ab_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_0f0acd03741b2e86_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_0f5c7c36d87ea37a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_17f2ed0ad1841126_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_1c108e0685ee363c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_1f3915bdd8737cd8_0.jpg,relabel,other,claude-d7n4,"keypad or cordless phone, calculator: class other (contract D1)"
+data/device_type/processed/openimages/smartphone/oi_2264938b3ffba3f9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_2286513b5103fafe_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_251896944150f233_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_266588edcbd8c205_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_2b04a8212caefafe_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_2f738da9edeb8e6f_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_347c299a2ac88bda_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_3586fe3c0c92e4ea_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_378958cd0dd5dd90_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_37dc842c525a474d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_39d877f081344069_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_39f6bd15204f5a8f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_3ab040a9bbaedcf7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_3fcd4d7ee5c3b03d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_40e4b15a6c800b0a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4339d3df5a3b1d75_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4441d595aad4e8db_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4494719e70c176f9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_45fe504ebbb72e22_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4615609a7670cdf3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_461bc6e850f54526_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_47c7dbe9da3c8c87_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4b00777f898051cc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4d7520d287589423_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_4fae402e2586a44f_0.jpg,relabel,other,claude-d7n4,keypad or satellite phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_5095a455db3a5e6e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_50be08c25e1cc4dc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_530d2f8cc93699b8_0.jpg,reject,,claude-d7n4,unclear device or not a phone
+data/device_type/processed/openimages/smartphone/oi_54a99b34f5d10541_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_565c33bd6003aa34_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_597dbb8cccfd1b7b_0.jpg,relabel,other,claude-d7n4,keypad or satellite phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_59bc342c5b8ea36f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_5b76aaf9cfca0106_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_5ca7b1e11d8df950_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_5f221d9fb704bcdc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_5f7ad3d52027ec6b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_605f004e291411f3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_608915dfb015d6c0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_632a4aaa0bd35a29_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_64f18ed37d370a44_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_661c1e47fc85b584_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_6650667f5a7ff93d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_69d9924dd3107907_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_6efa7aa2ba967022_0.jpg,reject,,claude-d7n4,personal messages on screen or unclear object
+data/device_type/processed/openimages/smartphone/oi_70f480ca71e1ddfc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_71fde35293f9ab6a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_7205a941063ea3ed_0.jpg,reject,,claude-d7n4,unclear device or not a phone
+data/device_type/processed/openimages/smartphone/oi_7247744587475470_0.jpg,relabel,other,claude-d7n4,"keypad or cordless phone, calculator: class other (contract D1)"
+data/device_type/processed/openimages/smartphone/oi_7b88f389058e0882_0.jpg,relabel,other,claude-d7n4,keypad phone is other; tablet
+data/device_type/processed/openimages/smartphone/oi_801880196508e590_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_809449287be867d6_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_80be94930358effb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_81d00c5da0a308ee_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_836bd708c8949ede_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_8395baf7e9317f0a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_8440a0525669a9b4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_863522fb6ff78a46_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_88a7229592873383_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_88c5d451690de415_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_8deb491ab16fe49b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_8f266fbb1f8fe52d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_8f677f3abbbf77ea_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_945f2198ca45373a_0.jpg,relabel,other,claude-d7n4,"keypad or cordless phone, calculator: class other (contract D1)"
+data/device_type/processed/openimages/smartphone/oi_9523a7549de1a829_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_955148862b491647_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_95be5b9a8b2d9aa4_0.jpg,relabel,other,claude-d7n4,keypad or satellite phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_96168be6f6e03c93_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_96542930650a8585_0.jpg,relabel,other,claude-d7n4,keypad or satellite phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_98b964246afa5e19_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_9ba46b2de4241707_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_9c478283faa8fb0c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_9dfa608e8c60b34b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_a0861b4872bf95ab_0.jpg,relabel,tablet,claude-d7n4,keypad phone is other; tablet
+data/device_type/processed/openimages/smartphone/oi_a2bba7f3daf3dc07_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_aa477c2ba30dba64_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ab0bf3a23b355250_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ab252e4943613cb3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ad75f8ee91df67fb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_b0b28079dd8b567a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_b19e2980fe9f8915_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_b2a1eabf5402cda3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_b460ecfcb9257d4c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_bc29126d409407e8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_bdb60cb88fd0f3a9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_bf62b993cafca4df_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_bf7fe1c1ab67411f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_c0148f38fd696306_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_c0b5d71c6f6cc113_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_c220b4d0a304b31a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_c4202925dfc53637_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_c77b4560ee6ea72b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_c8d0d82f9b341f8a_0.jpg,relabel,other,claude-d7n4,"keypad or cordless phone, calculator: class other (contract D1)"
+data/device_type/processed/openimages/smartphone/oi_c9b5bfdfb61feff9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ca3fc160e112ebd6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_cccfed6b3f7b27f1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_cea6e0283e48a9ee_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d0449b7e187f3f97_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d086218e6a300bd7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d0fd73663b5b6e2d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d2f0a5c1c53c2a23_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d83b51d801ef05ae_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d87c1d82a3015dae_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_d88020b0f56ac76c_0.jpg,relabel,other,claude-d7n4,keypad feature phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_d89b4cb7c45eadf9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_dc221096501bd1f6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_dee3b64f1590bf7e_0.jpg,reject,,claude-d7n4,personal messages on screen or unclear object
+data/device_type/processed/openimages/smartphone/oi_dfe6a2f6083a83c3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_e0dd1fa8cfd511c1_0.jpg,relabel,other,claude-d7n4,keypad or satellite phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_e1957fe2181bd939_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ea40598e1128af27_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ec58ec5ff4f8eeb0_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_ef076257121f4fd7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f06256108e8b294e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f121b7bb1fdcc03b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f22516dfb69fd628_0.jpg,relabel,other,claude-d7n4,keypad or satellite phone is class other (contract D1)
+data/device_type/processed/openimages/smartphone/oi_f332a00621d5974d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f3ad304a1ad04444_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f3fd1a4c02e1e267_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f58c2405df76ab5b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_f6d323187b49a9d3_0.jpg,relabel,other,claude-d7n4,"keypad or cordless phone, calculator: class other (contract D1)"
+data/device_type/processed/openimages/smartphone/oi_fa35cd913d76b96f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/smartphone/oi_fc7fbd98d7cee234_0.jpg,reject,,claude-d7n4,personal messages on screen or unclear object
+data/device_type/processed/openimages/smartphone/oi_fec225aec3db1bac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_004a9388fb6fd9fc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_0081fcb5bcd98656_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_00c315b4dfdf9370_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_00e6ece4fa2fe7da_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_01113a4be2f691ee_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_018d285193e8b430_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_01c728ab1a134a4c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_01d439916b075af6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_0237ca95380a2f55_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_031a576b5f4f950a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_031d6f6ca7400a40_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_042b0b7312306f25_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_04644045d93b510a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_047f7ba235b77538_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_053277292f47dde1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_056a65e59938eeac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_05a0913d7ecd8bbc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_05d029bea9f71197_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_07a89943da503d34_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_082634cf37437a7f_0.jpg,reject,,claude-d7n4,"advert with a power bank and a tablet, two classes"
+data/device_type/processed/openimages/tablet/oi_08883c00670d6f66_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_092a81bcbdcc328c_0.jpg,reject,,claude-d7n4,not a tablet (seatback or car screen) or unrecognizable
+data/device_type/processed/openimages/tablet/oi_0958dfe32aa38412_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_0a2c4403746eb15a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_0db9920f0247239a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_0dee976465c22361_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_0fffd8562e7468dc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_103c1966a1b15e10_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_11722dcff9a10ece_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_1254484178beb891_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_12fbbc3cd380874c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_167cb2785aaa0f13_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_181ebb5478b7f546_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_19722da0d8f653cf_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_19f3f7ae8ff26f34_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_1ac9e1ec8800385b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_1b173f8bf3de8e02_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_1b5f1c60bc65e0fa_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_1dcb3807fe7d3df5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_1ffe70cc160a6233_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_20605b20fbcffd84_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2066ad0aee12cb6a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_20754194de35946c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_216e9ecafaf5e0c3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_21f3c3e00d64b1c8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_234c6ff4cc344be2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_23fe569e32f3d956_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_260eecc25fe535d1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_262e7b4a1d570283_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2858c7cd4cabbf54_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_292c58451e4533c2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_29b71324e6403eac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2a09d0c2e611a979_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2a7c04e28c19f9ac_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2b21e29ba624375d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2d2ae709fe2529ba_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2ea0e0eb53a6055f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2ed7439a7a2013e1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_2ee5f0de5572d44f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3102a9ec8f1ec41c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3218dd96daa5927c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_386b60fd46010838_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3ab040a9bbaedcf7_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3d08a06d60371cf4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3d9453bbb15b7eb9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3ebc5a034a30e2bf_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_3f218fcead78958b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_4052407c81eded9c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_41c5621e03f4463d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_469daea4bf7990cb_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_47a7c105e1a3c11a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_47e3f5f024f010d1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_4811021616727ab1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_48cd85b32b2b2f2f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_48e526922a333351_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_509a9d9e4be1e0fe_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_50cf0e2640533c1b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_51019ba162491026_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_515b7eda510886a3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_54c216e1a472b955_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_5c54956fb78bfe61_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_5d5ae07abd4c4af2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_5f9adf3803f5b8c6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_6076ed90d7fd902b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_62e3039b1c984e5f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_665e8bcc1f1d9c9c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_6bf0708a95283f80_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_6bf467287bbb6e8b_0.jpg,relabel,smartphone,claude-d7n4,"phone, not a tablet"
+data/device_type/processed/openimages/tablet/oi_6d51c58e8cb482a6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_70148d5f70c11d52_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_74547df0c3734d29_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_775973103e55d2e6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_77959a5faa8067fd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_7978a6db81a3b3ab_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_79d005e39b1587b3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_7e9a0692dec2328c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_7f4282bbfde65414_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_898cddfdc0cd50be_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_8a2dd2ace41e0ed6_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_8aad7a9d880f36dd_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_90336806b6ee8b06_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_93cd5c03afd22538_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_945782e585e04e0e_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_94cb38db89a731bc_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_99a5f2675d442461_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_9a9ddbfe42be2304_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_9c2f76de7a23e381_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_9d1fb26190a8be7f_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_a0861b4872bf95ab_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_a19acd4fa33fc784_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_a345851bd5e56445_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_a7e1d0aa47bcad05_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_abc556722141ff18_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_ad4111dd520a673c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_b2ad89783601a848_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_b57ab2a573d02060_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_bcc75763e44d7832_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_bcefa16d9b687287_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_bd1b98ff952caab4_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_c2d9963dc0f95111_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_c358e3077f9a3b6a_0.jpg,reject,,claude-d7n4,not a tablet (seatback or car screen) or unrecognizable
+data/device_type/processed/openimages/tablet/oi_c4becf9d7f591e76_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_c52068b354adcc5c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_c5b8ce03a7a23ae9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_c87c8760c9f14038_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_ca451535d4f7a4b3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_ca689469278ce45b_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_caae42dca4df0e89_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_cdc5153a86b2b833_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_d1b1cd6a72c28f5a_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_dc3f48362bd39996_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_df0c4fdfe1ee18d3_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_df3373b738816a59_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e06b528effa968c8_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e0c4f9fd0c5a1154_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e35b8c5ece09771c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e3e1530389731c04_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e3ef3d260751c3c9_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e93b83714d15bef2_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_e9c26158bae84977_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_f03b1296bc19a2fb_0.jpg,reject,,claude-d7n4,not a tablet (seatback or car screen) or unrecognizable
+data/device_type/processed/openimages/tablet/oi_f238754ca1d264af_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_f3ba75ae2a0bcf6c_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_f46ae35a36fa0285_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_f99f99c9c355056d_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_fbaf909d74f636a1_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_fc8d13058d9c1781_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_ff6ac760054740ed_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages/tablet/oi_ffcdb4291268b4a5_0.jpg,keep,,claude-d7n4,
+data/device_type/processed/openimages_il/powerbank/oi_00268794e47eba14_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_020e251511f9ae4d_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_0533e4b307de0a80_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_07ed141796246e90_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_08fd3d2a90576b4f_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_0a0e66a737a84e03_il.jpg,relabel,laptop,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_0a4e2ffd3688f05e_il.jpg,relabel,powerbank,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_0d68bf6bbdb58d2b_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_0e6c66933300e2e6_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_0efdc9211c56ad92_il.jpg,relabel,smartphone,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_0fd81bbe75341333_il.jpg,relabel,smartphone,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_124d6b9e42946bc8_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_18d47ad515a219fd_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_1a6b9399605f606f_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_1c68b68d116f4659_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_228a7b39b814cba1_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_27a51e077a9e5b35_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_2e04af0134f9884d_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_3d1818c7939b1cf3_il.jpg,relabel,laptop,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_3e49bcc3a5c190f6_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_4a20642a0603a1da_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_4ea15c535daddacb_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_52c6df9acd539ceb_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_5789383a883dd1a1_il.jpg,relabel,tablet,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_5cd7fe5bbb174524_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_62ecee336989ca4c_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_658a97ba381ade18_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_66d3e13d3638f9e3_il.jpg,relabel,powerbank,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_70e39c9c8ba5c0f5_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_72dec40f39f87e5a_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_749557fdebcf7876_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_7591bba99d380bb4_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_78dcfcfbe05dc24d_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_7dd967108f93460a_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_7ffbae35bf2b90e0_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_8110c58c9dcfba36_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_85f23236fccaaea7_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_892ffefc729f21a4_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_8d2c02f4d965bd6a_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_8ef3091e447e3a96_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_9375c8fbacd1eadb_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_946aaff8cf5781f6_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_9b62b7aa23d8eb6e_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_9bd529bed8640232_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_9dfa608e8c60b34b_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_a0b49390262c98ec_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_a55dfb1d0a4ca3b5_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_a94e3f0cf967fd86_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_adfef9646512142f_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_b0df845d2d8a9a4a_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_b11d457afe920a79_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_b40335167ced7278_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_b76b5f6816ab67f7_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_b8dc3eb5fe07982e_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_b91d8b0c8b65c7ad_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_bce9dc91ede1ad6a_il.jpg,reject,,claude-d7n4,vehicle engine
+data/device_type/processed/openimages_il/powerbank/oi_ca40b26f02f83554_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_ca7edd3ae7d48211_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_d238c00fee7a56d3_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_d24821302b7dc0b7_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_d45d5631b703e29d_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_d691a43cf759aaf0_il.jpg,relabel,battery_12v,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_d765df2d743b58a8_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_d76728cf7b3c4e2b_il.jpg,relabel,powerbank,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_da80bf5312d9a1b7_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_dc987b53db463744_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_de19d3f9376d3a11_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_e5725d1341315559_il.jpg,relabel,smartphone,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_e6874ea02a289853_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_e894d34659b6663f_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_f2a4a271a99a9079_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_f4dad5a4dbc877ea_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_f622ef441344768b_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_f869f1916253a792_il.jpg,relabel,rechargeable_lamp,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/powerbank/oi_fdc5c1373d366ff5_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_fe6433a2bcab083a_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/powerbank/oi_ff3358da75e6e7f8_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_02c2407be3643e7b_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_0f5229b4e4bf8e92_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_0f82c30498f75da4_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_19acd198b6c66d60_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_1a7f3e15d8e3fa74_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_27749e2029d1c1d5_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_2ae79545dac1f68a_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_4764da6ead5ce937_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_4de7eddb2bfde3ff_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_531de29dd75be2c3_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, weapon or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_5a67059dbc1228d8_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_6615e0141f1ed4a5_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_75f3a41351ef1b92_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_7770399cbf28236f_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_862a90d5d578cbcf_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_99b7eb9d6bf8f3f2_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_9f196a094a19242e_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_a29aac7b8c2048f7_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_c7f04524a7021f1e_il.jpg,reject,,claude-d7n4,"unclear, cluttered, several objects, vehicle engine or not a device of interest"
+data/device_type/processed/openimages_il/router/oi_c9d9ca0e414811d0_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_d1d061f57a7bd9a7_il.jpg,relabel,other,claude-d7n4,class assigned by eye (image-level OI label is broader)
+data/device_type/processed/openimages_il/router/oi_ee8c78541a4ecc7b_il.jpg,relabel,router,claude-d7n4,class assigned by eye (image-level OI label is broader)
