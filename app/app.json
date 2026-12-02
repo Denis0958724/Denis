@@ -1,0 +1,83 @@
+{
+  "expo": {
+    "name": "Світло-Планер",
+    "slug": "svitlo-planer",
+    "scheme": "svitloplaner",
+    "version": "0.1.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F6F4EF",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ua.svitloplaner.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Камера потрібна, щоб сфотографувати пристрій або графік і визначити заряд.",
+        "NSPhotoLibraryUsageDescription": "Доступ до фото потрібен, щоб вибрати знімок пристрою або графіка."
+      }
+    },
+    "android": {
+      "package": "ua.svitloplaner.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F3A33",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Світло-Планер",
+      "shortName": "Світло",
+      "lang": "uk",
+      "themeColor": "#1F3A33",
+      "backgroundColor": "#F6F4EF"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F6F4EF",
+          "dark": {
+            "backgroundColor": "#111312"
+          }
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#1F3A33"
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Камера потрібна, щоб сфотографувати пристрій або графік і визначити заряд.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Доступ до фото потрібен, щоб вибрати знімок пристрою або графіка.",
+          "cameraPermission": "Камера потрібна, щоб сфотографувати пристрій або графік і визначити заряд.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-sqlite",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

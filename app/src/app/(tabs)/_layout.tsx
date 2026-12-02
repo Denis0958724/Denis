@@ -1,0 +1,53 @@
+import { Tabs } from 'expo-router/js-tabs';
+import { useTranslation } from 'react-i18next';
+
+import { Icon, type IconName } from '@/icons/Icon';
+import { useTheme } from '@/theme/ThemeProvider';
+import { fonts } from '@/theme/tokens';
+
+const tabs: { name: string; icon: IconName; label: string }[] = [
+  { name: 'today', icon: 'tab-today', label: 'tabs.today' },
+  { name: 'schedule', icon: 'tab-schedule', label: 'tabs.schedule' },
+  { name: 'devices', icon: 'tab-devices', label: 'tabs.devices' },
+  { name: 'settings', icon: 'tab-settings', label: 'tabs.settings' },
+];
+
+export default function TabsLayout() {
+  const { colors } = useTheme();
+  const { t } = useTranslation();
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.text2,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 1,
+          elevation: 0,
+          shadowOpacity: 0,
+        },
+        tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 },
+        tabBarItemStyle: { minHeight: 48 },
+        sceneStyle: { backgroundColor: colors.bg },
+        animation: 'none',
+      }}
+    >
+      {tabs.map((tab) => (
+        <Tabs.Screen
+          key={tab.name}
+          name={tab.name}
+          options={{
+            title: t(tab.label),
+            tabBarAccessibilityLabel: t(tab.label),
+            tabBarIcon: ({ focused }) => (
+              <Icon name={tab.icon} color={focused ? colors.primary : colors.text2} size={24} />
+            ),
+          }}
+        />
+      ))}
+    </Tabs>
+  );
+}

@@ -1,0 +1,38 @@
+{
+  "app": {
+    "name": "Світло-Планер"
+  },
+  "tabs": {
+    "today": "Сьогодні",
+    "schedule": "Графік",
+    "devices": "Пристрої",
+    "settings": "Налаштування"
+  },
+  "common": {
+    "next": "Далі",
+    "back": "Назад",
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "done": "Готово",
+    "refresh": "Оновити",
+    "close": "Закрити"
+  },
+  "power": {
+    "on": "Світло є",
+    "off": "Світла немає",
+    "maybe": "Можливо"
+  },
+  "settings": {
+    "title": "Налаштування",
+    "language": "Мова",
+    "languageUk": "Українська",
+    "languageEn": "English",
+    "theme": "Тема",
+    "themeAuto": "Авто: як у системі, вночі темна",
+    "themeLight": "Світла",
+    "themeDark": "Темна"
+  },
+  "stub": {
+    "inProgress": "Екран у роботі"
+  }
+}

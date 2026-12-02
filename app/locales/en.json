@@ -1,0 +1,38 @@
+{
+  "app": {
+    "name": "Svitlo Planner"
+  },
+  "tabs": {
+    "today": "Today",
+    "schedule": "Schedule",
+    "devices": "Devices",
+    "settings": "Settings"
+  },
+  "common": {
+    "next": "Next",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "done": "Done",
+    "refresh": "Refresh",
+    "close": "Close"
+  },
+  "power": {
+    "on": "Power is on",
+    "off": "Power is off",
+    "maybe": "Possible"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "languageUk": "Українська",
+    "languageEn": "English",
+    "theme": "Theme",
+    "themeAuto": "Auto: follow system, dark at night",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "stub": {
+    "inProgress": "Screen in progress"
+  }
+}
