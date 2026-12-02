@@ -13,6 +13,8 @@ export interface Segment {
   end: number;
   on: boolean;
   hasMaybe: boolean;
+  /** True when every slot of this segment is "maybe" (a possible outage, not a planned one). */
+  allMaybe: boolean;
   /** True when what follows this segment is unknown (horizon or data ends here). */
   openEnd: boolean;
 }
@@ -62,8 +64,9 @@ export function buildTimeline(days: ScheduleDay[], from: number, to: number): Se
     if (last && last.on === piece.on && last.end === piece.start) {
       last.end = piece.end;
       last.hasMaybe = last.hasMaybe || piece.maybe;
+      last.allMaybe = last.allMaybe && piece.maybe;
     } else {
-      merged.push({ start: piece.start, end: piece.end, on: piece.on, hasMaybe: piece.maybe, openEnd: false });
+      merged.push({ start: piece.start, end: piece.end, on: piece.on, hasMaybe: piece.maybe, allMaybe: piece.maybe, openEnd: false });
     }
   }
   if (merged.length > 0) merged[merged.length - 1].openEnd = true;

@@ -105,11 +105,11 @@ function prepareDevices(devices: readonly Device[]): Prepared {
 }
 
 function allOn(from: number, to: number): Segment[] {
-  return [{ start: from, end: to, on: true, hasMaybe: false, openEnd: true }];
+  return [{ start: from, end: to, on: true, hasMaybe: false, allMaybe: false, openEnd: true }];
 }
 
 function allOff(from: number, to: number): Segment[] {
-  return [{ start: from, end: to, on: false, hasMaybe: false, openEnd: true }];
+  return [{ start: from, end: to, on: false, hasMaybe: false, allMaybe: false, openEnd: true }];
 }
 
 function copyWithEnergy(sim: readonly SimDevice[], energies: readonly number[]): SimDevice[] {
