@@ -71,11 +71,46 @@ async def test_robots_partial_disallow_and_missing_robots() -> None:
 
 
 @pytest.mark.anyio
-async def test_forbidden_robots_means_disallow_all() -> None:
-    fetcher = _fetcher(_site({"/robots.txt": httpx.Response(403), "/api/x": httpx.Response(200, text="ok")}))
-    with pytest.raises(SourceBlocked):
-        await fetcher.get("https://example.org/api/x")
+@pytest.mark.parametrize("status", [401, 403, 404, 410])
+async def test_unavailable_robots_means_no_rules(status: int) -> None:
+    """RFC 9309, 2.3.1.3: a 4xx answer for robots.txt means the file is unavailable."""
+    fetcher = _fetcher(_site({"/robots.txt": httpx.Response(status), "/api/x": httpx.Response(200, text="ok")}))
+    assert (await fetcher.get("https://example.org/api/x")).status == 200
     await fetcher.aclose()
+
+
+@pytest.mark.anyio
+async def test_unreachable_robots_means_disallow_all() -> None:
+    """RFC 9309, 2.3.1.4: a 5xx answer or a network failure means complete disallow."""
+    seen: list[httpx.Request] = []
+    failing = _fetcher(_site({"/robots.txt": httpx.Response(503), "/api/x": httpx.Response(200, text="ok")}, seen))
+    with pytest.raises(SourceBlocked, match="robots"):
+        await failing.get("https://example.org/api/x")
+    await failing.aclose()
+    assert [request.url.path for request in seen] == ["/robots.txt"]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            raise httpx.ConnectTimeout("timed out", request=request)
+        return httpx.Response(200, text="ok")
+
+    offline = _fetcher(handler)
+    with pytest.raises(SourceBlocked, match="robots"):
+        await offline.get("https://example.org/api/x")
+    await offline.aclose()
+
+
+@pytest.mark.anyio
+async def test_protection_page_instead_of_robots_gives_no_rules_but_data_is_still_checked() -> None:
+    stub = httpx.Response(200, content=b'<html><iframe src="/_Incapsula_Resource?x=1"></iframe></html>')
+    open_api = _fetcher(_site({"/robots.txt": stub, "/api/x": httpx.Response(200, text='{"ok": true}')}))
+    assert (await open_api.get("https://example.org/api/x")).status == 200
+    await open_api.aclose()
+
+    closed = _fetcher(_site({"/robots.txt": stub, "/page": stub}))
+    with pytest.raises(SourceBlocked, match="bot protection"):
+        await closed.get("https://example.org/page")
+    await closed.aclose()
 
 
 @pytest.mark.anyio

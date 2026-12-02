@@ -3,7 +3,8 @@
 Rules enforced here for every source:
 - an honest User-Agent that names the project;
 - at most one request per `min_host_interval` seconds to the same host;
-- robots.txt is read once a day per host and respected;
+- robots.txt is read once a day per host and respected, with the unavailable and unreachable
+  cases handled as RFC 9309 says;
 - conditional requests (ETag / Last-Modified) so unchanged pages cost the site almost nothing;
 - no retries in a loop, no attempts to pass bot protection: a blocked source is reported as blocked.
 """
@@ -11,6 +12,7 @@ Rules enforced here for every source:
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
 from dataclasses import dataclass
 from datetime import datetime
@@ -22,6 +24,15 @@ import httpx
 from server.config import KYIV_TZ, Settings
 
 ROBOTS_TTL_SECONDS = 24 * 3600
+ROBOTS_RETRY_SECONDS = 15 * 60
+
+logger = logging.getLogger(__name__)
+
+
+def _disallow_all() -> RobotFileParser:
+    parser = RobotFileParser()
+    parser.parse(["User-agent: *", "Disallow: /"])
+    return parser
 
 
 class SourceBlocked(Exception):
@@ -85,25 +96,39 @@ class PoliteFetcher:
                 await asyncio.sleep(pause)
 
     async def _robots_for(self, scheme: str, host: str) -> RobotFileParser | None:
+        """Rules of a host by RFC 9309. None means "no rules".
+
+        - 2xx with a robots file: its rules apply.
+        - 4xx: the file is unavailable, there are no rules.
+        - 5xx or a network error: the file is unreachable, everything is disallowed until
+          it can be read (checked again after ROBOTS_RETRY_SECONDS).
+        - 2xx with a bot protection page instead of a robots file: there is nothing to parse,
+          so there are no rules; this is logged, and the data request still fails with
+          SourceBlocked if the data itself is behind the protection.
+        """
         cached = self._robots.get(host)
-        if cached and time.monotonic() - cached[0] < ROBOTS_TTL_SECONDS:
+        if cached and time.monotonic() < cached[0]:
             return cached[1]
         parser: RobotFileParser | None = None
+        ttl = ROBOTS_TTL_SECONDS
         await self._wait_turn(host)
         try:
             response = await self._client.get(f"{scheme}://{host}/robots.txt")
-            self._host_last[host] = time.monotonic()
-            if response.status_code == 200 and response.text.strip():
-                parser = RobotFileParser()
-                parser.parse(response.text.splitlines())
-            elif response.status_code in (401, 403):
-                # Standard reading of the robots protocol: access to robots.txt denied means disallow all.
-                parser = RobotFileParser()
-                parser.parse(["User-agent: *", "Disallow: /"])
+            if 200 <= response.status_code < 300:
+                if looks_like_bot_protection(response.content):
+                    logger.warning("robots.txt of %s is a bot protection page, no rules could be read", host)
+                elif response.text.strip():
+                    parser = RobotFileParser()
+                    parser.parse(response.text.splitlines())
+            elif response.status_code >= 500:
+                parser = _disallow_all()
+                ttl = ROBOTS_RETRY_SECONDS
         except httpx.HTTPError:
+            parser = _disallow_all()
+            ttl = ROBOTS_RETRY_SECONDS
+        finally:
             self._host_last[host] = time.monotonic()
-            parser = None
-        self._robots[host] = (time.monotonic(), parser)
+        self._robots[host] = (time.monotonic() + ttl, parser)
         return parser
 
     async def get(self, url: str) -> FetchResult:
