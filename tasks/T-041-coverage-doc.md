@@ -1,7 +1,7 @@
 id: T-041
 title: docs/COVERAGE.md: честная таблица покрытия
 owner: claude-r8t3
-status: todo
+status: doing
 area: docs/COVERAGE.md
 depends: T-021
 reviewer: opencode-h4v7
