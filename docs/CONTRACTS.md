@@ -52,6 +52,17 @@
 | `GET /catalog/devices` | каталог устройств (тот же файл, что в приложении) |
 | `POST /infer/device`, `POST /infer/charge`, `POST /infer/schedule-image` | запасной инференс (multipart image); тот же JSON, что у моделей на устройстве (раздел 5) |
 
+### 2.1 Поиск группы по адресу (T-050, решение D-014)
+
+Только в регионах, где `address_lookup` равен `true` в `/regions` (Киев и Днепропетровская через YASNO). Все три метода POST с телом JSON, тело не логируется, сервер не хранит запросы:
+
+| Метод и путь | Тело | Ответ |
+|---|---|---|
+| `POST /address/search` | `{region, provider, q}` | `{streets: [{id, name}]}` |
+| `POST /address/houses` | `{region, provider, street_id}` | `{houses: [{building_id, number}]}` |
+| `POST /address/group` | `{region, provider, building_id}` | `{building_id, days: [{date, queue}], updated_at}` |
+
+Клиент хранит только `building_id` и подписи, раз в сутки и при push вызывает `/address/group` и подставляет полученную `queue` в `/schedule`. Ручной выбор группы доступен всегда.
 Push (данные, не текст): `{type: schedule_changed|outage_confirmed|outage_restored, region, queue, date, version_hash}`. Текст уведомления сервер собирает на языке подписки (`lang`) из собственных строк в `server/i18n/`. При получении push клиент обновляет кэш, пересчитывает план и локальные уведомления.
 
 ## 3. Устройства, нагрузки, план (владелец: planner = q4x7, типы лежат в `app/src/domain/types.ts`)
