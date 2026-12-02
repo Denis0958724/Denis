@@ -1,0 +1,93 @@
+{
+  "reviewed": 255,
+  "label_errors": 14,
+  "label_error_rate": 0.0549,
+  "label_confusion_first_to_review": {
+    "restoration->emergency_outage": 3,
+    "offtopic->emergency_outage": 3,
+    "emergency_outage->new_schedule": 2,
+    "restoration->offtopic": 2,
+    "emergency_outage->offtopic": 1,
+    "schedule_change->offtopic": 1,
+    "new_schedule->emergency_outage": 1,
+    "offtopic->restoration": 1
+  },
+  "date_ref_mismatch": 16,
+  "entities_strict_span": {
+    "DATE_REF": {
+      "precision": 0.829,
+      "recall": 0.922,
+      "f1": 0.873,
+      "gold": 153
+    },
+    "END": {
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1": 0.995,
+      "gold": 2061
+    },
+    "PLACE": {
+      "precision": 0.885,
+      "recall": 0.6,
+      "f1": 0.715,
+      "gold": 90
+    },
+    "QUEUE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gold": 925
+    },
+    "REGION": {
+      "precision": 0.806,
+      "recall": 0.725,
+      "f1": 0.763,
+      "gold": 240
+    },
+    "START": {
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1": 0.995,
+      "gold": 2060
+    }
+  },
+  "entities_relaxed_overlap": {
+    "DATE_REF": {
+      "precision": 0.829,
+      "recall": 0.922,
+      "f1": 0.873,
+      "gold": 153
+    },
+    "END": {
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1": 0.995,
+      "gold": 2061
+    },
+    "PLACE": {
+      "precision": 0.918,
+      "recall": 0.622,
+      "f1": 0.742,
+      "gold": 90
+    },
+    "QUEUE": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "gold": 925
+    },
+    "REGION": {
+      "precision": 0.917,
+      "recall": 0.825,
+      "f1": 0.868,
+      "gold": 240
+    },
+    "START": {
+      "precision": 1.0,
+      "recall": 0.99,
+      "f1": 0.995,
+      "gold": 2060
+    }
+  },
+  "generated_at": "2026-12-03T01:13:38+02:00"
+}

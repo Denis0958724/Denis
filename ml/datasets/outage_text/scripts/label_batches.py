@@ -16,7 +16,7 @@ Input: data/outage_text/interim/posts_prelabeled.jsonl (rules-v1 drafts, see pre
         Compares data/outage_text/review/reviewed_NNN.jsonl with the labeled records:
         label error rate, entity precision and recall by type. Writes review_report.json.
     label_batches.py finalize
-        Applies review fixes, assigns splits (test = held-out channels ~15 %, val = latest 15 % of
+        Applies review fixes, assigns splits (test = held-out providers ~15 %, val = latest 15 % of
         the remaining channels by time), writes ml/datasets/outage_text/posts.jsonl and STATS.md.
 """
 import argparse
@@ -197,27 +197,57 @@ def ent_set(r, typ=None):
     return {(e["type"], e["start"], e["end"]) for e in r["entities"] if typ is None or e["type"] == typ}
 
 
+def relaxed_match(gold: list, pred: list) -> int:
+    """Greedy one-to-one matching: same type and overlapping spans (span-boundary conventions such as
+    "Черкаській" vs "Черкаській області" are not counted as errors here)."""
+    used, tp = set(), 0
+    for g in gold:
+        for i, q in enumerate(pred):
+            if i in used or q["type"] != g["type"]:
+                continue
+            if q["start"] < g["end"] and g["start"] < q["end"]:
+                used.add(i)
+                tp += 1
+                break
+    return tp
+
+
+def prf(tp: int, n_pred: int, n_gold: int) -> dict:
+    p = tp / n_pred if n_pred else None
+    r = tp / n_gold if n_gold else None
+    f = 2 * p * r / (p + r) if p and r else None
+    return {"precision": round(p, 3) if p is not None else None, "recall": round(r, 3) if r is not None else None,
+            "f1": round(f, 3) if f is not None else None, "gold": n_gold}
+
+
 def cmd_review_score(a) -> int:
+    """Agreement of the first labels with the blind review labels (review = reference)."""
     lab = {r["id"]: r for r in read_jsonl(DATA / "interim" / "labeled_all.jsonl")}
     rev = []
     for p in sorted((DATA / "review").glob("reviewed_*.jsonl")):
-        rev += read_jsonl(p)
+        rev += [r for r in read_jsonl(p) if r["id"] in lab]
     n = len(rev)
-    label_err = sum(1 for r in rev if r["id"] in lab and lab[r["id"]]["label"] != r["label"])
-    per_type = {}
+    label_err = sum(1 for r in rev if lab[r["id"]]["label"] != r["label"])
+    confusion = Counter((lab[r["id"]]["label"], r["label"]) for r in rev if lab[r["id"]]["label"] != r["label"])
+    date_err = sum(1 for r in rev if lab[r["id"]].get("date_ref") != r.get("date_ref"))
+    strict, relaxed = {}, {}
     for t in sorted(ETYPES):
-        tp = fp = fn = 0
+        tp = n_pred = n_gold = rtp = 0
         for r in rev:
-            if r["id"] not in lab:
-                continue
-            gold, pred = ent_set(r, t), ent_set(lab[r["id"]], t)
-            tp += len(gold & pred)
-            fp += len(pred - gold)
-            fn += len(gold - pred)
-        per_type[t] = {"precision": round(tp / (tp + fp), 3) if tp + fp else None,
-                       "recall": round(tp / (tp + fn), 3) if tp + fn else None, "gold": tp + fn}
+            gold = [e for e in r["entities"] if e["type"] == t]
+            pred = [e for e in lab[r["id"]]["entities"] if e["type"] == t]
+            gs, ps = {(e["start"], e["end"]) for e in gold}, {(e["start"], e["end"]) for e in pred}
+            tp += len(gs & ps)
+            rtp += relaxed_match(gold, pred)
+            n_pred += len(pred)
+            n_gold += len(gold)
+        strict[t] = prf(tp, n_pred, n_gold)
+        relaxed[t] = prf(rtp, n_pred, n_gold)
     rep = {"reviewed": n, "label_errors": label_err, "label_error_rate": round(label_err / n, 4) if n else None,
-           "entities": per_type, "generated_at": datetime.now(KYIV).isoformat(timespec="seconds")}
+           "label_confusion_first_to_review": {f"{a_}->{b}": c for (a_, b), c in confusion.most_common()},
+           "date_ref_mismatch": date_err,
+           "entities_strict_span": strict, "entities_relaxed_overlap": relaxed,
+           "generated_at": datetime.now(KYIV).isoformat(timespec="seconds")}
     (DS / "review_report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(rep, ensure_ascii=False, indent=2))
     return 0
@@ -238,36 +268,69 @@ def cmd_finalize(a) -> int:
                 r["reviewed"] = True
                 rows[r["id"]] = r
     rows = list(rows.values())
-    # test: whole channels held out, chosen deterministically until ~15 % of posts
+    # test: whole PROVIDERS held out (sibling channels of one utility repost the same texts, so holding out a
+    # single channel would leak near-duplicates); chosen deterministically until ~15 % of posts
     by_ch = defaultdict(list)
+    by_prov = defaultdict(list)
     for r in rows:
         by_ch[r["channel"]].append(r)
-    order = sorted(by_ch, key=lambda c: h("test-ch:" + c))
-    test_ch, n_test = set(), 0
-    for c in order:
-        if n_test >= 0.15 * len(rows):
-            break
-        if n_test + len(by_ch[c]) > 0.22 * len(rows):
+        by_prov[r["provider"]].append(r)
+    # exhaustive search over provider subsets (14 providers -> 16k subsets): test holds 12-20 % of posts and
+    # every label as close as possible to 15 % of its posts; deterministic tie-break by hash
+    provs = sorted(by_prov)
+    lab_tot = Counter(r["label"] for r in rows)
+    per = {c: Counter(r["label"] for r in by_prov[c]) for c in provs}
+    best, best_key = None, None
+    for mask in range(1, 1 << len(provs)):
+        chosen = [provs[i] for i in range(len(provs)) if mask >> i & 1]
+        n = sum(len(by_prov[c]) for c in chosen)
+        if not 0.12 * len(rows) <= n <= 0.20 * len(rows):
             continue
-        test_ch.add(c)
-        n_test += len(by_ch[c])
-    rest = sorted((r for r in rows if r["channel"] not in test_ch), key=lambda r: r["published_at"])
-    n_val = round(0.15 * len(rows))
-    val_ids = {r["id"] for r in rest[-n_val:]} if n_val else set()
+        shares = [sum(per[c][lab] for c in chosen) / lab_tot[lab] for lab in LABELS if lab_tot[lab]]
+        key = (round(max(abs(x - 0.15) for x in shares), 4), h("test-prov:" + ",".join(chosen)))
+        if best_key is None or key < best_key:
+            best, best_key = chosen, key
+    test_prov = set(best or [])
+    test_ch = {r["channel"] for r in rows if r["provider"] in test_prov}
+    # the rest: time split by groups of near-identical texts (sibling channels repost the same notice):
+    # newest ~8 % of all posts -> test (test_kind=time), the ~12 % before them -> val, older -> train
+    rest = [r for r in rows if r["provider"] not in test_prov]
+    groups = defaultdict(list)
+    for r in rest:
+        groups[norm_text(r["text"])[:300]].append(r)
+    gl = sorted(groups.values(), key=lambda g: max(x["published_at"] for x in g), reverse=True)
+    n_time_test, n_val = round(0.08 * len(rows)), round(0.12 * len(rows))
+    filled_t = filled_v = 0
+    for g in gl:
+        if filled_t < n_time_test:
+            sp, filled_t = "test", filled_t + len(g)
+        elif filled_v < n_val:
+            sp, filled_v = "val", filled_v + len(g)
+        else:
+            sp = "train"
+        for r in g:
+            r["split"] = sp
+            r["test_kind"] = "time" if sp == "test" else None
     for r in rows:
-        r["split"] = "test" if r["channel"] in test_ch else ("val" if r["id"] in val_ids else "train")
+        if r["provider"] in test_prov:
+            r["split"], r["test_kind"] = "test", "new_provider"
+        if r.get("test_kind") is None:
+            r.pop("test_kind", None)
     rows.sort(key=lambda r: (r["split"], r["published_at"], r["id"]))
     write_jsonl(DS / "posts.jsonl", rows)
     tab = defaultdict(Counter)
     for r in rows:
         tab[r["label"]][r["split"]] += 1
+        if r["split"] == "test":
+            tab[r["label"]]["test_" + r["test_kind"]] += 1
     now = datetime.now(KYIV).strftime("%Y-%m-%d %H:%M")
     L = ["# D4 outage_text: статистика", "", f"Генерируется `scripts/label_batches.py finalize`. Обновлено: {now} (Киев).", "",
-         f"Всего постов: {len(rows)}. Каналов: {len(by_ch)}. Тестовые каналы (нет в train): {', '.join(sorted(test_ch))}.", "",
-         "| Метка | train | val | test | всего |", "|---|---|---|---|---|"]
+         f"Всего постов: {len(rows)}. Каналов: {len(by_ch)}, провайдеров: {len(by_prov)}. Тестовые провайдеры (целиком, нет в train и val): {', '.join(sorted(test_prov))}.", "",
+         "Тест из двух частей (поле test_kind): new_provider - провайдеры целиком, которых нет в train и val (проверка переноса на новый источник); time - самые новые посты остальных провайдеров (группы одинаковых текстов не разрываются).", "",
+         "| Метка | train | val | test (time) | test (new_provider) | всего |", "|---|---|---|---|---|---|"]
     for lab in LABELS:
         t = tab[lab]
-        L.append(f"| {lab} | {t['train']} | {t['val']} | {t['test']} | {sum(t.values())} |")
+        L.append(f"| {lab} | {t['train']} | {t['val']} | {t['test_time']} | {t['test_new_provider']} | {t['train'] + t['val'] + t['test']} |")
     ents = Counter(e["type"] for r in rows for e in r["entities"])
     L += ["", "Сущности: " + ", ".join(f"{k} {v}" for k, v in sorted(ents.items())),
           "", "Слепая повторная разметка ревьюером (выборка 15 %): " + str(sum(1 for r in rows if r.get("reviewed"))),
