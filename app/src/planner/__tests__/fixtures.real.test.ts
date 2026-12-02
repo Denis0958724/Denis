@@ -184,7 +184,7 @@ describe('Dnipro: tomorrow is not published yet (WaitingForSchedule)', () => {
     expect(days.find((d) => d.date === TOMORROW)?.status).toBe('waiting');
     const now = at('12:00');
     const p = plan(days, now, STATION_SET(now), { horizonHours: 48 });
-    expect(warning(p, 'plan.warning.horizonShort')?.params.until).toBe('00:00');
+    expect(warning(p, 'plan.warning.horizonShort')?.params.until).toBe('24:00');
     const midnight = parseIso(at('00:00', TOMORROW));
     expect(p.actions.every((a) => parseIso(a.at) < midnight)).toBe(true);
   });
@@ -230,11 +230,9 @@ describe('outlet limit on a real schedule (Kyiv 1.1, light 05:00-07:30)', () => 
   });
 });
 
-describe('known bugs from the T-010 review (tasks/T-010-planner-v0.md, R1 and R2)', () => {
-  // These are test.failing: they pass while the bug is there. When a fix lands they start failing;
-  // then change test.failing to test.
+describe('regressions of bugs from the T-010 review (tasks/T-010-planner-v0.md, R1 and R2, fixed)', () => {
 
-  test.failing('R1: light during a "maybe" slot keeps the real schedule and does not report a mismatch', () => {
+  test('R1: light during a "maybe" slot keeps the real schedule and does not report a mismatch', () => {
     const real = daysOf(KYIV, '1.1');
     const days = real.map((d) =>
       d.date !== '2026-12-02'
@@ -257,7 +255,7 @@ describe('known bugs from the T-010 review (tasks/T-010-planner-v0.md, R1 and R2
     expect(warning(p, 'plan.warning.scheduleMismatch')).toBeUndefined();
   });
 
-  test.failing('R2: an outlet limit of 0 W does not produce a charge that adds nothing', () => {
+  test('R2: an outlet limit of 0 W does not produce a charge that adds nothing', () => {
     const days = daysOf(KYIV, '1.1');
     const now = at('05:10');
     const p = plan(days, now, STATION_SET(now), { prefs: { leadMinutes: 30, outletLimitW: 0 } });

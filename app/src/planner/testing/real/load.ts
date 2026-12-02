@@ -9,9 +9,7 @@ import dniproCek from './dnipropetrovsk_yasno_cek_20261202_2342.json';
 import dniproDnem from './dnipropetrovsk_yasno_dnem_20261202_2342.json';
 import kyivEmergency from './kyiv-city_yasno_20261202_2327_emergency.json';
 import kyiv from './kyiv-city_yasno_20261202_2342.json';
-import kyivOblast from './kyiv-oblast_dtek_20261202.json';
 import lviv from './lviv_loe_20261202.json';
-import odesa from './odesa_dtek_20261202.json';
 
 export interface RealSource {
   name: string;
@@ -27,12 +25,11 @@ export const KYIV = source('kyiv-city yasno 23:42', kyiv);
 export const KYIV_EMERGENCY = source('kyiv-city yasno 23:27 emergency', kyivEmergency);
 export const DNIPRO_DNEM = source('dnipropetrovsk yasno dnem', dniproDnem);
 export const DNIPRO_CEK = source('dnipropetrovsk yasno cek', dniproCek);
-export const KYIV_OBLAST = source('kyiv-oblast dtek', kyivOblast);
-export const ODESA = source('odesa dtek', odesa);
 export const LVIV = source('lviv loe', lviv);
 
 /** Every source whose days carry an applicable schedule today. */
-export const SCHEDULE_SOURCES: RealSource[] = [KYIV, DNIPRO_DNEM, DNIPRO_CEK, KYIV_OBLAST, ODESA, LVIV];
+// The DTEK mirror (Kyiv oblast, Odesa) is not used, D-013, so it is not test data either.
+export const SCHEDULE_SOURCES: RealSource[] = [KYIV, DNIPRO_DNEM, DNIPRO_CEK, LVIV];
 
 /** The date all fixtures were fetched on; tomorrow is 2026-12-03. */
 export const TODAY = '2026-12-02';
