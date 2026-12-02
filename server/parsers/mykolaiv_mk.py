@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 INFO = SourceInfo(
     source_id="mykolaiv_mk",
     region="mykolaiv",
-    provider="mykolaivoblenergo",
+    provider="oblenergo-mykolaiv",
     provider_name_uk="Миколаївобленерго",
     provider_name_en="Mykolaivoblenergo",
     url="https://off.energy.mk.ua/api/v2/schedule/active",
@@ -54,6 +54,7 @@ _TYPE_MAP: dict[str, SlotState] = {
     "probably_off": SlotState.maybe,
     "maybe": SlotState.maybe,
     "on": SlotState.on,
+    "enable": SlotState.on,
 }
 
 # Precedence when resolving duplicate entries for the same 30-minute cell.
@@ -120,8 +121,8 @@ class MykolaivMkParser(SourceParser):
                     continue
                 queue = QUEUE_ID_MAP.get(queue_id)
                 if queue is None:
-                    logger.warning("%s: unknown outage_queue_id %s, skipping", self.info.source_id, queue_id)
-                    continue
+                    # Unknown ID may mean renumbering; skipping would falsely mark all queues as power on.
+                    raise ParseError(f"{self.info.source_id}: unknown outage_queue_id {queue_id}")
                 if not 1 <= ts_id <= 48:
                     raise ParseError(f"{self.info.source_id}: time_series_id out of range: {ts_id}")
 

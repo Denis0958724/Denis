@@ -269,3 +269,119 @@ def test_text_utils_year_rollover_and_midnight() -> None:
     assert infer_year(12, 30, date(2027, 1, 1)) == date(2026, 12, 30)
     assert parse_uk_date("Графік на 3 Грудня", date(2026, 12, 2)) == date(2026, 12, 3)
     assert extract_intervals("21:00 - 00:00") == [(21 * 60, 24 * 60)]
+
+
+def test_provider_ids_follow_oblenergo_region_scheme() -> None:
+    expected = {
+        lviv_loe.parser: "oblenergo-lviv",
+        kharkiv_rss.parser: "oblenergo-kharkiv",
+        zaporizhzhia_zoe.parser: "oblenergo-zaporizhzhia",
+        mykolaiv_mk.parser: "oblenergo-mykolaiv",
+        rivne_roe.parser: "oblenergo-rivne",
+        chernivtsi_cv.parser: "oblenergo-chernivtsi",
+    }
+    for parser, provider_id in expected.items():
+        assert parser.info.provider == provider_id
+
+
+def test_mykolaiv_unknown_queue_id_raises_parse_error() -> None:
+    payload = [
+        {
+            "id": 999,
+            "from": "2026-12-02T22:00:00.000000Z",
+            "to": "2026-12-03T21:59:00.000000Z",
+            "series": [
+                {"time_series_id": 1, "outage_queue_id": 9999, "type": "OFF"},
+            ],
+        }
+    ]
+    with pytest.raises(ParseError, match="unknown outage_queue_id"):
+        mykolaiv_mk.parser.parse(json.dumps(payload).encode(), FETCHED)
+
+
+def test_rivne_intervals_beat_no_outage_words() -> None:
+    html = (
+        "<html><body><table>"
+        "<tr><th>Підчерга</th><th>1.1</th><th>1.2</th><th>2.1</th>"
+        "<th>2.2</th><th>3.1</th><th>3.2</th></tr>"
+        "<tr><td>03.12.2026</td>"
+        "<td>світла немає 14:00 - 18:00</td>"
+        "<td>немає</td>"
+        "<td>відключень не планується</td>"
+        "<td>-</td><td>08:00 - 10:00</td><td>10:00 - 12:00</td>"
+        "</tr></table></body></html>"
+    )
+    schedules = _by_day_queue(rivne_roe.parser.parse(html.encode(), FETCHED))
+    # Explicit interval wins even though "немає" is in the cell.
+    q11 = schedules[(date(2026, 12, 3), "1.1")]
+    assert [(s.start, s.end) for s in q11.slots if s.state == SlotState.off] == [("14:00", "18:00")]
+    # Ambiguous standalone "немає" without times must NOT become power on.
+    q12 = schedules[(date(2026, 12, 3), "1.2")]
+    assert [(s.start, s.end, s.state) for s in q12.slots] == [("00:00", "24:00", SlotState.maybe)]
+    # Explicit full phrase means power on all day.
+    q21 = schedules[(date(2026, 12, 3), "2.1")]
+    assert [(s.start, s.end, s.state) for s in q21.slots] == [("00:00", "24:00", SlotState.on)]
+
+
+def test_kharkiv_merged_queue_line_raises_parse_error() -> None:
+    rss = (
+        '<?xml version="1.0" encoding="utf-8"?><rss version="2.0"><channel><item>'
+        "<title>У Харківській області 3 грудня діятимуть графіки погодинних відключень</title>"
+        "<pubDate>Wed, 02 Dec 2026 19:21:10 +0000</pubDate>"
+        "<description><![CDATA["
+        "<p>1.1 09:30-12:00 1.2 13:00-16:00</p>"
+        "<p>2.1 13:00-16:30</p>"
+        "<p>2.2 02:30-06:00</p>"
+        "]]></description></item></channel></rss>"
+    )
+    with pytest.raises(ParseError, match="merged line"):
+        kharkiv_rss.parser.parse(rss.encode(), FETCHED)
+
+
+def test_zaporizhzhia_merged_queue_line_raises_parse_error() -> None:
+    html = (
+        "<html><body><article>"
+        "<h2>3 ГРУДНЯ ПО ЗАПОРІЗЬКІЙ ОБЛАСТІ ДІЯТИМУТЬ ГПВ</h2>"
+        "<p>1.1: 00:00 - 04:00 1.2: 08:00 - 12:00</p>"
+        "<p>2.1: 05:30 - 10:30</p>"
+        "<p>2.2: 04:00 - 09:00</p>"
+        "</article></body></html>"
+    )
+    with pytest.raises(ParseError, match="merged line"):
+        zaporizhzhia_zoe.parser.parse(html.encode(), FETCHED)
+
+
+def test_lviv_ignores_status_date_when_heading_has_no_date_and_handles_cancelled_gav() -> None:
+    # Missing date in heading: must NOT mistakenly parse "станом на 02.12.2026" as schedule date.
+    bad_heading = {
+        "hydra:member": [
+            {
+                "menuItems": [
+                    {
+                        "name": "Today",
+                        "rawHtml": "<p>Графік погодинних відключень</p>"
+                        "<p>Інформація станом на 19:18 02.12.2026</p>"
+                        "<p>Група 1.1. Електроенергії немає з 17:00 до 18:00.</p>",
+                    }
+                ]
+            }
+        ]
+    }
+    with pytest.raises(ParseError):
+        lviv_loe.parser.parse(json.dumps(bad_heading).encode(), FETCHED)
+
+    # Word boundary + "скасовано" must NOT falsely trigger emergency mode.
+    cancelled_gav = {
+        "hydra:member": [
+            {
+                "menuItems": [
+                    {
+                        "name": "Today",
+                        "rawHtml": "<p>Графік на 03.12.2026</p><p>Аварійні відключення (ГАВ) скасовано.</p>",
+                    }
+                ]
+            }
+        ]
+    }
+    with pytest.raises(ParseError):
+        lviv_loe.parser.parse(json.dumps(cancelled_gav).encode(), FETCHED)

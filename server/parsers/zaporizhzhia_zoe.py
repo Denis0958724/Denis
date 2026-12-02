@@ -19,7 +19,7 @@ from server.parsers.base import ParseError, SourceInfo, SourceParser
 INFO = SourceInfo(
     source_id="zaporizhzhia_zoe",
     region="zaporizhzhia",
-    provider="zoe-zaporizhzhia",
+    provider="oblenergo-zaporizhzhia",
     provider_name_uk="Запоріжжяобленерго",
     provider_name_en="Zaporizhzhiaoblenergo",
     url="https://www.zoe.com.ua/outage/",
@@ -31,6 +31,7 @@ INFO = SourceInfo(
 
 _ARTICLE_RE = re.compile(r"<article\b[^>]*>(.*?)</article>", re.IGNORECASE | re.DOTALL)
 _QUEUE_LINE_RE = re.compile(r"^\s*([1-6]\.[12])\s*[:\-–—]\s*(.+)$")
+_SECOND_QUEUE_RE = re.compile(r"(?<!\d)[1-6]\.[12](?!\d)")
 _UPDATED_TIME_RE = re.compile(r"оновлено(?:\s+о)?\s+(\d{1,2}):(\d{2})", re.IGNORECASE)
 _NO_OUTAGE_HINTS = ("не вимикається", "без відключень", "відключень немає", "не планується", "світло є")
 _MAX_DATES = 3
@@ -59,6 +60,8 @@ def _extract_queues(lines: list[str], source_id: str) -> dict[str, list[tuple[in
             continue
         queue = match.group(1)
         rest = match.group(2).strip()
+        if _SECOND_QUEUE_RE.search(rest):
+            raise ParseError(f"{source_id}: merged line with multiple queues starting at {queue}: {line!r}")
         lower = rest.lower()
         if any(hint in lower for hint in _NO_OUTAGE_HINTS):
             queues[queue] = []

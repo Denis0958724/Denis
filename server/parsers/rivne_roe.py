@@ -18,7 +18,7 @@ from server.parsers.base import ParseError, SourceInfo, SourceParser
 INFO = SourceInfo(
     source_id="rivne_roe",
     region="rivne",
-    provider="roe-rivne",
+    provider="oblenergo-rivne",
     provider_name_uk="Рівнеобленерго",
     provider_name_en="Rivneoblenergo",
     url="https://www.roe.vsei.ua/disconnections",
@@ -30,7 +30,14 @@ INFO = SourceInfo(
 
 _QUEUE_RE = re.compile(r"^[1-6]\.[12]$")
 _UPDATED_RE = re.compile(r"Оновлено:\s*(\d{2}\.\d{2}\.\d{4})\s+(\d{1,2}:\d{2})", re.IGNORECASE)
-_NO_OUTAGE_HINTS = ("не вимикається", "без відключень", "не планується", "відсутні", "немає")
+_NO_OUTAGE_HINTS = (
+    "не вимикається",
+    "без відключень",
+    "відключень не планується",
+    "відключень немає",
+    "не планується",
+    "світло є",
+)
 
 
 class _TableExtractor(HTMLParser):
@@ -114,18 +121,22 @@ class RivneRoeParser(SourceParser):
                     cell = row[col_i] if col_i < len(row) else ""
                     lower = cell.lower()
                     raw_slots: list[tuple[int, int, SlotState]] = []
-                    if cell and cell not in {"-", "—", "–"} and not any(h in lower for h in _NO_OUTAGE_HINTS):
-                        if ":" in cell:
-                            try:
-                                intervals = extract_intervals(cell)
-                            except ValueError as exc:
-                                raise ParseError(
-                                    f"{self.info.source_id}: bad cell {cell!r} for {queue} on {day}: {exc}"
-                                ) from exc
+                    # Check explicit time intervals FIRST so wording like "світла немає 14:00 - 18:00"
+                    # is never mistaken for "no outages".
+                    if ":" in cell:
+                        try:
+                            intervals = extract_intervals(cell)
+                        except ValueError as exc:
+                            raise ParseError(
+                                f"{self.info.source_id}: bad cell {cell!r} for {queue} on {day}: {exc}"
+                            ) from exc
+                        if intervals:
                             raw_slots = [(s, e, SlotState.off) for s, e in intervals]
                         else:
-                            # Non-empty unexpected wording in cell: never assume power is on.
                             raw_slots = [(0, 24 * 60, SlotState.maybe)]
+                    elif cell and cell not in {"-", "—", "–"} and not any(h in lower for h in _NO_OUTAGE_HINTS):
+                        # Non-empty unexpected wording without intervals: never assume power is on.
+                        raw_slots = [(0, 24 * 60, SlotState.maybe)]
 
                     try:
                         slots = normalize_slots(raw_slots, fill=SlotState.on)

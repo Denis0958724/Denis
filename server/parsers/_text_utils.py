@@ -146,7 +146,12 @@ def hhmm_to_minutes(hours: int, minutes: int) -> int:
 
 
 def extract_intervals(text: str) -> list[tuple[int, int]]:
-    """Extract all (start_min, end_min) intervals from a Ukrainian schedule line."""
+    """Extract all (start_min, end_min) intervals from a Ukrainian schedule line.
+
+    An end time of "00:00" after a non-zero start (e.g. "21:00 - 00:00") is normalized to 24:00.
+    Overnight intervals that cross midnight into the next day (e.g. "22:00 - 02:00") raise
+    ValueError so parsers fail loudly with ParseError instead of silently truncating an outage.
+    """
     normalized = html.unescape(text).replace("\xa0", " ")
     intervals: list[tuple[int, int]] = []
     for match in _INTERVAL_RE.finditer(normalized):

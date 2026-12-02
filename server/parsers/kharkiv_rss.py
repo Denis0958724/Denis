@@ -21,7 +21,7 @@ from server.parsers.base import ParseError, SourceInfo, SourceParser
 INFO = SourceInfo(
     source_id="kharkiv_rss",
     region="kharkiv",
-    provider="kharkivoblenergo",
+    provider="oblenergo-kharkiv",
     provider_name_uk="Харківобленерго",
     provider_name_en="Kharkivoblenergo",
     url="https://oblenergo.kharkiv.ua/uk/rss.xml",
@@ -32,6 +32,7 @@ INFO = SourceInfo(
 )
 
 _QUEUE_LINE_RE = re.compile(r"^\s*(?:черга\s*)?([1-6]\.[12])\s*[:\-–—]?\s*(.*)$", re.IGNORECASE)
+_SECOND_QUEUE_RE = re.compile(r"(?<!\d)[1-6]\.[12](?!\d)")
 _NO_OUTAGE_HINTS = ("не вимикається", "без відключень", "відключень немає", "не планується", "світло є")
 
 
@@ -57,6 +58,8 @@ def _extract_queues(lines: list[str], source_id: str) -> dict[str, list[tuple[in
         rest = match.group(2).strip()
         if not rest:
             continue
+        if _SECOND_QUEUE_RE.search(rest):
+            raise ParseError(f"{source_id}: merged line with multiple queues starting at {queue}: {line!r}")
         lower = rest.lower()
         if any(hint in lower for hint in _NO_OUTAGE_HINTS):
             queues[queue] = []

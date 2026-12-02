@@ -21,7 +21,7 @@ from server.parsers.base import ParseError, SourceInfo, SourceParser
 INFO = SourceInfo(
     source_id="lviv_loe",
     region="lviv",
-    provider="loe-lviv",
+    provider="oblenergo-lviv",
     provider_name_uk="Львівобленерго",
     provider_name_en="Lvivoblenergo",
     url="https://api.loe.lviv.ua/api/menus?page=1&type=photo-grafic",
@@ -34,7 +34,11 @@ INFO = SourceInfo(
 _UPDATED_RE = re.compile(r"станом\s+на\s+(\d{1,2}:\d{2})\s+(\d{2}\.\d{2}\.\d{4})", re.IGNORECASE)
 _GROUP_LINE_RE = re.compile(r"^\s*Група\s+(\d+(?:\.\d+)?)\s*[\.:]?\s*(.*)$", re.IGNORECASE)
 _NO_OUTAGE_HINTS = ("електроенергія є", "відключень не заплановано", "не вимикається", "без відключень")
-_EMERGENCY_HINTS = ("аварійні відключення", "екстрені відключення", "гав")
+_EMERGENCY_RE = re.compile(
+    r"(?:аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*|(?<![\w])гав(?![\w]))",
+    re.IGNORECASE,
+)
+_CANCELLED_RE = re.compile(r"скасован", re.IGNORECASE)
 _DEFAULT_QUEUES = ("1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2")
 
 
@@ -48,9 +52,9 @@ def _parse_menu_html(
         return []
 
     full_text = "\n".join(lines)
-    day = parse_uk_date(lines[0], fetched_at.astimezone(KYIV_TZ).date())
-    if day is None:
-        day = parse_uk_date(full_text, fetched_at.astimezone(KYIV_TZ).date())
+    ref_date = fetched_at.astimezone(KYIV_TZ).date()
+    # Read schedule date strictly from the heading line (never from "станом на ...").
+    day = parse_uk_date(lines[0], ref_date) if "станом на" not in lines[0].lower() else None
     if day is None:
         return []
 
@@ -99,7 +103,7 @@ def _parse_menu_html(
             )
         )
 
-    if not schedules and any(hint in full_text.lower() for hint in _EMERGENCY_HINTS):
+    if not schedules and _EMERGENCY_RE.search(full_text) and not _CANCELLED_RE.search(full_text):
         for queue in _DEFAULT_QUEUES:
             schedules.append(
                 DaySchedule(
