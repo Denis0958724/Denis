@@ -783,3 +783,24 @@ async def test_ivano_frankivsk_poll_source_12_urls_and_atomic_failure(storage: S
         assert ok2.events == []
     finally:
         await fetcher.aclose()
+
+
+def test_chernivtsi_next_day_tab_and_duplicate_dedup() -> None:
+    p = chernivtsi_cv.parser
+    assert p.urls() == ["https://oblenergo.cv.ua/shutdowns/", "https://oblenergo.cv.ua/shutdowns/?next"]
+
+    today_raw = (FIXTURES / "chernivtsi/cv_shutdowns_20261202.html").read_bytes()
+    # When tomorrow is not yet published, ?next repeats today's page -> deduplicated cleanly to 12 schedules.
+    deduped = p.parse_many([(p.info.url, today_raw), (chernivtsi_cv.NEXT_URL, today_raw)], FETCHED)
+    assert len(deduped) == 12
+    assert {s.date for s in deduped} == {date(2026, 12, 2)}
+
+    # When tomorrow IS published, ?next shows <a>02.12.2026</a><b>03.12.2026</b> -> active <b> date must win!
+    tomorrow_raw = today_raw.replace(
+        b'<b>02.12.2026</b><a href="/shutdowns/?next">03.12.2026</a>',
+        b'<a href="/shutdowns/">02.12.2026</a><b>03.12.2026</b>',
+    )
+    both = _by_day_queue(p.parse_many([(p.info.url, today_raw), (chernivtsi_cv.NEXT_URL, tomorrow_raw)], FETCHED))
+    assert len(both) == 24
+    assert {d for d, _ in both} == {date(2026, 12, 2), date(2026, 12, 3)}
+    assert both[(date(2026, 12, 3), "1")].source_url == chernivtsi_cv.NEXT_URL

@@ -1,6 +1,8 @@
 """Chernivtsi Oblast: Chernivtsioblenergo official HTML half-hour schedule grid.
 
-Endpoint: https://oblenergo.cv.ua/shutdowns/ (allowed by robots.txt).
+Endpoints:
+- https://oblenergo.cv.ua/shutdowns/ (today)
+- https://oblenergo.cv.ua/shutdowns/?next (tomorrow when published; otherwise repeats today)
 Groups are numbered 1..12 in `<div id="inf1" data-id="1">...</div>` with 48 half-hour tags:
   <u>з</u>  -> power on ("Заживлені")
   <o>в</o>  -> power off ("Відключені")
@@ -11,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import re
+from datetime import date as date_type
 from datetime import datetime
 
 from server.config import KYIV_TZ
@@ -19,6 +22,8 @@ from server.parsers._text_utils import DMY_DATE_RE, parse_kyiv_dmy_hm
 from server.parsers.base import ParseError, SourceInfo, SourceParser
 
 logger = logging.getLogger(__name__)
+
+NEXT_URL = "https://oblenergo.cv.ua/shutdowns/?next"
 
 INFO = SourceInfo(
     source_id="chernivtsi_cv",
@@ -33,6 +38,11 @@ INFO = SourceInfo(
     poll_minutes=10,
 )
 
+# Active date tab inside <div id="gsv_t">: <b>02.12.2026</b> (inactive tab is an <a> link).
+_ACTIVE_TAB_DATE_RE = re.compile(
+    r'<div\s+id="gsv_t"[^>]*>(?:(?!<div\s+id=).){0,300}?<b>\s*(\d{2}\.\d{2}\.\d{4})\s*</b>',
+    re.IGNORECASE | re.DOTALL,
+)
 _SCHEDULE_DATE_RE = re.compile(
     r"Графік\s+погодинних\s+відключень\s*(?:<[^>]+>\s*)*(\d{2}\.\d{2}\.\d{4})",
     re.IGNORECASE,
@@ -52,10 +62,13 @@ _CELL_STATES: dict[str, SlotState] = {
 class ChernivtsiCvParser(SourceParser):
     info = INFO
 
-    def parse(self, raw: bytes, fetched_at: datetime) -> list[DaySchedule]:
+    def urls(self) -> list[str]:
+        return [self.info.url, NEXT_URL]
+
+    def _parse_page(self, raw: bytes, fetched_at: datetime, *, source_url: str) -> list[DaySchedule]:
         html_text = raw.decode("utf-8", errors="replace")
 
-        date_match = _SCHEDULE_DATE_RE.search(html_text)
+        date_match = _ACTIVE_TAB_DATE_RE.search(html_text) or _SCHEDULE_DATE_RE.search(html_text)
         if not date_match:
             # Fallback to first DD.MM.YYYY date before the grid itself.
             grid_pos = html_text.find('id="inf1"')
@@ -110,13 +123,31 @@ class ChernivtsiCvParser(SourceParser):
                     date=day,
                     status=ScheduleStatus.schedule,
                     slots=slots,
-                    source_url=self.info.url,
+                    source_url=source_url,
                     fetched_at=fetched_at,
                     kind=ScheduleKind.official,
                     source_updated_at=source_updated_at,
                 )
             )
 
+        return schedules
+
+    def parse(self, raw: bytes, fetched_at: datetime) -> list[DaySchedule]:
+        return self._parse_page(raw, fetched_at, source_url=self.info.url)
+
+    def parse_many(self, responses: list[tuple[str, bytes]], fetched_at: datetime) -> list[DaySchedule]:
+        if not responses:
+            raise ParseError(f"{self.info.source_id}: empty responses list")
+        schedules: list[DaySchedule] = []
+        seen: set[tuple[date_type, str]] = set()
+        for url, raw in responses:
+            for sched in self._parse_page(raw, fetched_at, source_url=url):
+                key = (sched.date, sched.queue)
+                if key in seen:
+                    # When tomorrow is not published yet, ?next repeats today's schedule.
+                    continue
+                seen.add(key)
+                schedules.append(sched)
         return schedules
 
 
