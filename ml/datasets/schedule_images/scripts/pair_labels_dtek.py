@@ -1,3 +1,6 @@
+"""DISABLED by team decision D-013 (DECISIONS.md, 2026-12-03): data of the uapowerguardkit/outage-data-ua
+mirror was obtained by passing DTEK bot protection, so it is not used. Kept only for the record; do not run.
+"""
 """Labels for the DTEK images of uapowerguardkit/outage-data-ua from data/<region>.json of the SAME commit.
 
 Input: sidecars in data/schedule_images/raw/dtek-*/ written by fetch_dtek_repo.py (repo_commit, repo_image,

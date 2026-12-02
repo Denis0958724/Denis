@@ -27,10 +27,19 @@ $PY $S/fetch_chernihiv.py --since 2026-10-01 --max 30
 # Khmelnytskoblenergo: older news posts with body images (no labels)
 $PY $S/fetch_hoe.py --max 25
 # DTEK via uapowerguardkit/outage-data-ua (MIT): image + JSON of the same commit (labels)
-# needs the partial clone, see the docstring of fetch_dtek_repo.py
-$PY $S/fetch_dtek_repo.py --since 2026-10-01 --every 6 --max-empty-per-region 1
+# DTEK mirror disabled by D-013 (data obtained by passing bot protection), not run
+# $PY $S/fetch_dtek_repo.py --since 2026-10-01 --every 6 --max-empty-per-region 1
 
 # labels from paired machine-readable sources, then the manifest
 $PY $S/pair_labels_loe.py
-$PY $S/pair_labels_dtek.py
+# $PY $S/pair_labels_dtek.py
+$PY $S/build_manifest.py
+
+# automatic cell labels for colour grids (claude-d7n4), checked by overlays in data/_review/schedule_images/
+$PY $S/annotate_volyn.py --overlay
+$PY $S/annotate_grid.py --provider khmelnytskoblenergo --overlay
+$PY $S/annotate_grid.py --provider zakarpattiaoblenergo --overlay
+# intervals read from Sumy and Chernihiv images (vision), see data/schedule_images/reading/*.jsonl
+[ -f data/schedule_images/reading/sumy.jsonl ] && $PY $S/intervals_to_label.py data/schedule_images/reading/sumy.jsonl
+[ -f data/schedule_images/reading/chernihiv.jsonl ] && $PY $S/intervals_to_label.py data/schedule_images/reading/chernihiv.jsonl
 $PY $S/build_manifest.py

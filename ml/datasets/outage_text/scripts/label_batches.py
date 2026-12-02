@@ -225,6 +225,13 @@ def cmd_review_score(a) -> int:
 
 def cmd_finalize(a) -> int:
     rows = {r["id"]: r for r in read_jsonl(DATA / "interim" / "labeled_all.jsonl")}
+    # second check of records the first labeler marked uncertain (not blind, newer guidelines)
+    for p in sorted((DATA / "review").glob("uncertain_checked_*.jsonl")):
+        for r in read_jsonl(p):
+            if r["id"] in rows and not validate(r):
+                r["second_check"] = True
+                rows[r["id"]] = r
+    # blind review sample overrides everything (independent labels, used for the error rate)
     for p in sorted((DATA / "review").glob("reviewed_*.jsonl")):
         for r in read_jsonl(p):
             if r["id"] in rows and not validate(r):
@@ -263,7 +270,9 @@ def cmd_finalize(a) -> int:
         L.append(f"| {lab} | {t['train']} | {t['val']} | {t['test']} | {sum(t.values())} |")
     ents = Counter(e["type"] for r in rows for e in r["entities"])
     L += ["", "Сущности: " + ", ".join(f"{k} {v}" for k, v in sorted(ents.items())),
-          "", "Проверено ревьюером: " + str(sum(1 for r in rows if r.get("reviewed"))), ""]
+          "", "Слепая повторная разметка ревьюером (выборка 15 %): " + str(sum(1 for r in rows if r.get("reviewed"))),
+          "Вторая проверка записей, где первый разметчик не уверен: " + str(sum(1 for r in rows if r.get("second_check"))),
+          "Остались неуверенными: " + str(sum(1 for r in rows if r.get("uncertain"))), ""]
     (DS / "STATS.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
     print("\n".join(L))
     return 0
