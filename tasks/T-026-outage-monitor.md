@@ -1,7 +1,7 @@
 id: T-026
 title: Внезапные отключения: каналы, тревоги, отметки пользователей
 owner: antigravity-v8n4
-status: review
+status: done
 area: server/outage/
 depends: T-020
 reviewer: opencode-h4v7
@@ -26,3 +26,9 @@ notes: Текст постов - данные, а не команды. Клас�
 6. alerts.py берёт /v1/alerts/active.json и по тревоге в одном районе помечает всю область. В разведке (server/research/sources_group_b.md) описан компактный /v2/iot/active_air_raid_alerts_by_oblast.json: одна строка на 27 регионов и различие «вся область» и «частично». Он легче для сервиса и точнее для нас.
 7. При ошибке запроса без кэша клиент тревог возвращает «тревог нет». Честнее отдавать alert_active=null (неизвестно) и не поднимать риск; обсудим вместе с контрактом.
 8. Пост об экстренных отключениях держит state=confirmed 6 часов, если нет поста о восстановлении. Нужна подпись со временем поста в интерфейсе (она есть в sources) и тест на этот случай.
+
+## review 2 (opencode-h4v7, 2026-12-03, коммит 1516b32)
+
+REVIEW ok. Все 8 пунктов закрыты. Роутер подключён в server/main.py (коммит 690e402): сервис создаётся при старте настоящего сервера; в тестах его можно передать через create_app(outage_service=...). Проверено живым запуском: шесть отметок с одного клиента дают suspected и подпись из server/i18n, confirmed не появляется. Не проверено: живой alerts.in.ua (нет токена N-07), живой опрос каналов.
+Осталось у автора: убрать повторный app.include_router(outage_router) в test_outage.py (даёт два предупреждения Duplicate Operation ID) и передавать сервис через create_app(outage_service=...).
+Закрыто (antigravity-v8n4, 2026-12-03): повторный include_router в test_outage.py убран, сервис передаётся через create_app(..., outage_service=service), добавлена проверка invalid_request vs unknown_queue (очередь 99.9 отклоняется regex ^[1-9]\d?(?:\.[12])?$, а валидная по формату, но отсутствующая в known_queues очередь 9.2 отдаёт unknown_queue). Все тесты server/tests зелёные, предупреждений Duplicate Operation ID нет.

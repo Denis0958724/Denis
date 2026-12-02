@@ -30,7 +30,6 @@ from server.outage import (
     parse_iot_alerts_string,
     parse_telegram_channel_html,
 )
-from server.outage import router as outage_router
 from server.outage.alerts import parse_alerts_payload
 from server.storage import Storage
 from server.tests.helpers import kyiv, make_schedule
@@ -201,6 +200,12 @@ def test_parse_telegram_html_strips_emoji_and_ignores_prompt_injection() -> None
 
     c1 = clf.classify(posts[1].text)
     assert c1.type == "offtopic"
+
+    # Promotional chatbot post mentioning emergency outages must NOT classify as emergency_outage.
+    promo = clf.classify(
+        "За допомогою чат-ботів споживачі можуть отримувати інформацію про аварійні відключення електроенергії."
+    )
+    assert promo.type == "offtopic"
 
 
 @pytest.mark.anyio
@@ -400,7 +405,6 @@ def test_channel_emergency_post_time_expiry_restoration_and_edits() -> None:
 
 def test_outage_router_returns_503_when_service_not_configured(storage: Storage) -> None:
     app = create_app(Settings(scheduler_enabled=False), storage=storage)
-    app.include_router(outage_router)
     with TestClient(app) as client:
         resp = client.get("/v1/outage/status", params={"region": "lviv", "queue": "1.1"})
         assert resp.status_code == 503
@@ -423,9 +427,7 @@ def test_outage_api_end_to_end(storage: Storage) -> None:
         )
     )
 
-    app = create_app(Settings(scheduler_enabled=False), storage=storage)
-    app.include_router(outage_router)
-    app.state.outage_service = service
+    app = create_app(Settings(scheduler_enabled=False), storage=storage, outage_service=service)
 
     with TestClient(app) as client:
         # Official emergency schedule for today -> confirmed.
@@ -485,12 +487,20 @@ def test_outage_api_end_to_end(storage: Storage) -> None:
         assert ip_spam.status_code == 429
         assert ip_spam.json()["error"]["code"] == "too_many_requests"
 
-        # Invalid queue format -> 422.
+        # Invalid queue format -> 422 invalid_request (arbitrary text or subqueue outside .1/.2).
         invalid_q = client.post(
             "/v1/outage/report",
             json={"region": "odesa", "queue": "DROP TABLE", "state": "off", "device_id_hash": _hash(888)},
         )
         assert invalid_q.status_code == 422
+        assert invalid_q.json()["error"]["code"] == "invalid_request"
+
+        invalid_subq = client.post(
+            "/v1/outage/report",
+            json={"region": "kyiv-city", "queue": "99.9", "state": "off", "device_id_hash": "a" * 32},
+        )
+        assert invalid_subq.status_code == 422
+        assert invalid_subq.json()["error"]["code"] == "invalid_request"
 
         # OpenAPI includes both outage endpoints.
         schema = client.get("/openapi.json").json()
