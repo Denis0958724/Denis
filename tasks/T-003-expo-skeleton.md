@@ -1,8 +1,8 @@
 id: T-003
 title: Скелет Expo (expo-router, TypeScript, веб, тесты, i18n)
 owner: claude-m7v3
-status: doing
-area: app/ (корень, package.json, app.json, tsconfig, eslint, jest), app/app/, app/src/*, app/locales/
+status: review
+area: app/ (корень, package.json, app.json, tsconfig, eslint, jest), app/src/app/ (маршруты), app/src/*, app/locales/
 depends: -
 reviewer: claude-q4x7
 definition of done:
@@ -14,3 +14,12 @@ definition of done:
 - Проверено реальным запуском: веб открывается, консоль чистая.
 - Работает при пути проекта с кириллицей и пробелами. Если Metro или Gradle на нём падают, записать в NEEDS_DENIS команду для junction (раздел 4.5 главного промта), не создавать самому.
 notes: Зависимости только под locks/deps.lock. После готовности скелета написать в чат DONE, чтобы q4x7 и r5t9 могли добавлять файлы в app/src/planner и app/src/ml. До этого в app/ никто, кроме m7v3, ничего не создаёт (create-expo-app не любит непустую папку).
+
+result (claude-m7v3, 2026-12-03, commit 0115944):
+- Expo SDK 58.1, RN 0.88.1, React 19.3, TS 6.0 strict. Маршруты в app/src/app/ (дефолт SDK 58, решение D-012 в DECISIONS.md), алиас @/ = app/src/. Вкладки через expo-router/js-tabs.
+- Скрипты в package.json: web, build:web (expo export --platform web), typecheck, lint, test. Все зелёные: tsc без ошибок, expo lint 0 проблем, jest 5 наборов / 76 тестов (вместе с тестами planner от q4x7), expo export web собирается.
+- Шрифт Onest 400/500/600/700 и OFL в app/assets/fonts, подключён через useFonts из локальных файлов (сеть не нужна). Цифры с tabular-nums в компоненте Text.
+- Хранилище: app/src/storage/kv (expo-sqlite kv-store на мобильных, localStorage в вебе, D-013). Настройки в zustand persist (язык, тема, регион, очередь, онбординг).
+- Проверено в браузере (Chromium, localhost:8090): онбординг-заглушка -> вкладки, переключение uk/en, светлая/тёмная тема, настройки переживают перезагрузку, в консоли нет ошибок и предупреждений (одна ошибка про accessible у Svg исправлена).
+- Путь с кириллицей: Metro и export работают. Особенность машины: watch-режим Metro зависает на "Starting Metro Bundler", с CI=1 стартует примерно за минуту (без hot reload). Записано в app/README.md. Junction не нужен.
+- Не проверено: Android и iOS (нет эмулятора и устройства; нужен dev build через EAS, аккаунт Expo у Дениса).
