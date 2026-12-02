@@ -23,6 +23,9 @@ from server.api import ApiError, router
 from server.api_address import router as address_router
 from server.config import Settings, get_settings
 from server.http_client import PoliteFetcher
+from server.outage.reports import OutageStore
+from server.outage.router import OutageService
+from server.outage.router import router as outage_router
 from server.push import PushSender, RoutingSender
 from server.push.expo import ExpoPushSender
 from server.ratelimit import SlidingWindowLimiter
@@ -54,6 +57,7 @@ def create_app(
     storage: Storage | None = None,
     sender: PushSender | None = None,
     fetcher: PoliteFetcher | None = None,
+    outage_service: OutageService | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
     own_fetcher = fetcher is None
@@ -71,6 +75,15 @@ def create_app(
         shared_fetcher = fetcher or PoliteFetcher(settings)
         app.state.fetcher = shared_fetcher
         app.state.address_lookup = YasnoAddressLookup(shared_fetcher)
+        # Outage monitoring. A service put into app.state before start (tests) is kept as is.
+        # With an injected storage nothing is created by default, so a test never opens the
+        # real database file; such an app answers 503 outage_not_configured.
+        own_outage_service = False
+        if getattr(app.state, "outage_service", None) is None:
+            app.state.outage_service = outage_service
+            if outage_service is None and storage is None:
+                app.state.outage_service = OutageService(OutageStore(settings.db_path))
+                own_outage_service = True
         if settings.scheduler_enabled:
             from server.scheduler import build_scheduler
 
@@ -82,6 +95,8 @@ def create_app(
         finally:
             if app.state.scheduler is not None:
                 app.state.scheduler.shutdown(wait=False)
+            if own_outage_service:
+                await app.state.outage_service.aclose()
             if own_fetcher:
                 await shared_fetcher.aclose()
             if storage is None:
@@ -117,6 +132,7 @@ def create_app(
 
     app.include_router(router)
     app.include_router(address_router)
+    app.include_router(outage_router)
     return app
 
 

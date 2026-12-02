@@ -806,6 +806,170 @@
           }
         }
       }
+    },
+    "/v1/outage/status": {
+      "get": {
+        "tags": [
+          "outage"
+        ],
+        "summary": "Get Outage Status",
+        "operationId": "get_outage_status_v1_outage_status_get",
+        "parameters": [
+          {
+            "name": "region",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "title": "Region"
+            }
+          },
+          {
+            "name": "queue",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16,
+              "title": "Queue"
+            }
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Provider"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutageStatusResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/outage/report": {
+      "post": {
+        "tags": [
+          "outage"
+        ],
+        "summary": "Post Outage Report",
+        "operationId": "post_outage_report_v1_outage_report_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutageReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1144,6 +1308,168 @@
           "name"
         ],
         "title": "ItemOut"
+      },
+      "OutageReportRequest": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "queue": {
+            "type": "string",
+            "maxLength": 16,
+            "minLength": 1,
+            "pattern": "^[1-9]\\d?(?:\\.[12])?$",
+            "title": "Queue",
+            "description": "Queue identifier such as '3.1' or '12'"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "off",
+              "on"
+            ],
+            "title": "State"
+          },
+          "device_id_hash": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 16,
+            "pattern": "^[A-Za-z0-9_\\-]+$",
+            "title": "Device Id Hash",
+            "description": "Client-side pseudonymous SHA-256 hash; never raw device PII"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "queue",
+          "state",
+          "device_id_hash"
+        ],
+        "title": "OutageReportRequest"
+      },
+      "OutageSourceOut": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "schedule_emergency",
+              "official_channel",
+              "user_reports",
+              "air_alert"
+            ],
+            "title": "Kind"
+          },
+          "label_uk": {
+            "type": "string",
+            "title": "Label Uk"
+          },
+          "label_en": {
+            "type": "string",
+            "title": "Label En"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Observed At"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "label_uk",
+          "label_en",
+          "observed_at"
+        ],
+        "title": "OutageSourceOut"
+      },
+      "OutageStatusResponse": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "queue": {
+            "type": "string",
+            "title": "Queue"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "none",
+              "suspected",
+              "confirmed"
+            ],
+            "title": "State"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/OutageSourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "alert_active": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alert Active",
+            "description": "True if an air-raid alert is active, False if not, null if the alert service is unavailable",
+            "default": false
+          },
+          "risk": {
+            "type": "string",
+            "enum": [
+              "low",
+              "elevated",
+              "high"
+            ],
+            "title": "Risk",
+            "default": "low"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "queue",
+          "state",
+          "updated_at"
+        ],
+        "title": "OutageStatusResponse"
       },
       "ProviderOut": {
         "properties": {
