@@ -12,6 +12,7 @@ from server.models import ScheduleStatus, SlotState, covers_whole_day
 from server.parsers import (
     chernivtsi_cv,
     kharkiv_rss,
+    khmelnytskyi_hoe,
     kyiv_oblast_dtek,
     lviv_loe,
     mykolaiv_mk,
@@ -36,6 +37,7 @@ ALL_REGIONAL_PARSERS: list[tuple[SourceParser, str]] = [
     (mykolaiv_mk.parser, "mykolaiv/active_20261202.json"),
     (rivne_roe.parser, "rivne/roe_disconnections_20261202.html"),
     (chernivtsi_cv.parser, "chernivtsi/cv_shutdowns_20261202.html"),
+    (khmelnytskyi_hoe.parser, "khmelnytskyi/hoe_page_20261202.html"),
 ]
 
 
@@ -279,9 +281,68 @@ def test_provider_ids_follow_oblenergo_region_scheme() -> None:
         mykolaiv_mk.parser: "oblenergo-mykolaiv",
         rivne_roe.parser: "oblenergo-rivne",
         chernivtsi_cv.parser: "oblenergo-chernivtsi",
+        khmelnytskyi_hoe.parser: "oblenergo-khmelnytskyi",
     }
     for parser, provider_id in expected.items():
         assert parser.info.provider == provider_id
+
+
+def test_khmelnytskyi_hoe_base_and_additive_merge() -> None:
+    raw = (FIXTURES / "khmelnytskyi/hoe_page_20261202.html").read_bytes()
+    schedules = _by_day_queue(khmelnytskyi_hoe.parser.parse(raw, FETCHED))
+    assert len(schedules) == 36  # 12 queues x 3 days (Dec 1, Dec 2, Dec 3)
+
+    # Dec 3 base schedule
+    dec3_11 = schedules[(date(2026, 12, 3), "1.1")]
+    assert [(s.start, s.end) for s in dec3_11.slots if s.state == SlotState.off] == [
+        ("08:00", "12:00"),
+        ("15:00", "18:00"),
+        ("22:00", "24:00"),
+    ]
+
+    # Dec 1 has an additive update ("Додаткові години") merged onto the base schedule:
+    # 2.2 base: 08:00-10:00, 13:00-17:00, 21:00-24:00 + extra: 00:00-02:00
+    dec1_22 = schedules[(date(2026, 12, 1), "2.2")]
+    assert [(s.start, s.end) for s in dec1_22.slots if s.state == SlotState.off] == [
+        ("00:00", "02:00"),
+        ("08:00", "10:00"),
+        ("13:00", "17:00"),
+        ("21:00", "24:00"),
+    ]
+    # 6.1 base: 06:00-08:00, 18:00-21:00 + extra: 05:00-06:00 -> merged cleanly into 05:00-08:00, 18:00-21:00
+    dec1_61 = schedules[(date(2026, 12, 1), "6.1")]
+    assert [(s.start, s.end) for s in dec1_61.slots if s.state == SlotState.off] == [
+        ("05:00", "08:00"),
+        ("18:00", "21:00"),
+    ]
+    # Unchanged queue 1.1 on Dec 1 preserves base schedule intact.
+    dec1_11 = schedules[(date(2026, 12, 1), "1.1")]
+    assert [(s.start, s.end) for s in dec1_11.slots if s.state == SlotState.off] == [
+        ("06:00", "08:00"),
+        ("14:00", "18:00"),
+        ("21:00", "23:00"),
+    ]
+
+
+def test_khmelnytskyi_hoe_rejects_partial_without_base_and_merged_lines() -> None:
+    orphan_additive = (
+        "<html><body>"
+        "<p>За розпорядженням НЕК «Укренерго» оновлено графік погодинних відключень (ГПВ) на 4 грудня.</p>"
+        "<p>Додаткові години відсутності електроенергії:</p>"
+        "<p>Підчерга 2.2 - 00:00 - 02:00</p>"
+        "</body></html>"
+    )
+    with pytest.raises(ParseError):
+        khmelnytskyi_hoe.parser.parse(orphan_additive.encode(), FETCHED)
+
+    merged_line = (
+        "<html><body>"
+        "<p>За розпорядженням НЕК «Укренерго» 04.12.2026 р. ГПВ.</p>"
+        "<p>Підчерга 1.1 – 08:00-12:00 Підчерга 1.2 – 12:00-16:00</p>"
+        "</body></html>"
+    )
+    with pytest.raises(ParseError, match="merged line"):
+        khmelnytskyi_hoe.parser.parse(merged_line.encode(), FETCHED)
 
 
 def test_mykolaiv_unknown_queue_id_raises_parse_error() -> None:
