@@ -1,4 +1,199 @@
 file,source,sheet_class,decision,class,studio,light,d2,reason,reviewer,reviewed_at
+data/device_type/raw/giz/laptop/giz_015cd397_677.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_019a5f40_683.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_038a171d_769.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_038a171d_770.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_038a171d_771.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0a4a8880_1081.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0a4a8880_1082.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0a4a8880_1083.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0a4a8880_1084.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0a4a8880_1085.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1102.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1103.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1104.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1105.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1106.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1107.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0b7bb245_1108.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_0e0e9eb7_682.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_1490c0e3_651.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_1490c0e3_652.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_1c82ea29_1124.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2ca244a4_1708.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2ca244a4_1709.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2ca244a4_1710.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_665.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_666.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_667.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_670.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_671.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_672.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_2e1e5100_673.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_318a6ba2_742.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_318a6ba2_743.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_318a6ba2_744.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_33b27487_1128.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_348f6a6f_1074.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_348f6a6f_1075.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_348f6a6f_1076.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_348f6a6f_1077.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_348f6a6f_1078.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_348f6a6f_1079.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_3545a4e7_146.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_3545a4e7_147.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_3545a4e7_148.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_4986bb24_679.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_50592e0d_758.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_50592e0d_759.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_50592e0d_760.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
+data/device_type/raw/giz/laptop/giz_5384eb4c_726.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_5df07de8_432.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_642bbe26_212.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6751d21a_648.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6751d21a_649.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6751d21a_650.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_68d0578f_695.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_68d0578f_696.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_68d0578f_697.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_69686ec1_675.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_696f41f7_159.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_696f41f7_160.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_696f41f7_161.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_696f41f7_165.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_203.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_204.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_205.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_206.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_207.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_208.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6ae5c5c6_209.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6f3ee67d_761.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6f3ee67d_762.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_6f3ee67d_763.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_70eca236_660.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_70eca236_661.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_70eca236_662.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_70eca236_663.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_742489b6_681.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_191.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_192.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_193.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_194.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_195.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_196.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_197.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_7472c05d_198.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1067.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1068.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1069.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1070.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1071.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1072.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_771d9811_1073.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1095.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1096.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1097.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1098.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:31+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1099.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1100.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_85da2e59_1101.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_8b24394e_1702.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_8b24394e_1703.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_8b24394e_1704.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_90db7899_748.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_90db7899_749.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9776b4ed_1698.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1010.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1011.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1012.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1013.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1014.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1016.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1017.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_99f096e2_1018.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ad99d45_1125.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1058.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1060.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1061.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1062.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1063.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1064.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9ae3e417_1065.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9d682a61_1688.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9d682a61_1689.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_9d682a61_1690.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_178.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_179.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_180.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_181.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_182.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_183.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_184.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_185.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_a24ff6c0_186.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_aaab44eb_168.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_aaab44eb_169.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_ac92b7eb_1678.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_ac92b7eb_1679.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_b7d528d9_200.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_b7d528d9_201.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1039.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1040.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1041.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1042.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1043.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:13:52+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1044.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1045.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1046.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1047.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1048.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1049.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1050.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1051.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c2ef21d1_1052.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c35f9b77_1118.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c35f9b77_1120.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c35f9b77_1121.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c35f9b77_1122.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c7c03576_431.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c7ec816e_713.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c7ec816e_714.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_c7ec816e_715.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d023c84f_659.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d1fcb2ae_1027.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d1fcb2ae_1030.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d1fcb2ae_1032.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d1fcb2ae_1033.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1086.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1087.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1088.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1089.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1090.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1091.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1092.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1093.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_d3445948_1094.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1109.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1110.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1111.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1112.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1113.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1114.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1115.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1116.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_df72dfc3_1117.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_e537a051_653.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_e537a051_654.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_e537a051_655.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_e7e45f2a_656.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_e7e45f2a_657.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_e7e45f2a_658.jpg,giz,laptop,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_f434e14d_1126.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_f4d50d71_433.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:14:12+02:00
+data/device_type/raw/giz/laptop/giz_fbebf3ac_722.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:29+02:00
+data/device_type/raw/giz/laptop/giz_fbebf3ac_723.jpg,giz,laptop,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:14:29+02:00
+data/device_type/raw/giz/laptop/giz_fbebf3ac_724.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:14:29+02:00
 data/device_type/raw/giz/other/giz_005b6f04_569.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
 data/device_type/raw/giz/other/giz_00810def_400.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
 data/device_type/raw/giz/other/giz_00810def_401.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00

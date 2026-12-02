@@ -12,6 +12,8 @@
 | Скрипт | Источник | Лицензия | Для чего |
 |---|---|---|---|
 | `yfcc.py` | метаданные [mehdidc/yfcc15m](https://huggingface.co/datasets/mehdidc/yfcc15m) (15 млн фото Flickr из YFCC100M, до 2014 года), картинки с `live.staticflickr.com` | только CC BY 2.0 и CC BY-SA 2.0 (по полю лицензии каждой фотографии) | D1: роутеры, ИБП, фонари и лампы, аккумуляторы 12 В, павербанки; кандидаты D2 |
+| `megalith.py` | список [madebyollin/megalith-10m](https://huggingface.co/datasets/madebyollin/megalith-10m) (MIT; ~10 млн фото Flickr, собраны в 2024 году через Flickr API) + подписи Florence-2 [aipicasso/megalith-10m-florence2](https://huggingface.co/datasets/aipicasso/megalith-10m-florence2); картинки с `live.staticflickr.com` | по отбору Megalith: CC0, Public Domain Mark, No known copyright restrictions или US Government Work; в манифесте код `PD` и пометка (какой именно из четырёх, в списке не указано) | D1 и D2: современные павербанки, зарядные станции, роутеры, экраны |
+| `cc_recap.py` | подробные подписи [BootsofLagrangian/commoncatalog-cc-by-recap-qwen3p5-35b-a3b](https://huggingface.co/datasets/BootsofLagrangian/commoncatalog-cc-by-recap-qwen3p5-35b-a3b) (CC BY 4.0, 14,6 млн описаний картинок [common-canvas/commoncatalog-cc-by](https://huggingface.co/datasets/common-canvas/commoncatalog-cc-by)); автор и лицензия каждой находки - из строки CommonCatalog или из индекса YFCC; картинки с `live.staticflickr.com` | только CC BY 2.0, проверка по каждой строке | D1 и D2: предметы, которых нет в названии фото (павербанки, LED-индикаторы) |
 | `hf_giz.py` | [GIZ/e-waste-dataset-COCO-labels](https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels) (GIZ Data Lab, свалки электроники в Гане, октябрь 2025) | CC BY 4.0 | D1: трудные негативы `other` (системные блоки, мониторы, микроволновки), `laptop` |
 | `hf_bp_monitor.py` | [chakibmed/bp-monitor-seven-segment](https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment) | MIT | D2b: 55 реальных фото семисегментного LCD как честный тест читателя цифр (не наш класс устройства, весь набор в test) |
 
@@ -23,7 +25,7 @@
 
 ## Вежливость к источникам
 
-- Перед первым запросом к новому хосту читаем его robots.txt, включая правила для anthropic-ai, ClaudeBot, Claude-User.
+- Перед первым запросом к новому хосту читаем его robots.txt. URL разрешён, только если robots.txt пускает и наш User-Agent, и ClaudeBot, Claude-User, Claude-SearchBot, anthropic-ai (правило команды от d7n4: мы агенты на Claude). Проверка встроена в `_common.Fetcher.robots_ok` и `require_robots` для потоковых загрузок. Единственное исключение - Wikimedia Action API по D-012 (это источник d7n4).
 - User-Agent: `SvitloPlanerDatasetBot/0.1 (student hackathon project; educational)`, без личных данных.
 - Не чаще 1 запроса в 1,5 с на хост, также между процессами (`data/_cache/scraping/_hostlast/`). Ответы API кэшируются.
 - 429 и 503: ждём `Retry-After` один раз и идём дальше, без циклов. Без входа, капчи и обхода лимитов.
@@ -33,18 +35,29 @@
 ## Порядок запуска (из корня проекта)
 
 ```
-ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py filter
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py index        # один потоковый проход по 10 ГБ CSV
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py filter       # локально, без сети
 ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py download --classes router,ups --limit-per-class 300
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/megalith.py filter   # один потоковый запрос, 5 ГБ подписей
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/megalith.py resolve  # 10 файлов списка, 0,75 ГБ
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/megalith.py download --classes power_station --limit-per-class 300
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/cc_recap.py fetch    # один запрос, 6,7 ГБ
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/cc_recap.py filter
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/cc_recap.py meta
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/cc_recap.py download --classes powerbank --limit-per-class 300
 ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/hf_giz.py
 ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/hf_bp_monitor.py
-ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/contact_sheet.py --source yfcc --class router
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/clip_score.py
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/contact_sheet.py --source yfcc --class router --unreviewed --clip-sort
 ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/review.py yfcc__router__00 --people 3 --dup 5 --bad 7 --reject 9 --move other:12 --studio 1,2 --d2 led_indicator:4
 ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/build_manifest.py
+ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/report.py
 ```
 
 1. Скрипты источников пишут каждую попытку в реестр `data/_meta/scraping/downloads.jsonl`. Картинка: поворот по EXIF, удаление всех метаданных (в том числе GPS), длинная сторона до 1024 px, JPEG 90. Отсев: лицензия, короткая сторона меньше 224 px (вырезки по bbox - меньше 160 px), битые и удалённые файлы.
-2. `contact_sheet.py` + `review.py`: каждое изображение просмотрено глазами (агент с vision) на контактных листах по 48 штук. Решения в `review.csv` (ключ - путь файла): keep или reject с причиной (люди и части тела, повтор того же предмета, обрезок или размытие, не тот предмет), перенос в другой класс, студийный фон, тёмная сцена, кандидат для D2. В манифест попадают только просмотренные и оставленные.
-3. `build_manifest.py`: дубли (sha256 и pHash, Хэмминг <= 6, также против Open Images и Commons агента data в `data/device_type/raw` и `processed`), второй барьер приватности - детектор лиц YuNet (`ml/datasets/_tools/faces.py`, порог 0,85), group = автор на Flickr или съёмочная сессия, split по `sha1(group) mod 100` (70/15/15, как у d7n4). Выход: `ml/datasets/device_type/manifest_hunter.csv`, `d2_candidates.csv`, `rejected.csv`, атрибуция и числа для отчёта `docs/datasets/images_report.md`.
+2. `clip_score.py`: zero-shot CLIP (open_clip ViT-B-32, веса laion2b_s34b_b79k, MIT, на CPU) только сортирует кадры для просмотра (`contact_sheet.py --clip-sort`). Решений он не принимает: на свалочных фото GIZ он путает системные блоки с ИБП и аккумуляторами.
+3. `contact_sheet.py` + `review.py`: каждое изображение просмотрено глазами (агент с vision) на контактных листах по 48 штук. Решения в `review.csv` (ключ - путь файла): keep или reject с причиной (люди и части тела, повтор того же предмета, обрезок или размытие, не тот предмет), перенос в другой класс, студийный фон, тёмная сцена, кандидат для D2. В манифест попадают только просмотренные и оставленные.
+4. `build_manifest.py`: дубли (sha256 и pHash, Хэмминг <= 6, также против Open Images и Commons агента data в `data/device_type/raw` и `processed`), второй барьер приватности - детектор лиц YuNet (`ml/datasets/_tools/faces.py`, порог 0,85), group = автор на Flickr или съёмочная сессия, split по `sha1(group) mod 100` (70/15/15, как у d7n4). Выход: `ml/datasets/device_type/manifest_hunter.csv`, `d2_candidates.csv`, `rejected.csv`, атрибуция и числа для отчёта `docs/datasets/images_report.md`.
 
 ## Поля `notes` в манифесте
 

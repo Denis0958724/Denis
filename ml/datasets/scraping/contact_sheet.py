@@ -64,6 +64,7 @@ def main() -> int:
     ap.add_argument("--files", help="text file with project-relative paths, one per line")
     ap.add_argument("--name", help="sheet prefix for --files, <source>__<class>")
     ap.add_argument("--unreviewed", action="store_true")
+    ap.add_argument("--clip-sort", action="store_true", help="order by CLIP probability of the class")
     ap.add_argument("--cols", type=int, default=8)
     ap.add_argument("--rows", type=int, default=6)
     ap.add_argument("--tile", type=int, default=200)
@@ -79,6 +80,11 @@ def main() -> int:
         from review import load
         done = load()
         files = [f for f in files if f not in done]
+    if a.clip_sort and a.cls:
+        # most likely positives first, so the reviewer sees runs of similar decisions
+        from clip_score import OUT as CLIP_OUT
+        sc = json.loads(CLIP_OUT.read_text(encoding="utf-8")) if CLIP_OUT.exists() else {}
+        files.sort(key=lambda f: -sc.get(f, {}).get("p", {}).get(a.cls, 0.0))
     for p in make_sheets(files, prefix, a.cols, a.rows, a.tile):
         print(p.relative_to(ROOT).as_posix())
     print(f"{len(files)} images")

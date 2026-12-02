@@ -38,7 +38,7 @@ FIELDS = ["file", "source_url", "license", "author", "collected_at", "class", "a
 D1_ORDER = ["powerbank", "power_station", "laptop", "smartphone", "tablet", "router", "ups", "rechargeable_lamp",
             "battery_12v", "other"]
 PHASH_MAX = 6
-OWN_SOURCES = {"giz", "hf", "flickr", "yfcc"}  # source folders written by image-hunter
+OWN_SOURCES = {"giz", "hf", "flickr", "yfcc", "mgl", "ccr"}  # source folders written by image-hunter
 
 
 FACE_MAX = 0.85  # YuNet score; second privacy barrier after the visual review

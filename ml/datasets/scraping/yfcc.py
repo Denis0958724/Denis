@@ -9,9 +9,11 @@ Flickr's static host (robots.txt there allows everything) under the CC license i
 Only "Attribution License" (CC BY 2.0) and "Attribution-ShareAlike License" (CC BY-SA 2.0) rows are kept.
 NC and ND rows are dropped. Location fields are never stored.
 
-    # 1) one streaming pass over the CSV (one HTTP request, nothing but matches is stored)
+    # 1) one streaming pass over the CSV (one HTTP request): local index of CC BY / CC BY-SA rows only
+    ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py index
+    # 2) search the local index with RULES (no network), as often as the rules change
     ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py filter
-    # 2) download images of the matches (1.5 s between requests per host)
+    # 3) download images of the matches (1.5 s between requests per host)
     ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py download --classes router,ups --limit-per-class 300
     ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/yfcc.py stats
 """
@@ -19,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import io
 import json
 import re
@@ -30,14 +33,16 @@ from pathlib import Path
 from urllib.parse import unquote_plus
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _common import DATA, META, ROOT, UA, Blocked, Fetcher, Registry, log, now_kyiv, save_image  # noqa: E402
+from _common import DATA, META, ROOT, UA, Blocked, Fetcher, Registry, log, now_kyiv, require_robots, save_image  # noqa: E402
 
 CSV_URL = "https://huggingface.co/datasets/mehdidc/yfcc15m/resolve/main/yfcc15m.csv"
 MATCHES = META / "yfcc_matches.jsonl"
+INDEX = DATA / "_cache" / "scraping" / "yfcc15m_by_bysa.jsonl.gz"
 LICENSES = {
     "http://creativecommons.org/licenses/by/2.0/": "CC-BY-2.0",
     "http://creativecommons.org/licenses/by-sa/2.0/": "CC-BY-SA-2.0",
 }
+LICENSE_URLS = {v: k.replace("http://", "https://") for k, v in LICENSES.items()}
 
 
 def rx(*parts: str) -> re.Pattern:
@@ -89,7 +94,24 @@ RULES: dict[str, dict] = {
                   r"\bautomotive batter", r"\bsealed lead\b", r"\bgel batter", r"\bmarine batter"),
         "neg": rx(r"\bbattery park\b", r"\bgun battery\b", r"\bbattery (fort|point)\b"),
     },
+    # D2 candidates: close-ups of charge LEDs and of displays with a charge percentage
+    "led_indicator": {
+        "pos": rx(r"\b(battery|charge|charging|power) (level )?indicator", r"\bindicator (light|led)s?\b.*\b(battery|charg)",
+                  r"\b(power ?bank|portable charger|battery pack|external battery)\b.*\b(leds?|lights)\b",
+                  r"\b(leds?|lights)\b.*\b(power ?bank|portable charger|battery pack|external battery)\b",
+                  r"\bbattery (level|meter|gauge)\b.*\b(led|light)", r"\bfuel gauge\b.*\bbatter"),
+        "neg": rx(r"\bcar dashboard\b", r"\bspeedometer\b"),
+    },
+    "display_percent": {
+        "pos": rx(r"\bbattery (percentage|percent)\b", r"\b\d{1,3} ?% ?(battery|charged|charge)\b",
+                  r"\b(ups|inverter|power station|solar charge controller|battery monitor)\b.*\b(lcd|display|screen)\b",
+                  r"\b(lcd|display|screen)\b.*\b(battery level|battery capacity|state of charge)\b"),
+        "neg": rx(r"\bscreenshot\b", r"\biphone screen\b", r"\blaptop screen\b"),
+    },
 }
+
+
+D2_KINDS = ("led_indicator", "display_percent")
 
 
 def classify(text: str) -> list[str]:
@@ -100,14 +122,19 @@ def classify(text: str) -> list[str]:
     return out
 
 
-def filter_csv(limit_rows: int | None = None) -> None:
+def build_index(limit_rows: int | None = None) -> None:
+    """One streaming pass over the 10 GB CSV: keep only CC BY / CC BY-SA rows, only the fields we need.
+
+    Output: data/_cache/scraping/yfcc15m_by_bysa.jsonl.gz (location fields are never stored).
+    After this, every search runs locally (`filter`), without new requests to Hugging Face.
+    """
+    require_robots(CSV_URL)
     req = urllib.request.Request(CSV_URL, headers={"User-Agent": UA})
     t0 = time.time()
-    n = kept = lic_ok = 0
-    by_cls = Counter()
-    MATCHES.parent.mkdir(parents=True, exist_ok=True)
-    tmp = MATCHES.with_suffix(".tmp")
-    with urllib.request.urlopen(req, timeout=120) as resp, tmp.open("w", encoding="utf-8") as out:
+    n = kept = 0
+    INDEX.parent.mkdir(parents=True, exist_ok=True)
+    tmp = INDEX.with_suffix(".tmp")
+    with urllib.request.urlopen(req, timeout=120) as resp, gzip.open(tmp, "wt", encoding="utf-8") as out:
         text = io.TextIOWrapper(resp, encoding="utf-8", errors="replace", newline="")
         reader = csv.reader(text)
         header = next(reader)
@@ -117,34 +144,48 @@ def filter_csv(limit_rows: int | None = None) -> None:
             n += 1
             if limit_rows and n > limit_rows:
                 break
-            if n % 500000 == 0:
-                log(f"{n:,} rows, {lic_ok:,} BY/BY-SA, {kept:,} matches {dict(by_cls)}, {time.time() - t0:.0f} s")
+            if n % 1000000 == 0:
+                log(f"{n:,} rows, {kept:,} CC BY / CC BY-SA, {time.time() - t0:.0f} s")
             if len(row) < len(header):
                 continue
             lic = LICENSES.get(row[col["licenseurl"]].strip())
             if lic is None:
                 continue
-            lic_ok += 1
-            title = unquote_plus(row[col["title"]] or "")
-            desc = unquote_plus(row[col["description"]] or "")
-            tags = unquote_plus(row[col["usertags"]] or "")
-            text_all = f"{title} \n {tags} \n {desc[:600]}"
-            classes = classify(text_all)
+            kept += 1
+            rec = [row[col["photoid"]], row[col["uid"]], unquote_plus(row[col["unickname"]] or ""),
+                   unquote_plus(row[col["title"]] or "")[:200], unquote_plus(row[col["usertags"]] or "")[:400],
+                   unquote_plus(row[col["description"]] or "")[:400], lic, row[col["serverid"]], row[col["secret"]],
+                   row[col["datetaken"]][:10]]
+            out.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    tmp.replace(INDEX)
+    log(f"index done: {n:,} rows, {kept:,} CC BY / CC BY-SA, {time.time() - t0:.0f} s")
+
+
+INDEX_FIELDS = ["photoid", "uid", "unickname", "title", "tags", "desc", "license_code", "serverid", "secret",
+                "datetaken"]
+
+
+def filter_index() -> None:
+    """Search the local index with RULES; write matches to data/_meta/scraping/yfcc_matches.jsonl."""
+    t0 = time.time()
+    n = kept = 0
+    by_cls = Counter()
+    tmp = MATCHES.with_suffix(".tmp")
+    with gzip.open(INDEX, "rt", encoding="utf-8") as f, tmp.open("w", encoding="utf-8") as out:
+        for line in f:
+            n += 1
+            rec = dict(zip(INDEX_FIELDS, json.loads(line)))
+            classes = classify(f"{rec['title']} \n {rec['tags']} \n {rec['desc']}")
             if not classes:
                 continue
             kept += 1
             for c in classes:
                 by_cls[c] += 1
-            rec = {
-                "photoid": row[col["photoid"]], "uid": row[col["uid"]], "unickname": unquote_plus(row[col["unickname"]]),
-                "title": title[:200], "tags": tags[:400], "desc": desc[:300], "license_code": lic,
-                "license_url": row[col["licenseurl"]].strip(), "pageurl": row[col["pageurl"]],
-                "downloadurl": row[col["downloadurl"]], "serverid": row[col["serverid"]], "farmid": row[col["farmid"]],
-                "secret": row[col["secret"]], "datetaken": row[col["datetaken"]], "classes": classes,
-            }
+            rec["classes"] = classes
+            rec["license_url"] = LICENSE_URLS[rec["license_code"]]
             out.write(json.dumps(rec, ensure_ascii=False) + "\n")
     tmp.replace(MATCHES)
-    log(f"done: {n:,} rows, {lic_ok:,} BY/BY-SA, {kept:,} matches {dict(by_cls)}, {time.time() - t0:.0f} s")
+    log(f"filter done: {n:,} indexed rows, {kept:,} matches {dict(by_cls)}, {time.time() - t0:.0f} s")
 
 
 def load_matches() -> list[dict]:
@@ -199,7 +240,10 @@ def download(classes: list[str], limit_per_class: int, per_author: int) -> None:
                 if resp.status == 404 or "photo_unavailable" in resp.final_url:
                     continue
             if got:
-                out = DATA / "device_type" / "raw" / "yfcc" / cls / f"yfcc_{m['photoid']}.jpg"
+                if cls in D2_KINDS:
+                    out = DATA / "charge_candidates" / "yfcc" / cls / f"yfcc_{m['photoid']}.jpg"
+                else:
+                    out = DATA / "device_type" / "raw" / "yfcc" / cls / f"yfcc_{m['photoid']}.jpg"
                 info = save_image(got[1], out)
                 if info is None or min(info["orig_w"], info["orig_h"]) < 224:
                     out.unlink(missing_ok=True)
@@ -237,14 +281,16 @@ def stats() -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["filter", "download", "stats"])
+    ap.add_argument("cmd", choices=["index", "filter", "download", "stats"])
     ap.add_argument("--classes", default=",".join(RULES))
     ap.add_argument("--limit-per-class", type=int, default=300)
     ap.add_argument("--per-author", type=int, default=6, help="max photos of one author per class (diversity)")
     ap.add_argument("--limit-rows", type=int, default=None)
     a = ap.parse_args()
-    if a.cmd == "filter":
-        filter_csv(a.limit_rows)
+    if a.cmd == "index":
+        build_index(a.limit_rows)
+    elif a.cmd == "filter":
+        filter_index()
     elif a.cmd == "download":
         download([c for c in a.classes.split(",") if c], a.limit_per_class, a.per_author)
     else:
