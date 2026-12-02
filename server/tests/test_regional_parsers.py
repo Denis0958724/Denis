@@ -5,13 +5,17 @@ from __future__ import annotations
 import json
 from datetime import date
 
+import httpx
 import pytest
 
-from server.ingest import ingest
+from server.config import Settings
+from server.http_client import PoliteFetcher
+from server.ingest import ingest, poll_source
 from server.models import ScheduleStatus, SlotState, covers_whole_day
 from server.parsers import (
     cherkasy_oblenergo,
     chernivtsi_cv,
+    ivano_frankivsk_oe,
     kharkiv_rss,
     khmelnytskyi_hoe,
     kyiv_oblast_dtek,
@@ -21,7 +25,13 @@ from server.parsers import (
     rivne_roe,
     zaporizhzhia_zoe,
 )
-from server.parsers._text_utils import detect_special_day_notice, extract_intervals, infer_year, parse_uk_date
+from server.parsers._text_utils import (
+    STANDARD_12_QUEUES,
+    detect_special_day_notice,
+    extract_intervals,
+    infer_year,
+    parse_uk_date,
+)
 from server.parsers.base import ParseError, SourceParser
 from server.regions import REGIONS_BY_ID
 from server.storage import Storage
@@ -614,3 +624,162 @@ def test_text_parsers_handle_emergency_and_gpv_cancellation() -> None:
     ck_res = _by_day_queue(cherkasy_oblenergo.parser.parse(ck_raw, FETCHED))
     assert len(ck_res) == 12
     assert all(s.status == ScheduleStatus.emergency and s.slots == [] for s in ck_res.values())
+
+
+def test_ivano_frankivsk_live_fixtures_and_parse_many() -> None:
+    p = ivano_frankivsk_oe.parser
+    assert p.info.region == "ivano-frankivsk"
+    assert p.info.provider == "oblenergo-ivano-frankivsk"
+    assert p.info.poll_minutes == 15
+    urls = p.urls()
+    assert len(urls) == 12
+    assert urls[0].endswith("?queue=1.1")
+    assert urls[-1].endswith("?queue=6.2")
+
+    fixture_pairs = [
+        ("1.1", "ivano-frankivsk/queue_1_1_20261202.json"),
+        ("1.2", "ivano-frankivsk/queue_1_2_20261202.json"),
+        ("3.1", "ivano-frankivsk/queue_3_1_20261202.json"),
+        ("6.2", "ivano-frankivsk/queue_6_2_20261202.json"),
+    ]
+    responses = [
+        (ivano_frankivsk_oe.BASE_URL.format(queue=q), (FIXTURES / rel).read_bytes()) for q, rel in fixture_pairs
+    ]
+    schedules = _by_day_queue(p.parse_many(responses, FETCHED))
+    assert len(schedules) == 4
+
+    q11 = schedules[(date(2026, 12, 3), "1.1")]
+    assert [(s.start, s.end) for s in q11.slots if s.state == SlotState.off] == [
+        ("08:00", "11:00"),
+        ("20:00", "21:00"),
+    ]
+    assert covers_whole_day(q11.slots)
+    assert q11.source_updated_at == kyiv(2026, 12, 2, 22, 50)
+    assert q11.source_url.endswith("?queue=1.1")
+
+    q12 = schedules[(date(2026, 12, 3), "1.2")]
+    assert [(s.start, s.end) for s in q12.slots if s.state == SlotState.off] == [("11:00", "15:00")]
+
+    q31 = schedules[(date(2026, 12, 3), "3.1")]
+    assert [(s.start, s.end) for s in q31.slots if s.state == SlotState.off] == [("15:00", "18:00")]
+
+    q62 = schedules[(date(2026, 12, 3), "6.2")]
+    assert [(s.start, s.end) for s in q62.slots if s.state == SlotState.off] == [("18:00", "20:00")]
+
+
+def test_ivano_frankivsk_edge_cases_and_fail_closed_guards() -> None:
+    p = ivano_frankivsk_oe.parser
+
+    # Empty queue list with valid eventDate -> NO_SCHEDULE_PLANNED -> full day power on.
+    # Midnight "to": "00:00" -> "24:00"; single-digit hour "8:00" -> "08:00".
+    # Unknown status code (2, 0, True) -> SlotState.maybe, NEVER SlotState.on.
+    payload = [
+        {
+            "eventDate": "03.12.2026",
+            "queues": {
+                "1.1": [
+                    {"from": "8:00", "to": "10:00", "status": 1},
+                    {"from": "14:00", "to": "16:00", "status": 2},
+                    {"from": "22:00", "to": "00:00", "status": 1},
+                ],
+                "1.2": [],
+            },
+            "createdAt": "02.12.2026 21:40",
+        }
+    ]
+    res = _by_day_queue(p.parse(json.dumps(payload).encode(), FETCHED))
+    q11 = res[(date(2026, 12, 3), "1.1")]
+    assert [(s.start, s.end, s.state) for s in q11.slots] == [
+        ("00:00", "08:00", SlotState.on),
+        ("08:00", "10:00", SlotState.off),
+        ("10:00", "14:00", SlotState.on),
+        ("14:00", "16:00", SlotState.maybe),
+        ("16:00", "22:00", SlotState.on),
+        ("22:00", "24:00", SlotState.off),
+    ]
+    assert q11.source_updated_at == kyiv(2026, 12, 2, 21, 40)
+
+    q12 = res[(date(2026, 12, 3), "1.2")]
+    assert [(s.start, s.end, s.state) for s in q12.slots] == [("00:00", "24:00", SlotState.on)]
+
+    # Boolean True must not masquerade as int 1 -> mapped to maybe.
+    bool_status = [{"eventDate": "03.12.2026", "queues": {"1.1": [{"from": "08:00", "to": "10:00", "status": True}]}}]
+    q_bool = p.parse(json.dumps(bool_status).encode(), FETCHED)[0]
+    assert any(s.state == SlotState.maybe for s in q_bool.slots)
+
+    # Mismatched expected queue in parse_many -> ParseError (fail closed).
+    wrong_q = (FIXTURES / "ivano-frankivsk/queue_1_1_20261202.json").read_bytes()
+    with pytest.raises(ParseError, match="expected queue '1.2'"):
+        p.parse_many([(ivano_frankivsk_oe.BASE_URL.format(queue="1.2"), wrong_q)], FETCHED)
+
+    # Empty JSON array -> ParseError.
+    with pytest.raises(ParseError):
+        p.parse(b"[]", FETCHED)
+
+    # Overlapping intervals -> ParseError.
+    overlap = [
+        {
+            "eventDate": "03.12.2026",
+            "queues": {
+                "1.1": [
+                    {"from": "08:00", "to": "11:00", "status": 1},
+                    {"from": "10:00", "to": "12:00", "status": 1},
+                ]
+            },
+        }
+    ]
+    with pytest.raises(ParseError):
+        p.parse(json.dumps(overlap).encode(), FETCHED)
+
+
+@pytest.mark.anyio
+async def test_ivano_frankivsk_poll_source_12_urls_and_atomic_failure(storage: Storage) -> None:
+    p = ivano_frankivsk_oe.parser
+    fail_queue: str | None = None
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/robots.txt":
+            # Real be-svitlo.oe.if.ua returns 403 on robots.txt (allowed per RFC 9309).
+            return httpx.Response(403)
+        q = request.url.params.get("queue", "")
+        if fail_queue and q == fail_queue:
+            return httpx.Response(500)
+        body = [
+            {
+                "eventDate": "03.12.2026",
+                "queues": {q: [{"from": "08:00", "to": "10:00", "status": 1}]},
+                "scheduleApprovedSince": "02.12.2026 22:50",
+            },
+            {
+                "eventDate": "04.12.2026",
+                "queues": {q: []},
+                "scheduleApprovedSince": "02.12.2026 22:50",
+            },
+        ]
+        return httpx.Response(200, json=body)
+
+    fetcher = PoliteFetcher(
+        Settings(min_host_interval=0.0, respect_robots=True),
+        transport=httpx.MockTransport(handler),
+    )
+    try:
+        # If one of 12 URLs fails, the whole poll fails atomically and stores nothing.
+        fail_queue = "4.2"
+        failed = await poll_source(p, fetcher, storage)
+        assert failed.ok is False
+        assert storage.known_queues("ivano-frankivsk", "oblenergo-ivano-frankivsk") == []
+
+        # When all 12 succeed, 24 schedules (12 queues x 2 days) are stored cleanly.
+        fail_queue = None
+        ok = await poll_source(p, fetcher, storage)
+        assert ok.ok is True
+        assert ok.schedules == 24
+        assert len(ok.events) == 24
+        assert storage.known_queues("ivano-frankivsk", "oblenergo-ivano-frankivsk") == list(STANDARD_12_QUEUES)
+
+        # Identical second poll produces zero change events.
+        ok2 = await poll_source(p, fetcher, storage)
+        assert ok2.ok is True
+        assert ok2.events == []
+    finally:
+        await fetcher.aclose()
