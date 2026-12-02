@@ -39,7 +39,7 @@ $PY $S/build_manifest.py
 $PY $S/annotate_volyn.py --overlay
 $PY $S/annotate_grid.py --provider khmelnytskoblenergo --overlay
 $PY $S/annotate_grid.py --provider zakarpattiaoblenergo --overlay
-# intervals read from Sumy and Chernihiv images (vision), see data/schedule_images/reading/*.jsonl
-[ -f data/schedule_images/reading/sumy.jsonl ] && $PY $S/intervals_to_label.py data/schedule_images/reading/sumy.jsonl
-[ -f data/schedule_images/reading/chernihiv.jsonl ] && $PY $S/intervals_to_label.py data/schedule_images/reading/chernihiv.jsonl
+# intervals read from Sumy and Chernihiv images (vision), see ml/datasets/schedule_images/reading/*.jsonl
+$PY $S/intervals_to_label.py ml/datasets/schedule_images/reading/sumy.jsonl
+$PY $S/intervals_to_label.py ml/datasets/schedule_images/reading/chernihiv.jsonl
 $PY $S/build_manifest.py
