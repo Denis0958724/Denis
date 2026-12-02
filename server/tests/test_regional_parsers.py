@@ -10,6 +10,7 @@ import pytest
 from server.ingest import ingest
 from server.models import ScheduleStatus, SlotState, covers_whole_day
 from server.parsers import (
+    cherkasy_oblenergo,
     chernivtsi_cv,
     kharkiv_rss,
     khmelnytskyi_hoe,
@@ -38,6 +39,7 @@ ALL_REGIONAL_PARSERS: list[tuple[SourceParser, str]] = [
     (rivne_roe.parser, "rivne/roe_disconnections_20261202.html"),
     (chernivtsi_cv.parser, "chernivtsi/cv_shutdowns_20261202.html"),
     (khmelnytskyi_hoe.parser, "khmelnytskyi/hoe_page_20261202.html"),
+    (cherkasy_oblenergo.parser, "cherkasy/post_dec3_20261202.json"),
 ]
 
 
@@ -282,9 +284,55 @@ def test_provider_ids_follow_oblenergo_region_scheme() -> None:
         rivne_roe.parser: "oblenergo-rivne",
         chernivtsi_cv.parser: "oblenergo-chernivtsi",
         khmelnytskyi_hoe.parser: "oblenergo-khmelnytskyi",
+        cherkasy_oblenergo.parser: "oblenergo-cherkasy",
     }
     for parser, provider_id in expected.items():
         assert parser.info.provider == provider_id
+
+
+def test_cherkasy_slug_selection_and_partial_update_merge() -> None:
+    raw_list = (FIXTURES / "cherkasy/posts_list_20261202.json").read_bytes()
+    slugs = cherkasy_oblenergo.select_gpv_slugs(raw_list, max_posts=5)
+    assert "hrafik-pohodynnykh-vidklyuchen-hpv-na-3-hrudnya" in slugs
+    assert "onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-2-hrudnya" in slugs
+    assert all("potuzhnosti-hop" not in s for s in slugs)
+
+    dec3 = json.loads((FIXTURES / "cherkasy/post_dec3_20261202.json").read_text("utf-8"))
+    dec2_base = json.loads((FIXTURES / "cherkasy/post_dec2_base_20261202.json").read_text("utf-8"))
+    dec2_upd = json.loads((FIXTURES / "cherkasy/post_dec2_update_20261202.json").read_text("utf-8"))
+    bundle = json.dumps({"posts": [dec3, dec2_upd, dec2_base]}).encode()
+
+    schedules = _by_day_queue(cherkasy_oblenergo.parser.parse(bundle, FETCHED))
+    assert len(schedules) == 24  # 12 queues x 2 days
+
+    # Dec 3 full schedule with split <span>00</span><span>:00</span> markup parsed cleanly.
+    dec3_11 = schedules[(date(2026, 12, 3), "1.1")]
+    assert [(s.start, s.end) for s in dec3_11.slots if s.state == SlotState.off] == [
+        ("00:00", "02:00"),
+        ("06:00", "08:00"),
+        ("13:00", "16:00"),
+        ("19:00", "22:00"),
+    ]
+
+    # Dec 2 queue 3.1 base: 10:00-13:00, 17:00-20:00 + 21:23 partial update: 22:00-24:00.
+    dec2_31 = schedules[(date(2026, 12, 2), "3.1")]
+    assert [(s.start, s.end) for s in dec2_31.slots if s.state == SlotState.off] == [
+        ("10:00", "13:00"),
+        ("17:00", "20:00"),
+        ("22:00", "24:00"),
+    ]
+    assert dec2_31.source_updated_at == kyiv(2026, 12, 2, 21, 23)
+
+    # Unmentioned queue 1.2 on Dec 2 retains base schedule.
+    dec2_12 = schedules[(date(2026, 12, 2), "1.2")]
+    assert [(s.start, s.end) for s in dec2_12.slots if s.state == SlotState.off] == [
+        ("10:00", "13:00"),
+        ("16:00", "19:00"),
+    ]
+
+    # Partial update alone without a base schedule must fail loudly with ParseError.
+    with pytest.raises(ParseError):
+        cherkasy_oblenergo.parser.parse((FIXTURES / "cherkasy/post_dec2_update_20261202.json").read_bytes(), FETCHED)
 
 
 def test_khmelnytskyi_hoe_base_and_additive_merge() -> None:
