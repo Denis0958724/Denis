@@ -1,0 +1,18 @@
+# Model 3 (learned part): table segmentation - row and column boundaries and slot states
+name: table_seg
+seed: 20261205
+input: {height: 512, width: 768}
+data:
+  dir: tables_v1            # data/synth/tables_v1/*.jpg + *_m.png (python -m synth.make_shards tables)
+  val_fraction: 0.04
+  workers: 4
+model:
+  channels: [16, 32, 64, 96, 128]
+train:
+  batch_size: 8
+  epochs: 14
+  lr: 0.002
+  weight_decay: 0.0001
+  amp: true
+  boundary_pos_weight: 6.0
+  state_class_weights: [0.3, 1.0, 1.5, 2.0]   # background, on, off, maybe

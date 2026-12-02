@@ -1,0 +1,137 @@
+"""Text lines in schedule images: detection (classical) and reading (our digit CRNN).
+
+Detection: morphological gradient -> Otsu -> characters as connected components -> characters
+merged into lines by horizontal closing with a kernel scaled to the local character height.
+Reading: the digit reader trained in train_digits.py (charset 0-9 % . : -), letters are ignored by
+design, so "Черга 1.1" reads as "1.1" and "з 15:00 по 18:00" as "15:0018:00".
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Callable
+
+import cv2
+import numpy as np
+
+TIME_RE = re.compile(r"([0-2]?\d):([0-5]\d)")
+QUEUE_RE = re.compile(r"^(\d{1,2})[.\-/](\d)$")
+
+
+@dataclass
+class TextLine:
+    x: int
+    y: int
+    w: int
+    h: int
+    text: str = ""
+    conf: float = 0.0
+
+    @property
+    def cx(self) -> float:
+        return self.x + self.w / 2
+
+    @property
+    def cy(self) -> float:
+        return self.y + self.h / 2
+
+
+def detect_lines(img_rgb: np.ndarray, min_h: int = 7) -> list[TextLine]:
+    gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
+    grad = cv2.morphologyEx(gray, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
+    _, bw = cv2.threshold(grad, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    bw = (bw > 0).astype(np.uint8)
+    n, _, stats, _ = cv2.connectedComponentsWithStats(bw)
+    H, W = gray.shape
+    heights = [s[3] for s in stats[1:] if min_h <= s[3] <= H * 0.2 and s[2] <= s[3] * 3]
+    if not heights:
+        return []
+    char_h = float(np.median(heights))
+    # glue characters of a line: horizontal closing proportional to the character height
+    k = max(3, int(char_h * 0.9))
+    closed = cv2.morphologyEx(bw, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (k, 1)))
+    n, _, stats, _ = cv2.connectedComponentsWithStats(closed)
+    lines = []
+    for x, y, w, h, area in stats[1:]:
+        if h < min_h or h > H * 0.25 or w < h * 0.8 or w > W * 0.95:
+            continue
+        if area < 0.15 * w * h:
+            continue
+        lines.append(TextLine(int(x), int(y), int(w), int(h)))
+    lines.sort(key=lambda t: (t.y, t.x))
+    return lines
+
+
+def read_lines(img_rgb: np.ndarray, lines: list[TextLine], reader: Callable[[list[np.ndarray]], list[tuple[str, float]]],
+               pad: float = 0.25) -> list[TextLine]:
+    crops = []
+    H, W = img_rgb.shape[:2]
+    for t in lines:
+        p = int(t.h * pad)
+        crops.append(img_rgb[max(0, t.y - p):min(H, t.y + t.h + p), max(0, t.x - p):min(W, t.x + t.w + p)])
+    for t, (txt, conf) in zip(lines, reader(crops) if crops else []):
+        t.text, t.conf = txt, conf
+    return lines
+
+
+def times_in(text: str) -> list[int]:
+    """Minutes since midnight for every HH:MM in the text; 24:00 allowed as the end of the day."""
+    out = []
+    for m in TIME_RE.finditer(text):
+        h, mi = int(m.group(1)), int(m.group(2))
+        if h > 24 or (h == 24 and mi):
+            continue
+        out.append(h * 60 + mi)
+    return out
+
+
+def queue_of(text: str) -> str | None:
+    m = QUEUE_RE.match(text.strip())
+    if not m:
+        return None
+    return f"{int(m.group(1))}.{m.group(2)}"
+
+
+def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, int]]], list[str]]:
+    """Queue labels and outage intervals laid out as rows or cards. Returns queue -> [(start, end)]."""
+    notes: list[str] = []
+    labels = [(t, queue_of(t.text)) for t in lines]
+    labels = [(t, q) for t, q in labels if q]
+    intervals = []
+    for t in lines:
+        ts = times_in(t.text)
+        if len(ts) >= 2 and queue_of(t.text) is None:
+            for a, b in zip(ts[0::2], ts[1::2]):
+                if b == 0:
+                    b = 1440
+                if b > a:
+                    intervals.append((t, a, b))
+    out: dict[str, list[tuple[int, int]]] = {q: [] for _, q in labels}
+    for t, a, b in intervals:
+        best, best_d = None, 1e9
+        for lt, q in labels:
+            v_overlap = min(t.y + t.h, lt.y + lt.h) - max(t.y, lt.y)
+            h_overlap = min(t.x + t.w, lt.x + lt.w) - max(t.x, lt.x)
+            if v_overlap > 0.3 * min(t.h, lt.h) and lt.cx < t.cx:      # same row, label on the left
+                d = t.x - (lt.x + lt.w)
+            elif lt.cy < t.cy and (h_overlap > 0 or abs(lt.x - t.x) < 3 * lt.h):  # card: label above
+                d = (t.y - (lt.y + lt.h)) * 1.5
+            else:
+                continue
+            if d >= -lt.h and d < best_d:
+                best, best_d = q, d
+        if best is None:
+            notes.append(f"orphan_interval {a}-{b}")
+            continue
+        out[best].append((a, b))
+    return out, notes
+
+
+def intervals_to_slots(iv: list[tuple[int, int]], slot: int = 30) -> list[str]:
+    states = ["on"] * (1440 // slot)
+    for a, b in iv:
+        for i in range(len(states)):
+            s0, s1 = i * slot, (i + 1) * slot
+            if min(s1, b) - max(s0, a) >= slot / 2:
+                states[i] = "off"
+    return states

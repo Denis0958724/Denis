@@ -218,9 +218,25 @@ WORDS = ["Заряд", "Батарея", "Battery", "remaining", "Черга", "
 
 def _line_text(rng: np.random.Generator) -> tuple[str, str]:
     """Returns (rendered text, label in CHARSET)."""
-    kind = _pick(rng, ["pct", "pct", "pct_sp", "pct_word", "time_range", "time", "queue", "queue_word",
-                       "date", "hour", "number"])
+    kind = _pick(rng, ["pct", "pct", "pct_sp", "pct_word", "time_range", "time_range", "time", "queue", "queue_word",
+                       "date", "hour", "number", "range_words", "duration", "date_title", "hour_range"])
     v = _rand_value(rng)
+    if kind == "range_words":  # "з 15:00 по 18:00", "з 08:00 до 12:30"
+        a, b = sorted(rng.integers(0, 49, 2))
+        s = (f"{_pick(rng, ['з', 'з', 'from', 'Відключення з'])} {a // 2:02d}:{(a % 2) * 30:02d} "
+             f"{_pick(rng, ['по', 'до', 'to'])} {b // 2:02d}:{(b % 2) * 30:02d}")
+        return s, "".join(c for c in s if c in CHARSET)
+    if kind == "duration":  # "4 год. 00 хв." under interval boxes
+        s = f"{int(rng.integers(0, 13))} {_pick(rng, ['год.', 'год', 'h'])} {_pick(rng, ['00', '30'])} {_pick(rng, ['хв.', 'хв', 'min'])}"
+        return s, "".join(c for c in s if c in CHARSET)
+    if kind == "date_title":  # "ГПВ на 17.10.2026", "Графік на 03.12.2026"
+        d = f"{int(rng.integers(1, 32)):02d}.{int(rng.integers(1, 13)):02d}.{_pick(rng, ['2025', '2026', '2027'])}"
+        s = f"{_pick(rng, ['ГПВ на', 'Графік на', 'на', 'станом на'])} {d}"
+        return s, d
+    if kind == "hour_range":  # DTEK-style column headers "08-09"
+        a = int(rng.integers(0, 24))
+        s = f"{a:02d}-{a + 1:02d}"
+        return s, s
     if kind == "pct":
         s = f"{v}%"
     elif kind == "pct_sp":
@@ -258,13 +274,26 @@ def line_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
         bg = tuple(int(v) for v in rng.integers(40, 230, 3))
         fg = (255, 255, 255) if sum(bg) < 380 else (20, 20, 20)
     h = int(rng.integers(18, 60))
+    weight = int(rng.integers(300, 800))
     tmp = Image.new("RGB", (10, 10))
-    tw, th = _text_size(ImageDraw.Draw(tmp), h, s, fp)
+    tw, th = _text_size(ImageDraw.Draw(tmp), h, s, fp, weight)
     pad_x = max(int(rng.integers(2, 20)), int(0.07 * tw))
     pad_y = max(int(rng.integers(2, 14)), int(0.06 * tw * 0.3))
-    img = Image.new("RGB", (tw + 2 * pad_x, th + 2 * pad_y + int(h * 0.3)), bg)
+    icon_w = int(h * 0.7) if rng.random() < 0.2 else 0
+    img = Image.new("RGB", (tw + 2 * pad_x + icon_w, th + 2 * pad_y + int(h * 0.3)), bg)
     d = ImageDraw.Draw(img)
-    _draw_text(d, rng, pad_x, pad_y, h, s, fp, fg, weight=int(rng.integers(300, 800)))
+    if rng.random() < 0.3:  # text inside a rounded coloured box (interval chips, badges)
+        box = tuple(int(v) for v in rng.integers(150, 256, 3)) if sum(fg) < 300 else tuple(int(v) for v in rng.integers(0, 90, 3))
+        r = int(h * rng.uniform(0.1, 0.4))
+        d.rounded_rectangle([int(pad_x * rng.uniform(0, 0.8)), int(pad_y * rng.uniform(0, 0.8)),
+                             img.width - int(pad_x * rng.uniform(0, 0.8)) - 1, img.height - int(pad_y * rng.uniform(0, 0.8)) - 1],
+                            radius=r, fill=box)
+    if icon_w:  # lightning-like glyph before the text, as in some operators' cards
+        x0, y0 = pad_x, pad_y + h * 0.1
+        pts = [(x0 + icon_w * 0.55, y0), (x0 + icon_w * 0.1, y0 + h * 0.5), (x0 + icon_w * 0.45, y0 + h * 0.5),
+               (x0 + icon_w * 0.25, y0 + h), (x0 + icon_w * 0.8, y0 + h * 0.4), (x0 + icon_w * 0.45, y0 + h * 0.4)]
+        d.polygon(pts, fill=fg)
+    _draw_text(d, rng, pad_x + icon_w, pad_y, h, s, fp, fg, weight=weight)
     arr = to_np(img)
     if rng.random() < 0.4:  # screenshot: mostly clean, sometimes rescaled and recompressed
         if rng.random() < 0.5:

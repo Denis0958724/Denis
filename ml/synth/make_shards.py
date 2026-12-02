@@ -57,9 +57,49 @@ def _led_shard(args) -> str:
     return f"ok {out.name}"
 
 
+def letterbox_pair(img: np.ndarray, masks: np.ndarray, out_h: int, out_w: int) -> tuple[np.ndarray, np.ndarray]:
+    """Letterbox an image (median border fill) and its masks (zero fill). Thin boundary masks are
+    resized by area and thresholded so that one-pixel rules survive downscaling."""
+    import cv2
+    h, w = img.shape[:2]
+    s = min(out_h / h, out_w / w)
+    nh, nw = max(1, round(h * s)), max(1, round(w * s))
+    im = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
+    b = cv2.resize(masks[..., :2].astype(np.float32), (nw, nh), interpolation=cv2.INTER_AREA)
+    b = (b > 0.15).astype(np.uint8)
+    st = cv2.resize(masks[..., 2], (nw, nh), interpolation=cv2.INTER_NEAREST)
+    m = np.concatenate([b, st[..., None]], axis=2)
+    border = np.concatenate([im[0], im[-1], im[:, 0], im[:, -1]])
+    fill = tuple(int(v) for v in np.median(border, axis=0))
+    top, left = (out_h - nh) // 2, (out_w - nw) // 2
+    im = cv2.copyMakeBorder(im, top, out_h - nh - top, left, out_w - nw - left, cv2.BORDER_CONSTANT, value=fill)
+    m = cv2.copyMakeBorder(m, top, out_h - nh - top, left, out_w - nw - left, cv2.BORDER_CONSTANT, value=(0, 0, 0))
+    return im, m
+
+
+def _tables_shard(args) -> str:
+    """Tables are big, so every sample is its own pair of files: <i>.jpg and <i>_m.png."""
+    import cv2
+    name, idx, n, seed, h, w = args
+    from synth.tables import table_sample
+    d = ROOT / "data" / "synth" / name
+    done = d / f"shard_{idx:04d}.done"
+    if done.exists():
+        return f"skip {idx}"
+    rng = np.random.default_rng([seed, idx])
+    for i in range(n):
+        img, _, masks = table_sample(rng, with_masks=True)
+        im, m = letterbox_pair(img, masks, h, w)
+        stem = d / f"{idx:04d}_{i:04d}"
+        cv2.imencode(".jpg", cv2.cvtColor(im, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tofile(str(stem) + ".jpg")
+        cv2.imencode(".png", m)[1].tofile(str(stem) + "_m.png")
+    done.write_text("ok", encoding="utf-8")
+    return f"ok {idx}"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["digits", "led"])
+    ap.add_argument("kind", choices=["digits", "led", "tables"])
     ap.add_argument("--name", default=None)
     ap.add_argument("--shards", type=int, default=20)
     ap.add_argument("--start", type=int, default=0)
@@ -76,9 +116,12 @@ def main() -> None:
     if a.kind == "digits":
         jobs = [(name, i, a.per_shard, a.seed, 0.6, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
         fn = _digits_shard
-    else:
+    elif a.kind == "led":
         jobs = [(name, i, a.per_shard, a.seed, a.h or 80, a.w or 240) for i in range(a.start, a.start + a.shards)]
         fn = _led_shard
+    else:
+        jobs = [(name, i, a.per_shard, a.seed, a.h or 512, a.w or 768) for i in range(a.start, a.start + a.shards)]
+        fn = _tables_shard
     t0 = time.time()
     with Pool(a.procs) as p:
         for r in p.imap_unordered(fn, jobs):
