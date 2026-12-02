@@ -16,6 +16,7 @@
 | claude-m7v3 | frontend + design | app/ (кроме planner и ml), design/, app/src/theme, app/src/icons |
 | opencode-h4v7 | backend + ml-text | server/, ml/text/ |
 | opencode-r5t9 | ml-vision | ml/ (кроме ml/text/), app/src/ml/, ml/synth/ |
+| antigravity-v8n4 | backend-2: парсеры регионов, мониторинг внезапных отключений; позже release (EAS, деплой) | server/parsers/ (кроме kyiv), server/outage/ |
 | claude-d7n4 | data | ml/datasets/, data/ |
 | claude-r8t3 | docs + qa + i18n + каталог устройств | docs/, переводы, server/data/device_catalog.json, app/**/__tests__ по готовым кейсам |
 
