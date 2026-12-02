@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>App Icon Preview: Svitlo-Planer</title>
+<style>
+  body { margin: 0; font-family: Onest, sans-serif; color: #1D1F1E; background: #F6F4EF; }
+  section { padding: 24px 32px; border-bottom: 1px solid #DDD8CC; }
+  section.dark { background: #111312; color: #ECEAE4; border-bottom-color: #2E3330; }
+  h1, h2 { margin: 0 0 16px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+  figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  figcaption { font-size: 13px; opacity: 0.8; }
+  .mask-circle { width: 120px; height: 120px; border-radius: 999px; overflow: hidden; border: 1px solid #DDD8CC; }
+  .mask-rounded { width: 120px; height: 120px; border-radius: 26px; overflow: hidden; border: 1px solid #DDD8CC; }
+  .adaptive { position: relative; width: 120px; height: 120px; }
+  .adaptive img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .checker { background: repeating-conic-gradient(#d8d4ca 0% 25%, #edeae2 0% 50%) 50% / 16px 16px; border-radius: 14px; }
+</style>
+</head>
+<body>
+<section>
+  <h1>Svitlo-Planer: App Icon System</h1>
+  <div class="row">
+    <figure><img src="out/icon.png" width="128" height="128" alt="iOS 1024"><figcaption>iOS 1024</figcaption></figure>
+    <figure><div class="mask-circle"><div class="adaptive"><img src="out/android-icon-background.png" alt=""><img src="out/android-icon-foreground.png" alt=""></div></div><figcaption>Android Circle</figcaption></figure>
+    <figure><div class="mask-rounded"><div class="adaptive"><img src="out/android-icon-background.png" alt=""><img src="out/android-icon-foreground.png" alt=""></div></div><figcaption>Android Squircle</figcaption></figure>
+    <figure><div class="checker" style="padding:8px"><img src="out/android-icon-monochrome.png" width="104" height="104" alt="Monochrome"></div><figcaption>Android Monochrome</figcaption></figure>
+    <figure><img src="out/splash-icon.png" width="120" height="120" alt="Splash"><figcaption>Splash (Light)</figcaption></figure>
+  </div>
+</section>
+<section>
+  <h2>PWA and Favicon Sizes</h2>
+  <div class="row">
+    <figure><img src="out/pwa/icon-512.png" width="128" height="128" alt="512"><figcaption>PWA 512</figcaption></figure>
+    <figure><div class="mask-circle"><img src="out/pwa/icon-512-maskable.png" width="120" height="120" alt="Maskable"></div><figcaption>PWA Maskable</figcaption></figure>
+    <figure><img src="out/pwa/icon-192.png" width="96" height="96" alt="192"><figcaption>PWA 192</figcaption></figure>
+    <figure><img src="out/pwa/apple-touch-icon.png" width="90" height="90" alt="180"><figcaption>Apple Touch 180</figcaption></figure>
+    <figure><img src="out/favicon.png" width="48" height="48" alt="48"><figcaption>Favicon 48</figcaption></figure>
+    <figure><img src="out/favicon.png" width="32" height="32" alt="32"><figcaption>Favicon 32</figcaption></figure>
+    <figure><img src="out/favicon.png" width="16" height="16" alt="16"><figcaption>Favicon 16</figcaption></figure>
+  </div>
+</section>
+<section class="dark">
+  <h2>Dark Background Check</h2>
+  <div class="row">
+    <figure><img src="out/splash-icon.png" width="128" height="128" alt="Splash dark"><figcaption>Splash (Dark)</figcaption></figure>
+    <figure><div class="mask-rounded"><img src="out/icon.png" width="120" height="120" alt="Icon dark"></div><figcaption>Launcher (Dark)</figcaption></figure>
+    <figure><img src="out/favicon.png" width="32" height="32" alt="Favicon dark"><figcaption>Favicon 32 (Dark)</figcaption></figure>
+  </div>
+</section>
+</body>
+</html>
