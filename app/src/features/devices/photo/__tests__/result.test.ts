@@ -1,0 +1,154 @@
+import type { ChargeReading, DeviceGuess } from '@/ml/types';
+
+import {
+  chargeView,
+  FALLBACK_OPTIONS,
+  formatCharge,
+  formParams,
+  frameToPhoto,
+  guideFrame,
+  kindInSentence,
+  photoOutcome,
+} from '../result';
+
+const guess = (accepted: boolean, ...kinds: DeviceGuess['kind'][]): DeviceGuess => ({
+  kind: kinds[0],
+  confidence: accepted ? 0.92 : 0.41,
+  top3: kinds.map((kind, i) => ({ kind, confidence: [0.92, 0.05, 0.02][i] ?? 0.01 })),
+  accepted,
+});
+
+const display = (value: number): ChargeReading => ({ mode: 'display', percent: { value, min: value, max: value }, confidence: 0.97 });
+const leds = (lit: number, total: number, value: number, min: number, max: number): ChargeReading => ({
+  mode: 'led',
+  percent: { value, min, max },
+  segments: { total, lit },
+  confidence: 0.8,
+});
+
+describe('photoOutcome', () => {
+  test('a confident type with a display reading is "recognized" with two alternatives for a one-tap fix', () => {
+    const o = photoOutcome(guess(true, 'powerbank', 'power_station', 'ups'), display(75));
+    expect(o).toEqual({
+      status: 'recognized',
+      kind: 'powerbank',
+      alternatives: ['power_station', 'ups'],
+      charge: { level: 0.75, min: 0.75, max: 0.75, isRange: false },
+    });
+  });
+
+  test('a confident type without a charge reading is still recognized, charge is left to the form', () => {
+    const o = photoOutcome(guess(true, 'router', 'ups', 'other'), null);
+    expect(o).toMatchObject({ status: 'recognized', kind: 'router', charge: null });
+  });
+
+  test('an unsure type offers exactly the three best types', () => {
+    const o = photoOutcome(guess(false, 'power_station', 'ups', 'battery_12v'), leds(3, 4, 65, 50, 75));
+    expect(o).toMatchObject({ status: 'unsure', options: ['power_station', 'ups', 'battery_12v'] });
+  });
+
+  test('an unsure type with fewer than three classes is filled up from the common ones without repeats', () => {
+    const o = photoOutcome(guess(false, 'powerbank'), null);
+    expect(o).toEqual({ status: 'unsure', options: ['powerbank', 'power_station', 'ups'], charge: null });
+  });
+
+  test('no type but a charge: the user picks the type from the common ones', () => {
+    const o = photoOutcome(null, display(40));
+    expect(o).toMatchObject({ status: 'unsure', options: [...FALLBACK_OPTIONS] });
+  });
+
+  test('nothing recognized means manual input', () => {
+    expect(photoOutcome(null, null)).toEqual({ status: 'failed' });
+  });
+
+  test('updating an existing device needs only the charge', () => {
+    expect(photoOutcome(null, display(30), true)).toEqual({ status: 'charge', charge: { level: 0.3, min: 0.3, max: 0.3, isRange: false } });
+    expect(photoOutcome(guess(true, 'laptop'), null, true)).toEqual({ status: 'failed' });
+  });
+});
+
+describe('chargeView', () => {
+  test('LEDs give a range; the level is the middle the reader chose', () => {
+    expect(chargeView(leds(3, 4, 65, 50, 75))).toEqual({ level: 0.65, min: 0.5, max: 0.75, isRange: true });
+  });
+
+  test('values outside 0..100 are clamped', () => {
+    expect(chargeView(display(104))).toEqual({ level: 1, min: 1, max: 1, isRange: false });
+  });
+
+  test('null stays null', () => {
+    expect(chargeView(null)).toBeNull();
+  });
+});
+
+describe('formatCharge', () => {
+  test('Ukrainian uses a no-break space before %, English none', () => {
+    const c = chargeView(display(75))!;
+    expect(formatCharge(c, 'uk')).toBe('75 %');
+    expect(formatCharge(c, 'en')).toBe('75%');
+  });
+
+  test('a range uses an en dash', () => {
+    const c = chargeView(leds(3, 4, 65, 50, 75))!;
+    expect(formatCharge(c, 'uk')).toBe('50–75 %');
+    expect(formatCharge(c, 'en')).toBe('50–75%');
+  });
+});
+
+describe('kindInSentence', () => {
+  test.each([
+    ['Павербанк', 'uk', 'павербанк'],
+    ['Зарядна станція', 'uk', 'зарядна станція'],
+    ['ДБЖ', 'uk', 'ДБЖ'],
+    ['Акумулятор 12 В', 'uk', 'акумулятор 12 В'],
+    ['Power bank', 'en', 'power bank'],
+    ['UPS', 'en', 'UPS'],
+    ['12 V battery', 'en', '12 V battery'],
+  ] as const)('%s -> %s', (name, lang, expected) => {
+    expect(kindInSentence(name, lang)).toBe(expected);
+  });
+});
+
+describe('formParams', () => {
+  test('a new device passes the type and the level', () => {
+    expect(formParams('powerbank', chargeView(display(75)))).toEqual({ source: 'photo', kind: 'powerbank', level: '0.75' });
+  });
+
+  test('an existing device passes its id instead of the type', () => {
+    expect(formParams('powerbank', chargeView(display(30)), 'd1')).toEqual({ source: 'photo', id: 'd1', level: '0.3' });
+  });
+
+  test('without a reading the level is left to the form', () => {
+    expect(formParams('router', null)).toEqual({ source: 'photo', kind: 'router' });
+  });
+});
+
+describe('guide frame and photo pixels', () => {
+  test('the frame is centered and wide', () => {
+    const f = guideFrame({ width: 360, height: 480 });
+    expect(Math.abs(f.x + f.w / 2 - 180)).toBeLessThanOrEqual(1);
+    expect(Math.abs(f.y + f.h / 2 - 240)).toBeLessThanOrEqual(1);
+    expect(f.w).toBeGreaterThan(f.h);
+  });
+
+  test('a portrait photo shown in a portrait view of another ratio maps with the cut-off edges', () => {
+    // View 360x480 (3:4), photo 3000x4000 (3:4): plain scaling by 8.333.
+    const r = frameToPhoto({ width: 360, height: 480 }, { x: 50, y: 180, w: 260, h: 120 }, { width: 3000, height: 4000 });
+    expect(r).toEqual({ x: 417, y: 1500, w: 2167, h: 1000 });
+  });
+
+  test('a 9:16 photo in a 3:4 view: top and bottom of the photo are cut off', () => {
+    const r = frameToPhoto({ width: 300, height: 400 }, { x: 0, y: 0, w: 300, h: 400 }, { width: 1080, height: 1920 });
+    // The whole view corresponds to the middle 1440 px of the 1920 px height.
+    expect(r).toEqual({ x: 0, y: 240, w: 1080, h: 1440 });
+  });
+
+  test('the result never leaves the photo', () => {
+    const r = frameToPhoto({ width: 100, height: 100 }, { x: -10, y: -10, w: 200, h: 200 }, { width: 50, height: 50 });
+    expect(r.x).toBeGreaterThanOrEqual(0);
+    expect(r.y).toBeGreaterThanOrEqual(0);
+    expect(r.x + r.w).toBeLessThanOrEqual(50);
+    expect(r.y + r.h).toBeLessThanOrEqual(50);
+  });
+});
+
