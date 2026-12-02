@@ -1,0 +1,18 @@
+{
+ "display_bbox": [
+  0,
+  0,
+  149,
+  160
+ ],
+ "text": "136",
+ "lines": [
+  "136",
+  "77",
+  "108"
+ ],
+ "has_percent_sign": false,
+ "display_type": "seven_segment",
+ "device_class": "other",
+ "source_split": "test"
+}

@@ -1,0 +1,251 @@
+file,source,sheet_class,decision,class,studio,light,d2,reason,reviewer,reviewed_at
+data/device_type/raw/giz/other/giz_005b6f04_569.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_00810def_400.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_00810def_401.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_02b59094_428.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_09263482_120.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_0b5e5bb6_113.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_0d186d24_121.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_1a656ec3_104.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_1c44f95b_116.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_1d2c24f4_392.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_1d2c24f4_393.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_1fb70459_129.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_20beff53_123.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_23b36fda_137.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_25e607e5_140.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_26a46823_138.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_287c2ac0_15.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2cc5febc_139.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_235.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_236.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_237.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_238.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_239.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_240.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_2f4928be_241.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_300c5706_8.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3182bf1c_374.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_341ebfac_375.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_351e06ae_406.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_351e06ae_407.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3545a4e7_157.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3594aaa0_357.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3594aaa0_358.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_35a05216_403.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_361b7767_390.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_361b7767_391.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3cd5a53a_456.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3e396ef5_110.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3f2f7fea_367.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3f2f7fea_368.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_3fd1fdda_143.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_439e39e8_371.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_439e39e8_372.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_442b87ad_320.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_442b87ad_321.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_442b87ad_322.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_442b87ad_323.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_442b87ad_324.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:07:46+02:00
+data/device_type/raw/giz/other/giz_442b87ad_325.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_44ed43b5_134.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_4bc52c53_142.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_4cbc2b16_7.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_52bc159b_353.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_52bc159b_354.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_531b5bfa_108.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_55201bab_408.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_55201bab_409.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_243.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_244.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_245.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_246.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_247.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_248.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_563ec5bb_249.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_58b452fc_117.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_283.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_284.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_285.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_286.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_287.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_288.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_289.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_290.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5ab3a4e3_291.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5d15b9eb_266.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5d15b9eb_267.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5d15b9eb_268.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5d15b9eb_269.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_5d846e66_111.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_6123d222_384.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_6123d222_385.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_61e86a08_131.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_63a290a2_430.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_642bbe26_211.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67844003_365.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67844003_366.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_213.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_214.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_215.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_216.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_217.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_218.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_219.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_67ca8b0b_220.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_696f41f7_158.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_326.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:05+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_327.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_328.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_329.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_330.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_331.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_6ab74b52_332.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_727ca7d0_646.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_74236730_355.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_74236730_356.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7472c05d_188.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7472c05d_189.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_75c72231_103.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_79fe9f1c_115.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7a0e8c62_128.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7a2820d0_382.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7a2820d0_383.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7d97fc75_109.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7da0fa95_398.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7da0fa95_399.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7e51caff_386.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7e51caff_387.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_7efcd87b_457.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_833f7a27_459.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85596cec_567.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85d95218_227.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85d95218_228.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85d95218_229.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85d95218_231.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85d95218_233.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_85d95218_234.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_86dcca51_119.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_8773dfa1_112.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_88997152_114.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_898a2818_118.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_93f67a0e_16.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_93f67a0e_17.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_953ed29c_394.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_953ed29c_395.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_958f0d01_125.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_9676c5ab_145.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_9a6d1abc_458.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_aaab44eb_176.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_abb9c8cd_135.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_ac5f935e_369.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_ac5f935e_370.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_b2cd48df_361.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_b2cd48df_362.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_b2e4a6e1_378.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:24+02:00
+data/device_type/raw/giz/other/giz_b2e4a6e1_379.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_b50e3ec2_566.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_b7d528d9_199.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_b812b0c5_414.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_b812b0c5_415.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_b8158b2f_14.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_b91f6267_124.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_baf406e8_405.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c29d9d53_127.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c29e46ba_396.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c29e46ba_397.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c35ea6ac_359.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c35ea6ac_360.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c4ff18e4_20.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c56b023d_126.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_258.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_259.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_260.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_261.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_262.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_263.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_264.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_c57f435f_265.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_cb1d7627_376.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_cb1d7627_377.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_cb9b772d_105.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_cb9b772d_106.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_cb9b772d_107.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_ce84ed8c_130.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_303.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_304.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_305.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_306.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_307.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_308.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_309.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_310.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d0926419_311.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17a78bd_389.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17eca51_221.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17eca51_222.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17eca51_223.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17eca51_224.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17eca51_225.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d17eca51_226.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d29e7bbd_647.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d2c254e7_373.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_250.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:08:44+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_251.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_252.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_253.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_254.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_256.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d2cc6754_257.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d471a2e3_132.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d9c357f4_18.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_d9c357f4_19.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_da11afeb_299.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_da11afeb_300.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_da11afeb_301.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_da11afeb_302.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e14fcc29_292.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e14fcc29_293.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e14fcc29_294.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e14fcc29_295.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e14fcc29_296.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e1755247_410.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e1755247_411.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e456c357_141.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_312.jpg,giz,other,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_313.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_314.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_315.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_316.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_317.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_318.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4d67e4d_319.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4e4cddd_593.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e4edb2c4_363.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e801d24a_380.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_e801d24a_381.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ec159445_122.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ed85a60b_364.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ee1afe01_6.jpg,giz,other,keep,other,0,normal,,,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ef4ce04b_270.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ef4ce04b_271.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ef4ce04b_272.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_ef4ce04b_273.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f0562416_177.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f5c638f1_144.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_274.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_275.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_276.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_277.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_278.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_279.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:00+02:00
+data/device_type/raw/giz/other/giz_f70faf00_280.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_f70faf00_281.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_f70faf00_282.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_f8170a47_133.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_f8a51d1c_412.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_f8a51d1c_413.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_f9574218_136.jpg,giz,other,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_fb9735fa_351.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_fb9735fa_352.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
+data/device_type/raw/giz/other/giz_ffe9941d_429.jpg,giz,other,reject,,0,normal,,same object as another kept image,claude-h7w2,2026-12-03T00:09:10+02:00
