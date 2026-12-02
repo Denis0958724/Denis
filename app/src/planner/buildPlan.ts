@@ -1,0 +1,395 @@
+import type {
+  Device,
+  Plan,
+  PlanAction,
+  PlanForecast,
+  PlanMode,
+  PlannerInput,
+  PlanWarning,
+  Priority,
+  ReasonParams,
+} from '../domain/types';
+import { PLANNER_CONFIG as C, etaOut } from './config';
+import { runEngine, type EngineResult, type SimDevice } from './engine';
+import { buildTimeline, type Segment } from './timeline';
+import { fmtHm, fmtIso, HOUR_MS, kyivDate, MIN_MS, parseIso } from './time';
+
+function compareId(a: { id: string }, b: { id: string }): number {
+  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+}
+
+function clamp(x: number, lo: number, hi: number): number {
+  return Math.min(hi, Math.max(lo, x));
+}
+
+function pct(x: number): number {
+  return Math.round(clamp(x, 0, 1) * 100);
+}
+
+interface Prepared {
+  /** Devices in simulation order: parents first, then by id. */
+  sim: SimDevice[];
+  source: Device[];
+  /** Original priority of each device (the simulation uses the effective one). */
+  ownPriority: Priority[];
+  children: number[][];
+  warnings: PlanWarning[];
+}
+
+function prepareDevices(devices: readonly Device[]): Prepared {
+  const warnings: PlanWarning[] = [];
+  const sorted = [...devices].sort(compareId);
+  const byId = new Map(sorted.map((d) => [d.id, d]));
+  const parentId = new Map<string, string | null>();
+  for (const d of sorted) {
+    const p = d.poweredBy ?? null;
+    parentId.set(d.id, p && p !== d.id && byId.has(p) ? p : null);
+  }
+  for (const d of sorted) {
+    let cur = parentId.get(d.id) ?? null;
+    let steps = 0;
+    while (cur !== null && steps <= sorted.length) {
+      if (cur === d.id) {
+        parentId.set(d.id, null);
+        warnings.push({ key: 'plan.warning.powerCycle', params: { device: d.name } });
+        break;
+      }
+      cur = parentId.get(cur) ?? null;
+      steps++;
+    }
+  }
+  const depth = (id: string): number => {
+    let n = 0;
+    let cur = parentId.get(id) ?? null;
+    while (cur !== null) {
+      n++;
+      cur = parentId.get(cur) ?? null;
+    }
+    return n;
+  };
+  const ordered = [...sorted].sort((a, b) => depth(a.id) - depth(b.id) || compareId(a, b));
+  const index = new Map(ordered.map((d, i) => [d.id, i]));
+  const children: number[][] = ordered.map(() => []);
+  const parentIndex = ordered.map((d) => {
+    const p = parentId.get(d.id);
+    return p ? (index.get(p) ?? -1) : -1;
+  });
+  parentIndex.forEach((p, i) => {
+    if (p >= 0) children[p].push(i);
+  });
+
+  const ownPriority = ordered.map((d) => d.priority);
+  const effective = [...ownPriority];
+  for (let i = ordered.length - 1; i >= 0; i--) {
+    const p = parentIndex[i];
+    if (p >= 0 && effective[i] < effective[p]) effective[p] = effective[i];
+  }
+
+  const sim: SimDevice[] = ordered.map((d, i) => {
+    const capScale = d.personal?.capacityScale ?? 1;
+    const rateScale = d.personal?.chargeRateScale ?? 1;
+    const capWh = d.capacityWh !== null && d.capacityWh > 0 ? d.capacityWh * capScale : null;
+    return {
+      id: d.id,
+      kind: d.kind,
+      priority: effective[i],
+      capWh,
+      energyWh: capWh === null ? 0 : clamp(d.level, 0, 1) * capWh,
+      chargeInputW: Math.max(0, d.chargeInputW),
+      chargeRateWh: Math.max(0, d.chargeInputW) * rateScale * C.etaCharge,
+      drawW: Math.max(0, d.personal?.drawW ?? d.drawW ?? 0),
+      parent: parentIndex[i],
+    };
+  });
+  return { sim, source: ordered, ownPriority, children, warnings };
+}
+
+function allOn(from: number, to: number): Segment[] {
+  return [{ start: from, end: to, on: true, hasMaybe: false, openEnd: true }];
+}
+
+function allOff(from: number, to: number): Segment[] {
+  return [{ start: from, end: to, on: false, hasMaybe: false, openEnd: true }];
+}
+
+function copyWithEnergy(sim: readonly SimDevice[], energies: readonly number[]): SimDevice[] {
+  return sim.map((d, i) => ({ ...d, energyWh: energies[i] }));
+}
+
+export function buildPlan(input: PlannerInput): Plan {
+  const now = parseIso(input.now);
+  const horizonEnd = now + input.horizonHours * HOUR_MS;
+  const prepared = prepareDevices(input.devices);
+  const { sim, source, ownPriority, children } = prepared;
+  const warnings: PlanWarning[] = [...prepared.warnings];
+  const n = sim.length;
+  const none: ReadonlySet<string> = new Set<string>();
+
+  const todayDate = kyivDate(now);
+  const todayDays = input.days.filter((d) => d.date === todayDate);
+  const emergencyStatus = todayDays.some((d) => d.status === 'emergency') && !todayDays.some((d) => d.status === 'schedule');
+  const scheduled = buildTimeline(input.days, now, horizonEnd);
+  const schedState: 'on' | 'off' | 'none' = scheduled.length === 0 ? 'none' : scheduled[0].on ? 'on' : 'off';
+
+  let mode: PlanMode;
+  let segments: Segment[];
+  if (input.powerNow === 'off' && (schedState !== 'off' || input.outageConfirmed === true)) {
+    mode = 'emergency';
+    segments = allOff(now, horizonEnd);
+  } else if (input.powerNow === 'unknown' && input.outageConfirmed === true && schedState !== 'off') {
+    mode = 'emergency';
+    segments = allOff(now, horizonEnd);
+  } else if (schedState === 'none' || emergencyStatus) {
+    mode = 'economy';
+    segments = allOn(now, horizonEnd);
+    warnings.push({ key: 'plan.warning.noSchedule', params: {} });
+  } else if (input.powerNow === 'on' && schedState === 'off') {
+    mode = 'economy';
+    segments = allOn(now, horizonEnd);
+    warnings.push({ key: 'plan.warning.scheduleMismatch', params: {} });
+  } else if (input.risk === 'high' && schedState === 'on') {
+    mode = 'economy';
+    segments = scheduled;
+  } else {
+    mode = 'normal';
+    segments = scheduled;
+  }
+  if (mode !== 'emergency' && segments.length > 0 && segments[segments.length - 1].end < horizonEnd - MIN_MS && schedState !== 'none') {
+    warnings.push({ key: 'plan.warning.horizonShort', params: { until: fmtHm(segments[segments.length - 1].end) } });
+  }
+
+  // Roll stale levels forward with the schedule (drain only, no charging that was never seen).
+  for (let i = 0; i < n; i++) {
+    const d = source[i];
+    if (sim[i].capWh === null) continue;
+    const levelAt = parseIso(d.levelAt);
+    if (now - levelAt <= C.staleLevelMs) continue;
+    const past = buildTimeline(input.days, levelAt, now);
+    if (past.length > 0) {
+      const initial = sim.map((x) => x.energyWh);
+      const result = runEngine({
+        devices: copyWithEnergy(sim, initial),
+        segments: past,
+        charge: false,
+        targetLevel: () => 0,
+        shed: none,
+      });
+      sim[i] = { ...sim[i], energyWh: result.energyWh[i] };
+    }
+    warnings.push({ key: 'plan.warning.staleLevel', params: { device: d.name, hours: Math.round((now - levelAt) / HOUR_MS) } });
+  }
+
+  const drainW = (i: number): number => {
+    const walk = (k: number): number => sim[k].drawW + children[k].reduce((sum, c) => sum + walk(c), 0);
+    return walk(i) / etaOut(sim[i].kind);
+  };
+  const drain = sim.map((_, i) => drainW(i));
+
+  const targetLevel = (i: number, si: number): number => {
+    if (mode === 'economy') return 1;
+    const base = sim[i].priority <= 2 ? C.baseTargetCritical : C.baseTargetOther;
+    const next = segments[si + 1];
+    if (!next || next.on) return base;
+    if (next.openEnd) return 1;
+    const cap = sim[i].capWh ?? 1;
+    const need = (drain[i] * (next.end - next.start)) / HOUR_MS;
+    return Math.min(1, Math.max(base, C.reserve[input.risk] + need / cap));
+  };
+
+  const main = runEngine({
+    devices: sim,
+    segments,
+    outletLimitW: input.prefs.outletLimitW,
+    charge: true,
+    targetLevel,
+    shed: none,
+  });
+
+  const actions: PlanAction[] = [];
+  const firstDependent = (i: number): number => {
+    const stack = [...children[i]];
+    while (stack.length > 0) {
+      const k = stack.shift() as number;
+      if (ownPriority[k] <= 2) return k;
+      stack.push(...children[k]);
+    }
+    return -1;
+  };
+
+  for (const rec of main.charges) {
+    if (rec.minutes < C.minChargeMin) continue;
+    const i = rec.deviceIndex;
+    const cap = sim[i].capWh ?? 1;
+    const next = segments[rec.segmentIndex + 1];
+    const offStart = next && !next.on ? next.start : null;
+    const startLevel = rec.startEnergyWh / cap;
+    let reasonKey: string;
+    let reasonParams: ReasonParams;
+    const dependent = firstDependent(i);
+    if (mode === 'economy') {
+      reasonKey = input.risk === 'high' ? 'plan.reason.highRisk' : 'plan.reason.unknownSchedule';
+      reasonParams = {};
+    } else if (dependent >= 0 && offStart !== null) {
+      reasonKey = 'plan.reason.feedsDevice';
+      reasonParams = { device: source[dependent].name, time: fmtHm(offStart) };
+    } else if (offStart !== null && startLevel < 0.2) {
+      reasonKey = 'plan.reason.lowLevel';
+      reasonParams = { level: pct(startLevel), time: fmtHm(offStart) };
+    } else if (offStart !== null) {
+      reasonKey = 'plan.reason.nextOffWindow';
+      reasonParams = { time: fmtHm(offStart) };
+    } else {
+      reasonKey = 'plan.reason.baseline';
+      reasonParams = {};
+    }
+    // A window cut by the end of the known data goes on: report the real goal and the time it takes.
+    let reached = rec.endEnergyWh / cap;
+    let minutes = rec.minutes;
+    const goal = targetLevel(i, rec.segmentIndex);
+    if (segments[rec.segmentIndex].openEnd && rec.endEnergyWh < cap * goal - 1e-6 && sim[i].chargeRateWh > 0) {
+      reached = goal;
+      minutes = ((goal * cap - rec.startEnergyWh) / sim[i].chargeRateWh) * 60;
+    }
+    actions.push({
+      id: `charge:${sim[i].id}:${fmtIso(rec.start)}`,
+      at: fmtIso(rec.start),
+      kind: 'charge',
+      deviceId: sim[i].id,
+      targetLevel: Math.round(reached * 100) / 100,
+      durationMin: Math.max(1, Math.round(minutes)),
+      reasonKey,
+      reasonParams,
+    });
+  }
+
+  for (const u of main.unplugs) {
+    actions.push({
+      id: `unplug:${sim[u.deviceIndex].id}:${fmtIso(u.at)}`,
+      at: fmtIso(u.at),
+      kind: 'unplug',
+      deviceId: sim[u.deviceIndex].id,
+      reasonKey: 'plan.reason.outletBusy',
+      reasonParams: { device: source[u.forIndex].name },
+    });
+  }
+
+  for (const p of main.partials) {
+    const next = segments[p.segmentIndex + 1];
+    warnings.push({
+      key: 'plan.warning.partialCharge',
+      params: { device: source[p.deviceIndex].name, level: pct(p.level), time: next && !next.on ? fmtHm(next.start) : '' },
+    });
+  }
+
+  // Devices that lose power in the horizon. A device without any backup dies at every outage by design.
+  const noBackup = (i: number): boolean => sim[i].capWh === null && sim[i].parent < 0;
+  for (let i = 0; i < n; i++) {
+    if (main.demand[i] && noBackup(i) && main.deadAt.has(i)) {
+      warnings.push({ key: 'plan.warning.noBackup', params: { device: source[i].name } });
+    }
+  }
+  const critical: number[] = [];
+  for (let i = 0; i < n; i++) {
+    // Only devices that draw power themselves get a warning; a station that merely feeds the router does not repeat it.
+    if (ownPriority[i] <= 2 && sim[i].drawW > 0 && main.deadAt.has(i) && !noBackup(i)) critical.push(i);
+  }
+  critical.sort((a, b) => ownPriority[a] - ownPriority[b] || (main.deadAt.get(a) ?? 0) - (main.deadAt.get(b) ?? 0) || a - b);
+
+  // Economy: switch off low priority loads that are fed from a battery, if that keeps the important ones alive longer.
+  let economy: EngineResult | null = null;
+  if (critical.length > 0) {
+    const shedIds = new Set<string>();
+    for (let i = 0; i < n; i++) {
+      if (ownPriority[i] >= 3 && sim[i].parent >= 0 && sim[i].drawW > 0) shedIds.add(sim[i].id);
+    }
+    if (shedIds.size > 0) {
+      const attempt = runEngine({
+        devices: sim,
+        segments,
+        outletLimitW: input.prefs.outletLimitW,
+        charge: true,
+        targetLevel,
+        shed: shedIds,
+      });
+      const improved = critical.some((c) => (attempt.deadAt.get(c) ?? Number.POSITIVE_INFINITY) > (main.deadAt.get(c) ?? 0) + 5 * MIN_MS);
+      if (improved) {
+        economy = attempt;
+        const focus = critical[0];
+        const newDeath = attempt.deadAt.get(focus);
+        const firstOff = segments.find((s) => !s.on);
+        const at = firstOff ? Math.max(now, firstOff.start) : now;
+        for (const id of [...shedIds].sort()) {
+          actions.push({
+            id: `economy:${id}:${fmtIso(at)}`,
+            at: fmtIso(at),
+            kind: 'switch_to_economy',
+            deviceId: id,
+            reasonKey: newDeath === undefined ? 'plan.reason.economyKeeps' : 'plan.reason.economyExtends',
+            reasonParams:
+              newDeath === undefined
+                ? { protected: source[focus].name }
+                : { protected: source[focus].name, time: fmtHm(newDeath) },
+          });
+        }
+      }
+    }
+  }
+  const finalDeaths = economy ?? main;
+  for (const c of critical) {
+    const death = finalDeaths.deadAt.get(c);
+    if (death !== undefined) {
+      warnings.push({ key: 'plan.warning.willNotLast', params: { device: source[c].name, time: fmtHm(death) } });
+    }
+  }
+
+  // Autonomy from the current level, with no mains at all.
+  const autonomy = runEngine({
+    devices: sim,
+    segments: allOff(now, now + C.autonomyCapH * HOUR_MS),
+    charge: false,
+    targetLevel: () => 0,
+    shed: none,
+  });
+
+  const forecasts: PlanForecast[] = sim.map((s, i) => {
+    const idle = !main.demand[i];
+    const death = main.deadAt.get(i);
+    const forecast: PlanForecast = {
+      deviceId: s.id,
+      priority: ownPriority[i],
+      idle,
+      runsUntil: idle || death === undefined ? null : fmtIso(death),
+      autonomyH: null,
+    };
+    if (!autonomy.demand[i]) {
+      forecast.autonomyH = null;
+    } else {
+      const dead = autonomy.deadAt.get(i);
+      forecast.autonomyH = dead === undefined ? C.autonomyCapH : Math.round(Math.max(0, (dead - now) / HOUR_MS) * 100) / 100;
+    }
+    if (economy && !idle) {
+      const ed = economy.deadAt.get(i);
+      forecast.economyRunsUntil = ed === undefined ? null : fmtIso(ed);
+    }
+    return forecast;
+  });
+  forecasts.sort((a, b) => a.priority - b.priority || (a.deviceId < b.deviceId ? -1 : 1));
+
+  const priorityOf = new Map(sim.map((s) => [s.id, s.priority]));
+  actions.sort((a, b) => {
+    if (a.at !== b.at) return a.at < b.at ? -1 : 1;
+    const pa = priorityOf.get(a.deviceId) ?? 4;
+    const pb = priorityOf.get(b.deviceId) ?? 4;
+    if (pa !== pb) return pa - pb;
+    return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  });
+
+  return {
+    generatedAt: fmtIso(now),
+    horizonHours: input.horizonHours,
+    mode,
+    actions,
+    forecasts,
+    warnings,
+  };
+}
