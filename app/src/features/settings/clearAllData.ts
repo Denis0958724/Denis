@@ -1,0 +1,42 @@
+import { useDevices } from '@/features/devices/store';
+import { cacheKey } from '@/features/schedule/sync/cache';
+import { useSettings } from '@/features/settings/store';
+import { useDoneMarks } from '@/features/today/doneStore';
+import { clearPwaDataCache } from '@/pwa';
+import { kv } from '@/storage/kv';
+
+/**
+ * Remove user devices, schedule caches, action marks, and location settings from the device.
+ * Matches the "How to delete data" section in docs/PRIVACY.md.
+ */
+export async function clearAllUserData(): Promise<void> {
+  const { region, queue, provider } = useSettings.getState();
+
+  useDevices.getState().clear();
+  useDoneMarks.setState({ marks: {} });
+  await kv.removeItem('plan-done.v2').catch(() => undefined);
+
+  if (region && queue) {
+    await kv.removeItem(cacheKey({ region, queue, provider })).catch(() => undefined);
+  }
+
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const toDelete: string[] = [];
+      for (let i = 0; i < window.localStorage.length; i += 1) {
+        const key = window.localStorage.key(i);
+        if (key && key.startsWith('schedule.v1:')) {
+          toDelete.push(key);
+        }
+      }
+      for (const key of toDelete) {
+        window.localStorage.removeItem(key);
+      }
+    } catch {
+      // Ignore storage access errors in restricted webviews.
+    }
+  }
+
+  await clearPwaDataCache();
+  useSettings.getState().resetAllData();
+}

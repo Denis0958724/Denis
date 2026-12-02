@@ -14,6 +14,8 @@ export interface Location {
   provider?: string | null;
   /** Street and house, kept only on the device; used to re-check the group where the operator assigns it by address. */
   address?: string | null;
+  /** Opaque operator building id used only to re-check the queue via /v1/address/group. */
+  buildingId?: string | null;
 }
 
 export interface SettingsState {
@@ -23,6 +25,7 @@ export interface SettingsState {
   queue: string | null;
   provider: string | null;
   address: string | null;
+  buildingId: string | null;
   notifyLeadMinutes: number;
   onboarded: boolean;
   hydrated: boolean;
@@ -32,6 +35,7 @@ export interface SettingsState {
   setNotifyLeadMinutes: (minutes: number) => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
+  resetAllData: () => void;
 }
 
 export const useSettings = create<SettingsState>()(
@@ -43,15 +47,27 @@ export const useSettings = create<SettingsState>()(
       queue: null,
       provider: null,
       address: null,
+      buildingId: null,
       notifyLeadMinutes: 30,
       onboarded: false,
       hydrated: false,
       setLanguage: (language) => set({ language }),
       setThemeMode: (themeMode) => set({ themeMode }),
-      setLocation: ({ region, queue, provider = null, address = null }) => set({ region, queue, provider, address }),
+      setLocation: ({ region, queue, provider = null, address = null, buildingId = null }) =>
+        set({ region, queue, provider, address, buildingId }),
       setNotifyLeadMinutes: (notifyLeadMinutes) => set({ notifyLeadMinutes }),
       completeOnboarding: () => set({ onboarded: true }),
       resetOnboarding: () => set({ onboarded: false }),
+      resetAllData: () =>
+        set({
+          region: null,
+          queue: null,
+          provider: null,
+          address: null,
+          buildingId: null,
+          notifyLeadMinutes: 30,
+          onboarded: false,
+        }),
     }),
     {
       name: 'settings.v1',
