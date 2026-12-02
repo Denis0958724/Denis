@@ -39,6 +39,10 @@ class SourceBlocked(Exception):
     """The source refused automated access (robots.txt, 403, bot protection page)."""
 
 
+class SourceBusy(Exception):
+    """The polite pause for this host is longer than the caller can wait."""
+
+
 @dataclass(frozen=True)
 class FetchResult:
     url: str
@@ -74,6 +78,7 @@ class PoliteFetcher:
         )
         self._host_locks: dict[str, asyncio.Lock] = {}
         self._host_last: dict[str, float] = {}
+        self._host_waiting: dict[str, int] = {}
         self._robots: dict[str, tuple[float, RobotFileParser | None]] = {}
         self._validators: dict[str, dict[str, str]] = {}
         self._cached_body: dict[str, bytes] = {}
@@ -87,6 +92,14 @@ class PoliteFetcher:
             lock = asyncio.Lock()
             self._host_locks[host] = lock
         return lock
+
+    def _expected_wait(self, host: str) -> float:
+        """Rough time until a new request to this host could be sent: the current pause plus
+        one full pause for every request already standing in the queue."""
+        interval = self._settings.min_host_interval
+        last = self._host_last.get(host)
+        pause = max(0.0, interval - (time.monotonic() - last)) if last is not None else 0.0
+        return pause + self._host_waiting.get(host, 0) * interval
 
     async def _wait_turn(self, host: str) -> None:
         last = self._host_last.get(host)
@@ -131,21 +144,38 @@ class PoliteFetcher:
         self._robots[host] = (time.monotonic() + ttl, parser)
         return parser
 
-    async def get(self, url: str) -> FetchResult:
-        parts = urlsplit(url)
-        host = parts.netloc
+    async def _send(self, url: str, scheme: str, host: str, conditional: bool) -> httpx.Response:
         async with self._lock_for(host):
             if self._settings.respect_robots:
-                robots = await self._robots_for(parts.scheme, host)
+                robots = await self._robots_for(scheme, host)
                 if robots is not None and not robots.can_fetch(self._settings.user_agent, url):
-                    raise SourceBlocked(f"robots.txt disallows {url}")
+                    raise SourceBlocked(f"robots.txt disallows {urlsplit(url).path} on {host}")
 
             await self._wait_turn(host)
-            headers = dict(self._validators.get(url, {}))
+            headers = dict(self._validators.get(url, {})) if conditional else {}
             try:
-                response = await self._client.get(url, headers=headers)
+                return await self._client.get(url, headers=headers)
             finally:
                 self._host_last[host] = time.monotonic()
+
+    async def get(self, url: str, *, conditional: bool = True, max_wait: float | None = None) -> FetchResult:
+        """One polite GET.
+
+        `conditional=False` keeps nothing about the request in memory (no validators, no body):
+        used for lookups whose address contains what a person typed.
+        `max_wait` is how long the caller is ready to stand in the queue for this host. The pause
+        between requests is never shortened: if the queue is longer, the call fails at once
+        with SourceBusy and nothing is sent.
+        """
+        parts = urlsplit(url)
+        host = parts.netloc
+        if max_wait is not None and self._expected_wait(host) > max_wait:
+            raise SourceBusy(f"{host} is busy")
+        self._host_waiting[host] = self._host_waiting.get(host, 0) + 1
+        try:
+            response = await self._send(url, parts.scheme, host, conditional)
+        finally:
+            self._host_waiting[host] -= 1
 
         fetched_at = datetime.now(KYIV_TZ).replace(microsecond=0)
 
@@ -158,6 +188,9 @@ class PoliteFetcher:
         content = response.content
         if looks_like_bot_protection(content):
             raise SourceBlocked(f"bot protection page from {host}")
+
+        if not conditional:
+            return FetchResult(url, response.status_code, content, fetched_at)
 
         validators: dict[str, str] = {}
         if etag := response.headers.get("ETag"):

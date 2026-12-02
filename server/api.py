@@ -15,6 +15,7 @@ from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field, model_validator
 
 from server import __version__
+from server.address import area_for
 from server.config import KYIV_TZ
 from server.models import ScheduleKind, ScheduleStatus, Slot
 from server.parsers import ALL_PARSERS, parsers_for_region
@@ -102,6 +103,8 @@ class ProviderOut(BaseModel):
     source_label_en: str
     source_url: str = Field(description="Official page a person can open to check the schedule")
     updated_at: datetime | None = Field(description="Last successful read of the source")
+    address_lookup: bool = Field(default=False, description="The group can be found by address, see /address")
+    address_needs_city: bool = Field(default=False, description="The lookup starts with /address/cities")
 
 
 class RegionOut(BaseModel):
@@ -113,6 +116,7 @@ class RegionOut(BaseModel):
         "and enters or photographs the schedule"
     )
     available: bool = Field(description="False where no operator publishes schedules")
+    address_lookup: bool = Field(default=False, description="True if any operator of the region has address lookup")
     providers: list[ProviderOut]
     queues: list[str] = Field(description="Queues of the first provider; use providers[].queues when there are several")
 
@@ -131,6 +135,7 @@ def list_regions(request: Request) -> RegionsResponse:
         for parser in parsers_for_region(region.id):
             info = parser.info
             status = storage.source_status(info.source_id)
+            area = area_for(info.region, info.provider)
             providers.append(
                 ProviderOut(
                     id=info.provider,
@@ -142,6 +147,8 @@ def list_regions(request: Request) -> RegionsResponse:
                     source_label_en=info.label_en,
                     source_url=info.public_url,
                     updated_at=status["last_success_at"],
+                    address_lookup=area is not None,
+                    address_needs_city=bool(area and area.has_cities),
                 )
             )
         out.append(
@@ -151,6 +158,7 @@ def list_regions(request: Request) -> RegionsResponse:
                 name_en=region.name_en,
                 coverage="auto" if providers else "manual",
                 available=region.available,
+                address_lookup=any(provider.address_lookup for provider in providers),
                 providers=providers,
                 queues=providers[0].queues if providers else [],
             )

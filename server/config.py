@@ -90,6 +90,10 @@ class Settings:
         default_factory=lambda: int(os.environ.get("SVITLO_SUBSCRIBE_WINDOW", "600"))
     )
 
+    # Address lookups one client may make per window (typing a street name makes several).
+    address_limit: int = field(default_factory=lambda: int(os.environ.get("SVITLO_ADDRESS_LIMIT", "60")))
+    address_window_seconds: int = field(default_factory=lambda: int(os.environ.get("SVITLO_ADDRESS_WINDOW", "600")))
+
     @property
     def web_push_ready(self) -> bool:
         return bool(self.vapid_private_key and self.vapid_public_key and self.vapid_subject)

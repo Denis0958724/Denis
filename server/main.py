@@ -18,7 +18,9 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from server import __version__
+from server.address import YasnoAddressLookup
 from server.api import ApiError, router
+from server.api_address import router as address_router
 from server.config import Settings, get_settings
 from server.http_client import PoliteFetcher
 from server.push import PushSender, RoutingSender
@@ -51,8 +53,10 @@ def create_app(
     settings: Settings | None = None,
     storage: Storage | None = None,
     sender: PushSender | None = None,
+    fetcher: PoliteFetcher | None = None,
 ) -> FastAPI:
     settings = settings or get_settings()
+    own_fetcher = fetcher is None
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -62,12 +66,15 @@ def create_app(
         app.state.subscribe_limiter = SlidingWindowLimiter(
             settings.subscribe_limit, settings.subscribe_window_seconds
         )
-        fetcher: PoliteFetcher | None = None
+        app.state.address_limiter = SlidingWindowLimiter(settings.address_limit, settings.address_window_seconds)
+        # One fetcher for polling and for address lookups: the pause per host is shared.
+        shared_fetcher = fetcher or PoliteFetcher(settings)
+        app.state.fetcher = shared_fetcher
+        app.state.address_lookup = YasnoAddressLookup(shared_fetcher)
         if settings.scheduler_enabled:
             from server.scheduler import build_scheduler
 
-            fetcher = PoliteFetcher(settings)
-            scheduler = build_scheduler(fetcher, app.state.storage, sender or build_sender(settings))
+            scheduler = build_scheduler(shared_fetcher, app.state.storage, sender or build_sender(settings))
             scheduler.start()
             app.state.scheduler = scheduler
         try:
@@ -75,8 +82,8 @@ def create_app(
         finally:
             if app.state.scheduler is not None:
                 app.state.scheduler.shutdown(wait=False)
-            if fetcher is not None:
-                await fetcher.aclose()
+            if own_fetcher:
+                await shared_fetcher.aclose()
             if storage is None:
                 app.state.storage.close()
 
@@ -109,8 +116,13 @@ def create_app(
         return _error(exc.status_code, code, str(exc.detail))
 
     app.include_router(router)
+    app.include_router(address_router)
     return app
 
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+# httpx writes every request address at INFO level. Address lookups carry what a person typed
+# in the request address, so these lines must never reach the log.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
 app = create_app()
