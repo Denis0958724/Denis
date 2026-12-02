@@ -1,0 +1,152 @@
+"""Merge processed D1 sources into ml/datasets/device_type/manifest.csv.
+
+Sources (each is a CSV with the manifest columns, produced by the source scripts):
+    data/_meta/openimages/processed.csv   (oi_build.py process)
+    data/_meta/commons/processed.csv      (wm_process.py)
+    data/_meta/own_photos/processed.csv   (own_photos.py, when Denis adds photos)
+    ml/datasets/device_type/manifest_*.csv (manifests of other agents, for example image-hunter)
+Review decisions (in git, auditable): ml/datasets/device_type/review.csv
+    columns: file,decision,new_class,reviewer,reason   decision = keep | reject | relabel
+
+Steps: apply review -> drop missing files -> exact (sha256) and near (pHash <= 6) duplicates,
+keeping the higher-priority source (own > commons > openimages) -> split 70/15/15 by group
+(sha1(group) mod 100; own photos: test first) -> write manifest and print a report.
+
+Usage: ml/.venv/Scripts/python.exe -I ml/datasets/device_type/scripts/build_manifest.py
+"""
+import csv
+import hashlib
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import imagehash
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[4]
+DS = ROOT / "ml" / "datasets" / "device_type"
+SOURCES = [  # priority order: earlier wins on duplicates
+    ROOT / "data" / "_meta" / "own_photos" / "processed.csv",
+    ROOT / "data" / "_meta" / "commons" / "processed.csv",
+    ROOT / "data" / "_meta" / "openimages" / "processed.csv",
+]
+COLS = ["file", "source_url", "license", "author", "collected_at", "class", "annotation_file",
+        "split", "is_synthetic", "notes", "group"]
+CLASSES = ["powerbank", "power_station", "laptop", "smartphone", "tablet", "router", "ups",
+           "rechargeable_lamp", "battery_12v", "other"]
+PHASH_MAX = 6
+
+
+def split_for(group: str) -> str:
+    if group.startswith("own:"):
+        v = int(hashlib.sha1(group.encode("utf-8")).hexdigest(), 16) % 100
+        return "test" if v < 50 else ("val" if v < 70 else "train")
+    v = int(hashlib.sha1(group.encode("utf-8")).hexdigest(), 16) % 100
+    return "train" if v < 70 else ("val" if v < 85 else "test")
+
+
+def note_get(notes: str, key: str):
+    for kv in notes.split(";"):
+        if kv.startswith(key + "="):
+            return kv[len(key) + 1:]
+    return None
+
+
+def main() -> int:
+    review = {}
+    rp = DS / "review.csv"
+    if rp.exists():
+        with rp.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                review[r["file"]] = r
+    rows, drops = [], Counter()
+    # manifests of other agents (for example image-hunter: manifest_<source>.csv), same columns
+    extra = sorted(DS.glob("manifest_*.csv"))
+    for src in SOURCES[:2] + extra + SOURCES[2:]:
+        if not src.exists():
+            continue
+        with src.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                rv = review.get(r["file"])
+                if rv:
+                    if rv["decision"] == "reject":
+                        drops["review_reject"] += 1
+                        continue
+                    if rv["decision"] == "relabel":
+                        r["class"] = rv["new_class"]
+                    r["notes"] = (r["notes"] + f";reviewed={rv['reviewer']}").strip(";")
+                if r["class"] not in CLASSES:
+                    drops["unknown_class"] += 1
+                    continue
+                if not (ROOT / r["file"]).exists():
+                    drops["missing_file"] += 1
+                    continue
+                rows.append(r)
+
+    # exact duplicates
+    seen, uniq = set(), []
+    for r in rows:
+        d = hashlib.sha256((ROOT / r["file"]).read_bytes()).hexdigest()
+        if d in seen:
+            drops["dup_exact"] += 1
+            continue
+        seen.add(d)
+        uniq.append(r)
+    rows = uniq
+
+    # near duplicates by pHash
+    hashes = []
+    for r in rows:
+        ph = note_get(r["notes"], "phash")
+        if not ph:
+            ph = str(imagehash.phash(Image.open(ROOT / r["file"]).convert("RGB")))
+            r["notes"] = (r["notes"] + f";phash={ph}").strip(";")
+        hashes.append(int(ph, 16))
+    arr = np.array(hashes, dtype=np.uint64)
+    bits = np.unpackbits(arr.view(np.uint8).reshape(-1, 8), axis=1)
+    keep = np.ones(len(rows), dtype=bool)
+    for i in range(len(rows)):
+        if not keep[i]:
+            continue
+        dist = np.count_nonzero(bits[i + 1:] != bits[i], axis=1)
+        dup = np.nonzero(dist <= PHASH_MAX)[0] + i + 1
+        for j in dup:
+            if keep[j]:
+                keep[j] = False
+                drops["dup_phash"] += 1
+    rows = [r for r, k in zip(rows, keep) if k]
+
+    for r in rows:
+        r["split"] = split_for(r["group"])
+        if r["is_synthetic"] == "1" and r["split"] == "test":
+            r["split"] = "train"
+
+    rows.sort(key=lambda r: (CLASSES.index(r["class"]), r["file"]))
+    out = DS / "manifest.csv"
+    with out.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, "") for c in COLS})
+
+    table = defaultdict(Counter)
+    for r in rows:
+        table[r["class"]][r["split"]] += 1
+    print(f"{'class':18s} {'train':>6s} {'val':>6s} {'test':>6s} {'total':>6s}")
+    totals = {}
+    for c in CLASSES:
+        t = table[c]
+        totals[c] = sum(t.values())
+        print(f"{c:18s} {t['train']:6d} {t['val']:6d} {t['test']:6d} {totals[c]:6d}")
+    nz = [v for v in totals.values() if v]
+    if nz and max(nz) > 3 * min(nz):
+        print(f"WARNING: class imbalance > 3x (max {max(nz)}, min {min(nz)})")
+    print("licenses:", dict(Counter(r["license"] for r in rows)))
+    print("dropped:", dict(drops))
+    print(f"wrote {out} ({len(rows)} rows)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

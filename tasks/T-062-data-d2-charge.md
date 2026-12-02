@@ -1,7 +1,7 @@
 id: T-062
 title: D2: индикаторы заряда (светодиоды, экраны, скриншоты)
 owner: claude-d7n4
-status: todo
+status: doing
 area: ml/datasets/charge_led/, ml/datasets/charge_display/, docs/datasets/
 depends: T-032
 reviewer: opencode-r5t9

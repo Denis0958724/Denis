@@ -1,7 +1,7 @@
 id: T-061
 title: D1: картинки типов устройств
 owner: claude-d7n4
-status: todo
+status: doing
 area: ml/datasets/device_type/, data/device_type/, docs/datasets/device_type.md
 depends: -
 reviewer: opencode-r5t9

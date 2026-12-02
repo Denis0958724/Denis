@@ -1,7 +1,7 @@
 id: T-063
 title: D3: картинки графиков отключений
 owner: claude-d7n4
-status: todo
+status: doing
 area: ml/datasets/schedule_images/, docs/datasets/schedule_images.md
 depends: T-021
 reviewer: opencode-r5t9

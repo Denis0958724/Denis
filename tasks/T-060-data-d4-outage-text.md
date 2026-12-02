@@ -1,7 +1,7 @@
 id: T-060
 title: D4: тексты сообщений об отключениях (датасет для модели 4)
 owner: claude-d7n4
-status: todo
+status: doing
 area: ml/datasets/outage_text/, data/outage_text/, docs/datasets/outage_text.md
 depends: -
 reviewer: opencode-h4v7
