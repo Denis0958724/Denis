@@ -26,36 +26,46 @@ STANDARD_12_QUEUES: tuple[str, ...] = (
     "6.2",
 )
 
-# Operational emergency / GAV notices (require active verb or explicit "schedules do not apply"
-# so promotional posts like "отримувати інформацію про аварійні відключення у чат-боті" do not trigger).
+# Operational emergency / GAV notices (require active passive-participle verb or explicit
+# "schedules do not apply", rejecting infinitives/nouns like "запроваджувати"/"введення"
+# and hypothetical/FAQ phrasing like "можуть бути застосовані", "чи діють", "під час...").
+_FAQ_EXPLAINER_RE = re.compile(
+    r"^\s*[«\"']?(?:чому\b|що\s+робити\b|нагадування\s+щодо\b|відповідаємо\s+на\s+запитання\b)",
+    re.IGNORECASE,
+)
 _EMERGENCY_ACTIVE_RE = re.compile(
     r"(?:"
-    r"(?:застосован\w*|запровадж\w*|введен\w*|діють)\s+"
+    r"(?<!можуть\sбути\s)(?<!може\sбути\s)(?<!чи\s)"
+    r"(?:застосован[оіа]|запроваджен[оіа]|введен[оіа]|діють)\s+"
     r"(?:спеціальн\w*\s+)?(?:графік\w*\s+аварійн\w*\s+відключень|аварійн\w*\s+(?:відключ\w*|знеструмл\w*)"
     r"|екстрен\w*\s+(?:відключ\w*|знеструмл\w*)|(?<![\w])с?гав(?![\w]))"
-    r"|(?:аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*)\s+(?:діють|застосован\w*|запровадж\w*)"
-    r"|графік\w*(?:\s+погодинних\s+відключень)?\s+(?:не\s+діють|не\s+працюють)"
+    r"|(?:аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*)\s+(?:діють|застосован[оіа]|запроваджен[оіа])"
+    r"|(?<!під\sчас\sаварійних\sвідключень\s)(?<!під\sчас\sекстрених\sвідключень\s)"
+    r"графік\w*(?:\s+погодинних\s+відключень)?\s+(?:тимчасово\s+)?(?:не\s+діють|не\s+працюють)"
     r")",
     re.IGNORECASE,
 )
 
 # Emergency / GAV cancellation (restoration back to hourly schedules, NOT GPV cancellation).
+# Excludes future tense ("аварійні відключення будуть скасовані після стабілізації"), which means
+# emergency shutdowns are currently ACTIVE.
 _EMERGENCY_CANCELLED_RE = re.compile(
     r"(?:"
-    r"(?:скасован\w*|відмінен\w*)\s+(?:спеціальн\w*\s+)?"
+    r"(?<!будуть\s)(?<!буде\s)(?:скасован[оіа]|відмінен[оіа]|відмін\w*\s+(?:дії\s+)?(?:графік\w*\s+)?)\s*"
+    r"(?:спеціальн\w*\s+)?"
     r"(?:графік\w*\s+аварійн\w*|аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*|(?<![\w])с?гав(?![\w]))"
     r"|(?:графік\w*\s+аварійн\w*|аварійн\w*\s+відключ\w*|екстрен\w*\s+відключ\w*|(?<![\w])с?гав(?![\w]))"
-    r"(?:\d\.\d|[^.\n]){0,60}(?:скасован\w*|відмінен\w*)"
+    r"(?:\d\.\d|[^.\n]){0,60}(?<!будуть\s)(?<!буде\s)(?:скасован[оіа]|відмінен[оіа])"
     r")",
     re.IGNORECASE,
 )
 
-# Hourly GPV schedule explicitly cancelled for the day (no planned outages).
+# Hourly GPV schedule explicitly cancelled / not planned for the day (no planned outages).
 _GPV_CANCELLED_RE = re.compile(
     r"(?:"
-    r"(?:скасован\w*|відмінен\w*)\s+(?:графік\w*\s+погодинних\s+відключень|(?<![\w])гпв(?![\w]))"
+    r"(?:скасован\w*|відмінен\w*)\s+(?:ді[юї]\s+)?(?:графік\w*\s+погодинних\s+відключень|(?<![\w])гпв(?![\w]))"
     r"|(?:графік\w*\s+погодинних\s+відключень|(?<![\w])гпв(?![\w]))"
-    r"(?:\d\.\d|[^.\n]){0,60}(?:скасован\w*|відмінен\w*|не\s+застосову\w*)"
+    r"(?:\d\.\d|[^.\n]){0,60}(?:скасован\w*|відмінен\w*|не\s+застосову\w*|не\s+запланован\w*)"
     r")",
     re.IGNORECASE,
 )
@@ -65,11 +75,14 @@ def detect_special_day_notice(text: str) -> Literal["emergency", "gpv_cancelled"
     """Detect whether an operational utility notice announces active emergency shutdowns or GPV cancellation.
 
     Safety rules:
+    - FAQ/explainer posts ("Чому...?", "Що робити...?", "Нагадування щодо...") return None.
     - Emergency (GAV / екстрені відключення) is ALWAYS checked before GPV cancellation so a post like
       "ГПВ скасовано, діють аварійні відключення" never falsely reports power on.
     - "ГАВ скасовано" (emergency ended, back to GPV) returns None so the underlying GPV applies.
     - Non-operational mentions (e.g. chatbot promo posts) return None.
     """
+    if _FAQ_EXPLAINER_RE.match(text):
+        return None
     if _EMERGENCY_ACTIVE_RE.search(text) and not _EMERGENCY_CANCELLED_RE.search(text):
         return "emergency"
     if _GPV_CANCELLED_RE.search(text) and not _EMERGENCY_ACTIVE_RE.search(text):

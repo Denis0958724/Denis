@@ -558,6 +558,31 @@ def test_detect_special_day_notice_real_utility_phrasings() -> None:
     assert (
         detect_special_day_notice("ГПВ скасовано, по області застосовано аварійні відключення (ГАВ).") == "emergency"
     )
+    # Real Ukrenergo/Cherkasy emergency bulletin ending with future-tense "будуть скасовані"
+    # MUST still detect active emergency (not treat future-tense promise as cancellation!).
+    assert (
+        detect_special_day_notice(
+            "Застосовані графіки аварійних відключень (ГАВ). "
+            "Аварійні відключення будуть скасовані після стабілізації ситуації в енергосистемі."
+        )
+        == "emergency"
+    )
+    # Real DTEK notice with "тимчасово не діють" -> emergency.
+    assert detect_special_day_notice("Графіки тимчасово не діють.") == "emergency"
+    # Real FAQ / hypothetical phrasing must NOT trigger emergency.
+    assert (
+        detect_special_day_notice(
+            "Чому у сусіда є світло? Під час аварійних відключень погодинні графіки не діють. "
+            "В області можуть бути застосовані графіки аварійних відключень."
+        )
+        is None
+    )
+    # Real ZOE "ГПВ не заплановано" -> gpv_cancelled; "відміна дії графіку ГАВ" -> None (back to GPV).
+    assert (
+        detect_special_day_notice("Застосування графіків погодинних відключень (ГПВ) не заплановано.")
+        == "gpv_cancelled"
+    )
+    assert detect_special_day_notice("В 14:05 відміна дії графіку ГАВ.") is None
 
 
 def test_text_parsers_handle_emergency_and_gpv_cancellation() -> None:

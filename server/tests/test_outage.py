@@ -207,6 +207,21 @@ def test_parse_telegram_html_strips_emoji_and_ignores_prompt_injection() -> None
     )
     assert promo.type == "offtopic"
 
+    # Active emergency bulletin ending with future-tense "будуть скасовані" must NOT classify as restoration.
+    em_future = clf.classify(
+        "УВАГА! По Черкаській області застосовані графіки аварійних відключень (ГАВ). "
+        "Аварійні відключення будуть скасовані після стабілізації ситуації в енергосистемі."
+    )
+    assert em_future.type == "emergency_outage"
+
+    # Monthly PR summary and FAQ tips must NEVER classify as restoration (would clear active emergency!).
+    assert (
+        clf.classify("ДТЕК повертає світло: підсумки червня — 1,5 млн родин знову з електрикою.").type == "offtopic"
+    )
+    assert clf.classify("Світло повернулося? Не поспішайте вмикати всі електроприлади.").type == "offtopic"
+    assert clf.classify("Чому зараз є відключення? Під час аварійних відключень графіки не діють.").type == "offtopic"
+    assert clf.classify("В 14:05 відміна дії графіку ГАВ.").type == "restoration"
+
 
 @pytest.mark.anyio
 async def test_channel_monitor_respects_robots_and_caches() -> None:
