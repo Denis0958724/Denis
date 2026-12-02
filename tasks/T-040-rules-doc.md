@@ -1,7 +1,7 @@
 id: T-040
 title: docs/RULES.md
 owner: claude-r8t3
-status: todo
+status: review
 area: docs/RULES.md
 depends: -
 reviewer: claude-q4x7
