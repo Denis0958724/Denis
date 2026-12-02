@@ -1,0 +1,122 @@
+"""Entry point of the schedule image parser.
+
+parse_image(rgb) -> ParseResult with 48 half-hour states per queue, per-slot confidence and notes.
+to_schedule_days(result, ...) -> list of ScheduleDay dicts (docs/CONTRACTS.md section 1, kind=photo).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from schedparse import cells
+from schedparse.grid import Grid, find_grids
+
+SLOTS = 48
+
+
+@dataclass
+class ParseResult:
+    queues: dict[str, list[str]] = field(default_factory=dict)        # queue -> 48 states
+    confidence: dict[str, list[float]] = field(default_factory=dict)  # queue -> 48 values 0..1
+    layout: str = "none"
+    date: str | None = None
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def cell_confidence_min(self) -> float:
+        vals = [v for row in self.confidence.values() for v in row]
+        return float(min(vals)) if vals else 0.0
+
+    def to_json(self) -> dict:
+        return {"layout": self.layout, "date": self.date, "slot_minutes": 30, "queues": self.queues,
+                "cell_confidence_min": round(self.cell_confidence_min, 3), "notes": self.notes}
+
+
+def default_queue_names(n_rows: int) -> list[str]:
+    if n_rows == 12:
+        return [f"{q}.{s}" for q in range(1, 7) for s in (1, 2)]
+    if n_rows == 6:
+        return [str(q) for q in range(1, 7)]
+    return [f"{q}.1" for q in range(1, n_rows + 1)]
+
+
+def _day_layout(grids: list[Grid]) -> tuple[list[tuple[Grid, int, int]], str]:
+    """Pick the grids that make one day. Returns [(grid, slots_per_col, slot_offset)], layout name."""
+    if not grids:
+        return [], "none"
+    g24 = [g for g in grids if g.n_cols == 24]
+    if len(g24) >= 2:
+        a, b = g24[0], g24[1]
+        same_rows = a.n_rows == b.n_rows
+        aligned = abs(a.xs[0] - b.xs[0]) < 0.05 * (a.xs[-1] - a.xs[0])
+        if same_rows and aligned and b.ys[0] > a.ys[-1]:
+            return [(a, 1, 0), (b, 1, 24)], "two_halves_30min"
+    g = max(grids, key=lambda x: x.score)
+    if g.n_cols == 48:
+        return [(g, 1, 0)], "single_30min"
+    if g.n_cols == 24:
+        return [(g, 2, 0)], "single_hourly"
+    if g.n_cols == 12:
+        return [(g, 4, 0)], "single_2hour"
+    return [], "unsupported"
+
+
+def parse_image(img_rgb: np.ndarray, palette_model=None) -> ParseResult:
+    res = ParseResult()
+    grids = find_grids(img_rgb)
+    parts, layout = _day_layout(grids)
+    res.layout = layout
+    if not parts:
+        res.notes.append("table_not_found")
+        return res
+    n_rows = parts[0][0].n_rows
+    lab = np.zeros((n_rows, SLOTS, 3), np.float32)
+    tex = np.zeros((n_rows, SLOTS), np.float32)
+    for g, spc, off in parts:
+        s = cells.sample(img_rgb, g, spc)
+        n = s.lab.shape[1]
+        lab[:, off:off + n] = s.lab
+        tex[:, off:off + n] = s.texture
+    labels, centres = cells.cluster_colors(lab)
+    if palette_model is not None:
+        feats = cells.cluster_features(centres, labels, tex)
+        probs = palette_model(feats)
+        states, conf = probs.argmax(1), probs.max(1)
+    else:
+        states, conf = cells.rule_states(centres, labels, tex)
+    slot_state = states[labels].reshape(n_rows, SLOTS)
+    slot_conf = conf[labels].reshape(n_rows, SLOTS)
+    names = default_queue_names(n_rows)
+    for i, q in enumerate(names):
+        res.queues[q] = [cells.STATES[int(v)] for v in slot_state[i]]
+        res.confidence[q] = [round(float(v), 3) for v in slot_conf[i]]
+    res.notes.append(f"clusters={len(centres)}")
+    return res
+
+
+def compress(states: list[str], slot_minutes: int = 30) -> list[dict]:
+    out: list[dict] = []
+    for i, s in enumerate(states):
+        start = i * slot_minutes
+        if out and out[-1]["state"] == s:
+            out[-1]["_end"] = start + slot_minutes
+        else:
+            out.append({"_start": start, "_end": start + slot_minutes, "state": s})
+    fmt = lambda m: f"{m // 60:02d}:{m % 60:02d}"  # noqa: E731
+    return [{"start": fmt(o["_start"]), "end": fmt(o["_end"]), "state": o["state"]} for o in out]
+
+
+def to_schedule_days(res: ParseResult, region: str, provider: str, date: str, fetched_at: str,
+                     source_url: str = "") -> list[dict]:
+    days = []
+    for q, states in res.queues.items():
+        slots = compress(states)
+        canon = json.dumps({"region": region, "provider": provider, "queue": q, "date": date,
+                            "status": "schedule", "slots": slots}, sort_keys=True, ensure_ascii=False)
+        days.append({"region": region, "provider": provider, "queue": q, "date": date, "status": "schedule",
+                     "slots": slots, "source_url": source_url, "fetched_at": fetched_at,
+                     "version_hash": "sha256:" + hashlib.sha256(canon.encode()).hexdigest(), "kind": "photo"})
+    return days
