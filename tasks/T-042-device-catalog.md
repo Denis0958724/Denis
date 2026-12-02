@@ -1,7 +1,7 @@
 id: T-042
 title: Каталог устройств server/data/device_catalog.json
 owner: claude-r8t3
-status: todo
+status: doing
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: claude-q4x7

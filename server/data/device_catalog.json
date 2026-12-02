@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "partial",
+  "status_note": "Заполнено 3 записи из 60 из официальных спецификаций. Остальные позиции добавляются по мере проверки; записи без источника не вносятся.",
+  "items": [
+    {
+      "id": "anker-powercore-10000-a1263",
+      "brand": "Anker",
+      "model": "PowerCore 10000 (A1263)",
+      "type": "powerbank",
+      "capacity_mah": 10000,
+      "capacity_wh": 36,
+      "input_max_w": 10,
+      "output_max_w": 12,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://www.anker.com/eu-en/products/a1263",
+      "source_checked": "2026-12-02",
+      "notes": "Официальная страница: емкость 10000 mAh / 36 Wh, вход 5 V / 2 A, выход 5 V / 2.4 A. input_max_w и output_max_w вычислены как напряжение x ток по этой странице."
+    },
+    {
+      "id": "ecoflow-river-2",
+      "brand": "EcoFlow",
+      "model": "RIVER 2 (EFR600)",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 256,
+      "input_max_w": null,
+      "output_max_w": null,
+      "ac_output_w": 300,
+      "ac_output_peak_w": 600,
+      "led_count": null,
+      "source_url": "https://manuals.ecoflow.com/us/product/river-2-portable-power-station",
+      "source_checked": "2026-12-02",
+      "notes": "Официальный мануал: модель EFR600 (RIVER 2), 256 Wh, 20 Ah при 12.8 V, AC 300 W, пик 600 W (X-Boost). Вариант для Украины (EU) не сверен отдельно, по мануалу указаны 230 V 50/60 Hz."
+    },
+    {
+      "id": "jackery-explorer-300-plus",
+      "brand": "Jackery",
+      "model": "Explorer 300 Plus (JE-300B)",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 288,
+      "input_max_w": 100,
+      "output_max_w": null,
+      "ac_output_w": 300,
+      "ac_output_peak_w": 600,
+      "led_count": null,
+      "source_url": "https://faq.jackery.com/hc/en-us/articles/52303549157787-Explorer-300-Plus-Basic-Information",
+      "source_checked": "2026-12-02",
+      "notes": "Официальная справка Jackery: 288 Wh, AC 300 W (пик 600 W), вход USB-C 12-27 V 5 A, макс. 100 W (input_max_w). Выход по портам не подтверждён, поэтому output_max_w = null. Выход USB не сверен с мануалом: не проверено."
+    }
+  ]
+}

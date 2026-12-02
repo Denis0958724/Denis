@@ -33,6 +33,7 @@ app/ios/
 
 # raw data and large artifacts
 data/
+!server/data/
 ml/runs/
 ml/checkpoints/
 ml/models/large/
