@@ -65,6 +65,7 @@ const styles = StyleSheet.create({
   offline: {
     paddingVertical: space.xs,
     paddingHorizontal: space.md,
-    borderBottomWidth: 1,
+    borderWidth: 1,
+    borderRadius: radius.sm,
   },
 });

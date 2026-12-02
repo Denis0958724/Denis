@@ -42,6 +42,79 @@
     "offline": "Немає зв'язку · показуємо дані від {{time}}",
     "offlineNoData": "Немає зв'язку"
   },
+  "today": {
+    "location": "{{region}} · черга {{queue}}",
+    "statusMaybe": "Можливе відключення",
+    "statusUnknown": "Графік невідомий",
+    "untilOff": "до відключення",
+    "untilMaybe": "до можливого відключення",
+    "untilOn": "до включення",
+    "atTime": "о {{time}}",
+    "noChangeUntil": "Без змін за графіком до {{time}}",
+    "noChange": "Змін за графіком не видно",
+    "timerA11y": "{{label}}: {{duration}}, о {{time}}",
+    "actionsTitle": "Що зробити зараз",
+    "noDevices": "Додайте пристрої, і тут з'явиться план заряду.",
+    "addDevice": "Додати пристрій",
+    "nothingToDo": "Зараз нічого робити не треба.",
+    "markDone": "Позначити як зроблене",
+    "source": "Джерело: {{source}} · оновлено {{time}}",
+    "updatedAt": "Оновлено {{time}}",
+    "emergencyTitle": "Діють екстрені відключення",
+    "emergencyBody": "Графік зараз не застосовується. Тривалість невідома.",
+    "waitingTitle": "Графік на сьогодні ще не опубліковано",
+    "waitingBody": "Покажемо його, щойно оператор оприлюднить.",
+    "changedTitle": "Графік змінено о {{time}}",
+    "changedTitleYesterday": "Графік змінено вчора о {{time}}",
+    "changedBody": "План і нагадування вже перераховано.",
+    "openSchedule": "Переглянути графік",
+    "errorTitle": "Не вдалося оновити графік",
+    "errorBody": "Показуємо останні збережені дані. Спробуйте ще раз трохи згодом.",
+    "errorNoData": "Перевірте зв'язок і спробуйте ще раз.",
+    "noLocationTitle": "Оберіть регіон і чергу",
+    "noLocationBody": "Так ми покажемо ваш графік і час до відключення.",
+    "chooseLocation": "Обрати чергу",
+    "noData": "Графіка для вашої черги ще немає",
+    "noDataBody": "Можна ввести графік вручну або сфотографувати його."
+  },
+  "plan": {
+    "action": {
+      "charge": "Поставте {{device}} на зарядку",
+      "unplug": "Відключіть {{device}} від зарядки",
+      "switch_to_economy": "Вимкніть {{device}}",
+      "check": "Перевірте заряд: {{device}}"
+    },
+    "detail": {
+      "chargeTo": "до {{level}}",
+      "takes": "приблизно {{duration}}"
+    },
+    "reason": {
+      "nextOffWindow": "бо о {{time}} відключення",
+      "nextOffWindow_tomorrow": "бо завтра о {{time}} відключення",
+      "feedsDevice": "щоб {{device}} працював під час відключення о {{time}}",
+      "feedsDevice_tomorrow": "щоб {{device}} працював під час відключення завтра о {{time}}",
+      "lowLevel": "бо заряд лише {{level}}\u00a0%, а відключення о {{time}}",
+      "baseline": "щоб мати запас заряду",
+      "highRisk": "бо ризик раптового відключення високий",
+      "unknownSchedule": "бо графіка немає, а відключення можливе будь-коли",
+      "outletBusy": "щоб звільнити розетку для {{device}}",
+      "economyExtends": "щоб {{protected}} протримався до {{time}}",
+      "economyExtends_tomorrow": "щоб {{protected}} протримався до завтра {{time}}",
+      "economyKeeps": "щоб {{protected}} протримався весь час"
+    },
+    "warning": {
+      "noBackup": "{{device}} не має резервного живлення і вимкнеться разом зі світлом",
+      "staleLevel": "Заряд {{device}} вказано {{hours}} год тому, показуємо оцінку",
+      "horizonShort": "Графік відомий лише до {{until}}",
+      "powerCycle": "{{device}}: живлення замкнене по колу, перевірте, від чого він живиться",
+      "willNotLast": "{{device}} не протримається довше {{time}}",
+      "willNotLast_tomorrow": "{{device}} не протримається довше завтра {{time}}",
+      "overload": "{{device}} не потягне навантаження: {{loadW}} Вт при максимумі {{outputW}} Вт",
+      "partialCharge": "{{device}}: до {{time}} встигне зарядитися лише до {{level}}\u00a0%",
+      "noSchedule": "Графіка на сьогодні немає",
+      "scheduleMismatch": "Світло є, хоча за графіком його не мало б бути"
+    }
+  },
   "stub": {
     "inProgress": "Екран у роботі"
   }

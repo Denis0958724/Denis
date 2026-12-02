@@ -42,6 +42,79 @@
     "offline": "No connection · showing data from {{time}}",
     "offlineNoData": "No connection"
   },
+  "today": {
+    "location": "{{region}} · queue {{queue}}",
+    "statusMaybe": "Possible outage",
+    "statusUnknown": "Schedule unknown",
+    "untilOff": "until the outage",
+    "untilMaybe": "until a possible outage",
+    "untilOn": "until power returns",
+    "atTime": "at {{time}}",
+    "noChangeUntil": "No scheduled changes until {{time}}",
+    "noChange": "No changes in the schedule",
+    "timerA11y": "{{label}}: {{duration}}, at {{time}}",
+    "actionsTitle": "What to do now",
+    "noDevices": "Add your devices and a charging plan will appear here.",
+    "addDevice": "Add a device",
+    "nothingToDo": "Nothing to do right now.",
+    "markDone": "Mark as done",
+    "source": "Source: {{source}} · updated {{time}}",
+    "updatedAt": "Updated {{time}}",
+    "emergencyTitle": "Emergency outages in effect",
+    "emergencyBody": "The schedule does not apply right now. Duration unknown.",
+    "waitingTitle": "Today's schedule is not published yet",
+    "waitingBody": "We will show it as soon as the operator publishes it.",
+    "changedTitle": "Schedule changed at {{time}}",
+    "changedTitleYesterday": "Schedule changed yesterday at {{time}}",
+    "changedBody": "The plan and reminders are already updated.",
+    "openSchedule": "View the schedule",
+    "errorTitle": "Could not update the schedule",
+    "errorBody": "Showing the last saved data. Please try again a bit later.",
+    "errorNoData": "Check the connection and try again.",
+    "noLocationTitle": "Choose your region and queue",
+    "noLocationBody": "Then we can show your schedule and the time until the outage.",
+    "chooseLocation": "Choose a queue",
+    "noData": "No schedule for your queue yet",
+    "noDataBody": "You can enter the schedule by hand or take a photo of it."
+  },
+  "plan": {
+    "action": {
+      "charge": "Put {{device}} on charge",
+      "unplug": "Unplug {{device}}",
+      "switch_to_economy": "Turn off {{device}}",
+      "check": "Check the charge: {{device}}"
+    },
+    "detail": {
+      "chargeTo": "to {{level}}",
+      "takes": "about {{duration}}"
+    },
+    "reason": {
+      "nextOffWindow": "because the outage starts at {{time}}",
+      "nextOffWindow_tomorrow": "because the outage starts tomorrow at {{time}}",
+      "feedsDevice": "so {{device}} keeps working during the outage at {{time}}",
+      "feedsDevice_tomorrow": "so {{device}} keeps working during the outage tomorrow at {{time}}",
+      "lowLevel": "because the charge is only {{level}}% and the outage starts at {{time}}",
+      "baseline": "to keep a reserve",
+      "highRisk": "because the risk of a sudden outage is high",
+      "unknownSchedule": "because there is no schedule and an outage can start any time",
+      "outletBusy": "to free the socket for {{device}}",
+      "economyExtends": "so {{protected}} lasts until {{time}}",
+      "economyExtends_tomorrow": "so {{protected}} lasts until {{time}} tomorrow",
+      "economyKeeps": "so {{protected}} lasts the whole time"
+    },
+    "warning": {
+      "noBackup": "{{device}} has no backup power and will turn off with the mains",
+      "staleLevel": "The charge of {{device}} was entered {{hours}} h ago, showing an estimate",
+      "horizonShort": "The schedule is known only until {{until}}",
+      "powerCycle": "{{device}}: the power chain is circular, check what it is powered from",
+      "willNotLast": "{{device}} will not last past {{time}}",
+      "willNotLast_tomorrow": "{{device}} will not last past {{time}} tomorrow",
+      "overload": "{{device}} cannot carry {{loadW}} W, its maximum is {{outputW}} W",
+      "partialCharge": "{{device}}: by {{time}} it will charge only to {{level}}%",
+      "noSchedule": "No schedule for today",
+      "scheduleMismatch": "Power is on although the schedule says it should be off"
+    }
+  },
   "stub": {
     "inProgress": "Screen in progress"
   }

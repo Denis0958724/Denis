@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
@@ -7,6 +7,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { createQueryClient, wireQueryManagers } from '@/api/queryClient';
 import { useSettings } from '@/features/settings/store';
 import i18n from '@/i18n';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -37,9 +38,8 @@ function ThemedStack() {
 }
 
 export default function RootLayout() {
-  const [queryClient] = useState(
-    () => new QueryClient({ defaultOptions: { queries: { networkMode: 'offlineFirst', retry: 2 } } }),
-  );
+  const [queryClient] = useState(createQueryClient);
+  useEffect(wireQueryManagers, []);
   const [fontsLoaded, fontError] = useFonts({
     [fonts.regular]: require('../../assets/fonts/Onest_400Regular.ttf'),
     [fonts.medium]: require('../../assets/fonts/Onest_500Medium.ttf'),

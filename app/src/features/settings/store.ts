@@ -7,18 +7,28 @@ import type { ThemeMode } from '@/theme/scheme';
 export type { ThemeMode } from '@/theme/scheme';
 export type Language = 'uk' | 'en';
 
+export interface Location {
+  region: string;
+  queue: string;
+  /** Operator id; needed in regions with several operators (Dnipropetrovsk: DTEK and CEK). */
+  provider?: string | null;
+  /** Street and house, kept only on the device; used to re-check the group where the operator assigns it by address. */
+  address?: string | null;
+}
+
 export interface SettingsState {
   language: Language;
   themeMode: ThemeMode;
   region: string | null;
   queue: string | null;
+  provider: string | null;
   address: string | null;
   notifyLeadMinutes: number;
   onboarded: boolean;
   hydrated: boolean;
   setLanguage: (language: Language) => void;
   setThemeMode: (mode: ThemeMode) => void;
-  setLocation: (location: { region: string; queue: string; address?: string | null }) => void;
+  setLocation: (location: Location) => void;
   setNotifyLeadMinutes: (minutes: number) => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
@@ -31,13 +41,14 @@ export const useSettings = create<SettingsState>()(
       themeMode: 'auto',
       region: null,
       queue: null,
+      provider: null,
       address: null,
       notifyLeadMinutes: 30,
       onboarded: false,
       hydrated: false,
       setLanguage: (language) => set({ language }),
       setThemeMode: (themeMode) => set({ themeMode }),
-      setLocation: ({ region, queue, address = null }) => set({ region, queue, address }),
+      setLocation: ({ region, queue, provider = null, address = null }) => set({ region, queue, provider, address }),
       setNotifyLeadMinutes: (notifyLeadMinutes) => set({ notifyLeadMinutes }),
       completeOnboarding: () => set({ onboarded: true }),
       resetOnboarding: () => set({ onboarded: false }),
