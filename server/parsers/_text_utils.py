@@ -1,0 +1,169 @@
+"""Shared pure text/date/HTML helpers for Ukrainian regional schedule parsers."""
+
+from __future__ import annotations
+
+import html
+import re
+from datetime import date as date_type
+from datetime import datetime
+from html.parser import HTMLParser
+
+from server.config import KYIV_TZ
+
+UK_MONTHS: dict[str, int] = {
+    "січня": 1,
+    "січень": 1,
+    "лютого": 2,
+    "лютий": 2,
+    "березня": 3,
+    "березень": 3,
+    "квітня": 4,
+    "квітень": 4,
+    "травня": 5,
+    "травень": 5,
+    "червня": 6,
+    "червень": 6,
+    "липня": 7,
+    "липень": 7,
+    "серпня": 8,
+    "серпень": 8,
+    "вересня": 9,
+    "вересень": 9,
+    "жовтня": 10,
+    "жовтень": 10,
+    "листопада": 11,
+    "листопад": 11,
+    "грудня": 12,
+    "грудень": 12,
+}
+
+_MONTH_ALT = "|".join(sorted(UK_MONTHS, key=len, reverse=True))
+UK_DATE_RE = re.compile(rf"\b(?P<day>[0-3]?\d)\s+(?P<month>{_MONTH_ALT})(?:\s+(?P<year>20\d{{2}}))?\b", re.IGNORECASE)
+DMY_DATE_RE = re.compile(r"\b(?P<day>[0-3]?\d)\.(?P<month>[01]?\d)\.(?P<year>20\d{2})\b")
+
+# Matches either "з HH:MM до HH:MM" or "HH:MM - HH:MM" (hyphen, en-dash, em-dash).
+_INTERVAL_RE = re.compile(
+    r"(?:з\s*)?(?P<s_h>[01]?\d|2[0-4]):(?P<s_m>[0-5]\d)"
+    r"\s*(?:[-–—]|до)\s*"
+    r"(?P<e_h>[01]?\d|2[0-4]):(?P<e_m>[0-5]\d)",
+    re.IGNORECASE,
+)
+
+_BLOCK_TAGS = frozenset({"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "article", "section"})
+_SKIP_TAGS = frozenset({"script", "style", "noscript"})
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._chunks: list[str] = []
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        lower = tag.lower()
+        if lower in _SKIP_TAGS:
+            self._skip_depth += 1
+        elif self._skip_depth == 0 and lower in _BLOCK_TAGS:
+            self._chunks.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        lower = tag.lower()
+        if lower in _SKIP_TAGS and self._skip_depth > 0:
+            self._skip_depth -= 1
+        elif self._skip_depth == 0 and lower in _BLOCK_TAGS:
+            self._chunks.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0:
+            self._chunks.append(data)
+
+    def lines(self) -> list[str]:
+        raw = "".join(self._chunks).replace("\xa0", " ")
+        out: list[str] = []
+        for line in raw.splitlines():
+            cleaned = re.sub(r"\s+", " ", line).strip()
+            if cleaned:
+                out.append(cleaned)
+        return out
+
+
+def html_to_lines(raw_html: str) -> list[str]:
+    """Strip HTML safely into clean non-empty text lines (treats HTML strictly as untrusted data)."""
+    extractor = _TextExtractor()
+    extractor.feed(raw_html)
+    extractor.close()
+    return extractor.lines()
+
+
+def clean_inline_html(raw_html: str) -> str:
+    return " ".join(html_to_lines(raw_html))
+
+
+def infer_year(month: int, day: int, reference: date_type) -> date_type:
+    """Pick the calendar year nearest to `reference` for a day/month without explicit year."""
+    candidates: list[date_type] = []
+    for year in (reference.year - 1, reference.year, reference.year + 1):
+        try:
+            candidates.append(date_type(year, month, day))
+        except ValueError:
+            continue
+    if not candidates:
+        raise ValueError(f"invalid calendar day {day}.{month}")
+    return min(candidates, key=lambda d: abs((d - reference).days))
+
+
+def parse_uk_date(text: str, reference: date_type) -> date_type | None:
+    """Find either DD.MM.YYYY or '<day> <Ukrainian month> [YYYY]' in `text`."""
+    dmy = DMY_DATE_RE.search(text)
+    if dmy:
+        try:
+            return date_type(int(dmy.group("year")), int(dmy.group("month")), int(dmy.group("day")))
+        except ValueError:
+            pass
+
+    uk = UK_DATE_RE.search(html.unescape(text))
+    if uk:
+        day = int(uk.group("day"))
+        month = UK_MONTHS[uk.group("month").lower()]
+        year_raw = uk.group("year")
+        if year_raw:
+            try:
+                return date_type(int(year_raw), month, day)
+            except ValueError:
+                return None
+        try:
+            return infer_year(month, day, reference)
+        except ValueError:
+            return None
+    return None
+
+
+def hhmm_to_minutes(hours: int, minutes: int) -> int:
+    total = hours * 60 + minutes
+    if not 0 <= total <= 24 * 60:
+        raise ValueError(f"time out of range: {hours:02d}:{minutes:02d}")
+    return total
+
+
+def extract_intervals(text: str) -> list[tuple[int, int]]:
+    """Extract all (start_min, end_min) intervals from a Ukrainian schedule line."""
+    normalized = html.unescape(text).replace("\xa0", " ")
+    intervals: list[tuple[int, int]] = []
+    for match in _INTERVAL_RE.finditer(normalized):
+        start = hhmm_to_minutes(int(match.group("s_h")), int(match.group("s_m")))
+        end = hhmm_to_minutes(int(match.group("e_h")), int(match.group("e_m")))
+        # Some providers write "21:00 - 00:00" to mean until midnight (24:00).
+        if end == 0 and start > 0:
+            end = 24 * 60
+        if start >= end:
+            raise ValueError(f"invalid interval {match.group(0)!r}")
+        intervals.append((start, end))
+    return intervals
+
+
+def parse_kyiv_dmy_hm(date_str: str, time_str: str) -> datetime | None:
+    try:
+        dt = datetime.strptime(f"{date_str.strip()} {time_str.strip()}", "%d.%m.%Y %H:%M")
+    except ValueError:
+        return None
+    return dt.replace(tzinfo=KYIV_TZ)

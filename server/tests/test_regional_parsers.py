@@ -1,0 +1,271 @@
+"""Fixture and edge-case tests for regional parsers (T-025)."""
+
+from __future__ import annotations
+
+import json
+from datetime import date
+
+import pytest
+
+from server.ingest import ingest
+from server.models import ScheduleStatus, SlotState, covers_whole_day
+from server.parsers import (
+    chernivtsi_cv,
+    kharkiv_rss,
+    kyiv_oblast_dtek,
+    lviv_loe,
+    mykolaiv_mk,
+    odesa_dtek,
+    rivne_roe,
+    zaporizhzhia_zoe,
+)
+from server.parsers._text_utils import extract_intervals, infer_year, parse_uk_date
+from server.parsers.base import ParseError, SourceParser
+from server.regions import REGIONS_BY_ID
+from server.storage import Storage
+from server.tests.helpers import FIXTURES, kyiv
+
+FETCHED = kyiv(2026, 12, 2, 23, 40)
+
+ALL_REGIONAL_PARSERS: list[tuple[SourceParser, str]] = [
+    (kyiv_oblast_dtek.parser, "kyiv-oblast/dtek_mirror_20261202.json"),
+    (odesa_dtek.parser, "odesa/dtek_mirror_20261202.json"),
+    (lviv_loe.parser, "lviv/loe_menus_20261202.json"),
+    (kharkiv_rss.parser, "kharkiv/rss_20261202.xml"),
+    (zaporizhzhia_zoe.parser, "zaporizhzhia/zoe_outage_20261202.html"),
+    (mykolaiv_mk.parser, "mykolaiv/active_20261202.json"),
+    (rivne_roe.parser, "rivne/roe_disconnections_20261202.html"),
+    (chernivtsi_cv.parser, "chernivtsi/cv_shutdowns_20261202.html"),
+]
+
+
+def _by_day_queue(schedules):
+    return {(s.date, s.queue): s for s in schedules}
+
+
+@pytest.mark.parametrize(("parser", "fixture_rel"), ALL_REGIONAL_PARSERS)
+def test_fixture_parses_valid_schedules_and_ingests(
+    parser: SourceParser,
+    fixture_rel: str,
+    storage: Storage,
+) -> None:
+    assert parser.info.region in REGIONS_BY_ID
+    raw = (FIXTURES / fixture_rel).read_bytes()
+    schedules = parser.parse(raw, FETCHED)
+    assert len(schedules) >= 12
+
+    seen_keys: set[tuple[date, str]] = set()
+    for item in schedules:
+        assert item.region == parser.info.region
+        assert item.provider == parser.info.provider
+        assert item.status == ScheduleStatus.schedule
+        assert covers_whole_day(item.slots)
+        assert item.version_hash.startswith("sha256:")
+        key = (item.date, item.queue)
+        assert key not in seen_keys, f"duplicate schedule for {key}"
+        seen_keys.add(key)
+
+    count, events = ingest(parser, raw, FETCHED, storage)
+    assert count == len(schedules)
+    assert len(events) == len(schedules)
+
+    # Re-ingesting identical raw bytes produces zero change events.
+    count2, events2 = ingest(parser, raw, FETCHED, storage)
+    assert count2 == len(schedules)
+    assert events2 == []
+
+
+def test_kyiv_oblast_dtek_exact_slots() -> None:
+    raw = (FIXTURES / "kyiv-oblast/dtek_mirror_20261202.json").read_bytes()
+    schedules = _by_day_queue(kyiv_oblast_dtek.parser.parse(raw, FETCHED))
+    assert len(schedules) == 24  # 12 queues x 2 days
+
+    q11 = schedules[(date(2026, 12, 2), "1.1")]
+    # Hour 3 = "second" -> 02:30-03:00 off; hours 4..7 = "no" -> 03:00-07:00 off => merged 02:30-07:00
+    # Hour 14 = "second" -> 13:30-14:00 off; hours 15..21 = "no" -> 14:00-21:00 off => merged 13:30-21:00
+    off = [(s.start, s.end) for s in q11.slots if s.state == SlotState.off]
+    assert off == [("02:30", "07:00"), ("13:30", "21:00")]
+    assert q11.source_updated_at == kyiv(2026, 12, 2, 22, 7)
+
+
+def test_dtek_mirror_unknown_cell_becomes_maybe_never_on() -> None:
+    payload = {
+        "lastUpdated": "2026-12-02T20:00:00Z",
+        "fact": {
+            "update": "02.12.2026 22:00",
+            "data": {
+                "1796162400": {
+                    "GPV1.1": {
+                        "1": "first",
+                        "2": "mfirst",
+                        "3": "msecond",
+                        "4": "brand_new_code",
+                        **{str(h): "yes" for h in range(5, 25)},
+                    }
+                }
+            },
+        },
+    }
+    res = odesa_dtek.parser.parse(json.dumps(payload).encode("utf-8"), FETCHED)
+    assert len(res) == 1
+    slots = [(s.start, s.end, s.state) for s in res[0].slots]
+    assert slots[:6] == [
+        ("00:00", "00:30", SlotState.off),
+        ("00:30", "01:00", SlotState.on),
+        ("01:00", "01:30", SlotState.maybe),
+        ("01:30", "02:30", SlotState.on),
+        ("02:30", "04:00", SlotState.maybe),
+        ("04:00", "24:00", SlotState.on),
+    ]
+
+
+def test_odesa_dtek_exact_counts() -> None:
+    raw = (FIXTURES / "odesa/dtek_mirror_20261202.json").read_bytes()
+    schedules = _by_day_queue(odesa_dtek.parser.parse(raw, FETCHED))
+    assert len(schedules) == 24
+    assert (date(2026, 12, 2), "6.2") in schedules
+    assert (date(2026, 12, 3), "1.1") in schedules
+    assert schedules[(date(2026, 12, 2), "1.1")].source_updated_at == kyiv(2026, 12, 2, 22, 56)
+
+
+def test_lviv_loe_exact_slots() -> None:
+    raw = (FIXTURES / "lviv/loe_menus_20261202.json").read_bytes()
+    schedules = _by_day_queue(lviv_loe.parser.parse(raw, FETCHED))
+    assert len(schedules) == 24
+
+    today_32 = schedules[(date(2026, 12, 2), "3.2")]
+    assert [(s.start, s.end) for s in today_32.slots if s.state == SlotState.off] == [("15:30", "17:00")]
+    assert today_32.source_updated_at == kyiv(2026, 12, 2, 19, 18)
+
+    tomorrow_11 = schedules[(date(2026, 12, 3), "1.1")]
+    assert [(s.start, s.end) for s in tomorrow_11.slots if s.state == SlotState.off] == [("08:00", "11:30")]
+    assert tomorrow_11.source_updated_at == kyiv(2026, 12, 2, 20, 44)
+
+
+def test_lviv_loe_emergency_and_no_outages() -> None:
+    emergency_payload = {
+        "hydra:member": [
+            {
+                "menuItems": [
+                    {
+                        "name": "Today",
+                        "rawHtml": "<p>Графік на 03.12.2026</p><p>Застосовано аварійні відключення.</p>",
+                    }
+                ]
+            }
+        ]
+    }
+    res = lviv_loe.parser.parse(json.dumps(emergency_payload).encode("utf-8"), FETCHED)
+    assert len(res) == 12
+    assert all(s.status == ScheduleStatus.emergency and s.slots == [] for s in res)
+
+    clear_payload = {
+        "hydra:member": [
+            {
+                "menuItems": [
+                    {
+                        "name": "Today",
+                        "rawHtml": "<p>Графік погодинних відключень на 03.12.2026</p>"
+                        "<p>Група 1.1. Електроенергія є.</p>",
+                    }
+                ]
+            }
+        ]
+    }
+    res_clear = lviv_loe.parser.parse(json.dumps(clear_payload).encode("utf-8"), FETCHED)
+    assert len(res_clear) == 1
+    assert [(s.start, s.end, s.state) for s in res_clear[0].slots] == [("00:00", "24:00", SlotState.on)]
+
+
+def test_kharkiv_rss_exact_slots() -> None:
+    raw = (FIXTURES / "kharkiv/rss_20261202.xml").read_bytes()
+    schedules = _by_day_queue(kharkiv_rss.parser.parse(raw, FETCHED))
+    assert (date(2026, 12, 2), "1.1") in schedules
+    assert (date(2026, 12, 3), "1.1") in schedules
+
+    q11_dec3 = schedules[(date(2026, 12, 3), "1.1")]
+    off = [(s.start, s.end) for s in q11_dec3.slots if s.state == SlotState.off]
+    assert off == [("09:30", "12:00"), ("13:00", "20:00"), ("21:00", "24:00")]
+
+
+def test_zaporizhzhia_zoe_picks_latest_update_per_day() -> None:
+    raw = (FIXTURES / "zaporizhzhia/zoe_outage_20261202.html").read_bytes()
+    schedules = _by_day_queue(zaporizhzhia_zoe.parser.parse(raw, FETCHED))
+    days = {d for d, _ in schedules}
+    assert date(2026, 12, 3) in days
+    assert date(2026, 12, 2) in days
+    assert len(days) <= 3
+
+    # Dec 2 has 7 updates; the newest one (15:37) has queue 3.1: 00:00-00:30, 15:30-16:30, 20:30-24:00
+    # (earlier 23:22 update had 11:30-16:30).
+    dec2_31 = schedules[(date(2026, 12, 2), "3.1")]
+    off = [(s.start, s.end) for s in dec2_31.slots if s.state == SlotState.off]
+    assert off == [("00:00", "00:30"), ("15:30", "16:30"), ("20:30", "24:00")]
+    assert dec2_31.source_updated_at == kyiv(2026, 12, 2, 15, 37)
+
+    dec3_11 = schedules[(date(2026, 12, 3), "1.1")]
+    off3 = [(s.start, s.end) for s in dec3_11.slots if s.state == SlotState.off]
+    assert off3 == [("00:00", "00:30"), ("11:30", "16:30"), ("20:30", "24:00")]
+
+
+def test_mykolaiv_mk_exact_slots_and_probably_off() -> None:
+    raw = (FIXTURES / "mykolaiv/active_20261202.json").read_bytes()
+    schedules = _by_day_queue(mykolaiv_mk.parser.parse(raw, FETCHED))
+    assert len(schedules) == 24  # 12 queues x 2 active days (Dec 2, Dec 3)
+    assert (date(2026, 12, 2), "3.2") in schedules
+    assert (date(2026, 12, 3), "1.1") in schedules
+    # Verify PROBABLY_OFF maps to maybe, not on or off.
+    has_maybe = any(s.state == SlotState.maybe for item in schedules.values() for s in item.slots)
+    has_off = any(s.state == SlotState.off for item in schedules.values() for s in item.slots)
+    assert has_maybe and has_off
+
+
+def test_rivne_roe_exact_slots() -> None:
+    raw = (FIXTURES / "rivne/roe_disconnections_20261202.html").read_bytes()
+    schedules = _by_day_queue(rivne_roe.parser.parse(raw, FETCHED))
+    assert len(schedules) == 24
+
+    dec2_11 = schedules[(date(2026, 12, 2), "1.1")]
+    assert [(s.start, s.end) for s in dec2_11.slots if s.state == SlotState.off] == [("14:00", "18:00")]
+    assert dec2_11.source_updated_at == kyiv(2026, 12, 2, 23, 30)
+
+    dec3_52 = schedules[(date(2026, 12, 3), "5.2")]
+    assert [(s.start, s.end) for s in dec3_52.slots if s.state == SlotState.off] == [("08:00", "12:00")]
+
+
+def test_chernivtsi_cv_exact_slots_and_unknown_token() -> None:
+    raw = (FIXTURES / "chernivtsi/cv_shutdowns_20261202.html").read_bytes()
+    schedules = _by_day_queue(chernivtsi_cv.parser.parse(raw, FETCHED))
+    assert len(schedules) == 12
+
+    g1 = schedules[(date(2026, 12, 2), "1")]
+    # Group 1 starts with 16 x "з" (00:00-08:00 on), then 4 x "в" (08:00-10:00 off), then "мз" (10:00-10:30 maybe).
+    assert [(s.start, s.end, s.state) for s in g1.slots[:3]] == [
+        ("00:00", "08:00", SlotState.on),
+        ("08:00", "10:00", SlotState.off),
+        ("10:00", "10:30", SlotState.maybe),
+    ]
+    assert g1.source_updated_at == kyiv(2026, 12, 2, 23, 30)
+
+    # Unknown token in HTML cell must map to maybe, never on.
+    cells = "<u>з</u>" * 47 + "<span>?</span>"
+    sample = (
+        '<html><body>Графік погодинних відключень 03.12.2026'
+        f'<div id="inf1" data-id="1">{cells}</div></body></html>'
+    )
+    res = chernivtsi_cv.parser.parse(sample.encode("utf-8"), FETCHED)
+    assert res[0].slots[-1].state == SlotState.maybe
+    assert (res[0].slots[-1].start, res[0].slots[-1].end) == ("23:30", "24:00")
+
+
+@pytest.mark.parametrize(("parser", "_fixture_rel"), ALL_REGIONAL_PARSERS)
+def test_parsers_reject_garbage_with_parse_error(parser: SourceParser, _fixture_rel: str) -> None:
+    with pytest.raises(ParseError):
+        parser.parse(b"<html>not a schedule</html>", FETCHED)
+
+
+def test_text_utils_year_rollover_and_midnight() -> None:
+    assert infer_year(1, 2, date(2026, 12, 31)) == date(2027, 1, 2)
+    assert infer_year(12, 30, date(2027, 1, 1)) == date(2026, 12, 30)
+    assert parse_uk_date("Графік на 3 Грудня", date(2026, 12, 2)) == date(2026, 12, 3)
+    assert extract_intervals("21:00 - 00:00") == [(21 * 60, 24 * 60)]

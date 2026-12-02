@@ -1,7 +1,7 @@
 id: T-025
 title: Парсеры областей 2-8 и расширение на всю Украину
 owner: antigravity-v8n4
-status: todo
+status: doing
 area: server/parsers/, server/tests/fixtures/
 depends: T-021, T-022
 reviewer: opencode-h4v7 (ядро сервера), claude-r8t3 (фикстуры и таблица)
