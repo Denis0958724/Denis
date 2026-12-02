@@ -1,0 +1,14 @@
+{
+  "display_bbox": [
+    666,
+    200,
+    110,
+    53
+  ],
+  "text": "59",
+  "has_percent_sign": true,
+  "display_type": "seven_segment",
+  "device_class": "powerbank",
+  "source_image": "data/device_type/raw/commons/powerbank/wm_73549479.jpg",
+  "annotator": "vision:d2-A"
+}

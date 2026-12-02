@@ -1,8 +1,125 @@
 # Атрибуция данных
 
-Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 00:52 (Киев).
+Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 01:16 (Киев).
 
 Для обучения моделей использованы только изображения с открытыми лицензиями (CC0, CC BY, CC BY-SA, public domain), официальные публичные уведомления облэнерго (графики отключений), фото участника и синтетика, сгенерированная нашими скриптами. Изображения из Open Images V7 распространяются Google с пометкой CC BY 2.0; аннотации Open Images - CC BY 4.0. Если вы автор файла и указание неверно, напишите в issues репозитория.
+
+## charge_display
+
+| Лицензия | Файлов |
+|---|---|
+| CC-BY-SA-4.0 | 4 |
+| MIT | 55 |
+
+### charge_display: [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_163946047.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:DJI_Power_500_Power_Station.jpg |
+| wm_186116641.jpg | Shwangtianyuan | https://commons.wikimedia.org/wiki/File:A_Romoss_power_bank-20210312.jpg |
+| wm_73549479.jpg | Viktor Šufajzl | https://commons.wikimedia.org/wiki/File:Powerbanky.jpg |
+| wm_82442289.jpg | JETE Official | https://commons.wikimedia.org/wiki/File:Power_Bank_Phantom_13000mAh.jpg |
+
+### charge_display: MIT
+
+| Файл | Автор | Источник |
+|---|---|---|
+| reading_001.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_002.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_003.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_004.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_005.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_006.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_007.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_008.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_009.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_010.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_011.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_012.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_013.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_014.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_015.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_016.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_017.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_018.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_019.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_020.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_021.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_022.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_023.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_024.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_025.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_026.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_027.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_028.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_029.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_030.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_031.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_032.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_033.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_034.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_035.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_036.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_037.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_038.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_039.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_040.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_041.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_042.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_043.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_044.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_045.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_046.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_047.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_048.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_049.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_050.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_051.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_052.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_053.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_054.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+| reading_055.jpg | chakibmed (BP Log project) | https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment |
+
+## charge_led
+
+| Лицензия | Файлов |
+|---|---|
+| CC-BY-2.0 | 6 |
+| CC-BY-4.0 | 2 |
+| CC-BY-SA-3.0 | 1 |
+| CC-BY-SA-4.0 | 3 |
+
+### charge_led: [CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_128563413.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720048992).jpg |
+| wm_128563416.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716820049).jpg |
+| wm_128563417.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720049988).jpg |
+| wm_128563418.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720052690).jpg |
+| wm_128563419.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716822557).jpg |
+| wm_128563420.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716823735).jpg |
+
+### charge_led: [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_151470857.jpg | Logant547 | https://commons.wikimedia.org/wiki/File:USB-C_cable_connected_to_a_powerbank.jpg |
+| wm_80409700.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_lit.jpg |
+
+### charge_led: [CC-BY-SA-3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_16497052.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerAstro.jpg |
+
+### charge_led: [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_130563809.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Green_Cell_PowerPlay_20_(3).jpg |
+| wm_130594706.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Green_Cell_PowerPlay_20_(4).jpg |
+| wm_153845221.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Voltcraft_PB-16-5852.jpg |
 
 ## device_type
 
@@ -802,7 +919,7 @@
 
 | Лицензия | Файлов |
 |---|---|
-| public-notice | 301 |
+| public-notice | 240 |
 
 ### schedule_images: public-notice
 
@@ -838,67 +955,6 @@
 | chernihivoblenergo_20261202_1.jpg | AT Chernihivoblenergo | https://cdn4.telesco.pe/file/uldZI3Mhps24Vm-y2nskWzQew7B2QkPnwr1Lx91bDnbYtejBWfHS6Hi9pAg5L0zc1ky9-vivHW7lcmZevJWVbPHrIv5WYLkKiNKmIpCjWKwEU2yhQnqwyI99NeL580wfUWCLPy8rzOnm1zNa7MY79bBkSQn-t1t4SIwyWbZHta-yIVwU_mnqWo_vSxya50gCL8FbcL0VeWd8-IfIxv4KXQteKr8Ut2XfSJSOWiODYD9uCa8cM5PHKN7WXqZONB9M_eNBq_r--kjDMkD2fSmdIIP4AJHqQLYRS087xIdsyLKs0gQ7e-j9qlCm_AzHp0P_5mAzJVIiT7TW6j1hCVKkWQ.jpg |
 | chernihivoblenergo_20261203_1.jpg | AT Chernihivoblenergo | https://cdn4.telesco.pe/file/BFSAAmT0DKTTfadajlnWV1pB4Yk_-Dwhf98SpgD5zT00LTUQgrTHXyrM4ov4CMNhjUWWq9jQ8co6wa14V1rfSkBXylG41VSexXNsMdajmOXy6vBWIKHoNMxEvJUSNQYHrwJmlaqYnZHHWcJ3p6fl4rA_zea17SPI1un46RSWwV5prCeb0RGQ7YvCcq7_B11kiEOc7MTWY9MOPJ4Z4YQBd93prmQLKENIiubQy8RK46bXfcmSZrdhbXJmuyyCqymTVTMn1NaBhxKTyB1d0RJOozEBIKhPGMQegSTqNuHId-sztKLdFglv0x6Uf4YhXr2c4mEeOizJ1boxTfBBcoeoxg.jpg |
 | chernihivoblenergo_20261203_2.jpg | AT Chernihivoblenergo | https://cdn4.telesco.pe/file/blkTQvQgDZj7Z2nOzZUFgvo4x4jWzA8s03gbZa5A6MqhQ0zcFs0qWB4Hb9HGxhHZkAyrlZ4VhGkfMyxSXcLDGEHuVzkvVa3v8jGJI_rVHVIxIqA77OFnLjsH5jiZ1uH2pJn5vQd08SRqQyVZzGMJQyp-V02AldoRwEArB7roJhNTEio0StV0ZULbl2IQUJdGh4pn_L2r9XXKBBznNZgKgz8p8rCiapcLyt1dglRr0EKPNjqOqR6-NB1Pd3qgZ17hQBWi9VONcfAAmUEHfw3LkqChvrOE1JgKcqK4tSwFe-FTm5RiWcFQrn8li15O0_vFqbymaJ53T62XFV11fkuXCg.jpg |
-| dtek-dnipropetrovsk_20261003_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/cd63bf6c66d9ce12a88e6a74359855c8afe69aa0/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261027_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/41587501ad100a86c64f33569f392bb1a4943f51/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261108_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/503cf3f7762a2ae007a28e83fb704c1a9c406cd7/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261114_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/013715521a75ef4b9bc6ea46f4ba0b21b61867bf/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261114_2.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/b55ef57806426abd1b1079cee49ed5706754f0ce/images/dnipro/gpv-all-tomorrow.png |
-| dtek-dnipropetrovsk_20261120_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/8957b2211e8191a681f1092abef958eac8bd7dbe/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261120_2.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/f313d77797c1341aea98741d518bdad77608973b/images/dnipro/gpv-all-tomorrow.png |
-| dtek-dnipropetrovsk_20261126_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/830fca6a6a0378785b2c76d38cf72be6b3c543ed/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261126_2.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/d4314488afbc4365f834290a74b860cf433c98c8/images/dnipro/gpv-all-tomorrow.png |
-| dtek-dnipropetrovsk_20261202_1.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/a7336a07031da9e2789f7d119071081ec0035ea1/images/dnipro/gpv-all-today.png |
-| dtek-dnipropetrovsk_20261202_2.png | DTEK Dnipro Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/dac4b74bbb3582cf887a3be99d78bfa5a58f7d24/images/dnipro/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261002_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/6589940ce376875bd71950bde05ea84ff7ee0e6e/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261008_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/6bf940694aed3e3176877c088ec5acffaf7656fd/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261008_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/4ca6c3c56b823e414999bd05e22568d501646954/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261014_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/0755c37e5047b55439cbb725d4c4c71abe83d63e/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261020_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/5973d69861ca78cd3dcd8b436ac3aff32b7243a4/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261020_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/07d2c4a400753a7db7512f313f221f243bb3a391/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261026_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/963fc85f4d1b59e4539dc842c505eaa9c6185ad9/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261026_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/90f45f08456b07fa80ebea9dd7b6008fe4aec72c/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261101_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/649b4cc5fa882b02ee653a108ea393d74a36eb46/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261101_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/190b90f2ac350d1e6c8b41e2a8a7af3cfdd335f1/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261107_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/2caf1c63ed19036dbcc84ae0ceadd21cde0982ba/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261107_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/093c71fd0ffc9dea79cc7554aa662b7849dc815b/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261113_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/2b083f9c9f9bd0db389700a849f31b602a51f977/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261113_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/7c0a2d49c7bcdcd7166c9b576c03a3852f3e5bf7/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261119_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/33223312d7227395c3f2f2e54c9cecb295632909/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261119_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/3258074f5e246ec7b617f2c27a5b6f43ad9c89a1/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261125_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/7abcf9299750ea6bec187343ccea6efa4432d434/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261125_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/6d2a27a5ca585c3230faee89b191e1440d2f067a/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv-oblast_20261201_1.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/ff5fc28f82bde4b04e19c7473a57725f375f1bf6/images/kyiv-region/gpv-all-today.png |
-| dtek-kyiv-oblast_20261201_2.png | DTEK Kyiv Regional Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/d4654a3274c3eaabd14b25e313b953faea424fc0/images/kyiv-region/gpv-all-tomorrow.png |
-| dtek-kyiv_20261001_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/6358ba785ad38239c9d29d8d82a9d9924d87e391/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261007_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/e544c06871fb88c60dc60f941933622ae8d4056b/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261007_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/d7ce075cffc8d07521e7b271f25313a8270ef169/images/kyiv/gpv-all-tomorrow.png |
-| dtek-kyiv_20261013_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/cc2d336c020d8bf13461de21b78078edaa5b5f35/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261019_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/2d999b8d810edd5922a174c0a00660c220ca9f37/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261025_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/f050f731756408dce666bc7964b5bb8176bd9a0f/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261031_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/4636873cce24c449a0150308dfd5dc33ed331712/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261031_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/2f309ada0749913ce6b25336e0356bb2ca22d07b/images/kyiv/gpv-all-tomorrow.png |
-| dtek-kyiv_20261106_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/95a3f7203727ddbc90215647a96506a390574941/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261106_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/de08fc1ed80d4c2c276a8ce1c38bc511bdc70980/images/kyiv/gpv-all-tomorrow.png |
-| dtek-kyiv_20261112_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/5f6ff3236aac2c91701c69c25ac17ebdfeb63951/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261112_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/279851e0b8a4da6c796843a27bfee7be377c2e6d/images/kyiv/gpv-all-tomorrow.png |
-| dtek-kyiv_20261118_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/b4c78587093f6078d63212215cbd53f46538ddcb/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261118_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/c453672eeb94dcf32e73597bfdfb69c3a1750491/images/kyiv/gpv-all-tomorrow.png |
-| dtek-kyiv_20261124_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/5a94870ef8e0f373165a944768ade207504e5a2b/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261124_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/d46b973012ee43998c6216ab2f87a6b278ba5b38/images/kyiv/gpv-all-tomorrow.png |
-| dtek-kyiv_20261130_1.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/bb75f3ae61bbe5217fe8ec4f14d865c488da4fa5/images/kyiv/gpv-all-today.png |
-| dtek-kyiv_20261130_2.png | DTEK Kyiv Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/45d928bf334a92259547f8ab55b77322f8adaa02/images/kyiv/gpv-all-tomorrow.png |
-| dtek-odesa_20261004_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/34fc62e4e5eb98e4440e61c595f188bcde61a464/images/odesa/gpv-all-today.png |
-| dtek-odesa_20261103_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/c91d4eef509a958f7c23c69cc11a429742d0f412/images/odesa/gpv-all-today.png |
-| dtek-odesa_20261103_2.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/c47357c69ea9f0483f4ec15581f5b3a11e415d4a/images/odesa/gpv-all-tomorrow.png |
-| dtek-odesa_20261109_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/37d6aaac18cc7221ca6fcc39089cec26c12b869d/images/odesa/gpv-all-today.png |
-| dtek-odesa_20261109_2.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/1328b7fa2fa6560dae422c4dd2be8b223bcc9a6e/images/odesa/gpv-all-tomorrow.png |
-| dtek-odesa_20261115_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/a6909921dc5ba0b51a33c428e87d692035c32993/images/odesa/gpv-all-today.png |
-| dtek-odesa_20261115_2.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/8ed022c27a5d4e6feebc4778906bf15415f04f1e/images/odesa/gpv-all-tomorrow.png |
-| dtek-odesa_20261121_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/1ea4d4e7eef019c793814ce5039b65415741ba49/images/odesa/gpv-all-today.png |
-| dtek-odesa_20261121_2.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/59519f187877d51c29e471bfd893479dcf4b0f05/images/odesa/gpv-all-tomorrow.png |
-| dtek-odesa_20261127_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/997674874d33bce70cecc5e12a23f10dec88cce0/images/odesa/gpv-all-today.png |
-| dtek-odesa_20261127_2.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/0b6d232fc0061a2673a4484b9feb7f647607b769/images/odesa/gpv-all-tomorrow.png |
-| dtek-odesa_20261203_1.png | DTEK Odesa Electric Networks | https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/c59ae656a87a75f6689f6c1f629f160fc7fd1daa/images/odesa/gpv-all-tomorrow.png |
 | khmelnytskoblenergo_20260309_1.png | AT Khmelnytskoblenergo | https://hoe.com.ua/Content/Uploads/2026/03/file20260308202147109.png |
 | khmelnytskoblenergo_20260310_1.png | AT Khmelnytskoblenergo | https://hoe.com.ua/Content/Uploads/2026/03/file20260309203839650.png |
 | khmelnytskoblenergo_20260312_1.png | AT Khmelnytskoblenergo | https://hoe.com.ua/Content/Uploads/2026/03/file20260311200134260.png |

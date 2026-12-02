@@ -1,0 +1,14 @@
+{
+  "display_bbox": [
+    133,
+    262,
+    186,
+    101
+  ],
+  "text": "100",
+  "has_percent_sign": true,
+  "display_type": "seven_segment",
+  "device_class": "power_station",
+  "source_image": "data/device_type/raw/commons/power_station/wm_163946047.jpg",
+  "annotator": "vision:d2-A"
+}

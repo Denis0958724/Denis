@@ -1,0 +1,55 @@
+{
+  "strip_bbox": [
+    146,
+    204,
+    106,
+    37
+  ],
+  "n_segments": 4,
+  "n_lit": 4,
+  "blinking": false,
+  "layout": "dots",
+  "led_color": "blue",
+  "device_class": "powerbank",
+  "segments": [
+    {
+      "bbox": [
+        149,
+        207,
+        14,
+        11
+      ],
+      "lit": true
+    },
+    {
+      "bbox": [
+        176,
+        213,
+        15,
+        12
+      ],
+      "lit": true
+    },
+    {
+      "bbox": [
+        205,
+        220,
+        15,
+        11
+      ],
+      "lit": true
+    },
+    {
+      "bbox": [
+        235,
+        227,
+        14,
+        11
+      ],
+      "lit": true
+    }
+  ],
+  "source_image": "data/device_type/raw/commons/powerbank/wm_128563418.jpg",
+  "annotator": "vision:d2-A",
+  "segment_order": "left_to_right"
+}
