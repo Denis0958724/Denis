@@ -151,7 +151,8 @@ def download(classes: list[str], limit_per_class: int, per_author: int) -> None:
             for u in (m["url_highres"], m.get("url")):
                 if not u:
                     continue
-                u = u.replace("http://", "https://")
+                # same path on Flickr's current static host: one host, one rate limit
+                u = re.sub(r"^https?://farm\d+\.staticflickr\.com/", "https://live.staticflickr.com/", u)
                 try:
                     resp = f.get_bytes(u)
                 except Blocked:

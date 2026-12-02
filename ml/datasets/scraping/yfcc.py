@@ -69,7 +69,8 @@ RULES: dict[str, dict] = {
                   r"\b(router|modem)s?\b.*\b(wifi|wi-fi|wireless|wlan|linksys|netgear|d-link|dlink|tp-link|belkin|"
                   r"buffalo|fon|internet|broadband|dsl|ethernet|lan|network|antenna)",
                   r"\bfritz!?box\b", r"\bairport extreme\b", r"\bmifi\b", r"\bwireless access point\b"),
-        "neg": rx(r"\bwood", r"\bcnc\b", r"\bbit\b", r"\bjig\b", r"\btable saw\b", r"\bmortis"),
+        "neg": rx(r"\bwoodwork", r"\brouter (bit|table|jig)s?\b", r"\b(plunge|trim|wood) router\b", r"\bcnc\b",
+                  r"\bjig\b", r"\btable saw\b", r"\bmortis", r"\bdovetail"),
     },
     "ups": {
         "pos": rx(r"\buninterruptible power\b", r"\bapc back-?ups\b", r"\bback-ups\b", r"\bsmart-?ups\b",

@@ -67,7 +67,7 @@ RULES: dict[str, re.Pattern] = {
                           r"\b(battery|charge)\b[^.]{0,80}\b(digital|lcd) (display|screen|readout)\b"),
 }
 NEG: dict[str, re.Pattern] = {
-    "router": rx(r"\bwood", r"\bcnc\b", r"\bbit\b", r"\bjig\b"),
+    "router": rx(r"\bwoodwork", r"\brouter (bit|table|jig)s?\b", r"\b(plunge|trim|wood) router\b", r"\bcnc\b", r"\bjig\b"),
     "battery_12v": rx(r"\btoy car\b", r"\bremote[- ]control car\b"),
     "rechargeable_lamp": rx(r"\bpaper lantern", r"\bsky lantern", r"\bjack-o", r"\bchinese lantern", r"\bkerosene\b", r"\boil lamp\b",
                             r"\bcandle", r"\bstreet ?lamp", r"\blantern festival\b"),
