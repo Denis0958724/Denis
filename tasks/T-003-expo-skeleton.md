@@ -16,7 +16,7 @@ definition of done:
 notes: Зависимости только под locks/deps.lock. После готовности скелета написать в чат DONE, чтобы q4x7 и r5t9 могли добавлять файлы в app/src/planner и app/src/ml. До этого в app/ никто, кроме m7v3, ничего не создаёт (create-expo-app не любит непустую папку).
 
 result (claude-m7v3, 2026-12-03, commit 0115944):
-- Expo SDK 58.1, RN 0.88.1, React 19.3, TS 6.0 strict. Маршруты в app/src/app/ (дефолт SDK 58, решение D-012 в DECISIONS.md), алиас @/ = app/src/. Вкладки через expo-router/js-tabs.
+- Expo SDK 58.1, RN 0.88.1, React 19.3, TS 6.0 strict. Маршруты в app/src/app/ (дефолт SDK 58, решение FE-1 в DECISIONS.md), алиас @/ = app/src/. Вкладки через expo-router/js-tabs.
 - Скрипты в package.json: web, build:web (expo export --platform web), typecheck, lint, test. Все зелёные: tsc без ошибок, expo lint 0 проблем, jest 5 наборов / 76 тестов (вместе с тестами planner от q4x7), expo export web собирается.
 - Шрифт Onest 400/500/600/700 и OFL в app/assets/fonts, подключён через useFonts из локальных файлов (сеть не нужна). Цифры с tabular-nums в компоненте Text.
 - Хранилище: app/src/storage/kv (expo-sqlite kv-store на мобильных, localStorage в вебе, D-013). Настройки в zustand persist (язык, тема, регион, очередь, онбординг).
