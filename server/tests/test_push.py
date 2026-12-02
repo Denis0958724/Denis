@@ -30,9 +30,9 @@ async def test_change_goes_only_to_subscribers_of_that_queue(storage: Storage) -
     _subscribe(storage, "ExponentPushToken[bbbbbbbb]", queue="3.2")
     sender = RecordingSender()
 
-    sent = await notify_changes([_changed(storage)], storage, sender, now=NOW)
+    report = await notify_changes([_changed(storage)], storage, sender, now=NOW)
 
-    assert sent == 1
+    assert report.delivered == 1 and report.failed == 0
     message = sender.sent[0]
     assert message.subscription.token == "ExponentPushToken[aaaaaaaa]"
     assert message.title == "Графік змінено"

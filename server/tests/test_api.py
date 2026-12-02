@@ -182,7 +182,7 @@ def test_push_subscribe_and_unsubscribe(client: TestClient, storage: Storage) ->
     web = {
         "kind": "webpush",
         "subscription": {
-            "endpoint": "https://push.example.org/send/abcdef0123456789",
+            "endpoint": "https://fcm.googleapis.com/fcm/send/abcdef0123456789",
             "keys": {"p256dh": "BPublicKeyExample0123456789", "auth": "authsecret0123"},
         },
         "region": "kyiv-city",

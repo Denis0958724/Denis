@@ -18,12 +18,16 @@ server\.venv\Scripts\python.exe -m pip install -r server/requirements-dev.txt
 server\.venv\Scripts\python.exe -m server.cli poll --all
 
 # API без фонового опроса
-server\.venv\Scripts\python.exe -m uvicorn server.main:app --port 8000
+server\.venv\Scripts\python.exe -m server.cli serve --port 8000
 
 # API с фоновым опросом источников
 $env:SVITLO_SCHEDULER = "1"
-server\.venv\Scripts\python.exe -m uvicorn server.main:app --port 8000
+server\.venv\Scripts\python.exe -m server.cli serve --port 8000
 ```
+
+Команда `serve` запускает uvicorn без журнала запросов. Так сделано намеренно: обычный журнал
+uvicorn записывает IP-адрес каждого клиента, а `docs/PRIVACY.md` обещает, что мы их не храним.
+Запускать сервер напрямую через `uvicorn server.main:app` можно только с ключом `--no-access-log`.
 
 Документация API: `http://127.0.0.1:8000/docs`, схема: `http://127.0.0.1:8000/openapi.json`.
 Записать схему в файл: `python -m server.cli openapi docs/openapi.json`.
@@ -47,9 +51,34 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | `SVITLO_RESPECT_ROBOTS` | `1` | читать и соблюдать `robots.txt` |
 | `SVITLO_HTTP_TIMEOUT` | `20` | таймаут запроса, секунды |
 | `SVITLO_USER_AGENT` | `SvitloPlaner/0.1 (...)` | честный User-Agent |
-| `SVITLO_CORS_ORIGINS` | `*` | список разрешённых origin через запятую |
+| `SVITLO_CORS_ORIGINS` | `*` | список разрешённых origin через запятую; на рабочем сервере указать адрес веб-приложения |
+| `SVITLO_MAX_SUBSCRIPTIONS` | `50000` | потолок числа подписок на push |
+| `SVITLO_SUBSCRIBE_LIMIT` | `20` | сколько запросов подписки и отписки разрешено одному клиенту за окно |
+| `SVITLO_SUBSCRIBE_WINDOW` | `600` | длина окна, секунды |
+| `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY` | нет | ключи Web Push; создаются командой `python -m server.cli vapid-init` и лежат только в `.env` |
+| `VAPID_SUBJECT` | нет | контакт отправителя для push-служб: `https://<хост веб-приложения>` без пути или `mailto:<адрес>` |
 
-Секретов в коде и в репозитории нет. Ключи (VAPID, токен тревог) читаются только из `.env`.
+Секретов в коде и в репозитории нет. Ключи (VAPID, токен тревог) читаются только из `.env` в
+корне проекта. Значения из `.env` не выводятся ни в журнал, ни в ответы API.
+
+## Push
+
+- **Expo Push** (Android и iOS): токен вида `ExponentPushToken[...]`. Если Expo отвечает, что
+  устройство больше не зарегистрировано, подписка удаляется.
+- **Web Push** (установленное веб-приложение): сообщение шифруется ключами браузера, push-служба
+  его не читает. Включается, когда в `.env` есть три значения `VAPID_*`. Открытый ключ клиент
+  берёт из `GET /v1/push/vapid-key`. Ответ 404 или 410 от push-службы удаляет подписку.
+- Сервер сам отправляет запросы на адрес подписки, поэтому принимаются только адреса известных
+  push-служб (Google, Mozilla, Apple, Microsoft). IP-адреса, локальные и любые другие хосты
+  отклоняются с кодом 422.
+- Подписка и отписка ограничены по частоте на одного клиента, у таблицы подписок есть потолок.
+  Адрес клиента для этого счётчика живёт только в памяти процесса.
+- В уведомлении уходят заголовок, текст на языке подписки и данные
+  `{type, region, provider, queue, date, version_hash}`.
+
+Не проверено: доставка на настоящий телефон через Expo (нужен аккаунт Expo и сборка) и в
+настоящий браузер (нужны веб-приложение с service worker и `VAPID_SUBJECT`). Шифрование и
+подпись Web Push проверены тестом на настоящем коде библиотеки с подменой только сетевого вызова.
 
 ## Устройство
 
@@ -63,7 +92,8 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | `storage.py` | SQLite: версии графиков, события изменений, журнал, подписки |
 | `diff.py` | сравнение версий и текст изменения |
 | `i18n/` | строки push-уведомлений, `uk.json` и `en.json` |
-| `push/` | рассылка: Expo Push; Web Push (VAPID) добавляется в задаче T-024 |
+| `push/` | рассылка: Expo Push и Web Push (VAPID), проверка адресов подписки |
+| `ratelimit.py` | ограничение частоты запросов в памяти |
 | `scheduler.py` | фоновый опрос источников |
 | `api.py`, `main.py` | API v1 и приложение FastAPI |
 | `cli.py` | команды для разработки |

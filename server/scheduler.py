@@ -23,8 +23,14 @@ async def poll_and_notify(
 ) -> None:
     result = await poll_source(parser, fetcher, storage)
     if result.events:
-        sent = await notify_changes(result.events, storage, sender)
-        logger.info("%s: %s push messages sent", parser.info.source_id, sent)
+        report = await notify_changes(result.events, storage, sender)
+        logger.info(
+            "%s: push delivered %s, failed %s, expired %s",
+            parser.info.source_id,
+            report.delivered,
+            report.failed,
+            len(report.gone),
+        )
 
 
 def build_scheduler(fetcher: PoliteFetcher, storage: Storage, sender: PushSender) -> AsyncIOScheduler:

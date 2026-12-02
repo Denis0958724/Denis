@@ -8,6 +8,8 @@ from zoneinfo import ZoneInfo
 KYIV_TZ = ZoneInfo("Europe/Kyiv")
 
 SERVER_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = SERVER_DIR.parent
+ENV_FILE = PROJECT_ROOT / ".env"
 
 
 def _env_bool(name: str, default: bool) -> bool:
@@ -22,6 +24,36 @@ def _env_list(name: str, default: list[str]) -> list[str]:
     if not raw:
         return default
     return [item.strip() for item in raw.split(",") if item.strip()]
+
+
+def _env_optional(name: str) -> str | None:
+    raw = os.environ.get(name, "").strip()
+    return raw or None
+
+
+def read_env_file(path: Path = ENV_FILE) -> dict[str, str]:
+    """Read KEY=VALUE lines of a .env file. Values are never logged or printed."""
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip().removeprefix("export ").strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        if key:
+            values[key] = value
+    return values
+
+
+def load_env_file(path: Path = ENV_FILE) -> None:
+    """Put values from .env into the environment without replacing what is already set."""
+    for key, value in read_env_file(path).items():
+        os.environ.setdefault(key, value)
 
 
 @dataclass(frozen=True)
@@ -45,6 +77,24 @@ class Settings:
     # Days of schedule history kept in the database.
     history_days: int = field(default_factory=lambda: int(os.environ.get("SVITLO_HISTORY_DAYS", "60")))
 
+    # Web Push. Without all three values web subscriptions are stored but nothing is sent to them.
+    # VAPID_SUBJECT is mailto:<address> or https://<host of the web app>, without a path.
+    vapid_private_key: str | None = field(default_factory=lambda: _env_optional("VAPID_PRIVATE_KEY"), repr=False)
+    vapid_public_key: str | None = field(default_factory=lambda: _env_optional("VAPID_PUBLIC_KEY"))
+    vapid_subject: str | None = field(default_factory=lambda: _env_optional("VAPID_SUBJECT"))
+
+    # Protection of the subscription endpoint from flooding.
+    max_subscriptions: int = field(default_factory=lambda: int(os.environ.get("SVITLO_MAX_SUBSCRIPTIONS", "50000")))
+    subscribe_limit: int = field(default_factory=lambda: int(os.environ.get("SVITLO_SUBSCRIBE_LIMIT", "20")))
+    subscribe_window_seconds: int = field(
+        default_factory=lambda: int(os.environ.get("SVITLO_SUBSCRIBE_WINDOW", "600"))
+    )
+
+    @property
+    def web_push_ready(self) -> bool:
+        return bool(self.vapid_private_key and self.vapid_public_key and self.vapid_subject)
+
 
 def get_settings() -> Settings:
+    load_env_file()
     return Settings()

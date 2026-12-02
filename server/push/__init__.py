@@ -8,12 +8,10 @@ text is built on the server in the language of the subscription from server/i18n
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date as date_type
 from datetime import datetime
 from typing import Protocol
-
-import httpx
 
 from server.config import KYIV_TZ
 from server.diff import describe_change
@@ -21,9 +19,6 @@ from server.models import ScheduleStatus
 from server.storage import ChangeEvent, ChangeKind, Storage, Subscription
 
 logger = logging.getLogger(__name__)
-
-EXPO_PUSH_URL = "https://exp.host/--/api/v2/push/send"
-EXPO_BATCH = 100
 
 PUSH_SCHEDULE_CHANGED = "schedule_changed"
 
@@ -36,8 +31,21 @@ class PushMessage:
     data: dict[str, str]
 
 
+@dataclass
+class SendReport:
+    delivered: int = 0
+    failed: int = 0
+    # Addresses the push service reported as gone for good; they are removed from the database.
+    gone: list[str] = field(default_factory=list)
+
+    def merge(self, other: SendReport) -> None:
+        self.delivered += other.delivered
+        self.failed += other.failed
+        self.gone.extend(other.gone)
+
+
 class PushSender(Protocol):
-    async def send(self, messages: list[PushMessage]) -> int: ...
+    async def send(self, messages: list[PushMessage]) -> SendReport: ...
 
 
 class RecordingSender:
@@ -46,41 +54,30 @@ class RecordingSender:
     def __init__(self) -> None:
         self.sent: list[PushMessage] = []
 
-    async def send(self, messages: list[PushMessage]) -> int:
+    async def send(self, messages: list[PushMessage]) -> SendReport:
         self.sent.extend(messages)
-        return len(messages)
+        return SendReport(delivered=len(messages))
 
 
-class ExpoPushSender:
-    def __init__(self, client: httpx.AsyncClient | None = None) -> None:
-        self._client = client or httpx.AsyncClient(timeout=20)
+class RoutingSender:
+    """Gives every message to the sender of its subscription kind."""
 
-    async def send(self, messages: list[PushMessage]) -> int:
-        expo = [message for message in messages if message.subscription.kind == "expo"]
-        skipped = len(messages) - len(expo)
-        if skipped:
-            logger.info("push: %s web subscriptions skipped, Web Push sender is not configured", skipped)
-        delivered = 0
-        for offset in range(0, len(expo), EXPO_BATCH):
-            batch = expo[offset : offset + EXPO_BATCH]
-            payload = [
-                {
-                    "to": message.subscription.token,
-                    "title": message.title,
-                    "body": message.body,
-                    "data": message.data,
-                    "channelId": "schedule",
-                    "priority": "high",
-                }
-                for message in batch
-            ]
-            try:
-                response = await self._client.post(EXPO_PUSH_URL, json=payload)
-                response.raise_for_status()
-                delivered += len(batch)
-            except httpx.HTTPError as exc:
-                logger.warning("push: Expo request failed: %s", type(exc).__name__)
-        return delivered
+    def __init__(self, senders: dict[str, PushSender]) -> None:
+        self._senders = senders
+
+    async def send(self, messages: list[PushMessage]) -> SendReport:
+        report = SendReport()
+        by_kind: dict[str, list[PushMessage]] = {}
+        for message in messages:
+            by_kind.setdefault(message.subscription.kind, []).append(message)
+        for kind, batch in by_kind.items():
+            sender = self._senders.get(kind)
+            if sender is None:
+                logger.info("push: %s messages of kind %s skipped, no sender configured", len(batch), kind)
+                report.failed += len(batch)
+                continue
+            report.merge(await sender.send(batch))
+        return report
 
 
 def should_notify(event: ChangeEvent, today: date_type) -> bool:
@@ -124,9 +121,14 @@ async def notify_changes(
     storage: Storage,
     sender: PushSender,
     now: datetime | None = None,
-) -> int:
+) -> SendReport:
     today = (now or datetime.now(KYIV_TZ)).astimezone(KYIV_TZ).date()
     messages = build_messages(events, storage, today)
     if not messages:
-        return 0
-    return await sender.send(messages)
+        return SendReport()
+    report = await sender.send(messages)
+    for address in report.gone:
+        storage.delete_subscription(address)
+    if report.gone:
+        logger.info("push: %s expired subscriptions removed", len(report.gone))
+    return report

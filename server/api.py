@@ -18,6 +18,7 @@ from server import __version__
 from server.config import KYIV_TZ
 from server.models import ScheduleKind, ScheduleStatus, Slot
 from server.parsers import ALL_PARSERS, parsers_for_region
+from server.push.targets import is_allowed_webpush_endpoint, is_expo_token
 from server.regions import REGIONS, REGIONS_BY_ID
 from server.storage import Storage
 
@@ -333,8 +334,15 @@ class WebPushKeys(BaseModel):
 
 
 class WebPushSubscription(BaseModel):
-    endpoint: str = Field(min_length=16, max_length=1024, pattern=r"^https://")
+    endpoint: str = Field(min_length=16, max_length=1024, description="Address at a browser push service")
     keys: WebPushKeys
+
+    @model_validator(mode="after")
+    def _check_endpoint(self) -> WebPushSubscription:
+        # The server will send requests to this address, so only known push services are accepted.
+        if not is_allowed_webpush_endpoint(self.endpoint):
+            raise ValueError("endpoint is not an address of a known browser push service")
+        return self
 
 
 class PushTarget(BaseModel):
@@ -344,8 +352,11 @@ class PushTarget(BaseModel):
 
     @model_validator(mode="after")
     def _check_target(self) -> PushTarget:
-        if self.kind == "expo" and not self.token:
-            raise ValueError("token is required for kind expo")
+        if self.kind == "expo":
+            if not self.token:
+                raise ValueError("token is required for kind expo")
+            if not is_expo_token(self.token):
+                raise ValueError("token is not an Expo push token")
         if self.kind == "webpush" and self.subscription is None:
             raise ValueError("subscription is required for kind webpush")
         return self
@@ -371,13 +382,43 @@ class UnsubscribeRequest(PushTarget):
     lang: Literal["uk", "en"] | None = None
 
 
-@router.post("/push/subscribe", status_code=204, tags=["push"])
+class VapidKeyResponse(BaseModel):
+    public_key: str = Field(description="applicationServerKey for PushManager.subscribe, base64url")
+    updated_at: datetime
+
+
+def _check_rate(request: Request) -> None:
+    client = request.client.host if request.client else "unknown"
+    if not request.app.state.subscribe_limiter.allow(client):
+        raise ApiError(429, "too_many_requests", "too many subscription requests, try again later")
+
+
+@router.get(
+    "/push/vapid-key",
+    response_model=VapidKeyResponse,
+    tags=["push"],
+    responses={503: {"model": ErrorResponse}},
+)
+def vapid_key(request: Request) -> VapidKeyResponse:
+    settings = request.app.state.settings
+    if not settings.web_push_ready:
+        raise ApiError(503, "web_push_not_configured", "web push is not configured on this server")
+    return VapidKeyResponse(public_key=settings.vapid_public_key, updated_at=_now())
+
+
+@router.post("/push/subscribe", status_code=204, tags=["push"], responses={429: {"model": ErrorResponse}})
 def subscribe(request: Request, body: SubscribeRequest) -> Response:
+    _check_rate(request)
     _require_region(body.region)
     provider = _resolve_provider(body.region, body.provider)
-    _storage(request).upsert_subscription(
+    storage = _storage(request)
+    address = body.address()
+    limit = request.app.state.settings.max_subscriptions
+    if not storage.has_subscription(address) and storage.count_subscriptions() >= limit:
+        raise ApiError(503, "subscriptions_full", "the server cannot accept new subscriptions now")
+    storage.upsert_subscription(
         kind=body.kind,
-        token=body.address(),
+        token=address,
         region=body.region,
         provider=provider,
         queue=body.queue,
@@ -388,7 +429,8 @@ def subscribe(request: Request, body: SubscribeRequest) -> Response:
     return Response(status_code=204)
 
 
-@router.delete("/push/subscribe", status_code=204, tags=["push"])
+@router.delete("/push/subscribe", status_code=204, tags=["push"], responses={429: {"model": ErrorResponse}})
 def unsubscribe(request: Request, body: UnsubscribeRequest) -> Response:
+    _check_rate(request)
     _storage(request).delete_subscription(body.address())
     return Response(status_code=204)

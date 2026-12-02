@@ -1,6 +1,8 @@
 """FastAPI application. Run from the project root:
 
-    server\\.venv\\Scripts\\python.exe -m uvicorn server.main:app --port 8000
+    server\\.venv\\Scripts\\python.exe -m server.cli serve --port 8000
+
+`serve` starts uvicorn without the access log, so client IP addresses are not written anywhere.
 """
 
 from __future__ import annotations
@@ -19,8 +21,26 @@ from server import __version__
 from server.api import ApiError, router
 from server.config import Settings, get_settings
 from server.http_client import PoliteFetcher
-from server.push import ExpoPushSender, PushSender
+from server.push import PushSender, RoutingSender
+from server.push.expo import ExpoPushSender
+from server.ratelimit import SlidingWindowLimiter
 from server.storage import Storage
+
+logger = logging.getLogger(__name__)
+
+
+def build_sender(settings: Settings) -> PushSender:
+    senders: dict[str, PushSender] = {"expo": ExpoPushSender()}
+    if settings.web_push_ready:
+        from server.push.webpush import WebPushSender, is_valid_vapid_subject
+
+        if is_valid_vapid_subject(settings.vapid_subject or ""):
+            senders["webpush"] = WebPushSender(settings.vapid_private_key or "", settings.vapid_subject or "")
+        else:
+            logger.warning("web push is off: VAPID_SUBJECT must be mailto:<address> or https://<host> without a path")
+    else:
+        logger.info("web push is off: VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY and VAPID_SUBJECT are not all set")
+    return RoutingSender(senders)
 
 
 def _error(status_code: int, code: str, message: str) -> JSONResponse:
@@ -39,12 +59,15 @@ def create_app(
         app.state.settings = settings
         app.state.storage = storage or Storage(settings.db_path)
         app.state.scheduler = None
+        app.state.subscribe_limiter = SlidingWindowLimiter(
+            settings.subscribe_limit, settings.subscribe_window_seconds
+        )
         fetcher: PoliteFetcher | None = None
         if settings.scheduler_enabled:
             from server.scheduler import build_scheduler
 
             fetcher = PoliteFetcher(settings)
-            scheduler = build_scheduler(fetcher, app.state.storage, sender or ExpoPushSender())
+            scheduler = build_scheduler(fetcher, app.state.storage, sender or build_sender(settings))
             scheduler.start()
             app.state.scheduler = scheduler
         try:

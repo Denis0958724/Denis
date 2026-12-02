@@ -5,6 +5,8 @@
     server\\.venv\\Scripts\\python.exe -m server.cli poll --all
     server\\.venv\\Scripts\\python.exe -m server.cli fixture kyiv_yasno
     server\\.venv\\Scripts\\python.exe -m server.cli openapi docs/openapi.json
+    server\\.venv\\Scripts\\python.exe -m server.cli serve --port 8000
+    server\\.venv\\Scripts\\python.exe -m server.cli vapid-init
 """
 
 from __future__ import annotations
@@ -16,7 +18,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from server.config import KYIV_TZ, SERVER_DIR, get_settings
+from server.config import ENV_FILE, KYIV_TZ, SERVER_DIR, get_settings, load_env_file, read_env_file
 from server.diff import describe_change
 from server.http_client import PoliteFetcher
 from server.ingest import poll_source
@@ -78,6 +80,36 @@ async def _fixture(source_id: str) -> int:
     return 0
 
 
+def vapid_init(env_path: Path = ENV_FILE) -> str:
+    """Make sure .env has a VAPID key pair for Web Push and return the public key.
+
+    The private key is written to .env and is never printed or returned.
+    """
+    values = read_env_file(env_path)
+    if values.get("VAPID_PRIVATE_KEY") and values.get("VAPID_PUBLIC_KEY"):
+        return values["VAPID_PUBLIC_KEY"]
+    if values.get("VAPID_PRIVATE_KEY") or values.get("VAPID_PUBLIC_KEY"):
+        raise SystemExit("only one of VAPID_PRIVATE_KEY and VAPID_PUBLIC_KEY is set in .env; fix it by hand")
+
+    from server.push.webpush import generate_vapid_keys
+
+    private, public = generate_vapid_keys()
+    existing = env_path.read_text(encoding="utf-8-sig") if env_path.is_file() else ""
+    separator = "" if not existing or existing.endswith("\n") else "\n"
+    with env_path.open("a", encoding="utf-8", newline="\n") as handle:
+        handle.write(f"{separator}VAPID_PRIVATE_KEY={private}\nVAPID_PUBLIC_KEY={public}\n")
+    return public
+
+
+def _serve(host: str, port: int) -> int:
+    import uvicorn
+
+    load_env_file()
+    # No access log: it would contain the IP address of every client.
+    uvicorn.run("server.main:app", host=host, port=port, access_log=False, log_level="info")
+    return 0
+
+
 def _openapi(target: str) -> int:
     from server.main import create_app
 
@@ -103,8 +135,19 @@ def main(argv: list[str] | None = None) -> int:
     fixture.add_argument("source_id")
     openapi = commands.add_parser("openapi", help="write the OpenAPI document to a file")
     openapi.add_argument("target")
+    serve = commands.add_parser("serve", help="run the API without an access log")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
+    commands.add_parser("vapid-init", help="create Web Push keys in .env if they are missing")
 
     args = parser.parse_args(argv)
+    if args.command == "serve":
+        return _serve(args.host, args.port)
+    if args.command == "vapid-init":
+        print(f"VAPID_PUBLIC_KEY={vapid_init()}")
+        print("The private key is in .env. To turn web push on, set VAPID_SUBJECT there:")
+        print("https://<host of the web app> without a path, or mailto:<contact address>.")
+        return 0
     if args.command == "sources":
         for item in ALL_PARSERS:
             print(f"{item.info.source_id}\t{item.info.region}\t{item.info.provider}\t{item.info.url}")

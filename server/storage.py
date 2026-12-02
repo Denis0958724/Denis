@@ -441,6 +441,16 @@ class Storage:
             )
             self._conn.commit()
 
+    def has_subscription(self, token: str) -> bool:
+        with self._lock:
+            row = self._conn.execute("SELECT 1 FROM push_subscriptions WHERE token=?", (token,)).fetchone()
+        return row is not None
+
+    def count_subscriptions(self) -> int:
+        with self._lock:
+            row = self._conn.execute("SELECT COUNT(*) AS n FROM push_subscriptions").fetchone()
+        return int(row["n"])
+
     def delete_subscription(self, token: str) -> bool:
         with self._lock:
             cursor = self._conn.execute("DELETE FROM push_subscriptions WHERE token=?", (token,))
