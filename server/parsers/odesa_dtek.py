@@ -1,7 +1,8 @@
 """Odesa Oblast: DTEK Odesa Electric Networks via public MIT mirror (outage-data-ua).
 
-The official page https://www.dtek-oem.com.ua/ua/shutdowns disallows automated fetching in
-robots.txt; we respect robots.txt and read the open MIT-licensed JSON mirror instead.
+DISABLED BY DECISION D-013 (DECISIONS.md): intentionally NOT registered in server.parsers.ALL_PARSERS.
+Official https://www.dtek-oem.com.ua/ua/shutdowns disallows automated access in robots.txt; Odesa stays
+on manual queue selection and schedule photo recognition.
 """
 
 from __future__ import annotations

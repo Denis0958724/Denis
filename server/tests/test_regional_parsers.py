@@ -408,6 +408,22 @@ def test_mykolaiv_unknown_queue_id_raises_parse_error() -> None:
         mykolaiv_mk.parser.parse(json.dumps(payload).encode(), FETCHED)
 
 
+def test_mykolaiv_unknown_slot_type_becomes_maybe_never_on() -> None:
+    payload = [
+        {
+            "id": 998,
+            "from": "2026-12-02T22:00:00.000000Z",
+            "to": "2026-12-03T21:59:00.000000Z",
+            "series": [
+                {"time_series_id": 1, "outage_queue_id": 14, "type": "ENABLE"},
+            ],
+        }
+    ]
+    schedules = _by_day_queue(mykolaiv_mk.parser.parse(json.dumps(payload).encode(), FETCHED))
+    q11 = schedules[(date(2026, 12, 3), "1.1")]
+    assert (q11.slots[0].start, q11.slots[0].end, q11.slots[0].state) == ("00:00", "00:30", SlotState.maybe)
+
+
 def test_rivne_intervals_beat_no_outage_words() -> None:
     html = (
         "<html><body><table>"

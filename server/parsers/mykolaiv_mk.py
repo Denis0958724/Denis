@@ -54,7 +54,6 @@ _TYPE_MAP: dict[str, SlotState] = {
     "probably_off": SlotState.maybe,
     "maybe": SlotState.maybe,
     "on": SlotState.on,
-    "enable": SlotState.on,
 }
 
 # Precedence when resolving duplicate entries for the same 30-minute cell.

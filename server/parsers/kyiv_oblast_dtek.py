@@ -1,7 +1,8 @@
 """Kyiv Oblast: DTEK Kyiv Regional Electric Networks via public MIT mirror (outage-data-ua).
 
-The official page https://www.dtek-krem.com.ua/ua/shutdowns is behind Imperva bot protection;
-we do not bypass it and read the open MIT-licensed JSON mirror instead.
+DISABLED BY DECISION D-013 (DECISIONS.md): intentionally NOT registered in server.parsers.ALL_PARSERS.
+Official https://www.dtek-krem.com.ua/ua/shutdowns is behind Imperva bot protection; Kyiv Oblast stays
+on manual queue selection and schedule photo recognition.
 """
 
 from __future__ import annotations

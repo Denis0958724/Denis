@@ -1,6 +1,8 @@
 """Shared parser for DTEK schedule JSON mirrors (uapowerguardkit/outage-data-ua, MIT).
 
-Used where the official DTEK pages are behind bot protection (Imperva) or disallowed by robots.txt.
+DISABLED BY DECISION D-013 (DECISIONS.md): do NOT register mirror parsers in server.parsers.ALL_PARSERS.
+The mirror obtains data by bypassing bot protection / robots.txt on official DTEK sites; per project
+rule 1.11 we do not rely on third-party bypasses. Kept in the repo for reference and fixture tests only.
 Format:
   {
     "lastUpdated": "<iso-utc>",
