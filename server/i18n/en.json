@@ -1,0 +1,18 @@
+{
+  "push.title.changed": "Schedule changed",
+  "push.title.published": "Schedule published",
+  "push.title.emergency": "Emergency shutdowns",
+  "push.day.today": "for today",
+  "push.day.tomorrow": "for tomorrow",
+  "push.day.date": "for {date}",
+  "push.head.changed": "The schedule {day} for queue {queue} has changed",
+  "push.head.published": "The schedule {day} for queue {queue} is published",
+  "push.head.restored": "The schedule {day} for queue {queue} applies again",
+  "push.body.replaced": "outage {new} instead of {old}",
+  "push.body.off": "outage {new}",
+  "push.body.added": "added outage {new}",
+  "push.body.none": "no outages planned",
+  "push.body.maybe": "possible outage {maybe}",
+  "push.emergency": "Emergency shutdowns are in force. The schedule {day} for queue {queue} does not apply.",
+  "push.waiting": "The schedule {day} for queue {queue} is still being confirmed."
+}

@@ -1,0 +1,18 @@
+{
+  "push.title.changed": "Графік змінено",
+  "push.title.published": "Графік опубліковано",
+  "push.title.emergency": "Екстрені відключення",
+  "push.day.today": "на сьогодні",
+  "push.day.tomorrow": "на завтра",
+  "push.day.date": "на {date}",
+  "push.head.changed": "Графік {day} для черги {queue} змінено",
+  "push.head.published": "Опубліковано графік {day} для черги {queue}",
+  "push.head.restored": "Графік {day} для черги {queue} знову діє",
+  "push.body.replaced": "відключення {new} замість {old}",
+  "push.body.off": "відключення {new}",
+  "push.body.added": "додано відключення {new}",
+  "push.body.none": "відключень не заплановано",
+  "push.body.maybe": "можливі відключення {maybe}",
+  "push.emergency": "Діють екстрені відключення. Графік {day} для черги {queue} не застосовується.",
+  "push.waiting": "Графік {day} для черги {queue} ще уточнюється."
+}
