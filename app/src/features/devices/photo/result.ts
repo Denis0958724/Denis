@@ -46,6 +46,15 @@ export function isSureCharge(reading: ChargeReading | null): boolean {
   return reading.mode === 'led' || reading.percent.value >= AUTO_SAVE_MIN_DIGITS_PERCENT;
 }
 
+/**
+ * What to tell the user when server recognition (the explicit button, T-018c) did not help: no connection
+ * (status 0), or the server cannot recognize right now (503 not configured, model missing, anything else).
+ */
+export function serverErrorKey(error: unknown): string {
+  const status = typeof error === 'object' && error !== null && 'status' in error ? (error as { status: unknown }).status : undefined;
+  return status === 0 ? 'device.photo.serverOffline' : 'device.photo.serverUnavailable';
+}
+
 /** Offered when the photo gave a charge but no type at all: the devices people photograph most. */
 export const FALLBACK_OPTIONS: readonly DeviceKind[] = ['powerbank', 'power_station', 'ups'];
 

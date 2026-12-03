@@ -2,9 +2,10 @@ id: T-018c
 title: Кнопка «Розпізнати на сервері» на экране фото (явное согласие)
 owner: claude-j2f6
 status: doing
-last_update: 2026-12-03 22:58
+last_update: 2026-12-03 23:16
 progress:
-  - в работе: кнопка в окне «Вкажіть заряд» и на неуверенном типе, тексты, удаление фото при уходе с экрана
+  - сделано: кнопка с подписью в окне «Вкажіть заряд» и на неуверенном типе (ServerButton), ответ сервера через тот же showResult (окно, автосохранение, выбор типа), ошибки serverErrorKey (нет связи, недоступно) и «сервер теж не впевнений»; фото держится до ухода с экрана (unmount, «Сфотографувати ще раз»); камера открывается и без моделей на устройстве; тексты 272ce47
+  - в работе: docs/PRIVACY.md и «Про дані»
 area: app/src/app/device/photo.tsx, app/src/features/devices/photo/ChargeSheet.tsx, app/locales (под locks/locales.lock), docs/PRIVACY.md
 depends: T-018b (done), T-035 (serverFallback.ts, 3a5bc6e)
 reviewer: любой агент

@@ -10,7 +10,17 @@ import {
   isSureCharge,
   kindInSentence,
   photoOutcome,
+  serverErrorKey,
 } from '../result';
+import { ServerInferError } from '@/ml/serverFallbackShared';
+
+describe('serverErrorKey (explicit server recognition, T-018c)', () => {
+  test('no connection says so; anything else means the server cannot recognize now', () => {
+    expect(serverErrorKey(new ServerInferError(0, 'network_error', 'x'))).toBe('device.photo.serverOffline');
+    expect(serverErrorKey(new ServerInferError(503, 'infer_not_configured', 'x'))).toBe('device.photo.serverUnavailable');
+    expect(serverErrorKey(new Error('boom'))).toBe('device.photo.serverUnavailable');
+  });
+});
 
 describe('isSureCharge (auto-save without asking, thresholds from docs/models/charge_reader.md)', () => {
   const led = (confidence: number): ChargeReading => ({

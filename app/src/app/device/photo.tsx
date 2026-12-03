@@ -16,7 +16,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import type { Device, DeviceKind, LevelSource } from '@/domain/types';
 import { CameraCapture, type CapturedPhoto } from '@/features/devices/photo/CameraCapture';
-import { ChargeSheet } from '@/features/devices/photo/ChargeSheet';
+import { ChargeSheet, ServerButton, type ServerAction } from '@/features/devices/photo/ChargeSheet';
 import type { SheetAnswer } from '@/features/devices/photo/chargeSheetState';
 import { discardPhoto } from '@/features/devices/photo/discard';
 import {
@@ -25,6 +25,7 @@ import {
   isSureCharge,
   kindInSentence,
   photoOutcome,
+  serverErrorKey,
   type ChargeView,
   type PhotoOutcome,
 } from '@/features/devices/photo/result';
@@ -33,14 +34,22 @@ import { sampleFromLevelChange, useReadings } from '@/features/devices/readings'
 import { useDevices } from '@/features/devices/store';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
-import type { ChargeReading, DeviceGuess } from '@/ml/types';
+import type { ChargeReading, DeviceGuess, Rect } from '@/ml/types';
 import { useRecognizer } from '@/ml/useRecognizer';
 import { radius, space } from '@/theme/tokens';
 
 type Phase =
   | { name: 'capture' }
   | { name: 'working'; uri: string }
-  | { name: 'result'; outcome: PhotoOutcome; reading: ChargeReading | null };
+  | {
+      name: 'result';
+      outcome: PhotoOutcome;
+      reading: ChargeReading | null;
+      guess: DeviceGuess | null;
+      /** The photo, kept only while this screen is open so the user can send it to the server (T-018c). */
+      uri: string | null;
+      frame?: Rect;
+    };
 
 /** The charge as the user confirmed or corrected it in the "Вкажіть заряд" sheet. */
 interface ConfirmedCharge {
@@ -78,10 +87,20 @@ const DEV_INPUTS: Record<string, { guess: DeviceGuess | null; reading: ChargeRea
   failed: { guess: null, reading: null },
 };
 
+/** Dev only: a tiny stand-in photo, so the "Розпізнати на сервері" path can be reviewed without a camera. */
+const DEV_PHOTO =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
 function devPhase(devState: string | undefined): Phase | null {
   const input = devState ? DEV_INPUTS[devState] : undefined;
   if (!input) return null;
-  return { name: 'result', outcome: photoOutcome(input.guess, input.reading, input.chargeOnly), reading: input.reading };
+  return {
+    name: 'result',
+    outcome: photoOutcome(input.guess, input.reading, input.chargeOnly),
+    reading: input.reading,
+    guess: input.guess,
+    uri: DEV_PHOTO,
+  };
 }
 
 export default function DevicePhotoScreen() {
@@ -123,7 +142,13 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const [original] = useState<Device | undefined>(() => existing);
   const savedAt = useRef<string | null>(null);
 
-  // Leaving the screen in the middle of recognition must not leave the photo behind.
+  const [serverBusy, setServerBusy] = useState(false);
+  const [serverMessage, setServerMessage] = useState<string | null>(null);
+  // Remounts the sheet so it starts from a new reading (after the server answered).
+  const [sheetKey, setSheetKey] = useState(0);
+
+  // The photo is kept only while this screen is open (for "Розпізнати на сервері") and deleted when the user
+  // leaves it, retakes it, or recognition finishes on an existing device and nothing is left to ask.
   useEffect(
     () => () => {
       discardPhoto(pending.current);
@@ -136,18 +161,16 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const kindName = (k: DeviceKind) => t(`device.kind.${k}`);
   const manual = () => router.replace(existing ? { pathname: '/device/edit', params: { id: existing.id } } : '/device/edit');
 
-  const recognize = async ({ uri, frame }: CapturedPhoto) => {
-    pending.current = uri;
-    setPhase({ name: 'working', uri });
-    const leds = existing?.catalogId ? (catalog.find((c) => c.id === existing.catalogId)?.leds ?? undefined) : undefined;
-    const guess = existing ? null : await recognizer.device(uri);
-    const reading = await recognizer.charge(uri, frame, leds);
-    discardPhoto(uri);
-    pending.current = null;
+  /** Number of LEDs from the catalog model of the device, if known: helps the charge reader. */
+  const knownLeds = existing?.catalogId ? (catalog.find((c) => c.id === existing.catalogId)?.leds ?? undefined) : undefined;
+
+  /** Shows a recognition result and applies the rules of 02_ДИЗАЙН.md 6.3 (sheet, auto-save, type choice). */
+  const showResult = (guess: DeviceGuess | null, reading: ChargeReading | null, uri: string | null, frame?: Rect) => {
     const outcome = photoOutcome(guess, reading, Boolean(existing));
     setKind(outcome.status === 'recognized' ? outcome.kind : null);
     setConfirmed(null);
     setSheetOpen(needsSheet(outcome, reading));
+    setSheetKey((k) => k + 1);
     if (existing && outcome.status === 'charge' && isSureCharge(reading)) {
       // Nothing to confirm: the charge was seen clearly, so it is saved now; "Виправити" can still change it.
       applyCharge(outcome.charge, 'photo');
@@ -155,8 +178,46 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
     } else {
       setAutoSaved(null);
     }
-    setPhase({ name: 'result', outcome, reading });
+    setPhase({ name: 'result', outcome, reading, guess, uri, frame });
   };
+
+  const recognize = async ({ uri, frame }: CapturedPhoto) => {
+    discardPhoto(pending.current);
+    pending.current = uri;
+    setServerMessage(null);
+    setPhase({ name: 'working', uri });
+    // Without on-device models (the native build, or none shipped yet) the photo goes straight to the sheet,
+    // where the user can still send it to the server on purpose.
+    const guess = existing || !available ? null : await recognizer.device(uri);
+    const reading = available ? await recognizer.charge(uri, frame, knownLeds) : null;
+    showResult(guess, reading, uri, frame);
+  };
+
+  // "Розпізнати на сервері": the only place the photo leaves the device (OBJECT j2f6, docs/PRIVACY.md).
+  const recognizeOnServer = async () => {
+    if (phase.name !== 'result' || !phase.uri) return;
+    setServerBusy(true);
+    setServerMessage(null);
+    try {
+      const typeSure = Boolean(existing) || phase.guess?.accepted === true;
+      const guess = typeSure ? phase.guess : await recognizer.deviceOnServer(phase.uri);
+      const reading = await recognizer.chargeOnServer(phase.uri, phase.frame, knownLeds);
+      if (!reading && !(guess?.accepted && !typeSure)) {
+        setServerMessage('device.photo.serverUnsure');
+        return;
+      }
+      showResult(guess ?? phase.guess, reading ?? phase.reading, phase.uri, phase.frame);
+    } catch (err) {
+      setServerMessage(serverErrorKey(err));
+    } finally {
+      setServerBusy(false);
+    }
+  };
+
+  const server: ServerAction | undefined =
+    phase.name === 'result' && phase.uri
+      ? { onPress: () => void recognizeOnServer(), busy: serverBusy, messageKey: serverMessage }
+      : undefined;
 
   /** Saves a new level for the existing device and its reading for the personal estimates (see `original`). */
   const applyCharge = (charge: ChargeView, levelSource: LevelSource) => {
@@ -195,10 +256,13 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   };
 
   const retry = () => {
+    discardPhoto(pending.current);
+    pending.current = null;
     setKind(null);
     setConfirmed(null);
     setAutoSaved(null);
     setSheetOpen(false);
+    setServerMessage(null);
     setPhase({ name: 'capture' });
   };
 
@@ -215,16 +279,9 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
 
       {available === null ? (
         <Skeleton height={320} rounded="card" />
-      ) : available === false && existing ? (
-        // No recognition on this device yet: the user can still say what the indicator shows.
-        <ChargeSheet reading={null} previousLevel={existing.level} lang={lang} onSave={saveCharge} />
-      ) : available === false ? (
-        <Card>
-          <Text variant="h3">{t('device.photo.unavailableTitle')}</Text>
-          <Text tone="text2">{t('device.photo.unavailableBody')}</Text>
-          <Button label={t('device.addManual')} onPress={manual} style={styles.start} />
-        </Card>
       ) : phase.name === 'capture' ? (
+        // Also without on-device models: the photo then goes to the "Вкажіть заряд" sheet, where the user can
+        // send it to the server on purpose or just say what the indicator shows (Denis, 6.3; T-018c).
         <CameraCapture onPhoto={recognize} />
       ) : phase.name === 'working' ? (
         <Card accessibilityLabel={t('device.photo.working')}>
@@ -234,7 +291,14 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
           <Skeleton height={18} width="45%" />
         </Card>
       ) : sheetOpen ? (
-        <ChargeSheet reading={phase.reading} previousLevel={original?.level} lang={lang} onSave={saveCharge} />
+        <ChargeSheet
+          key={sheetKey}
+          reading={phase.reading}
+          previousLevel={original?.level}
+          lang={lang}
+          onSave={saveCharge}
+          server={server}
+        />
       ) : autoSaved && existing ? (
         <Card>
           <Text variant="h2" role="heading">
@@ -259,6 +323,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
           onManual={manual}
           onRetry={retry}
           onFix={() => setSheetOpen(true)}
+          server={server}
         />
       )}
     </Screen>
@@ -282,9 +347,11 @@ interface ResultProps {
   onRetry: () => void;
   /** Opens the "Вкажіть заряд" sheet to correct the charge in one tap. */
   onFix: () => void;
+  /** "Розпізнати на сервері" for an unsure type, only while the photo is still here (T-018c). */
+  server?: ServerAction;
 }
 
-function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRetry, onFix }: ResultProps) {
+function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRetry, onFix, server }: ResultProps) {
   const { t } = useTranslation();
   const retryButton = <Button label={t('device.photo.retry')} variant="text" onPress={onRetry} />;
   // A quiet link, not a button that asks for attention: the result is usually right (Denis, 6.3).
@@ -361,6 +428,7 @@ function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRet
         {charge ? fixButton : null}
         {retryButton}
       </View>
+      {outcome.status === 'unsure' && server ? <ServerButton server={server} /> : null}
     </Card>
   );
 }

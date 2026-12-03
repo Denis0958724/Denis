@@ -36,11 +36,44 @@ export interface ChargeSheetProps {
   previousLevel?: number;
   lang: Language;
   onSave: (answer: SheetAnswer) => void;
+  /** Explicit server recognition of the photo (T-018c); absent when there is no photo to send. */
+  server?: ServerAction;
+}
+
+/** The "Розпізнати на сервері" button: the photo leaves the device only when it is pressed. */
+export interface ServerAction {
+  onPress: () => void;
+  busy: boolean;
+  /** i18n key of what happened last time (no connection, unavailable, not sure), or null. */
+  messageKey: string | null;
 }
 
 const MODES: SheetMode[] = ['leds', 'display', 'hidden'];
 
-export function ChargeSheet({ reading, previousLevel, lang, onSave }: ChargeSheetProps) {
+/** The server button with the line that says what happens to the photo, and the result of the last try. */
+export function ServerButton({ server }: { server: ServerAction }) {
+  const { t } = useTranslation();
+  return (
+    <View style={styles.section}>
+      <Button
+        label={server.busy ? t('device.photo.serverBusy') : t('device.photo.server')}
+        variant="secondary"
+        busy={server.busy}
+        onPress={server.onPress}
+      />
+      <Text variant="caption" tone="text2">
+        {t('device.photo.serverNote')}
+      </Text>
+      {server.messageKey ? (
+        <Text tone="text2" role="status">
+          {t(server.messageKey)}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+export function ChargeSheet({ reading, previousLevel, lang, onSave, server }: ChargeSheetProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [state, setState] = useState(() => initialSheet(reading, previousLevel));
@@ -152,6 +185,7 @@ export function ChargeSheet({ reading, previousLevel, lang, onSave }: ChargeShee
         </Text>
       ) : null}
       <Button label={t('common.save')} disabled={!answer} onPress={() => answer && onSave(answer)} />
+      {server ? <ServerButton server={server} /> : null}
     </Card>
   );
 }
