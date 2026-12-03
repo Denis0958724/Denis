@@ -47,6 +47,47 @@ def split_for(group: str) -> str:
     return "train" if v < 70 else ("val" if v < 85 else "test")
 
 
+def rebalance_rare(rows, max_total: int = 100, share: float = 0.15) -> None:
+    """For rare classes the hash split can leave test or val almost empty (few authors). Move whole groups
+    (all their rows, every class) from train to test, then to val, in sha1 order, until the class has about
+    `share` of its real images in each. Groups are never split, so there is no leakage between splits."""
+    import math
+
+    by_class = defaultdict(list)
+    for r in rows:
+        by_class[r["class"]].append(r)
+    group_rows = defaultdict(list)
+    for r in rows:
+        group_rows[r["group"]].append(r)
+    rare = {c for c, lst in by_class.items() if len(lst) < max_total}
+
+    def keeps_train(g) -> bool:
+        # moving group g must leave every rare class with at least half of its real images in train
+        for k in {x["class"] for x in group_rows[g]} & rare:
+            real_k = [r for r in by_class[k] if r["is_synthetic"] != "1"]
+            moved_k = sum(1 for x in group_rows[g] if x["class"] == k and x["is_synthetic"] != "1")
+            if sum(1 for r in real_k if r["split"] == "train") - moved_k < len(real_k) / 2:
+                return False
+        return True
+
+    for c in sorted(rare, key=lambda k: len(by_class[k])):
+        real = [r for r in by_class[c] if r["is_synthetic"] != "1"]
+        if not real:
+            continue
+        need = max(1, math.ceil(share * len(real)))
+        groups = sorted({r["group"] for r in real}, key=lambda g: hashlib.sha1(("rare:" + g).encode()).hexdigest())
+        for target in ("test", "val"):
+            have = sum(1 for r in real if r["split"] == target)
+            for g in groups:
+                if have >= need:
+                    break
+                if all(x["split"] == "train" for x in group_rows[g]) and keeps_train(g):
+                    moved = sum(1 for x in group_rows[g] if x["class"] == c and x["is_synthetic"] != "1")
+                    for x in group_rows[g]:
+                        x["split"] = target
+                    have += moved
+
+
 def note_get(notes: str, key: str):
     for kv in notes.split(";"):
         if kv.startswith(key + "="):
@@ -125,6 +166,7 @@ def main() -> int:
         r["split"] = split_for(r["group"])
         if r["is_synthetic"] == "1" and r["split"] == "test":
             r["split"] = "train"
+    rebalance_rare(rows)
 
     rows.sort(key=lambda r: (CLASSES.index(r["class"]), r["file"]))
     out = DS / "manifest.csv"

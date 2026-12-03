@@ -22,6 +22,36 @@
       "depth": 0,
       "exclude": true,
       "note": "rental kiosks"
+    },
+    {
+      "category": "search:power bank LED",
+      "max": 200,
+      "note": "file search for charge indicators (D2), added by claude-d7n4"
+    },
+    {
+      "category": "search:powerbank indicator",
+      "max": 200,
+      "note": "file search for charge indicators (D2), added by claude-d7n4"
+    },
+    {
+      "category": "search:power bank charging",
+      "max": 200,
+      "note": "file search for charge indicators (D2), added by claude-d7n4"
+    },
+    {
+      "category": "search:power bank display",
+      "max": 200,
+      "note": "file search for charge indicators (D2), added by claude-d7n4"
+    },
+    {
+      "category": "search:battery charge indicator",
+      "max": 200,
+      "note": "file search for charge indicators (D2), added by claude-d7n4"
+    },
+    {
+      "category": "search:external battery pack",
+      "max": 200,
+      "note": "file search for charge indicators (D2), added by claude-d7n4"
     }
   ],
   "power_station": [
@@ -51,22 +81,12 @@
       "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
     },
     {
-      "category": "search:portable power station",
-      "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
-    },
-    {
       "category": "search:Goal Zero Yeti",
       "max": 300,
       "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
     },
     {
       "category": "search:Allpowers",
-      "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
-    },
-    {
-      "category": "search:solar generator portable",
       "max": 300,
       "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
     }
@@ -112,16 +132,6 @@
     },
     {
       "category": "search:CyberPower UPS",
-      "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
-    },
-    {
-      "category": "search:uninterruptible power supply",
-      "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
-    },
-    {
-      "category": "search:UPS battery backup",
       "max": 300,
       "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
     }

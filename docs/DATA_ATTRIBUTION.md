@@ -1,6 +1,6 @@
 # Атрибуция данных
 
-Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 19:54 (Киев).
+Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 20:32 (Киев).
 
 Для обучения моделей использованы только изображения с открытыми лицензиями (CC0, CC BY, CC BY-SA, public domain), официальные публичные уведомления облэнерго (графики отключений), фото участника и синтетика, сгенерированная нашими скриптами. Изображения из Open Images V7 распространяются Google с пометкой CC BY 2.0; аннотации Open Images - CC BY 4.0. Если вы автор файла и указание неверно, напишите в issues репозитория.
 
@@ -130,10 +130,10 @@
 | CC-BY-2.5 | 4 |
 | CC-BY-3.0 | 12 |
 | CC-BY-4.0 | 108 |
-| CC-BY-SA-2.0 | 36 |
+| CC-BY-SA-2.0 | 42 |
 | CC-BY-SA-2.0-FR | 1 |
 | CC-BY-SA-2.5 | 1 |
-| CC-BY-SA-3.0 | 148 |
+| CC-BY-SA-3.0 | 149 |
 | CC-BY-SA-3.0-DE | 5 |
 | CC-BY-SA-3.0-NL | 1 |
 | CC-BY-SA-4.0 | 380 |
@@ -1208,6 +1208,12 @@
 | wm_149439243.jpg | Artem M. | https://commons.wikimedia.org/wiki/File:A4tech_XL-755BK_(8924973085).jpg |
 | wm_23281098.jpg | oomlout | https://commons.wikimedia.org/wiki/File:A-B_Usb_Cable.jpg |
 | wm_35150305.jpg | Kennosuke Yamaguchi | https://commons.wikimedia.org/wiki/File:BRAVIA_%E3%83%AA%E3%83%A2%E3%82%B3%E3%83%B3_open_(206819747).jpg |
+| wm_35191424.jpg | Joe Haupt from USA | https://commons.wikimedia.org/wiki/File:Vintage_Panasonic_%22Radar_Matic%22_Automatic_Tuning_Transistor_Radio,_Model_R-1010_(8314676651).jpg |
+| wm_35191439.jpg | Joe Haupt from USA | https://commons.wikimedia.org/wiki/File:Vintage_Solid_State_Panasonic_AM-FM_Automatic_Tuning_Transistor_Radio,_Model_RF-6070_(8314693475).jpg |
+| wm_7947176.jpg | Justin Lee from Taipei, Taiwan | https://commons.wikimedia.org/wiki/File:White_PSP_Go.jpg |
+| wm_7947185.jpg | Justin Lee from Taipei, Taiwan | https://commons.wikimedia.org/wiki/File:PSP_Go_1.jpg |
+| wm_7947230.jpg | Justin Lee from Taipei, Taiwan | https://commons.wikimedia.org/wiki/File:White_PSP_Go_1.jpg |
+| wm_87676769.jpg | Joe Haupt from USA | https://commons.wikimedia.org/wiki/File:Vintage_Zenith_Trans-Oceanic_Multi-Band_Portable_Radio,_Model_8G005Y_(34951319166).jpg |
 | wm_128559287.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_005_(6084664520).jpg |
 | wm_128559288.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_003_(6084664446).jpg |
 | wm_128559289.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_001_(6084664362).jpg |
@@ -1279,6 +1285,7 @@
 | wm_696763.jpg | Qurren | https://commons.wikimedia.org/wiki/File:2-buttons_mouse.jpg |
 | wm_81389263.jpg | Matthew Bellemare | https://commons.wikimedia.org/wiki/File:30_105_Remote_(145396727).jpeg |
 | wm_98675637.jpg | Kattin | https://commons.wikimedia.org/wiki/File:98mouse.jpg |
+| wm_793926.jpg | Qurren | https://commons.wikimedia.org/wiki/File:AC_adapters.jpg |
 | wm_16497052.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerAstro.jpg |
 | wm_16497053.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerSlimtalk.jpg |
 | wm_193204981.jpg | ItzANormalFioko | https://commons.wikimedia.org/wiki/File:Powerbank_Trust_24677-02.jpg |
