@@ -5,9 +5,49 @@ import type { PlanOptions } from '@/features/today/usePlan';
 
 const QUEUE_PATTERN = /^[1-9]\d?(?:\.[12])?$/;
 
+export const OUTAGE_DEVICE_HASH_KEY = 'svitlo:outage_device_hash';
+export const OUTAGE_LOCAL_REPORT_KEY = 'svitlo:outage_local_report';
+export const LOCAL_REPORT_TTL_MS = 3 * 60 * 60_000;
+
+export interface StoredLocalReport {
+  locationKey: string;
+  state: OutageReportState;
+  at: number;
+}
+
 /** Matches server OutageReportRequest.queue validation (`^[1-9]\d?(?:\.[12])?$`). */
 export function isValidReportQueue(queue: string): boolean {
   return QUEUE_PATTERN.test(queue.trim());
+}
+
+/** Returns the persisted local report only when it belongs to this location and has not expired. */
+export function activeLocalReport(
+  stored: StoredLocalReport | null,
+  locationKey: string | null,
+  nowMs: number,
+  ttlMs: number = LOCAL_REPORT_TTL_MS,
+): StoredLocalReport | null {
+  if (!stored || !locationKey || stored.locationKey !== locationKey) return null;
+  if (nowMs < stored.at || nowMs - stored.at >= ttlMs) return null;
+  return stored;
+}
+
+export function parseStoredLocalReport(raw: string | null): StoredLocalReport | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<StoredLocalReport>;
+    if (
+      typeof parsed.locationKey === 'string' &&
+      (parsed.state === 'off' || parsed.state === 'on') &&
+      typeof parsed.at === 'number' &&
+      Number.isFinite(parsed.at)
+    ) {
+      return { locationKey: parsed.locationKey, state: parsed.state, at: parsed.at };
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 /**

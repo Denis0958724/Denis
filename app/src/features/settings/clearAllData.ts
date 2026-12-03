@@ -7,6 +7,7 @@ import { useManualSchedules } from '@/features/schedule/manual/store';
 import { cacheKey } from '@/features/schedule/sync/cache';
 import { useSettings } from '@/features/settings/store';
 import { useDoneMarks } from '@/features/today/doneStore';
+import { OUTAGE_DEVICE_HASH_KEY, OUTAGE_LOCAL_REPORT_KEY } from '@/features/today/outageState';
 import { clearPwaDataCache } from '@/pwa';
 import { kv } from '@/storage/kv';
 
@@ -25,6 +26,8 @@ export async function clearAllUserData(): Promise<void> {
   useDoneMarks.setState({ marks: {} });
   await kv.removeItem('plan-done.v2').catch(() => undefined);
   await kv.removeItem(BUILDING_RECHECK_KV_KEY).catch(() => undefined);
+  await kv.removeItem(OUTAGE_DEVICE_HASH_KEY).catch(() => undefined);
+  await kv.removeItem(OUTAGE_LOCAL_REPORT_KEY).catch(() => undefined);
 
   if (region && queue) {
     await kv.removeItem(cacheKey({ region, queue, provider })).catch(() => undefined);

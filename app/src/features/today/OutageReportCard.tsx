@@ -7,6 +7,7 @@ import type { OutageReportState } from '@/api/types';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
+import { fmtHm } from '@/planner';
 import { space } from '@/theme/tokens';
 
 import type { ReportFeedback } from './useOutageStatus';
@@ -15,10 +16,19 @@ export interface OutageReportCardProps {
   offline: boolean;
   feedback: ReportFeedback;
   localReport: OutageReportState | null;
+  localReportAt: number | null;
   onReport: (state: OutageReportState) => void;
+  onClear?: () => void;
 }
 
-export function OutageReportCard({ offline, feedback, localReport, onReport }: OutageReportCardProps) {
+export function OutageReportCard({
+  offline,
+  feedback,
+  localReport,
+  localReportAt,
+  onReport,
+  onClear,
+}: OutageReportCardProps) {
   const { t } = useTranslation();
   const sending = feedback === 'sending';
 
@@ -31,7 +41,9 @@ export function OutageReportCard({ offline, feedback, localReport, onReport }: O
           ? t('today.reportRateLimited')
           : feedback === 'error'
             ? t('today.reportError')
-            : t('today.reportHint');
+            : localReportAt !== null
+              ? t('today.reportActiveAt', { time: fmtHm(localReportAt) })
+              : t('today.reportHint');
 
   return (
     <Card tone="surface">
@@ -52,9 +64,14 @@ export function OutageReportCard({ offline, feedback, localReport, onReport }: O
           style={styles.btn}
         />
       </View>
-      <Text variant="caption" tone="text2" role="status">
-        {offline && feedback === 'idle' ? t('today.reportOfflineHint') : hintText}
-      </Text>
+      <View style={styles.footer}>
+        <Text variant="caption" tone="text2" role="status" style={styles.hint}>
+          {offline && feedback === 'idle' && localReportAt === null ? t('today.reportOfflineHint') : hintText}
+        </Text>
+        {localReport !== null && onClear ? (
+          <Button variant="text" label={t('today.reportClear')} onPress={onClear} />
+        ) : null}
+      </View>
     </Card>
   );
 }
@@ -67,5 +84,15 @@ const styles = StyleSheet.create({
   },
   btn: {
     flexGrow: 1,
+  },
+  footer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.xs,
+  },
+  hint: {
+    flex: 1,
   },
 });

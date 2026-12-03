@@ -46,7 +46,7 @@ export default function TodayScreen() {
   }, [pruneMarks]);
 
   const { days, location } = schedule;
-  const outage = useOutageStatus(location);
+  const outage = useOutageStatus(location, now);
   const planOpts = useMemo(
     () => resolvePlanOutageOptions(outage.data, outage.localReport),
     [outage.data, outage.localReport],
@@ -161,7 +161,9 @@ export default function TodayScreen() {
           offline={offline}
           feedback={outage.feedback}
           localReport={outage.localReport}
+          localReportAt={outage.localReportAt}
           onReport={outage.report}
+          onClear={outage.clearLocalReport}
         />
       ) : null}
     </>

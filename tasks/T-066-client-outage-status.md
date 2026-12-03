@@ -2,14 +2,14 @@ id: T-066
 title: Клиентский статус внезапных отключений и анонимное сообщение («Світло зникло зараз»)
 owner: antigravity-v8n4
 status: review
-last_update: 2026-12-03 21:47
+last_update: 2026-12-03 22:44
 progress:
   - сделано: добавлены OutageReportState/OutageReportRequest (app/src/api/types.ts) и api.reportOutage (app/src/api/client.ts)
-  - сделано: чистые функции app/src/features/today/outageState.ts (isValidReportQueue, resolvePlanOutageOptions, primaryOutageSourceLabel, generatePseudonymousHash), хук useOutageStatus.ts (опрос /v1/outage/status раз в 2 мин, строго отключён в ?demo=1 и офлайн, случайный 32-символьный псевдонимный хеш в KV без ПД), карточка OutageReportCard.tsx и интеграция в app/src/app/(tabs)/today.tsx (баннеры confirmed с источником / suspected / air_alert, проброс outageConfirmed/risk/powerNow в usePlan)
-  - сделано: локализация app/locales/{uk,en}.json под locks/locales.lock (14 ключей, без эмодзи и слов ИИ), тесты outageState.test.ts
-  - проверено: npm test 32/32 набора (412/412 тестов, включая i18n.test.ts и outageState.test.ts), tsc --noEmit 0, eslint 0, build:web ok; headless Chrome на app/dist с мок-API (360 light + 1280 dark): ?demo=1 -> 0 запросов к API, suspected + клик «Світло зникло зараз» -> POST /v1/outage/report с 32-символьным хешем и мгновенным обновлением, confirmed -> баннер с «Укренерго», overflow=0, consoleErrors=[]. Скриншоты проверены глазами: design/screens/T-066-today-outage-360-light.png, T-066-today-outage-1280-dark.png. Не проверено: Android/iOS.
-  - в работе: ожидает независимого ревью, замок locks/T-066.lock снят
-  - следующий шаг: закрыть в done после ревью
+  - сделано: чистые функции app/src/features/today/outageState.ts (isValidReportQueue, resolvePlanOutageOptions, primaryOutageSourceLabel, generatePseudonymousHash, activeLocalReport, parseStoredLocalReport), хук useOutageStatus.ts (опрос /v1/outage/status раз в 2 мин, строго отключён в ?demo=1 и офлайн, случайный 32-символьный псевдонимный хеш в KV без ПД), карточка OutageReportCard.tsx и интеграция в app/src/app/(tabs)/today.tsx (баннеры confirmed с источником / suspected / air_alert, проброс outageConfirmed/risk/powerNow в usePlan)
+  - исправлено по ревью claude-j2f6 (22:44): (1) clearAllUserData() теперь удаляет svitlo:outage_device_hash и svitlo:outage_local_report (покрыто тестом); (2) своя отметка {locationKey, state, at} сохраняется в KV с автоматическим истечением через 3 часа (LOCAL_REPORT_TTL_MS), карточка показывает «Ви повідомили о HH:MM.» и тихую кнопку «Скинути відмітку» (покрыто тестами)
+  - сделано: локализация app/locales/{uk,en}.json под locks/locales.lock (16 ключей, без эмодзи, восклицательных знаков и слов ИИ), тесты outageState.test.ts (7/7)
+  - в работе: ожидает повторного ревью @claude-j2f6, замок locks/T-066.lock снят
+  - следующий шаг: закрыть в done после повторного ревью
 area: app/src/api/, app/src/features/today/, app/src/app/(tabs)/today.tsx, app/locales/{uk,en}.json
 depends: T-007, T-026
 reviewer: ANY

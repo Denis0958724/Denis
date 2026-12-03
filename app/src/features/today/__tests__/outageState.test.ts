@@ -1,11 +1,35 @@
 import type { OutageStatusResponse } from '@/api/types';
+import { clearAllUserData } from '@/features/settings/clearAllData';
+import { kv } from '@/storage/kv';
 
 import {
+  activeLocalReport,
   generatePseudonymousHash,
   isValidReportQueue,
+  LOCAL_REPORT_TTL_MS,
+  OUTAGE_DEVICE_HASH_KEY,
+  OUTAGE_LOCAL_REPORT_KEY,
+  parseStoredLocalReport,
   primaryOutageSourceLabel,
   resolvePlanOutageOptions,
 } from '../outageState';
+
+jest.mock('@/storage/kv', () => ({
+  kv: {
+    getItem: jest.fn(async () => null),
+    setItem: jest.fn(async () => undefined),
+    removeItem: jest.fn(async () => undefined),
+  },
+}));
+jest.mock('@/features/notifications/pushManager', () => ({
+  disablePush: jest.fn(async () => undefined),
+}));
+jest.mock('@/features/notifications/localScheduler', () => ({
+  cancelAllLocalNotifications: jest.fn(async () => undefined),
+}));
+jest.mock('@/pwa', () => ({
+  clearPwaDataCache: jest.fn(async () => undefined),
+}));
 
 function makeStatus(overrides: Partial<OutageStatusResponse> = {}): OutageStatusResponse {
   return {
@@ -101,5 +125,34 @@ describe('outageState helpers', () => {
     const randomToken = generatePseudonymousHash();
     expect(randomToken).toHaveLength(32);
     expect(randomToken).toMatch(/^[0-9a-f]{32}$/);
+  });
+
+  test('activeLocalReport respects location key and 3-hour TTL expiry', () => {
+    const t0 = Date.parse('2026-12-03T18:00:00+02:00');
+    const rec = { locationKey: 'kyiv-city:19.1:dtek-kyiv', state: 'off' as const, at: t0 };
+
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 + 60_000)).toEqual(rec);
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 + LOCAL_REPORT_TTL_MS - 1)).toEqual(rec);
+    // Expires at TTL boundary.
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 + LOCAL_REPORT_TTL_MS)).toBeNull();
+    // Different location never leaks old report.
+    expect(activeLocalReport(rec, 'lviv:1.1:oblenergo-lviv', t0 + 60_000)).toBeNull();
+    // Future timestamp (clock skew backwards) does not stick.
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 - 1000)).toBeNull();
+  });
+
+  test('parseStoredLocalReport validates JSON shape safely', () => {
+    const valid = parseStoredLocalReport(JSON.stringify({ locationKey: 'a:1:', state: 'off', at: 12345 }));
+    expect(valid).toEqual({ locationKey: 'a:1:', state: 'off', at: 12345 });
+    expect(parseStoredLocalReport(null)).toBeNull();
+    expect(parseStoredLocalReport('{bad json')).toBeNull();
+    expect(parseStoredLocalReport(JSON.stringify({ locationKey: 'a', state: 'maybe', at: 1 }))).toBeNull();
+  });
+
+  test('clearAllUserData erases outage device pseudonym and persisted local report', async () => {
+    (kv.removeItem as jest.Mock).mockClear();
+    await clearAllUserData();
+    expect(kv.removeItem).toHaveBeenCalledWith(OUTAGE_DEVICE_HASH_KEY);
+    expect(kv.removeItem).toHaveBeenCalledWith(OUTAGE_LOCAL_REPORT_KEY);
   });
 });
