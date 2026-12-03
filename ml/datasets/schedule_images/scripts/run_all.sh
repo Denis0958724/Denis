@@ -42,4 +42,5 @@ $PY $S/annotate_grid.py --provider zakarpattiaoblenergo --overlay
 # intervals read from Sumy and Chernihiv images (vision), see ml/datasets/schedule_images/reading/*.jsonl
 $PY $S/intervals_to_label.py ml/datasets/schedule_images/reading/sumy.jsonl
 $PY $S/intervals_to_label.py ml/datasets/schedule_images/reading/chernihiv.jsonl
+$PY $S/intervals_to_label.py ml/datasets/schedule_images/reading/manual_d7n4.jsonl
 $PY $S/build_manifest.py
