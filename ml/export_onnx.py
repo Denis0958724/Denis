@@ -21,10 +21,14 @@ import numpy as np
 import onnx
 import onnxruntime as ort
 import torch
-from onnxruntime.quantization import CalibrationDataReader, QuantFormat, QuantType, quantize_static
+from common.utils import ML_DIR
+from onnxruntime.quantization import (
+    CalibrationDataReader,
+    QuantFormat,
+    QuantType,
+    quantize_static,
+)
 from onnxruntime.quantization.shape_inference import quant_pre_process
-
-from common.utils import ML_DIR, ROOT
 
 MODELS_DIR = ML_DIR / "models"
 MANIFEST = MODELS_DIR / "manifest.json"
@@ -97,7 +101,14 @@ def choose(name: str, fp32: Path, int8: Path, score_fp32: float, score_int8: flo
 # ---------------------------------------------------------------- device_type
 
 def export_device_type(ckpt_path: Path, max_drop: float) -> None:
-    from train_device_type import ManifestDataset, build_model, load_rows, metrics, pick_threshold, transforms
+    from train_device_type import (
+        ManifestDataset,
+        build_model,
+        load_rows,
+        metrics,
+        pick_threshold,
+        transforms,
+    )
     ck = torch.load(ckpt_path, map_location="cpu")
     cfg = ck["cfg"]
     classes = cfg["classes"]
@@ -137,7 +148,7 @@ def export_device_type(ckpt_path: Path, max_drop: float) -> None:
     m32, m8 = metrics(pt32, yt, classes), metrics(pt8, yt, classes)
     v32, v8 = metrics(pv32, yv, classes), metrics(pv8, yv, classes)
     final, prec = choose("device_type", fp32, int8, v32["top1"], v8["top1"], max_drop)
-    pv, pt = (pv8, pt8) if prec == "int8" else (pv32, pt32)
+    pv = pv8 if prec == "int8" else pv32
     thr = pick_threshold(pv, yv, cfg["eval"]["threshold_precision"])
     mt = m8 if prec == "int8" else m32
     entry = {
