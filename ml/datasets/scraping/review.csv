@@ -1,4 +1,74 @@
 file,source,sheet_class,decision,class,studio,light,d2,reason,reviewer,reviewed_at
+data/charge_candidates/cc/led_indicator/cc_10541908913.jpg,cc,led_indicator,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_10827761674.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_11409214534.jpg,cc,led_indicator,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_11767447194.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_12222284515.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_12311680756.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_13238071073.jpg,cc,led_indicator,keep,smartphone,0,normal,,,claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_13604788325.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_143645555.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_144845363.jpg,cc,led_indicator,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_1527457088.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_1576166088.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_15856120.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_179917160.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_182648260.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_1879853122.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_203023270.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_204833534.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_207720983.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2110534278.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2119512758.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2202707613.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2228991107.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2233410660.jpg,cc,led_indicator,keep,other,0,normal,,,claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2247074999.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2253732327.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_226397525.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2293407595.jpg,cc,led_indicator,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2340687175.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2341525576.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2341529802.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2348664552.jpg,cc,led_indicator,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2352186292.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2368191467.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2436344196.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2492899738.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2542800289.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2542943490.jpg,cc,led_indicator,keep,other,0,normal,,,claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_25577575.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2574255186.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2664591100.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2667744886.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2682844633.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2687107116.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2712145241.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2715583895.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_2730244387.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_273375518.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, TV, screenshot, other object)",claude-h7w2,2026-12-03T04:43:56+02:00
+data/charge_candidates/cc/led_indicator/cc_277673803.jpg,cc,led_indicator,keep,other,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2780310027.jpg,cc,led_indicator,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2786311751.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2790842653.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2792570776.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2799743596.jpg,cc,led_indicator,keep,other,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2807628931.jpg,cc,led_indicator,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_294903513.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_2962867246.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_299699321.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_3040249233.jpg,cc,led_indicator,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_3056100712.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_3072525427.jpg,cc,led_indicator,keep,smartphone,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_3073364018.jpg,cc,led_indicator,keep,smartphone,0,normal,,,claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_307988363.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_3103856175.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_3123849406.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_31310926.jpg,cc,led_indicator,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_4200551536.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_6951097539.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_7169758367.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
+data/charge_candidates/cc/led_indicator/cc_8440577117.jpg,cc,led_indicator,reject,,0,normal,,"no charge indicator (screen, screenshot, other object, scene)",claude-h7w2,2026-12-03T04:44:02+02:00
 data/device_type/raw/cc/battery_12v/cc_11868770425.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
 data/device_type/raw/cc/battery_12v/cc_11868776155.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
 data/device_type/raw/cc/battery_12v/cc_11868872855.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
@@ -21,14 +91,22 @@ data/device_type/raw/cc/battery_12v/cc_5391506406.jpg,cc,battery_12v,reject,,0,n
 data/device_type/raw/cc/battery_12v/cc_5518621270.jpg,cc,battery_12v,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:28+02:00
 data/device_type/raw/cc/battery_12v/cc_6686745269.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
 data/device_type/raw/cc/power_station/cc_2617151402.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_2891134824.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
+data/device_type/raw/cc/power_station/cc_3916288279.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
 data/device_type/raw/cc/power_station/cc_3952706895.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_3952706909.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_3953409220.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_3953409226.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_3953409238.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_5357807791.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
+data/device_type/raw/cc/power_station/cc_6417414043.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
+data/device_type/raw/cc/power_station/cc_6425354429.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
 data/device_type/raw/cc/power_station/cc_6791752228.jpg,cc,power_station,keep,power_station,0,normal,,,claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_6791752260.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_6937868869.jpg,cc,power_station,keep,power_station,0,normal,,,claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_7536371384.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
+data/device_type/raw/cc/power_station/cc_7969022538.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
+data/device_type/raw/cc/power_station/cc_8013876514.jpg,cc,power_station,reject,,0,normal,,"not a power station (car, tractor, solar panel, logo, room)",claude-h7w2,2026-12-03T04:42:45+02:00
 data/device_type/raw/cc/powerbank/cc_10185792214.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
 data/device_type/raw/cc/powerbank/cc_10227129553.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
 data/device_type/raw/cc/powerbank/cc_10259602896.jpg,cc,powerbank,keep,powerbank,1,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
@@ -154,21 +232,78 @@ data/device_type/raw/cc/powerbank/cc_5957006689.jpg,cc,powerbank,keep,powerbank,
 data/device_type/raw/cc/powerbank/cc_6035778451.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
 data/device_type/raw/cc/powerbank/cc_6055762203.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
 data/device_type/raw/cc/powerbank/cc_6065870010.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_6108505975.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6146421357.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6163049115.jpg,cc,powerbank,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_6191665367.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6263567275.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6265794851.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6315559646.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_6321592423.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6440119099.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6537364667.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6563586825.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6619464845.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_66719480.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_6691256409.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_6752231383.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6793486454.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_6803454700.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6843041978.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6930067402.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6946885037.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6990928880.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_6998859941.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_7118184717.jpg,cc,powerbank,keep,powerbank,0,normal,led_indicator,,claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_7222118760.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_7268718064.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_7415377144.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_7420100240.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_7465197668.jpg,cc,powerbank,keep,tablet,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_7802332042.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_7840082776.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_7862533878.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
 data/device_type/raw/cc/powerbank/cc_7903760732.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_7976510273.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_8022548197.jpg,cc,powerbank,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_8029655822.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8061568271.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8148903438.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8188678291.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_8201593240.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_8234411637.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8234946534.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8236574927.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8241230206.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8308186364.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8322212157.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_8423359002.jpg,cc,powerbank,keep,tablet,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
 data/device_type/raw/cc/powerbank/cc_8442856163.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_8514656120.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8529601206.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8530236199.jpg,cc,powerbank,keep,powerbank,1,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8535729932.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8674066633.jpg,cc,powerbank,keep,smartphone,1,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8689516694.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8864745386.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8866764965.jpg,cc,powerbank,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_8900084816.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_9045635937.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food, store, screenshot)",claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_9090309509.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_9116799866.jpg,cc,powerbank,keep,powerbank,0,dark,led_indicator,,claude-h7w2,2026-12-03T04:42:33+02:00
+data/device_type/raw/cc/powerbank/cc_9126696473.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T04:42:33+02:00
 data/device_type/raw/cc/powerbank/cc_9247038252.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_9298314489.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (monitor, collage, other object)",claude-h7w2,2026-12-03T04:42:40+02:00
+data/device_type/raw/cc/powerbank/cc_9314899019.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:40+02:00
+data/device_type/raw/cc/powerbank/cc_9370825133.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (monitor, collage, other object)",claude-h7w2,2026-12-03T04:42:40+02:00
+data/device_type/raw/cc/powerbank/cc_9410325586.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (monitor, collage, other object)",claude-h7w2,2026-12-03T04:42:40+02:00
+data/device_type/raw/cc/powerbank/cc_9435942086.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:40+02:00
+data/device_type/raw/cc/powerbank/cc_9608002638.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (monitor, collage, other object)",claude-h7w2,2026-12-03T04:42:40+02:00
 data/device_type/raw/cc/powerbank/cc_9704157921.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_9716815187.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T04:42:40+02:00
+data/device_type/raw/cc/powerbank/cc_9716823735.jpg,cc,powerbank,keep,powerbank,0,normal,led_indicator,,claude-h7w2,2026-12-03T04:42:40+02:00
 data/device_type/raw/cc/powerbank/cc_9810634464.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_9941387814.jpg,cc,powerbank,keep,tablet,0,normal,,,claude-h7w2,2026-12-03T04:42:40+02:00
 data/device_type/raw/cc/rechargeable_lamp/cc_10114149004.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
 data/device_type/raw/cc/rechargeable_lamp/cc_10215030634.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
 data/device_type/raw/cc/rechargeable_lamp/cc_10215122285.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
@@ -360,13 +495,33 @@ data/device_type/raw/cc/router/cc_9653395108.jpg,cc,router,reject,,0,normal,,"pa
 data/device_type/raw/cc/router/cc_9736658840.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:22+02:00
 data/device_type/raw/cc/router/cc_9768062404.jpg,cc,router,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:22+02:00
 data/device_type/raw/cc/ups/cc_1026425117.jpg,cc,ups,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_12755515544.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_13386418854.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_2352318446.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_2635516072.jpg,cc,ups,keep,ups,0,normal,,,claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_3558158251.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_3837185723.jpg,cc,ups,keep,ups,0,normal,,,claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_38935275.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
 data/device_type/raw/cc/ups/cc_4604132331.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
 data/device_type/raw/cc/ups/cc_4604134813.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
 data/device_type/raw/cc/ups/cc_4604750916.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
 data/device_type/raw/cc/ups/cc_4616484968.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_5051226915.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_5598549950.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_5613255018.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
 data/device_type/raw/cc/ups/cc_5769658640.jpg,cc,ups,keep,battery_12v,0,normal,,,claude-h7w2,2026-12-03T02:41:46+02:00
 data/device_type/raw/cc/ups/cc_6101842687.jpg,cc,ups,keep,ups,0,normal,,,claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_6330156822.jpg,cc,ups,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_7462727922.jpg,cc,ups,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_8117507036.jpg,cc,ups,keep,battery_12v,0,normal,,,claude-h7w2,2026-12-03T04:42:54+02:00
 data/device_type/raw/cc/ups/cc_8213732742.jpg,cc,ups,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_8356378545.jpg,cc,ups,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_8738721036.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_8738734490.jpg,cc,ups,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_9083337216.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_9623013833.jpg,cc,ups,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_9819050495.jpg,cc,ups,reject,,0,normal,,"not a UPS (rack, diagram, slide, store, watermark overlay)",claude-h7w2,2026-12-03T04:42:54+02:00
+data/device_type/raw/cc/ups/cc_9819070865.jpg,cc,ups,keep,ups,0,normal,,,claude-h7w2,2026-12-03T04:42:54+02:00
 data/device_type/raw/giz/laptop/giz_015cd397_677.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
 data/device_type/raw/giz/laptop/giz_019a5f40_683.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
 data/device_type/raw/giz/laptop/giz_038a171d_769.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00

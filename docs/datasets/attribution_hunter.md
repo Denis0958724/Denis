@@ -1,9 +1,20 @@
 # Атрибуция: изображения, собранные image-hunter (T-064)
 
-Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T03:45:23+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
+Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T04:44:43+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
 
 | Файл | Название | Автор | Лицензия | Источник |
 |---|---|---|---|---|
+| cc_13238071073.jpg | LG G Flex | Janitors | CC-BY-2.0 | https://www.flickr.com/photos/65265630@N03/13238071073/ |
+| cc_144845363.jpg | The entire status indicator   model label | eMaringolo | CC-BY-2.0 | https://www.flickr.com/photos/82539647@N00/144845363/ |
+| cc_2233410660.jpg | the dud | artifishall | CC-BY-2.0 | https://www.flickr.com/photos/36302257@N00/2233410660/ |
+| cc_2348664552.jpg | Dexter | Arenamontanus | CC-BY-2.0 | https://www.flickr.com/photos/87547772@N00/2348664552/ |
+| cc_2542943490.jpg | Iceman on my PSP | anthony040 | CC-BY-2.0 | https://www.flickr.com/photos/24898243@N08/2542943490/ |
+| cc_277673803.jpg | Virgin Mobile Lobster phone - Virgin Radio | James Cridland | CC-BY-2.0 | https://www.flickr.com/photos/18378655@N00/277673803/ |
+| cc_2799743596.jpg | Ready for Media Me? | Marco Raaphorst | CC-BY-2.0 | https://www.flickr.com/photos/49766127@N00/2799743596/ |
+| cc_2807628931.jpg | Mah job | chrismear | CC-BY-2.0 | https://www.flickr.com/photos/89536127@N00/2807628931/ |
+| cc_3040249233.jpg | MacBook Light | DeclanTM | CC-BY-2.0 | https://www.flickr.com/photos/36006949@N00/3040249233/ |
+| cc_3072525427.jpg | Meizu M8: Standby | bfishadow | CC-BY-2.0 | https://www.flickr.com/photos/61368956@N00/3072525427/ |
+| cc_3073364018.jpg | Meizu M8: Main Screen | bfishadow | CC-BY-2.0 | https://www.flickr.com/photos/61368956@N00/3073364018/ |
 | cc_423164320.jpg | Wavehunt Router   Battery | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/423164320/ |
 | cc_4775634766.jpg | Bank | Todd Huffman | CC-BY-2.0 | https://www.flickr.com/photos/99287245@N00/4775634766/ |
 | cc_10185792214.jpg | A black smartphone with a yellow protective case rests on the left side of a wea | bebal | CC-BY-2.0 | https://www.flickr.com/photos/54881156@N00/10185792214/ |
@@ -49,10 +60,30 @@
 | cc_5646027862.jpg | A Lenovo ThinkPad laptop stands open at an angle on a polished wooden desk, its  | satta | CC-BY-2.0 | https://www.flickr.com/photos/98144869@N00/5646027862/ |
 | cc_5682074036.jpg | A folded, tri-panel solar charger rests partially open on weathered gray wooden  | sam_churchill | CC-BY-2.0 | https://www.flickr.com/photos/32703995@N06/5682074036/ |
 | cc_5957006689.jpg | A close-up view of an electronics prototype setup rests on a smooth, off-white t | shokai | CC-BY-2.0 | https://www.flickr.com/photos/51753258@N00/5957006689/ |
+| cc_6108505975.jpg | A white rectangular product box rests at an angle on a vibrant red background, d | bizmac | CC-BY-2.0 | https://www.flickr.com/photos/8025698@N08/6108505975/ |
+| cc_6146421357.jpg | A white rectangular portable charger stands upright on a polished wooden floor,  | Dai44 | CC-BY-2.0 | https://www.flickr.com/photos/70508773@N00/6146421357/ |
+| cc_6263567275.jpg | A bright red hardcover notebook lies closed on a smooth, off-white surface, serv | the cardinal de la ville | CC-BY-2.0 | https://www.flickr.com/photos/97838286@N00/6263567275/ |
+| cc_6563586825.jpg | A blue rectangular Li-Po battery pack rests centrally on a textured, silver-gray | EA1AER | CC-BY-2.0 | https://www.flickr.com/photos/66409044@N05/6563586825/ |
+| cc_6990928880.jpg | A glossy black portable power station labeled “simyo power station #076” rests o | Wolf Brüning | CC-BY-2.0 | https://www.flickr.com/photos/36844310@N04/6990928880/ |
+| cc_7118184717.jpg | A black smartphone with a visible home button rests on a weathered, dark-stained | fbcampDE | CC-BY-2.0 | https://www.flickr.com/photos/77556728@N05/7118184717/ |
+| cc_7465197668.jpg | A tablet with a black bezel sits upright on a sleek, dark marble surface etched  | Sinchen.Lin | CC-BY-2.0 | https://www.flickr.com/photos/24539319@N07/7465197668/ |
+| cc_7976510273.jpg | Two sleek iWALK power banks rest side by side on a light-toned wooden table with | yto | CC-BY-2.0 | https://www.flickr.com/photos/27983255@N00/7976510273/ |
+| cc_8188678291.jpg | Two round Logitech speakers with white plastic rims and black cones sit on eithe | kalleboo | CC-BY-2.0 | https://www.flickr.com/photos/82365211@N00/8188678291/ |
 | cc_8201593240.jpg | Meccanograph 24 | Elsie esq. | CC-BY-2.0 | https://www.flickr.com/photos/61132483@N00/8201593240/ |
+| cc_8234946534.jpg | A compact black rectangular solar power bank rests on a light brown wooden table | mattkrause1969 | CC-BY-2.0 | https://www.flickr.com/photos/59134591@N00/8234946534/ |
+| cc_8308186364.jpg | A sleek black rectangular power bank rests atop its retail packaging, positioned | thetechbuzz | CC-BY-2.0 | https://www.flickr.com/photos/40282754@N05/8308186364/ |
 | cc_8423359002.jpg | Powertraveller startmonkey400 has landed | Micky.! | CC-BY-2.0 | https://www.flickr.com/photos/25188498@N03/8423359002/ |
 | cc_8442856163.jpg | Raspberry Pi: UK & China | Marius B | CC-BY-2.0 | https://www.flickr.com/photos/56261505@N00/8442856163/ |
+| cc_8530236199.jpg | A collection of sleek, rectangular portable power banks in vibrant colors—black, | Janitors | CC-BY-2.0 | https://www.flickr.com/photos/65265630@N03/8530236199/ |
+| cc_8535729932.jpg | Two black electronic devices rest side by side on a rustic wooden surface: a rec | Cristiano Betta | CC-BY-2.0 | https://www.flickr.com/photos/45488928@N00/8535729932/ |
+| cc_8674066633.jpg | A black HTC smartphone rests diagonally on a smooth white surface, its screen il | Sinchen.Lin | CC-BY-2.0 | https://www.flickr.com/photos/24539319@N07/8674066633/ |
+| cc_8864745386.jpg | A sleek black portable device rests diagonally across a rugged bed of crushed gr | Sinchen.Lin | CC-BY-2.0 | https://www.flickr.com/photos/24539319@N07/8864745386/ |
+| cc_9090309509.jpg | Two sleek black and silver electronic devices sit on a dark wooden bar top in th | gilipollastv | CC-BY-2.0 | https://www.flickr.com/photos/14387977@N03/9090309509/ |
+| cc_9116799866.jpg | A black, rounded power bank rests on a speckled granite countertop, its glossy p | osseous | CC-BY-2.0 | https://www.flickr.com/photos/10787737@N02/9116799866/ |
+| cc_9126696473.jpg | A silver USB flash drive is plugged into a white cylindrical USB hub or power ba | kldillman | CC-BY-2.0 | https://www.flickr.com/photos/48326503@N04/9126696473/ |
 | cc_9247038252.jpg | MacBook Pro Retina has one USB per side, this drive need 2... | kalleboo | CC-BY-2.0 | https://www.flickr.com/photos/82365211@N00/9247038252/ |
+| cc_9314899019.jpg | A hand holds a bright pink portable power bank wrapped in clear, crinkled plasti | Al Pavangkanan | CC-BY-2.0 | https://www.flickr.com/photos/46612246@N00/9314899019/ |
+| cc_9941387814.jpg | A black tablet in a rugged protective case rests at a slight angle on a white ta | AFGE | CC-BY-2.0 | https://www.flickr.com/photos/79684288@N00/9941387814/ |
 | cc_1401115868.jpg | Free flashlight | zieak | CC-BY-2.0 | https://www.flickr.com/photos/78552401@N00/1401115868/ |
 | cc_2075635654.jpg | makeshift voltmeter | striatic | CC-BY-2.0 | https://www.flickr.com/photos/34427466731@N01/2075635654/ |
 | cc_262197687.jpg | Design Museum | Anosmia | CC-BY-2.0 | https://www.flickr.com/photos/77846644@N00/262197687/ |
@@ -78,8 +109,12 @@
 | cc_5495250916.jpg | Cisco Wireless Access Point | Per Olof Forsberg | CC-BY-2.0 | https://www.flickr.com/photos/55907694@N04/5495250916/ |
 | cc_6168483285.jpg | A Billion times better Project 365(3) Day 231 | Keith Williamson | CC-BY-2.0 | https://www.flickr.com/photos/34673186@N03/6168483285/ |
 | cc_9736658840.jpg | wireless router | Sean MacEntee | CC-BY-2.0 | https://www.flickr.com/photos/18090920@N07/9736658840/ |
+| cc_2635516072.jpg | A close-up view captures the illuminated control panel of a dark gray APC Back-U | harrysachz | CC-BY-2.0 | https://www.flickr.com/photos/86421529@N00/2635516072/ |
+| cc_3837185723.jpg | A black APC Back-UPS RS 1200 power supply unit sits upright on a tiled floor, it | LeandroPerini | CC-BY-2.0 | https://www.flickr.com/photos/31235649@N03/3837185723/ |
 | cc_5769658640.jpg | Guess those batteries could have used changing a while back. #sysadmin #fail | AFresh1 | CC-BY-2.0 | https://www.flickr.com/photos/39976636@N03/5769658640/ |
 | cc_6101842687.jpg | UPS down Project 365(3) Day 211 | Keith Williamson | CC-BY-2.0 | https://www.flickr.com/photos/34673186@N03/6101842687/ |
+| cc_8117507036.jpg | Four rectangular APC lead-acid battery cartridges rest inside an open black plas | AFresh1 | CC-BY-2.0 | https://www.flickr.com/photos/39976636@N03/8117507036/ |
+| cc_9819070865.jpg | A black three-tier utility cart stands on speckled gray industrial carpeting in  | leeleblanc | CC-BY-2.0 | https://www.flickr.com/photos/21369373@N00/9819070865/ |
 | giz_015cd397_677.jpg | Laptops (015cd397__IMG_20251023_085752_985.jpg) | GIZ Data Lab | CC-BY-4.0 | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_1490c0e3_651.jpg | Laptops (1490c0e3__IMG_20251023_084929_417.jpg) | GIZ Data Lab | CC-BY-4.0 | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_1490c0e3_652.jpg | Laptops (1490c0e3__IMG_20251023_084929_417.jpg) | GIZ Data Lab | CC-BY-4.0 | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |

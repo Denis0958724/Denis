@@ -86,6 +86,7 @@ def main() -> int:
     ap.add_argument("--dark", default="")
     ap.add_argument("--d2", action="append", default=[])
     ap.add_argument("--d2only", default="")
+    ap.add_argument("--notd2", default="", help="on D2 sheets: moved images are D1 samples only")
     a = ap.parse_args()
 
     idx_path = DATA / "_review" / f"{a.sheet}.json"
@@ -103,6 +104,7 @@ def main() -> int:
     studio = set(nums(a.studio))
     dark = set(nums(a.dark))
     d2only = set(nums(a.d2only))
+    notd2 = set(nums(a.notd2))
     moves: dict[int, str] = {}
     for m in a.move:
         cls, _, ns = m.partition(":")
@@ -128,8 +130,9 @@ def main() -> int:
         if n in reject:
             row.update(decision="reject", **{"class": ""}, reason=reasons[n])
         elif is_d2_sheet:
-            # D2 sheets: kept images are D2 candidates; --move also makes them a D1 sample of that class
-            row.update(decision="keep", **{"class": moves.get(n, "")}, d2=sheet_class)
+            # D2 sheets: kept images are D2 candidates; --move also makes them a D1 sample of that class;
+            # --notd2 keeps a moved image for D1 only (no indicator or display to annotate)
+            row.update(decision="keep", **{"class": moves.get(n, "")}, d2="" if n in notd2 else sheet_class)
         elif n in d2only:
             row.update(decision="keep", **{"class": ""}, d2=d2.get(n, "led_indicator"))
         else:
