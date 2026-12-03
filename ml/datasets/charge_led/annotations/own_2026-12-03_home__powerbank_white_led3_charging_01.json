@@ -1,0 +1,56 @@
+{
+  "strip_bbox": [
+    311,
+    400,
+    92,
+    49
+  ],
+  "n_segments": 4,
+  "n_lit": 3,
+  "blinking": false,
+  "layout": "dots",
+  "led_color": "blue",
+  "segment_order": "left_to_right",
+  "segments": [
+    {
+      "bbox": [
+        315,
+        438,
+        8,
+        8
+      ],
+      "lit": true
+    },
+    {
+      "bbox": [
+        342,
+        426,
+        8,
+        8
+      ],
+      "lit": true
+    },
+    {
+      "bbox": [
+        367,
+        415,
+        8,
+        8
+      ],
+      "lit": true
+    },
+    {
+      "bbox": [
+        391,
+        403,
+        8,
+        8
+      ],
+      "lit": false
+    }
+  ],
+  "charging": true,
+  "device_class": "powerbank",
+  "source_image": "data/device_type/processed/own/powerbank/2026-12-03_home__powerbank_white_led3_charging_01.jpg",
+  "annotator": "vision:claude-d7n4"
+}

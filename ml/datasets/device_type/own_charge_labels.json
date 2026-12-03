@@ -1,0 +1,34 @@
+{
+  "_comment": "Charge labels for Denis's own photos (data/own_photos/), made by eye by claude-d7n4 on 2026-12-03 from crops of the original photos. Boxes are [x, y, w, h] in ORIGINAL photo pixels; own_photos.py scales them to the processed copy. Photos without a visible indicator (boro, unknown 22.5W) have no entry: they are D1 only.",
+  "powerbank_gelius_94_01.jpg": {
+    "dataset": "charge_display",
+    "display_bbox": [695, 757, 148, 148],
+    "text": "94",
+    "has_percent_sign": false,
+    "display_type": "seven_segment"
+  },
+  "station_bluetti-ac50b_81_01.jpg": {
+    "dataset": "charge_display",
+    "display_bbox": [1035, 682, 265, 143],
+    "text": "81",
+    "has_percent_sign": true,
+    "display_type": "seven_segment"
+  },
+  "powerbank_white_led3_charging_01.jpg": {
+    "dataset": "charge_led",
+    "strip_bbox": [608, 782, 180, 96],
+    "n_segments": 4,
+    "n_lit": 3,
+    "blinking": false,
+    "layout": "dots",
+    "led_color": "blue",
+    "segment_order": "left_to_right",
+    "segments": [
+      {"bbox": [616, 855, 16, 16], "lit": true},
+      {"bbox": [667, 833, 16, 16], "lit": true},
+      {"bbox": [717, 811, 16, 16], "lit": true},
+      {"bbox": [764, 788, 16, 16], "lit": false}
+    ],
+    "charging": true
+  }
+}

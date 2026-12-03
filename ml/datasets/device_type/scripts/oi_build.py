@@ -52,7 +52,11 @@ def h(s: str) -> str:
 
 
 def cmd_select(args) -> int:
-    cfg, lab2cls, lab2name, people = load_cfg()
+    _cfg, lab2cls, lab2name, people = load_cfg()
+    overrides = {}
+    for kv in filter(None, (args.per_class_map or "").split(",")):
+        k, v = kv.split("=")
+        overrides[k.strip()] = int(v)
     people_imgs: set[str] = set()
     with (META / "hil_filtered.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -105,7 +109,9 @@ def cmd_select(args) -> int:
         picked = []
         queues = [by_lab[k] for k in sorted(by_lab)]
         pos = [0] * len(queues)
-        while len(picked) < args.per_class and any(pos[i] < len(q) for i, q in enumerate(queues)):
+        # the order is fixed by sha1, so a larger quota only appends images: earlier picks never change
+        quota = overrides.get(c, args.per_class)
+        while len(picked) < quota and any(pos[i] < len(q) for i, q in enumerate(queues)):
             for i, q in enumerate(queues):
                 while pos[i] < len(q):
                     iid, b = q[pos[i]]
@@ -116,7 +122,7 @@ def cmd_select(args) -> int:
                     per_author[a] += 1
                     picked.append((iid, b))
                     break
-                if len(picked) >= args.per_class:
+                if len(picked) >= quota:
                     break
         for iid, b in picked:
             m = meta[iid]
@@ -179,6 +185,10 @@ def cmd_process(args) -> int:
     PROC.mkdir(parents=True, exist_ok=True)
     out_rows, drops = [], defaultdict(int)
     now = datetime.now(KYIV).isoformat(timespec="seconds")
+    old_at = {}  # keep collected_at of crops made earlier, so a re-run only adds rows to the manifest
+    if (META / "processed.csv").exists():
+        with (META / "processed.csv").open(encoding="utf-8") as f:
+            old_at = {r["file"]: r["collected_at"] for r in csv.DictReader(f)}
     with (META / "selection.csv").open(encoding="utf-8") as f:
         sel = list(csv.DictReader(f))
     for r in sel:
@@ -213,7 +223,7 @@ def cmd_process(args) -> int:
             "source_url": r["OriginalLandingURL"] or r["OriginalURL"],
             "license": "CC-BY-2.0",
             "author": r["Author"],
-            "collected_at": now,
+            "collected_at": old_at.get(dst.relative_to(ROOT).as_posix(), now),
             "class": r["class"],
             "annotation_file": "",
             "split": "",
@@ -242,6 +252,7 @@ def main() -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("select")
     s.add_argument("--per-class", type=int, default=150)
+    s.add_argument("--per-class-map", default="", help="per-class quota overrides, e.g. smartphone=400,tablet=400")
     d = sub.add_parser("download")
     d.add_argument("--delay", type=float, default=3.0)
     sub.add_parser("process")

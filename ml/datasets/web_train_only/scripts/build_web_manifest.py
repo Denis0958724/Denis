@@ -9,7 +9,8 @@ Outputs (git-ignored, never commit them):
     data/device_type/manifest_train_plus_web.csv  ml/datasets/device_type/manifest.csv + web rows (train only)
 
 Rules (Denis, 2026-12-03 21:15): train only, never val/test, never published. license=unknown-web,
-notes contain train_only=1. Rows without a keep/relabel decision are not used.
+notes contain train_only=1. Rows without a keep/relabel decision are not used. Web rows within pHash distance 10
+of any current val/test image of D1 or D2 are dropped on every build (val/test grow when new photos arrive).
 
 Usage: ml/.venv/Scripts/python.exe -I ml/datasets/web_train_only/scripts/build_web_manifest.py
 """
@@ -22,12 +23,40 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import imagehash
+import numpy as np
+from PIL import Image, ImageOps
+
 ROOT = Path(__file__).resolve().parents[4]
 META = ROOT / "data" / "_meta" / "web"
 COLS = ["file", "source_url", "license", "author", "collected_at", "class", "annotation_file", "split",
         "is_synthetic", "notes", "group"]
 CLASSES = ["powerbank", "power_station", "laptop", "smartphone", "tablet", "router", "ups",
            "rechargeable_lamp", "battery_12v", "other"]
+
+
+def hamming_min(h: int, arr: np.ndarray) -> int:
+    x = np.bitwise_xor(arr, np.uint64(h))
+    return int(np.unpackbits(x.view(np.uint8).reshape(-1, 8), axis=1).sum(axis=1).min())
+
+
+def eval_hashes() -> np.ndarray:
+    """pHash of every val/test image of D1 (device_type) and D2 (charge_led, charge_display), current manifests."""
+    hs = []
+    for ds in ("device_type", "charge_led", "charge_display"):
+        m = ROOT / "ml" / "datasets" / ds / "manifest.csv"
+        if not m.exists():
+            continue
+        with m.open(encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                if r["split"] not in ("val", "test"):
+                    continue
+                ph = next((kv[6:] for kv in r["notes"].split(";") if kv.startswith("phash=")), None)
+                if ph is None and (ROOT / r["file"]).exists():
+                    ph = str(imagehash.phash(ImageOps.exif_transpose(Image.open(ROOT / r["file"])).convert("RGB")))
+                if ph:
+                    hs.append(int(ph, 16))
+    return np.array(hs, dtype=np.uint64)
 
 
 def main() -> int:
@@ -42,8 +71,13 @@ def main() -> int:
     with (ROOT / "data" / "images" / "web" / "manifest.csv").open(encoding="utf-8") as f:
         src = {r["file"]: r for r in csv.DictReader(f)}
     now = datetime.now(timezone(timedelta(hours=2))).isoformat(timespec="seconds")
+    ev = eval_hashes()
     rows, drops = [], Counter()
     for r in proc:
+        if ev.size and hamming_min(int(r["phash"], 16), ev) <= 10:
+            # val/test of D1 and D2 grow over time (new photos): re-check on every build, not only in process_web.py
+            drops["near_dup_of_val_test"] += 1
+            continue
         rv = review.get(r["file"])
         if rv is None:
             drops["not_reviewed"] += 1

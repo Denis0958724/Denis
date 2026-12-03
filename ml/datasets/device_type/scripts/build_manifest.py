@@ -129,6 +129,14 @@ def main() -> int:
                     continue
                 rows.append(r)
 
+    # rows already in the manifest go first, so a newly added near-duplicate never pushes an existing row out
+    # (own photos still win: they are the best test material); the sort is stable inside each tier
+    incumbent = {}
+    if (DS / "manifest.csv").exists():
+        with (DS / "manifest.csv").open(encoding="utf-8") as f:
+            incumbent = {r["file"]: r["split"] for r in csv.DictReader(f)}
+    rows.sort(key=lambda r: 0 if r["group"].startswith("own:") else (1 if r["file"] in incumbent else 2))
+
     # exact duplicates
     seen, uniq = set(), []
     for r in rows:
@@ -166,7 +174,22 @@ def main() -> int:
         r["split"] = split_for(r["group"])
         if r["is_synthetic"] == "1" and r["split"] == "test":
             r["split"] = "train"
-    rebalance_rare(rows)
+    # own photos: test first. Shoots in sha1 order, the first half (at least one shoot) goes to test, the rest
+    # follows split_for. They are kept out of rebalance_rare, so adding a shoot never moves other rows.
+    own_groups = sorted({r["group"] for r in rows if r["group"].startswith("own:")},
+                        key=lambda g: hashlib.sha1(g.encode("utf-8")).hexdigest())
+    own_test = set(own_groups[:(len(own_groups) + 1) // 2])
+    for r in rows:
+        if r["group"] in own_test:
+            r["split"] = "test"
+    rebalance_rare([r for r in rows if not r["group"].startswith("own:")])
+    moved = [r["file"] for r in rows if r["file"] in incumbent and incumbent[r["file"]] != r["split"]]
+    lost = set(incumbent) - {r["file"] for r in rows}
+    print(f"existing rows: {len(incumbent)}, split changed: {len(moved)}, dropped: {len(lost)}")
+    for f_ in moved[:20]:
+        print("  split changed:", f_, incumbent[f_])
+    for f_ in sorted(lost)[:20]:
+        print("  dropped:", f_)
 
     rows.sort(key=lambda r: (CLASSES.index(r["class"]), r["file"]))
     out = DS / "manifest.csv"
@@ -213,7 +236,7 @@ def write_stats(rows, drops) -> None:
         by_src[r["class"]][source_of(r)] += 1
         groups[r["split"]].add(r["group"])
     srcs = sorted({s for c in by_src.values() for s in c})
-    L = [f"# D1 device_type: статистика", "",
+    L = ["# D1 device_type: статистика", "",
          f"Генерируется `scripts/build_manifest.py`. Обновлено: {now} (Киев). Всего: {len(rows)}.", "",
          "| Класс | train | val | test | всего | " + " | ".join(srcs) + " |",
          "|---|---|---|---|---|" + "---|" * len(srcs)]

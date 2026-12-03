@@ -1,0 +1,14 @@
+{
+  "display_bbox": [
+    530,
+    349,
+    136,
+    73
+  ],
+  "text": "81",
+  "has_percent_sign": true,
+  "display_type": "seven_segment",
+  "device_class": "power_station",
+  "source_image": "data/device_type/processed/own/power_station/2026-12-03_home__station_bluetti-ac50b_81_01.jpg",
+  "annotator": "vision:claude-d7n4"
+}

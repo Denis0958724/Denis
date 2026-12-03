@@ -1,0 +1,14 @@
+{
+  "display_bbox": [
+    356,
+    388,
+    76,
+    76
+  ],
+  "text": "94",
+  "has_percent_sign": false,
+  "display_type": "seven_segment",
+  "device_class": "powerbank",
+  "source_image": "data/device_type/processed/own/powerbank/2026-12-03_home__powerbank_gelius_94_01.jpg",
+  "annotator": "vision:claude-d7n4"
+}
