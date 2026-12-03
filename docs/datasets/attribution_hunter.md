@@ -1,9 +1,39 @@
 # Атрибуция: изображения, собранные image-hunter (T-064)
 
-Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T00:41:04+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
+Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T02:44:00+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
 
 | Файл | Название | Автор | Лицензия | Источник |
 |---|---|---|---|---|
+| cc_423164320.jpg | Wavehunt Router   Battery | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/423164320/ |
+| cc_4775634766.jpg | Bank | Todd Huffman | CC-BY-2.0 | https://www.flickr.com/photos/99287245@N00/4775634766/ |
+| cc_2926487143.jpg | External iPhone battery to be used during BlizzCon | Glenn Batuyong | CC-BY-2.0 | https://www.flickr.com/photos/21050065@N06/2926487143/ |
+| cc_1401115868.jpg | Free flashlight | zieak | CC-BY-2.0 | https://www.flickr.com/photos/78552401@N00/1401115868/ |
+| cc_2075635654.jpg | makeshift voltmeter | striatic | CC-BY-2.0 | https://www.flickr.com/photos/34427466731@N01/2075635654/ |
+| cc_262197687.jpg | Design Museum | Anosmia | CC-BY-2.0 | https://www.flickr.com/photos/77846644@N00/262197687/ |
+| cc_2777962793.jpg | Lightpainting Tools | geishaboy500 | CC-BY-2.0 | https://www.flickr.com/photos/49503154413@N01/2777962793/ |
+| cc_3008518148.jpg | My Surefire E1L - Small and Handy | koalazymonkey | CC-BY-2.0 | https://www.flickr.com/photos/9544998@N04/3008518148/ |
+| cc_335150467.jpg | Torchlight | sonictk | CC-BY-2.0 | https://www.flickr.com/photos/22349721@N00/335150467/ |
+| cc_1448796172.jpg | D-Link DI-524 dressed | schoschie | CC-BY-2.0 | https://www.flickr.com/photos/87569910@N00/1448796172/ |
+| cc_237953.jpg | iBook G4 | mrbill | CC-BY-2.0 | https://www.flickr.com/photos/41894183508@N01/237953/ |
+| cc_2782030448.jpg | Asus WL-500g Premium V.2 | feesta | CC-BY-2.0 | https://www.flickr.com/photos/45527691@N00/2782030448/ |
+| cc_2835160856.jpg | DD-WRT'd | Ben Mason | CC-BY-2.0 | https://www.flickr.com/photos/8477934@N03/2835160856/ |
+| cc_3409580561.jpg | 4G and 3G and Wifi Router by CradlePoint | nan palmero | CC-BY-2.0 | https://www.flickr.com/photos/97402086@N00/3409580561/ |
+| cc_3502785071.jpg | IMG_0424 cable modem | kainr | CC-BY-2.0 | https://www.flickr.com/photos/23401759@N00/3502785071/ |
+| cc_3920087337.jpg | work | jeffisageek | CC-BY-2.0 | https://www.flickr.com/photos/99628798@N00/3920087337/ |
+| cc_3937718731.jpg | Me and my MiFi | whatleydude | CC-BY-2.0 | https://www.flickr.com/photos/85318305@N00/3937718731/ |
+| cc_416517158.jpg | Orange Internet | Cristiano Betta | CC-BY-2.0 | https://www.flickr.com/photos/45488928@N00/416517158/ |
+| cc_421395397.jpg | Linksys Routers | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/421395397/ |
+| cc_421395410.jpg | Linksys Routers | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/421395410/ |
+| cc_4271097701.jpg | FONERA 2.0n | Andrew Currie | CC-BY-2.0 | https://www.flickr.com/photos/54329815@N00/4271097701/ |
+| cc_458064928.jpg | Our home wireless router | tawalker | CC-BY-2.0 | https://www.flickr.com/photos/30139045@N00/458064928/ |
+| cc_5309867377.jpg | Network Corner | bfishadow | CC-BY-2.0 | https://www.flickr.com/photos/61368956@N00/5309867377/ |
+| cc_5377257505.jpg | Home server setup (2011 version) | tawalker | CC-BY-2.0 | https://www.flickr.com/photos/30139045@N00/5377257505/ |
+| cc_5494659909.jpg | Cisco Wireless Access Point | Per Olof Forsberg | CC-BY-2.0 | https://www.flickr.com/photos/55907694@N04/5494659909/ |
+| cc_5495250916.jpg | Cisco Wireless Access Point | Per Olof Forsberg | CC-BY-2.0 | https://www.flickr.com/photos/55907694@N04/5495250916/ |
+| cc_6168483285.jpg | A Billion times better Project 365(3) Day 231 | Keith Williamson | CC-BY-2.0 | https://www.flickr.com/photos/34673186@N03/6168483285/ |
+| cc_9736658840.jpg | wireless router | Sean MacEntee | CC-BY-2.0 | https://www.flickr.com/photos/18090920@N07/9736658840/ |
+| cc_5769658640.jpg | Guess those batteries could have used changing a while back. #sysadmin #fail | AFresh1 | CC-BY-2.0 | https://www.flickr.com/photos/39976636@N03/5769658640/ |
+| cc_6101842687.jpg | UPS down Project 365(3) Day 211 | Keith Williamson | CC-BY-2.0 | https://www.flickr.com/photos/34673186@N03/6101842687/ |
 | giz_015cd397_677.jpg | Laptops (015cd397__IMG_20251023_085752_985.jpg) | GIZ Data Lab | CC-BY-4.0 | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_1490c0e3_651.jpg | Laptops (1490c0e3__IMG_20251023_084929_417.jpg) | GIZ Data Lab | CC-BY-4.0 | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |
 | giz_1490c0e3_652.jpg | Laptops (1490c0e3__IMG_20251023_084929_417.jpg) | GIZ Data Lab | CC-BY-4.0 | https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels |

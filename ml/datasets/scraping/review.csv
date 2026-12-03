@@ -1,4 +1,238 @@
 file,source,sheet_class,decision,class,studio,light,d2,reason,reviewer,reviewed_at
+data/device_type/raw/cc/battery_12v/cc_11868770425.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_11868776155.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_11868872855.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_11869199814.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_11869694936.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_13584126304.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_2157153197.jpg,cc,battery_12v,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_3057510717.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_3717868414.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_406537950.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_423164320.jpg,cc,battery_12v,keep,battery_12v,0,normal,,,claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_4723523575.jpg,cc,battery_12v,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_4775634766.jpg,cc,battery_12v,keep,battery_12v,0,normal,,,claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_4803069066.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_4842165733.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_4889498386.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_5236135534.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_5297639147.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_5391506406.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_5518621270.jpg,cc,battery_12v,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/battery_12v/cc_6686745269.jpg,cc,battery_12v,reject,,0,normal,,"not a 12 V battery (scene, car, solar panel, advert)",claude-h7w2,2026-12-03T02:41:28+02:00
+data/device_type/raw/cc/power_station/cc_2617151402.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_3952706895.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_3952706909.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_3953409220.jpg,cc,power_station,reject,,0,normal,,"not a power station (trailer, signboard, scene)",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_3953409226.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_3953409238.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_6791752228.jpg,cc,power_station,keep,power_station,0,normal,,,claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_6791752260.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/power_station/cc_6937868869.jpg,cc,power_station,keep,power_station,0,normal,,,claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/powerbank/cc_1501323447.jpg,cc,powerbank,reject,,0,normal,,not a power bank (desk setup),claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_1502189190.jpg,cc,powerbank,reject,,0,normal,,not a power bank (desk setup),claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_2926487143.jpg,cc,powerbank,keep,powerbank,0,dark,led_indicator,,claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_2929614953.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_66719480.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_8022548197.jpg,cc,powerbank,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_10114149004.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_10215030634.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_10215122285.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_10243780756.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_10599323696.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_10807100.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1123756254.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1127681509.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_11464454495.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_11464521176.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_118882040.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_12335389443.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1238304097.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_12452633223.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_12550418914.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_12930755685.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1305757483.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_13520889673.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1360389530.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_13819337604.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1401115868.jpg,cc,rechargeable_lamp,keep,rechargeable_lamp,0,normal,,,claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1422834554.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_1501949840.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_155516890.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_184824747.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_195807863.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2010229.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2038460565.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2068734008.jpg,cc,rechargeable_lamp,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2068734116.jpg,cc,rechargeable_lamp,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2075635654.jpg,cc,rechargeable_lamp,keep,rechargeable_lamp,0,normal,,,claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2083177067.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2094499522.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2131234463.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2146966163.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2146970543.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2146974685.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2147732552.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2147762786.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_216083985.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2188985439.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2191335352.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2191335860.jpg,cc,rechargeable_lamp,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_220952675.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2210385453.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2214551923.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2233310279.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2276457084.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2276644981.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2285110600.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_228636111.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_228636118.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_228636120.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_228636121.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_228636124.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2325911698.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2337824962.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2374313316.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2392204656.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2447555537.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2448376675.jpg,cc,rechargeable_lamp,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2523952942.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2576278356.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_262197687.jpg,cc,rechargeable_lamp,keep,rechargeable_lamp,0,normal,,,claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2632066847.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2633342747.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2702018058.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2721379293.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2721380999.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2721382749.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2721386377.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2721387971.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2730206506.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2750171104.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2777962793.jpg,cc,rechargeable_lamp,keep,rechargeable_lamp,1,normal,,,claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2794895913.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2921911301.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2935063274.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2955465599.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2972326646.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2992211653.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2992218107.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_2993067816.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3008518148.jpg,cc,rechargeable_lamp,keep,rechargeable_lamp,1,normal,,,claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3031013685.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3051352326.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3056655911.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3056656393.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3067913273.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3074743107.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3075570910.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3082932860.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_31331710.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3134188375.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3140166494.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_314394281.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:40+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3158414469.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3170275942.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3176315397.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3180051756.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3182290461.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3202901415.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3226408269.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3226679115.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3227536702.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3229105720.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3231683386.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3248483447.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3249043780.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3271463878.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3271464336.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3271464448.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_327321901.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_335150467.jpg,cc,rechargeable_lamp,keep,rechargeable_lamp,0,dark,,,claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_335723395.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3364889310.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3367029710.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3439232843.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3464098298.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/rechargeable_lamp/cc_3488807301.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no rechargeable lamp in frame (paper lantern, light painting, other object)",claude-h7w2,2026-12-03T02:42:46+02:00
+data/device_type/raw/cc/router/cc_102980000.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_103572226.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_1344503480.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_1394954561.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_1448796172.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_1448797380.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_1448798334.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2060652256.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2080890015.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2100786145.jpg,cc,router,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2102819357.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_220778503.jpg,cc,router,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2344786191.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_237953.jpg,cc,router,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2396304056.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_241530335.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2437046797.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2459303199.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2471474243.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2472300100.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2472303070.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2782030448.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2835157760.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_2835160856.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_317016489.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_3326989630.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_3409580561.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_3502785071.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_3559455764.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_389829077.jpg,cc,router,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_3920087337.jpg,cc,router,keep,router,1,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_3937718731.jpg,cc,router,keep,router,1,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4014760022.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_416517158.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4173242646.jpg,cc,router,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4188636130.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_421395397.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_421395410.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4271097701.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4271841662.jpg,cc,router,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4406694867.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_458064928.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4732172439.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4818262979.jpg,cc,router,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_491418780.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_491432007.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_4937977051.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_5017887630.jpg,cc,router,reject,,0,normal,,"not a router (other object, scene, screenshot, collage)",claude-h7w2,2026-12-03T02:41:13+02:00
+data/device_type/raw/cc/router/cc_517966660.jpg,cc,router,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_517966672.jpg,cc,router,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_5309867377.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_5377257505.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_5494659909.jpg,cc,router,keep,router,0,dark,,,claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_5495250916.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_5719737019.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_5744048654.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_6168483285.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_6195138554.jpg,cc,router,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_6264779378.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_631869229.jpg,cc,router,reject,,0,normal,,"not a router (wiring, poster)",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_6477414485.jpg,cc,router,reject,,0,normal,,"not a router (wiring, poster)",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_7479191896.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_7479227880.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_7607528558.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_7607864334.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_8084206141.jpg,cc,router,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_9338430550.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_9653395108.jpg,cc,router,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_9736658840.jpg,cc,router,keep,router,0,normal,,,claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/router/cc_9768062404.jpg,cc,router,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:22+02:00
+data/device_type/raw/cc/ups/cc_1026425117.jpg,cc,ups,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_4604132331.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_4604134813.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_4604750916.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_4616484968.jpg,cc,ups,reject,,0,normal,,"not a UPS (street, nature)",claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_5769658640.jpg,cc,ups,keep,battery_12v,0,normal,,,claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_6101842687.jpg,cc,ups,keep,ups,0,normal,,,claude-h7w2,2026-12-03T02:41:46+02:00
+data/device_type/raw/cc/ups/cc_8213732742.jpg,cc,ups,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:46+02:00
 data/device_type/raw/giz/laptop/giz_015cd397_677.jpg,giz,laptop,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T00:13:14+02:00
 data/device_type/raw/giz/laptop/giz_019a5f40_683.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00
 data/device_type/raw/giz/laptop/giz_038a171d_769.jpg,giz,laptop,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T00:13:14+02:00

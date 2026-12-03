@@ -1,0 +1,18 @@
+{
+ "strip_bbox": [
+  612,
+  388,
+  70,
+  60
+ ],
+ "n_segments": 4,
+ "n_lit": 4,
+ "blinking": false,
+ "layout": "dots",
+ "led_color": "blue",
+ "device_class": "powerbank",
+ "label_status": "unknown",
+ "unknown_reason": "thumb may hide one more LED at the lower end of the strip",
+ "annotator": "claude-h7w2",
+ "annotated_at": "2026-12-03T02:42:13+02:00"
+}

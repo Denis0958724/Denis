@@ -79,6 +79,8 @@ def main() -> int:
     ap.add_argument("--people", default="", help="reject: person, face or body part in frame")
     ap.add_argument("--dup", default="", help="reject: same object as another kept image")
     ap.add_argument("--bad", default="", help="reject: partial, sliver, blurred or too small crop")
+    ap.add_argument("--private", default="", help="reject: document, name badge, password or network key, serial label")
+    ap.add_argument("--packaging", default="", help="reject: product box, advert or printed packaging instead of the device")
     ap.add_argument("--move", action="append", default=[])
     ap.add_argument("--studio", default="")
     ap.add_argument("--dark", default="")
@@ -92,7 +94,9 @@ def main() -> int:
     rows = load()
     reasons: dict[int, str] = {}
     for opt, why in ((a.reject, a.reason_reject), (a.bad, "partial, sliver, blurred or too small"),
-                     (a.dup, "same object as another kept image"), (a.people, "person, face or body part in frame")):
+                     (a.dup, "same object as another kept image"), (a.people, "person, face or body part in frame"),
+                     (a.private, "document, badge, network key or serial label in frame"),
+                     (a.packaging, "product box, advert or packaging")):
         for n in nums(opt):
             reasons[n] = why
     reject = set(reasons)

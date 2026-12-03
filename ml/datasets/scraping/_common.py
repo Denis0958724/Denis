@@ -206,11 +206,39 @@ class Fetcher:
         return status, data
 
     def get_bytes(self, url: str) -> Resp:
-        """Uncached GET for image bytes (the processed image is what we keep)."""
+        """Uncached GET for image bytes (the processed image is what we keep).
+
+        A 403 is treated as a refusal of the whole host to our User-Agent: the host is written to
+        data/_cache/scraping/_blocked_hosts.json and never requested again (we do not change the User-Agent).
+        """
+        host = urlsplit(url).netloc
+        if host in blocked_hosts():
+            raise Blocked(f"host {host} refused us earlier (403)")
         if not self.robots_ok(url):
             raise Blocked(url)
         status, ctype, body, final, _ = self._get_once_more_on_limit(url)
+        if status == 403:
+            mark_blocked(host, body[:200].decode("utf-8", errors="replace"))
+            raise Blocked(f"host {host} answered 403 to our User-Agent, stopped")
         return Resp(url, status, ctype, body, final, False)
+
+
+BLOCKED_HOSTS = CACHE / "_blocked_hosts.json"
+
+
+def blocked_hosts() -> dict:
+    try:
+        return json.loads(BLOCKED_HOSTS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def mark_blocked(host: str, why: str) -> None:
+    b = blocked_hosts()
+    b[host] = {"at": now_kyiv(), "body": why}
+    BLOCKED_HOSTS.parent.mkdir(parents=True, exist_ok=True)
+    BLOCKED_HOSTS.write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"BLOCKED host {host}: {why[:100]}")
 
 
 # ---------------- image helpers ----------------
