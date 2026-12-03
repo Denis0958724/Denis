@@ -24,34 +24,29 @@
       "note": "rental kiosks"
     },
     {
-      "category": "search:power bank LED",
+      "category": "search:intitle:\"power bank\"",
       "max": 200,
-      "note": "file search for charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
     },
     {
-      "category": "search:powerbank indicator",
+      "category": "search:intitle:powerbank",
       "max": 200,
-      "note": "file search for charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
     },
     {
-      "category": "search:power bank charging",
+      "category": "search:intitle:\"battery indicator\"",
       "max": 200,
-      "note": "file search for charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
     },
     {
-      "category": "search:power bank display",
+      "category": "search:intitle:\"charge indicator\"",
       "max": 200,
-      "note": "file search for charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
     },
     {
-      "category": "search:battery charge indicator",
+      "category": "search:intitle:\"external battery\"",
       "max": 200,
-      "note": "file search for charge indicators (D2), added by claude-d7n4"
-    },
-    {
-      "category": "search:external battery pack",
-      "max": 200,
-      "note": "file search for charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
     }
   ],
   "power_station": [

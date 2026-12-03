@@ -1,0 +1,65 @@
+{
+ "strip_bbox": [
+  266,
+  303,
+  183,
+  59
+ ],
+ "n_segments": 5,
+ "n_lit": 5,
+ "blinking": false,
+ "layout": "dots",
+ "led_color": "blue",
+ "device_class": "laptop",
+ "segments": [
+  {
+   "bbox": [
+    269,
+    334,
+    30,
+    25
+   ],
+   "lit": true
+  },
+  {
+   "bbox": [
+    306,
+    327,
+    31,
+    24
+   ],
+   "lit": true
+  },
+  {
+   "bbox": [
+    344,
+    320,
+    30,
+    24
+   ],
+   "lit": true
+  },
+  {
+   "bbox": [
+    382,
+    313,
+    28,
+    23
+   ],
+   "lit": true
+  },
+  {
+   "bbox": [
+    418,
+    306,
+    28,
+    23
+   ],
+   "lit": true
+  }
+ ],
+ "segment_order": "left_to_right",
+ "notes": "laptop battery charge gauge (Dell Latitude XT battery), strip tilted about 10 degrees; segment boxes from colour blobs, checked by overlay",
+ "source_image": "data/device_type/raw/commons/powerbank/wm_98889508.jpg",
+ "annotator": "claude-d7n4"
+}

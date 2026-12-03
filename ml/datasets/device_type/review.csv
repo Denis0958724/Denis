@@ -422,6 +422,7 @@ data/device_type/processed/commons/powerbank/wm_101127905.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_104383400.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_104383405.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_104865497.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_105544405.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_106317816.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
 data/device_type/processed/commons/powerbank/wm_107692044.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_109682707.jpg,keep,,claude-d7n4,
@@ -429,8 +430,10 @@ data/device_type/processed/commons/powerbank/wm_109712314.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_109712315.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_109928497.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_109928498.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_111294058.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_112481680.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_114096478.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_114260691.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_114642176.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_114642177.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_114642178.jpg,keep,,claude-d7n4,
@@ -446,6 +449,9 @@ data/device_type/processed/commons/powerbank/wm_124161736.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_124161737.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_124161739.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_125272358.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_127882570.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_128435901.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_128436129.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_128559287.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_128559288.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_128559289.jpg,keep,,claude-d7n4,
@@ -482,6 +488,7 @@ data/device_type/processed/commons/powerbank/wm_128563417.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_128563418.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_128563419.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_128563420.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_129002435.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_129299280.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_129756194.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
 data/device_type/processed/commons/powerbank/wm_129756196.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
@@ -495,43 +502,94 @@ data/device_type/processed/commons/powerbank/wm_130563808.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_130563809.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_130563810.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_130594706.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_132484368.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_132927116.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_133114300.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_134554104.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_134554105.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_134554106.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_134554110.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_141903339.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_142100614.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_142765078.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_143761100.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_145298456.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_146690013.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_147422491.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_148075822.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_148715744.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_149706040.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_151470857.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_151542755.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_151542757.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_151622701.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_151622702.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_151753078.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_151781319.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_152098416.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_153186473.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_153844851.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_153844988.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_153845165.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_153845221.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_154062637.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_154062638.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_154209309.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_154209346.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_154209369.jpg,reject,,claude-d7n4,packaging or label close-up
+data/device_type/processed/commons/powerbank/wm_156776584.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_157021195.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_158325223.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_160827787.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_160828321.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_160828322.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_162576339.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_164111743.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_16497052.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_16497053.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_164997019.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_164997021.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_165093176.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_165093216.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_165107429.jpg,reject,,claude-d7n4,"scene, shop shelf, opened case or unrecognizable"
 data/device_type/processed/commons/powerbank/wm_165293833.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_165293834.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_166123613.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_166123614.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_166869304.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_166869306.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_166869307.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_171433732.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
+data/device_type/processed/commons/powerbank/wm_173430095.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_173430099.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_173708080.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_176431402.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_176566850.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_176582661.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_176582662.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_176582663.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_176646869.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_176993271.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_176993281.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_177205344.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_177388664.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_177833670.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_178428257.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
 data/device_type/processed/commons/powerbank/wm_178836443.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_186116641.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_186220254.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_193204981.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_194505173.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_195817521.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_195817523.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_199986598.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_200572443.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_201734328.jpg,reject,,claude-d7n4,"power bank rental kiosk, packaging, shop display, phone case or unclear"
+data/device_type/processed/commons/powerbank/wm_20462538.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_21010632.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_28144364.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_29683229.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_29811587.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_32451433.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_34113391.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_36712319.jpg,keep,,claude-d7n4,
@@ -558,7 +616,12 @@ data/device_type/processed/commons/powerbank/wm_58342337.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_58908041.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_59366628.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_60450433.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_62336808.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_62535787.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_64839729.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
+data/device_type/processed/commons/powerbank/wm_64839731.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
+data/device_type/processed/commons/powerbank/wm_64839734.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
+data/device_type/processed/commons/powerbank/wm_64839735.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_65183212.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_65595940.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_67338086.jpg,keep,,claude-d7n4,
@@ -571,6 +634,7 @@ data/device_type/processed/commons/powerbank/wm_73460576.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_73549479.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_75441671.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_75564195.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_78431576.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_78758772.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_78758793.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_78758802.jpg,keep,,claude-d7n4,
@@ -591,13 +655,17 @@ data/device_type/processed/commons/powerbank/wm_82442289.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_84739715.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_84739716.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_84739717.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_85038148.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
+data/device_type/processed/commons/powerbank/wm_85924405.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_86794061.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_88053970.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_89076811.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_89415310.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_89415311.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_89415312.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_90728053.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_90790584.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_94233023.jpg,reject,,claude-d7n4,"car dashboard, design renders, rental kiosks, wireless pad, scene"
 data/device_type/processed/commons/powerbank/wm_95712951.jpg,reject,,claude-d7n4,"packaging, shop shelf, scene or other object dominates, unclear"
 data/device_type/processed/commons/powerbank/wm_95775565.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_95775574.jpg,keep,,claude-d7n4,
@@ -609,6 +677,7 @@ data/device_type/processed/commons/powerbank/wm_97892874.jpg,relabel,other,claud
 data/device_type/processed/commons/powerbank/wm_97892878.jpg,relabel,other,claude-d7n4,"wireless charging pad, not a power bank"
 data/device_type/processed/commons/powerbank/wm_98422696.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_98424241.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/powerbank/wm_98889508.jpg,reject,,claude-d7n4,"laptop battery gauge close-up, not a power bank (used in D2a instead)"
 data/device_type/processed/commons/rechargeable_lamp/wm_102737333.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_10303712.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_105560245.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"

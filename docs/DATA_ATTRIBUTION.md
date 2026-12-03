@@ -1,6 +1,6 @@
 # Атрибуция данных
 
-Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 20:32 (Киев).
+Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 20:47 (Киев).
 
 Для обучения моделей использованы только изображения с открытыми лицензиями (CC0, CC BY, CC BY-SA, public domain), официальные публичные уведомления облэнерго (графики отключений), фото участника и синтетика, сгенерированная нашими скриптами. Изображения из Open Images V7 распространяются Google с пометкой CC BY 2.0; аннотации Open Images - CC BY 4.0. Если вы автор файла и указание неверно, напишите в issues репозитория.
 
@@ -84,8 +84,9 @@
 
 | Лицензия | Файлов |
 |---|---|
-| CC-BY-2.0 | 6 |
+| CC-BY-2.0 | 13 |
 | CC-BY-4.0 | 2 |
+| CC-BY-SA-2.0 | 1 |
 | CC-BY-SA-3.0 | 1 |
 | CC-BY-SA-4.0 | 3 |
 
@@ -93,6 +94,13 @@
 
 | Файл | Автор | Источник |
 |---|---|---|
+| cc_2926487143.jpg | Glenn Batuyong | https://www.flickr.com/photos/21050065@N06/2926487143/ |
+| cc_5359147001.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/5359147001/ |
+| cc_5359147197.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/5359147197/ |
+| cc_5360225628.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/5360225628/ |
+| cc_7118184717.jpg | fbcampDE | https://www.flickr.com/photos/77556728@N05/7118184717/ |
+| cc_9116799866.jpg | osseous | https://www.flickr.com/photos/10787737@N02/9116799866/ |
+| cc_9716823735.jpg | Tranpan23 | https://www.flickr.com/photos/78077658@N02/9716823735/ |
 | wm_128563413.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720048992).jpg |
 | wm_128563416.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9716820049).jpg |
 | wm_128563417.jpg | Tranpan23 | https://commons.wikimedia.org/wiki/File:%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_ANKER_Power_Bank_4,500mAh_(9720049988).jpg |
@@ -106,6 +114,12 @@
 |---|---|---|
 | wm_151470857.jpg | Logant547 | https://commons.wikimedia.org/wiki/File:USB-C_cable_connected_to_a_powerbank.jpg |
 | wm_80409700.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_lit.jpg |
+
+### charge_led: [CC-BY-SA-2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_98889508.jpg | Long Zheng from Melbourne, Australia | https://commons.wikimedia.org/wiki/File:Dell_Latitude_XT_1_Battery_indicator_(2198541183).jpg |
 
 ### charge_led: [CC-BY-SA-3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
@@ -129,16 +143,16 @@
 | CC-BY-2.0-DE | 1 |
 | CC-BY-2.5 | 4 |
 | CC-BY-3.0 | 12 |
-| CC-BY-4.0 | 108 |
+| CC-BY-4.0 | 110 |
 | CC-BY-SA-2.0 | 42 |
 | CC-BY-SA-2.0-FR | 1 |
 | CC-BY-SA-2.5 | 1 |
 | CC-BY-SA-3.0 | 149 |
 | CC-BY-SA-3.0-DE | 5 |
 | CC-BY-SA-3.0-NL | 1 |
-| CC-BY-SA-4.0 | 380 |
-| CC0-1.0 | 36 |
-| PD | 54 |
+| CC-BY-SA-4.0 | 385 |
+| CC0-1.0 | 38 |
+| PD | 55 |
 
 ### device_type: [CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/)
 
@@ -1096,6 +1110,8 @@
 | wm_162578985.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:1970s_or_earlier_Queen_505_8_Ohm_headphones_made_in_Japan.jpg |
 | wm_197410553.jpg | P1898 | https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg |
 | wm_151470857.jpg | Logant547 | https://commons.wikimedia.org/wiki/File:USB-C_cable_connected_to_a_powerbank.jpg |
+| wm_176566850.jpg | Danielrosehill | https://commons.wikimedia.org/wiki/File:Travel_router_and_power_bank.jpg |
+| wm_194505173.jpg | Zamryoung | https://commons.wikimedia.org/wiki/File:Power_Bank_20kmAh.jpg |
 | wm_80409416.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_and_cable.jpg |
 | wm_80409700.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_lit.jpg |
 | wm_186805087.jpg | Alexdarek | https://commons.wikimedia.org/wiki/File:ZI%C5%81_-_Battery-free_flashlight,_dynamo-powered.jpg |
@@ -1552,6 +1568,8 @@
 | wm_124161736.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-03.jpg |
 | wm_124161737.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-02.jpg |
 | wm_124161739.jpg | 円周率３パーセント | https://commons.wikimedia.org/wiki/File:Mobile_battery_500yen_20221005-04.jpg |
+| wm_128435901.jpg | Muzaffar Murodovich | https://commons.wikimedia.org/wiki/File:Q.watt_powerbank_Side_2.jpg |
+| wm_128436129.jpg | Muzaffar Murodovich | https://commons.wikimedia.org/wiki/File:Q.watt_powerbank_Side_1.jpg |
 | wm_129299280.jpg | KKPCW（Kyu3） | https://commons.wikimedia.org/wiki/File:Anker_521_Power_Bank.jpg |
 | wm_129996971.jpg | Jacek Halicki | https://commons.wikimedia.org/wiki/File:2023_Powerbank_Anker_Powercore_5000mAh.jpg |
 | wm_130056392.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SONY_CP-VC10_POWER_BANK.jpg |
@@ -1584,8 +1602,10 @@
 | wm_176582661.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P4520_(3).jpg |
 | wm_176582662.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P4520.jpg |
 | wm_176582663.jpg | Dinkun Chen | https://commons.wikimedia.org/wiki/File:SAMSUNG_BATTERY_PACK_(POWER_BANK)_EB-P4520_(2).jpg |
+| wm_177388664.jpg | 茅野ふたば | https://commons.wikimedia.org/wiki/File:IPhone_XR_MagSafe_case_with_Romoss_Power_Bank.jpg |
 | wm_178836443.jpg | Gpkp | https://commons.wikimedia.org/wiki/File:Sony_powerbank.jpg |
 | wm_186116641.jpg | Shwangtianyuan | https://commons.wikimedia.org/wiki/File:A_Romoss_power_bank-20210312.jpg |
+| wm_186220254.jpg | Specialyvonne | https://commons.wikimedia.org/wiki/File:Power_bank_for_charging_phones,_torch_light,_rechargeable_fans,_e.t.c.jpg |
 | wm_36712319.jpg | Josef Martan | https://commons.wikimedia.org/wiki/File:Capacity_bag.jpg |
 | wm_36712320.jpg | Josef Martan | https://commons.wikimedia.org/wiki/File:Power_banka.jpg |
 | wm_41145987.jpg | RosaNL | https://commons.wikimedia.org/wiki/File:Powerbank.png |
@@ -1597,6 +1617,7 @@
 | wm_55641393.jpg | Chiara Weiß (WMDE) | https://commons.wikimedia.org/wiki/File:Powerbank_Wikipedia.jpg |
 | wm_56938473.jpg | ToomasOtsatalo | https://commons.wikimedia.org/wiki/File:Akupank_07.03.17.jpg |
 | wm_60450433.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Varta_57961_powerbank.jpg |
+| wm_62336808.jpg | Zafar24 | https://commons.wikimedia.org/wiki/File:Powerbank_chocolate_type.jpg |
 | wm_62535787.jpg | Gijs Bolmeijer | https://commons.wikimedia.org/wiki/File:Draagbare_oplader_van_een_treinverkoper.jpg |
 | wm_65595940.jpg | YipC | https://commons.wikimedia.org/wiki/File:Xiaomi_10000_mAh_Power_Bank.jpg |
 | wm_67338086.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Charging_smartphone_with_powerbank_20180312.jpg |
@@ -1821,6 +1842,8 @@
 | wm_65075115.jpg | B137 | https://commons.wikimedia.org/wiki/File:Safety_comes_last.jpg |
 | wm_165036891.jpg | Striker9498 | https://commons.wikimedia.org/wiki/File:20250511_%EB%B8%8C%EB%A6%AC%EC%B8%A0_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4_%ED%97%A4%EB%93%9C%EC%85%8B,_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4_PC_%EC%8A%A4%ED%94%BC%EC%BB%A4.jpg |
 | wm_195797822.jpg | Striker9498 | https://commons.wikimedia.org/wiki/File:20260717_%EB%A1%9C%EC%9D%B4%EC%B2%B4_LED_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4_%EC%8A%A4%ED%94%BC%EC%BB%A4.jpg |
+| wm_132484368.jpg | Anna Korbut, Wikimedia Ukraine | https://commons.wikimedia.org/wiki/File:WLM_in_Ukraine_2022_souvenirs_%E2%80%93_power_bank.jpg |
+| wm_158325223.jpg | حسين ادم حسين | https://commons.wikimedia.org/wiki/File:IMG_of_power_bank.jpg |
 | wm_45194543.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_ports.png |
 | wm_45194545.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_bottom.png |
 | wm_45194546.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_top.png |
@@ -1871,6 +1894,7 @@
 | wm_112573143.jpg | Photojan (original photograph) | https://commons.wikimedia.org/wiki/File:2007_09_30_de_Apple-Tastatur-crop.jpg |
 | wm_11307582.jpg | Stescha | https://commons.wikimedia.org/wiki/File:Anaglyph-handy-3D.JPG |
 | wm_2834076.jpg | Photojan | https://commons.wikimedia.org/wiki/File:2007_09_30_de_Apple-Tastatur.jpg |
+| wm_114260691.jpg | WrS.tm.pl | https://commons.wikimedia.org/wiki/File:USB-A_and_USB_micro_B_connectors_in_the_power_bank.jpg |
 | wm_58908041.jpg | Ronggy | https://commons.wikimedia.org/wiki/File:USB_power_bank.jpg |
 | wm_10303712.jpg | kaʁstn Disk/Cat | https://commons.wikimedia.org/wiki/File:Leuchtende_Taschenlampe.jpg |
 | wm_11293829.jpg | Evan-Amos | https://commons.wikimedia.org/wiki/File:Led-flashlight.jpg |
