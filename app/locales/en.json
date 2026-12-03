@@ -262,7 +262,7 @@
     "lastsHorizon": "lasts until the end of the known schedule",
     "poweredBy": "powered by: {{device}}",
     "noBackup": "no backup power",
-    "estimated": "charge estimated",
+    "estimated": "approximate charge",
     "personalRefined": "Forecast refined from your data",
     "personalRefinedSpread": "Forecast refined from your data, accurate to ±{{spread}}",
     "forecastNote": "Forecasts use the schedule, the charging plan and consumption.",
@@ -291,6 +291,7 @@
       "rangeHint": "A blinking segment cannot be told apart in one photo, so a range is shown.",
       "otherType": "Wrong type? Choose another",
       "retry": "Take another photo",
+      "fix": "Correct",
       "updateCharge": "Update charge from a photo",
       "unavailableTitle": "Photo recognition is not available yet",
       "unavailableBody": "Enter the details manually, it takes a minute."
@@ -300,6 +301,26 @@
       "capacityTooBig": "Too much for a household device, check the units",
       "positive": "Enter a number of zero or more"
     }
+  },
+  "chargeSheet": {
+    "title": "Enter the charge",
+    "question": "What do you see on the device?",
+    "mode": {
+      "leds": "Lights",
+      "display": "Screen with percent",
+      "hidden": "Not visible"
+    },
+    "totalLabel": "How many lights in total",
+    "litLabel": "Tap the last light that is on",
+    "litA11y": "{{lit}} of {{total}} on",
+    "ledA11y": "Light {{n}} of {{total}}",
+    "blinking": "The last one blinks",
+    "result": "That is about {{level}}",
+    "displayLabel": "Number on the screen",
+    "displayError": "From 0 to 100",
+    "sliderLabel": "Charge, roughly",
+    "unknown": "I don't know",
+    "unknownHint": "The plan then uses a careful estimate and marks the charge as approximate."
   },
   "schedule": {
     "segmentToday": "Today",
