@@ -1,0 +1,17 @@
+{
+ "strip_bbox": [
+  505,
+  268,
+  130,
+  128
+ ],
+ "n_segments": 4,
+ "n_lit": 3,
+ "blinking": false,
+ "layout": "bars",
+ "led_color": "blue",
+ "device_class": "powerbank",
+ "label_status": "manual",
+ "annotator": "claude-h7w2",
+ "annotated_at": "2026-12-03T03:44:55+02:00"
+}

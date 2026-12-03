@@ -1,12 +1,58 @@
 # Атрибуция: изображения, собранные image-hunter (T-064)
 
-Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T02:44:00+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
+Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T03:45:23+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
 
 | Файл | Название | Автор | Лицензия | Источник |
 |---|---|---|---|---|
 | cc_423164320.jpg | Wavehunt Router   Battery | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/423164320/ |
 | cc_4775634766.jpg | Bank | Todd Huffman | CC-BY-2.0 | https://www.flickr.com/photos/99287245@N00/4775634766/ |
+| cc_10185792214.jpg | A black smartphone with a yellow protective case rests on the left side of a wea | bebal | CC-BY-2.0 | https://www.flickr.com/photos/54881156@N00/10185792214/ |
+| cc_10227129553.jpg | A display of mophie portable power accessories is arranged on a smooth, off-whit | Compudemano | CC-BY-2.0 | https://www.flickr.com/photos/44797427@N08/10227129553/ |
+| cc_10259602896.jpg | A silver rectangular power bank sits to the left of a white smartphone on a dark | uka0310 | CC-BY-2.0 | https://www.flickr.com/photos/22867977@N03/10259602896/ |
+| cc_10259610975.jpg | A hand holds a compact, white portable power bank at a slight angle, showcasing  | uka0310 | CC-BY-2.0 | https://www.flickr.com/photos/22867977@N03/10259610975/ |
+| cc_10534847055.jpg | A hand holds a sleek, rectangular portable power bank branded PowerPod, its silv | Spinnn | CC-BY-2.0 | https://www.flickr.com/photos/13871787@N00/10534847055/ |
+| cc_10702926095.jpg | A white iPhone 5 with a red flip-style case lies open on a weathered wooden deck | avisgrid | CC-BY-2.0 | https://www.flickr.com/photos/107779013@N02/10702926095/ |
+| cc_10705632744.jpg | A silver Nokia smartphone lies angled on a clean white surface, its screen illum | Sinchen.Lin | CC-BY-2.0 | https://www.flickr.com/photos/24539319@N07/10705632744/ |
+| cc_11625353823.jpg | A beige plastic power bank fills the frame in a tight close-up, angled diagonall | othree | CC-BY-2.0 | https://www.flickr.com/photos/12452841@N00/11625353823/ |
+| cc_11678404943.jpg | The image shows a close-up, angled overhead view of several tech accessories arr | AskDaveTaylor | CC-BY-2.0 | https://www.flickr.com/photos/37913642@N00/11678404943/ |
+| cc_11927987966.jpg | A white tablet, a black smartphone, and a dual-layered power bank rest on a dist | IDAPT | CC-BY-2.0 | https://www.flickr.com/photos/62787487@N06/11927987966/ |
+| cc_11987643033.jpg | A turquoise metallic power bank with rounded white edges rests on a clean white  | Cangul | CC-BY-2.0 | https://www.flickr.com/photos/12802745@N00/11987643033/ |
+| cc_12073560935.jpg | CES 2014 - Consumer Electronics Show - Las Vegas, NV | David Berkowitz | CC-BY-2.0 | https://www.flickr.com/photos/25897810@N00/12073560935/ |
+| cc_13620988794.jpg | Four rectangular portable power banks stand upright in a neat row on a light gra | IDAPT | CC-BY-2.0 | https://www.flickr.com/photos/62787487@N06/13620988794/ |
+| cc_13796185565.jpg | A close-up, eye-level shot focuses on the side edge of a silver HyperJuice 2 USB | Johan Lange | CC-BY-2.0 | https://www.flickr.com/photos/67033974@N00/13796185565/ |
+| cc_1491906870.jpg | A closed silver laptop rests on a cluttered white desk, its matte plastic lid be | Malkav | CC-BY-2.0 | https://www.flickr.com/photos/67025584@N00/1491906870/ |
+| cc_2363730019.jpg | Roving Networks RN-41 Bluetooth module | feesta | CC-BY-2.0 | https://www.flickr.com/photos/45527691@N00/2363730019/ |
+| cc_2448714805.jpg | Three closed laptops are stacked vertically on a glossy, light-colored glass tab | robertnelson | CC-BY-2.0 | https://www.flickr.com/photos/67122552@N00/2448714805/ |
+| cc_2675804529.jpg | A white Eneloop rechargeable battery pack sits next to a smartphone encased in a | Masaru Kamikura | CC-BY-2.0 | https://www.flickr.com/photos/20119192@N00/2675804529/ |
+| cc_2792760247.jpg | A black Eee PC netbook sits open on a gray, low-pile carpet, its screen glowing  | miguelb | CC-BY-2.0 | https://www.flickr.com/photos/40838054@N00/2792760247/ |
 | cc_2926487143.jpg | External iPhone battery to be used during BlizzCon | Glenn Batuyong | CC-BY-2.0 | https://www.flickr.com/photos/21050065@N06/2926487143/ |
+| cc_3192359077.jpg | Day 12: Bookchat | theogeo | CC-BY-2.0 | https://www.flickr.com/photos/91252560@N00/3192359077/ |
+| cc_3620178459.jpg | Three electronic devices are arranged horizontally on a light-colored wooden sur | @MSG | CC-BY-2.0 | https://www.flickr.com/photos/7774088@N08/3620178459/ |
+| cc_3807108652.jpg | A white iPhone sits angled on a small, fold-down tray table, connected via a whi | beve4 | CC-BY-2.0 | https://www.flickr.com/photos/26958633@N02/3807108652/ |
+| cc_3904224023.jpg | The Nokia N86, shot with the SE Satio | whatleydude | CC-BY-2.0 | https://www.flickr.com/photos/85318305@N00/3904224023/ |
+| cc_3959230434.jpg | A black ergonomic gaming mouse sits centered on a textured desk mat, its glowing | dbgg1979 | CC-BY-2.0 | https://www.flickr.com/photos/11538141@N08/3959230434/ |
+| cc_4330291602.jpg | A white-cased smartphone rests on its back on a light-colored wooden surface, co | yto | CC-BY-2.0 | https://www.flickr.com/photos/27983255@N00/4330291602/ |
+| cc_4569344320.jpg | A black Nikon DSLR camera rests diagonally on a light wooden slat table, its gra | yoppy | CC-BY-2.0 | https://www.flickr.com/photos/44124362019@N01/4569344320/ |
+| cc_4598831939.jpg | Imax Power | edkohler | CC-BY-2.0 | https://www.flickr.com/photos/45078337@N00/4598831939/ |
+| cc_4601865200.jpg | Partying Like It's Nineteen Ninety-Nine | Mingo.nl | CC-BY-2.0 | https://www.flickr.com/photos/31353185@N00/4601865200/ |
+| cc_4636570073.jpg | Three black electronic devices and a white charging cable rest horizontally in a | GillyBerlin | CC-BY-2.0 | https://www.flickr.com/photos/92748110@N00/4636570073/ |
+| cc_4982698327.jpg | A black tablet computer lies diagonally across a soft beige fabric surface, its  | yoppy | CC-BY-2.0 | https://www.flickr.com/photos/44124362019@N01/4982698327/ |
+| cc_4984706677.jpg | Two white electronic devices rest side by side on a polished wooden surface with | akiraak2 | CC-BY-2.0 | https://www.flickr.com/photos/17032975@N00/4984706677/ |
+| cc_5149847769.jpg | A black rectangular power bank rests diagonally on a light-toned wooden surface, | 246-You | CC-BY-2.0 | https://www.flickr.com/photos/7274020@N06/5149847769/ |
+| cc_5181659840.jpg | Three mobile devices are actively charging on a white surface, arranged atop and | GillyBerlin | CC-BY-2.0 | https://www.flickr.com/photos/92748110@N00/5181659840/ |
+| cc_5359147001.jpg | A matte black rectangular portable power bank rests at a sharp angle on a textur | Micky.! | CC-BY-2.0 | https://www.flickr.com/photos/25188498@N03/5359147001/ |
+| cc_5359147197.jpg | A sleek, matte silver portable power bank lies angled diagonally across a dark,  | Micky.! | CC-BY-2.0 | https://www.flickr.com/photos/25188498@N03/5359147197/ |
+| cc_5360225628.jpg | A matte black rectangular power bank sits angled on a textured beige carpet, its | Micky.! | CC-BY-2.0 | https://www.flickr.com/photos/25188498@N03/5360225628/ |
+| cc_5518874661.jpg | Charging | dhaun | CC-BY-2.0 | https://www.flickr.com/photos/64738120@N00/5518874661/ |
+| cc_5585790170.jpg | An Apple iPhone rests on a dark, textured leather surface with visible white sti | yoppy | CC-BY-2.0 | https://www.flickr.com/photos/44124362019@N01/5585790170/ |
+| cc_5614791190.jpg | A collection of Andy Warhol-themed mobile accessories rests on a bright yellow d | Incase. | CC-BY-2.0 | https://www.flickr.com/photos/62021300@N00/5614791190/ |
+| cc_5646027862.jpg | A Lenovo ThinkPad laptop stands open at an angle on a polished wooden desk, its  | satta | CC-BY-2.0 | https://www.flickr.com/photos/98144869@N00/5646027862/ |
+| cc_5682074036.jpg | A folded, tri-panel solar charger rests partially open on weathered gray wooden  | sam_churchill | CC-BY-2.0 | https://www.flickr.com/photos/32703995@N06/5682074036/ |
+| cc_5957006689.jpg | A close-up view of an electronics prototype setup rests on a smooth, off-white t | shokai | CC-BY-2.0 | https://www.flickr.com/photos/51753258@N00/5957006689/ |
+| cc_8201593240.jpg | Meccanograph 24 | Elsie esq. | CC-BY-2.0 | https://www.flickr.com/photos/61132483@N00/8201593240/ |
+| cc_8423359002.jpg | Powertraveller startmonkey400 has landed | Micky.! | CC-BY-2.0 | https://www.flickr.com/photos/25188498@N03/8423359002/ |
+| cc_8442856163.jpg | Raspberry Pi: UK & China | Marius B | CC-BY-2.0 | https://www.flickr.com/photos/56261505@N00/8442856163/ |
+| cc_9247038252.jpg | MacBook Pro Retina has one USB per side, this drive need 2... | kalleboo | CC-BY-2.0 | https://www.flickr.com/photos/82365211@N00/9247038252/ |
 | cc_1401115868.jpg | Free flashlight | zieak | CC-BY-2.0 | https://www.flickr.com/photos/78552401@N00/1401115868/ |
 | cc_2075635654.jpg | makeshift voltmeter | striatic | CC-BY-2.0 | https://www.flickr.com/photos/34427466731@N01/2075635654/ |
 | cc_262197687.jpg | Design Museum | Anosmia | CC-BY-2.0 | https://www.flickr.com/photos/77846644@N00/262197687/ |

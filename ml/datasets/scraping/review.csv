@@ -29,12 +29,146 @@ data/device_type/raw/cc/power_station/cc_3953409238.jpg,cc,power_station,reject,
 data/device_type/raw/cc/power_station/cc_6791752228.jpg,cc,power_station,keep,power_station,0,normal,,,claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_6791752260.jpg,cc,power_station,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:41+02:00
 data/device_type/raw/cc/power_station/cc_6937868869.jpg,cc,power_station,keep,power_station,0,normal,,,claude-h7w2,2026-12-03T02:41:41+02:00
+data/device_type/raw/cc/powerbank/cc_10185792214.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10227129553.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10259602896.jpg,cc,powerbank,keep,powerbank,1,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10259610975.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_1050723120.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10534847055.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10613623084.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10691680675.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10702926095.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10705632744.jpg,cc,powerbank,keep,powerbank,1,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_10924982765.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11009141815.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11205609936.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11214200196.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11422204186.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11619469516.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11625353823.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11678404943.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11757613314.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11808205915.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11927987966.jpg,cc,powerbank,keep,powerbank,1,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_11987643033.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_120360873.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_12073560935.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_12366391413.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_12674057495.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13103402124.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13267800175.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13276799894.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13403379133.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13600847874.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13620988794.jpg,cc,powerbank,keep,powerbank,1,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_13796185565.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_1401971221.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_1491906870.jpg,cc,powerbank,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
 data/device_type/raw/cc/powerbank/cc_1501323447.jpg,cc,powerbank,reject,,0,normal,,not a power bank (desk setup),claude-h7w2,2026-12-03T02:41:52+02:00
 data/device_type/raw/cc/powerbank/cc_1502189190.jpg,cc,powerbank,reject,,0,normal,,not a power bank (desk setup),claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_1798645330.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2201398676.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2217874514.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_2335335661.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_236151113.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2363730019.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_2448714805.jpg,cc,powerbank,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2463940956.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2520545314.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2575708910.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2675804529.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2715221096.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2792760247.jpg,cc,powerbank,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_2885287196.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
 data/device_type/raw/cc/powerbank/cc_2926487143.jpg,cc,powerbank,keep,powerbank,0,dark,led_indicator,,claude-h7w2,2026-12-03T02:41:52+02:00
 data/device_type/raw/cc/powerbank/cc_2929614953.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_3181090911.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3192359077.jpg,cc,powerbank,keep,laptop,0,dark,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_3489759269.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3514771875.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3533927152.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3541132911.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3542738443.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_358103345.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_3620178459.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3645043578.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3721426918.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3807108652.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3820944672.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3904224023.jpg,cc,powerbank,keep,smartphone,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_3954843099.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3959230434.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_396486809.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_3975830726.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4036833267.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4085130785.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4114467794.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_4155132021.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_4246386428.jpg,cc,powerbank,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4278446791.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4279205548.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4330291602.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4392854013.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4466543854.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4481437158.jpg,cc,powerbank,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4484357242.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4569344320.jpg,cc,powerbank,keep,smartphone,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4598831939.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_4601865200.jpg,cc,powerbank,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_4636570073.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4639725898.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4704531408.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_4904629753.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_4947429837.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4982698327.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_4984706677.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_5095217831.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_5125811698.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_5129593583.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_5149847769.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_5151268288.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store, DIY circuit)",claude-h7w2,2026-12-03T03:44:34+02:00
+data/device_type/raw/cc/powerbank/cc_516075778.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5163559681.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5168615151.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5181659840.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5220767483.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5255427680.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, store)",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_527884915.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5323384247.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5343583055.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5344369788.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:07:55+02:00
+data/device_type/raw/cc/powerbank/cc_5359147001.jpg,cc,powerbank,keep,powerbank,0,normal,led_indicator,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5359147197.jpg,cc,powerbank,keep,powerbank,0,normal,led_indicator,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5360225628.jpg,cc,powerbank,keep,powerbank,0,normal,led_indicator,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5518874661.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_55639611.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5585790170.jpg,cc,powerbank,keep,powerbank,0,dark,,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5614791190.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5646027862.jpg,cc,powerbank,keep,laptop,0,normal,,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5682074036.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5687373543.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5759533275.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5769999915.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_5922032514.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_5957006689.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_6035778451.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6055762203.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_6065870010.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (camera, scene, room, food)",claude-h7w2,2026-12-03T03:44:43+02:00
+data/device_type/raw/cc/powerbank/cc_6191665367.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6321592423.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
 data/device_type/raw/cc/powerbank/cc_66719480.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_6752231383.jpg,cc,powerbank,reject,,0,normal,,"product box, advert or packaging",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_6803454700.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_7222118760.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_7862533878.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_7903760732.jpg,cc,powerbank,reject,,0,normal,,"partial, sliver, blurred or too small",claude-h7w2,2026-12-03T03:07:43+02:00
 data/device_type/raw/cc/powerbank/cc_8022548197.jpg,cc,powerbank,reject,,0,normal,,"document, badge, network key or serial label in frame",claude-h7w2,2026-12-03T02:41:52+02:00
+data/device_type/raw/cc/powerbank/cc_8201593240.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_8423359002.jpg,cc,powerbank,keep,tablet,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_8442856163.jpg,cc,powerbank,keep,other,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_9247038252.jpg,cc,powerbank,keep,powerbank,0,normal,,,claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_9704157921.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
+data/device_type/raw/cc/powerbank/cc_9810634464.jpg,cc,powerbank,reject,,0,normal,,"not a power bank (other object, scene, food)",claude-h7w2,2026-12-03T03:07:43+02:00
 data/device_type/raw/cc/rechargeable_lamp/cc_10114149004.jpg,cc,rechargeable_lamp,reject,,0,normal,,"no lamp in frame (light painting, night scene, other object)",claude-h7w2,2026-12-03T02:42:34+02:00
 data/device_type/raw/cc/rechargeable_lamp/cc_10215030634.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
 data/device_type/raw/cc/rechargeable_lamp/cc_10215122285.jpg,cc,rechargeable_lamp,reject,,0,normal,,"person, face or body part in frame",claude-h7w2,2026-12-03T02:42:34+02:00
