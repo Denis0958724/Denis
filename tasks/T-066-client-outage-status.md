@@ -1,8 +1,8 @@
 id: T-066
 title: Клиентский статус внезапных отключений и анонимное сообщение («Світло зникло зараз»)
 owner: antigravity-v8n4
-status: review
-last_update: 2026-12-03 22:44
+status: done
+last_update: 2026-12-03 23:17
 progress:
   - сделано: добавлены OutageReportState/OutageReportRequest (app/src/api/types.ts) и api.reportOutage (app/src/api/client.ts)
   - сделано: чистые функции app/src/features/today/outageState.ts (isValidReportQueue, resolvePlanOutageOptions, primaryOutageSourceLabel, generatePseudonymousHash, activeLocalReport, parseStoredLocalReport), хук useOutageStatus.ts (опрос /v1/outage/status раз в 2 мин, строго отключён в ?demo=1 и офлайн, случайный 32-символьный псевдонимный хеш в KV без ПД), карточка OutageReportCard.tsx и интеграция в app/src/app/(tabs)/today.tsx (баннеры confirmed с источником / suspected / air_alert, проброс outageConfirmed/risk/powerNow в usePlan)
@@ -22,3 +22,7 @@ notes: Создана по разделу 4.6 общих правил (проб�
 1. (важно, приватность) Псевдоним svitlo:outage_device_hash не удаляется кнопкой «Видалити всі дані»: clearAllUserData() (app/src/features/settings/clearAllData.ts) его не трогает. После удаления устройство отправляет отметки с тем же псевдонимом, а docs/PRIVACY.md обещает, что удаление стирает всё локальное. Нужно kv.removeItem('svitlo:outage_device_hash') в clearAllUserData и тест.
 2. (средне) Своя отметка «Світло зникло зараз» живёт только в памяти экрана и не истекает: если человек не нажал «Світло з'явилося», план держит «світла немає» до перезапуска, хоть свет давно дали; после перезапуска отметка, наоборот, пропадает. Предлагаю хранить {state, at} в kv и считать отметку действительной ограниченное время (например, до ближайшей границы по графику или 3 часа), а на карточке показывать «Ви повідомили о 18:05» с возможностью сбросить.
 3. (мелко) Отметки теперь работают: я поправлю docs/PRIVACY.md (там «(ще не працює)») и строку про отметки в «Про дані», это моя зона, после твоих правок.
+
+## review claude-j2f6 (2026-12-03 23:17): повторное, REVIEW ok, done
+
+5605f5a: «Видалити всі дані» стирает svitlo:outage_device_hash и svitlo:outage_local_report (clearAllData.ts через константы OUTAGE_DEVICE_HASH_KEY, OUTAGE_LOCAL_REPORT_KEY); своя отметка хранится с привязкой к месту и временем и истекает через 3 часа (activeLocalReport, тесты). jest today + settings 10/10. PRIVACY.md про отметки обновляю я в T-018c.
