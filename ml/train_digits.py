@@ -13,12 +13,10 @@ from __future__ import annotations
 import argparse
 import json
 import time
-from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
-
 from common.utils import ROOT, JsonLog, gpu_lock, load_config, run_dir, seed_everything
 from nets.crnn import DigitCRNN, encode, greedy_decode
 from synth.display import display_sample, letterbox_gray, line_sample
@@ -57,6 +55,7 @@ def build_val(cfg) -> tuple[torch.Tensor, list[str]]:
 def load_real_test(cfg) -> tuple[torch.Tensor, list[str]] | None:
     """Real display photos (D2b), test split only. Crops by display_bbox with 10 % margin."""
     import csv
+
     import cv2
     man = ROOT / "ml" / "datasets" / "charge_display" / "manifest.csv"
     if not man.exists():
@@ -117,8 +116,8 @@ def evaluate(model, x_u8, y, device, bs=512) -> dict:
     for i in range(0, len(x_u8), bs):
         preds += greedy_decode(model(normalize(x_u8[i:i + bs].to(device))).float().cpu())
     model.train()
-    seq = sum(p == g for (p, _), g in zip(preds, y)) / len(y)
-    edits = sum(lev(p, g) for (p, _), g in zip(preds, y))
+    seq = sum(p == g for (p, _), g in zip(preds, y, strict=True)) / len(y)
+    edits = sum(lev(p, g) for (p, _), g in zip(preds, y, strict=True))
     chars = sum(len(g) for g in y)
     return {"n": len(y), "seq_acc": round(seq, 4), "char_acc": round(1 - edits / max(chars, 1), 4)}
 

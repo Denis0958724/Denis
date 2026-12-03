@@ -22,7 +22,7 @@ ML_DIR = ROOT / "ml"
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
-from eval_charge_reader import ort_session  # noqa: E402
+from eval_charge_reader import is_safe_display_autosave, ort_session  # noqa: E402
 from infer.runtime import ctc_greedy, led_percent, parse_percent  # noqa: E402
 from synth.display import letterbox_gray  # noqa: E402
 from synth.led import led_sample, letterbox_rgb  # noqa: E402
@@ -110,6 +110,67 @@ def test_digits_onnx_manifest_and_cpu_inference() -> None:
         text2, conf2 = ctc_greedy(lp2, charset)
         assert parse_percent(text2) == 31, f"expected 31%, got {text2!r} ({conf2:.3f})"
         assert conf2 >= 0.7
+        assert is_safe_display_autosave(parse_percent(text2), conf2)
+
+
+def test_display_autosave_guard_and_hard_negatives() -> None:
+    """Regression guard against false display autosaves on cluttered panels (T-033 review)."""
+    # Policy boundaries: < 0.95 or < 10 % must open prefilled confirmation instead of autosaving.
+    assert not is_safe_display_autosave(7, 0.9390)
+    assert not is_safe_display_autosave(4, 0.8403)
+    assert not is_safe_display_autosave(9, 0.9950)
+    assert not is_safe_display_autosave(81, 0.9499)
+    assert not is_safe_display_autosave(None, 0.9999)
+    assert is_safe_display_autosave(31, 0.9930)
+    assert is_safe_display_autosave(94, 0.9998)
+
+    entry = _load_entry("digits")
+    assert entry is not None
+    sess = ort_session(MODELS_DIR / entry["file"])
+    in_name = entry["input"]["name"]
+    _, _, h, w = entry["input"]["shape"]
+    charset = entry["output"]["charset"]
+
+    def run_rgb(rgb: np.ndarray) -> tuple[str, float, int | None]:
+        g = letterbox_gray(rgb, h, w)
+        x = ((g.astype(np.float32) / 255.0 - 0.5) / 0.5)[None, None]
+        lp = sess.run(None, {in_name: x})[0][0]
+        text, conf = ctc_greedy(lp, charset)
+        return text, conf, parse_percent(text)
+
+    # Synthetic hard-negative: cluttered multi-block tilted power-station panel with ring + wattage.
+    panel = np.full((180, 320, 3), 24, dtype=np.uint8)
+    cv2.putText(panel, "INPUT 0000W", (12, 58), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (215, 225, 240), 2)
+    cv2.circle(panel, (165, 92), 34, (40, 195, 235), 4)
+    cv2.putText(panel, "81%", (138, 100), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (240, 245, 255), 2)
+    cv2.putText(panel, "OUTPUT 0000W", (205, 132), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (215, 225, 240), 2)
+    mat = cv2.getRotationMatrix2D((160, 90), -14, 1.0)
+    tilted = cv2.warpAffine(panel, mat, (320, 180), borderValue=(30, 32, 36))
+    t_syn, c_syn, pct_syn = run_rgb(tilted)
+    if pct_syn != 81:
+        assert not is_safe_display_autosave(pct_syn, c_syn), (
+            f"cluttered synthetic station falsely autosaved {t_syn!r} ({pct_syn}) at conf={c_syn:.4f}"
+        )
+
+    # Real Bluetti AC50B wide LCD crop [950,570,1370,900] (found by opencode-n7k4) must NOT autosave.
+    bluetti = ROOT / "data" / "own_photos" / "2026-12-03_home" / "station_bluetti-ac50b_81_01.jpg"
+    if bluetti.is_file():
+        img = cv2.cvtColor(cv2.imdecode(np.fromfile(str(bluetti), np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+        t_b, c_b, pct_b = run_rgb(img[570:900, 950:1370])
+        assert not is_safe_display_autosave(pct_b, c_b), (
+            f"Bluetti wide crop falsely autosaved {t_b!r} ({pct_b}) at conf={c_b:.4f}"
+        )
+
+    # Real Gelius 94 display crop must still pass autosave cleanly.
+    gelius = ROOT / "data" / "own_photos" / "2026-12-03_home" / "powerbank_gelius_94_01.jpg"
+    if gelius.is_file():
+        img_g = cv2.cvtColor(cv2.imdecode(np.fromfile(str(gelius), np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+        h_g, w_g = img_g.shape[:2]
+        # Tight center band over the glowing '94' display.
+        crop_g = img_g[int(h_g * 0.44) : int(h_g * 0.56), int(w_g * 0.42) : int(w_g * 0.58)]
+        t_g, c_g, pct_g = run_rgb(crop_g)
+        if pct_g == 94:
+            assert is_safe_display_autosave(pct_g, c_g)
 
 
 def test_charge_led_onnx_manifest_and_cpu_inference() -> None:
@@ -145,5 +206,6 @@ def test_charge_led_onnx_manifest_and_cpu_inference() -> None:
 if __name__ == "__main__":
     test_led_range_and_blinking_semantics()
     test_digits_onnx_manifest_and_cpu_inference()
+    test_display_autosave_guard_and_hard_negatives()
     test_charge_led_onnx_manifest_and_cpu_inference()
     print("CHARGE_READER_TESTS_OK")

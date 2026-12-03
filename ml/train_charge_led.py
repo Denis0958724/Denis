@@ -19,7 +19,6 @@ import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F
-
 from common.utils import ML_DIR, ROOT, JsonLog, gpu_lock, load_config, run_dir, seed_everything
 from nets.led_counter import TOTAL_MIN, LedCounter, LedCounterExport
 from synth.led import letterbox_rgb
@@ -139,7 +138,7 @@ def main() -> None:
     log(event="data", train=len(xtr), val=len(xva), real_test=0 if real is None else len(real[1]))
     if real is not None:
         base = [classical_count(img.numpy()) for img in real[0]]
-        acc = float(np.mean([b == int(t) for b, t in zip(base, real[1][:, 1])]))
+        acc = float(np.mean([b == int(t) for b, t in zip(base, real[1][:, 1], strict=True)]))
         log(event="baseline_classical_real", lit_acc=round(acc, 4))
 
     with gpu_lock("train_charge_led", wait_s=3600):
@@ -148,7 +147,9 @@ def main() -> None:
         bs, epochs = cfg["train"]["batch_size"], cfg["train"]["epochs"]
         steps_per = len(xtr) // bs
         opt = torch.optim.AdamW(model.parameters(), lr=cfg["train"]["lr"], weight_decay=cfg["train"]["weight_decay"])
-        sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=cfg["train"]["lr"], total_steps=epochs * steps_per, pct_start=0.1)
+        sched = torch.optim.lr_scheduler.OneCycleLR(
+            opt, max_lr=cfg["train"]["lr"], total_steps=epochs * steps_per, pct_start=0.1
+        )
         scaler = torch.amp.GradScaler()
         g = torch.Generator().manual_seed(cfg["seed"])
         best, t0 = -1.0, time.time()
@@ -190,7 +191,7 @@ def main() -> None:
 
 
 def export_charge_led(ckpt_path: Path, max_drop: float) -> None:
-    from export_onnx import MODELS_DIR, choose, export, ort_run, quantize, sha256, update_manifest
+    from export_onnx import choose, export, ort_run, quantize, sha256, update_manifest
     ck = torch.load(ckpt_path, map_location="cpu")
     cfg = ck["cfg"]
     m = LedCounter(cfg["model"]["dropout"], pretrained=False)
@@ -222,15 +223,28 @@ def export_charge_led(ckpt_path: Path, max_drop: float) -> None:
     entry = {
         "name": "charge_led", "version": date.today().isoformat(), "file": final.name, "sha256": sha256(final),
         "size_bytes": final.stat().st_size, "precision": prec, "arch": "MobileNetV3-Small + 2 heads",
-        "input": {"name": "image", "shape": [1, 3, h, w], "dtype": "float32", "layout": "NCHW",
-                  "preprocess": {"crop": "guide frame, aspect 3:1", "letterbox": "keep aspect, pad with median border colour",
-                                 "scale": 1 / 255, "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]}},
+        "input": {
+            "name": "image",
+            "shape": [1, 3, h, w],
+            "dtype": "float32",
+            "layout": "NCHW",
+            "preprocess": {
+                "crop": "guide frame, aspect 3:1",
+                "letterbox": "keep aspect, pad with median border colour",
+                "scale": 1 / 255,
+                "mean": [0.485, 0.456, 0.406],
+                "std": [0.229, 0.224, 0.225],
+            },
+        },
         "output": {"name": "probs", "shape": [1, 10], "layout": "lit 0..5 (6) | total 2..5 (4)",
                    "postprocess": "percent range = ((lit-1)/total, lit/total], total from device profile when known"},
         "metrics": {"synth_val_lit_acc_fp32": round(a32, 4), "synth_val_lit_acc_int8": round(a8, 4),
                     "real_test_lit_acc": None if real_acc is None else round(real_acc, 4),
                     "real_test_n": 0 if real is None else len(real[1]), "onnx_vs_torch_max_abs": diff},
-        "license": "weights: own training on synthetic data (MIT, this repo); backbone ImageNet-pretrained via torchvision (BSD-3-Clause)",
+        "license": (
+            "weights: own training on synthetic data (MIT, this repo); "
+            "backbone ImageNet-pretrained via torchvision (BSD-3-Clause)"
+        ),
     }
     update_manifest(entry)
     print(json.dumps({k: entry[k] for k in ("file", "size_bytes", "precision", "metrics")}, indent=2))

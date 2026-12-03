@@ -46,6 +46,19 @@ MODELS_DIR = ML_DIR / "models"
 MANIFEST_PATH = MODELS_DIR / "manifest.json"
 MANIFEST_LOCK = ROOT / "locks" / "manifest.json.lock"
 MAX_BYTES = 15 * 1024 * 1024
+
+# Calibrated autosave thresholds (Denis's 2026-12-03 decision, docs/models/charge_reader.md).
+# Display readings below 10 % are always sent to the prefilled confirmation sheet because
+# single-digit false positives on cluttered multi-block panels are the main failure mode
+# (e.g. Bluetti AC50B wide crop -> '7' at 0.939) and < 10 % is a critical battery state.
+LED_AUTOSAVE_MIN_CONF = 0.90
+DISPLAY_AUTOSAVE_MIN_CONF = 0.95
+DISPLAY_AUTOSAVE_MIN_PERCENT = 10
+
+
+def is_safe_display_autosave(percent: int | None, conf: float) -> bool:
+    """Return True only when a digital display reading is safe to save without confirmation."""
+    return percent is not None and percent >= DISPLAY_AUTOSAVE_MIN_PERCENT and conf >= DISPLAY_AUTOSAVE_MIN_CONF
 OPSET = 17
 
 
