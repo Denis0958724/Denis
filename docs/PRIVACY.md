@@ -46,10 +46,11 @@
 
 Без цих служб окремі функції не працюють:
 
-- **Доставка push-сповіщень:** Expo Push Service, Google Firebase Cloud Messaging (Android), Apple Push
-  Notification service (iOS) або служба сповіщень вашого браузера (Google, Mozilla, Apple, Microsoft). Вони
-  бачать токен доставки і текст сповіщення, наприклад «Графік на сьогодні для черги 3.1 змінено:
-  відключення 16:00–20:00 замість 18:00–22:00».
+- **Доставка push-сповіщень у застосунку:** Expo Push Service, Google Firebase Cloud Messaging (Android),
+  Apple Push Notification service (iOS). Вони бачать токен доставки і текст сповіщення, наприклад «Графік на
+  сьогодні для черги 3.1 змінено: відключення 16:00–20:00 замість 18:00–22:00».
+- **Доставка push-сповіщень у вебверсії:** служба сповіщень вашого браузера (Google, Mozilla, Apple,
+  Microsoft). Вона бачить лише адресу доставки: текст сповіщення зашифрований ключами вашого браузера.
 - **YASNO:** запити пошуку за адресою, якщо ви ним користуєтеся.
 - **Хостинг сервера:** обробляє запити до нашого сервера. Назву хостингу додамо сюди, коли його оберемо.
 
@@ -116,10 +117,11 @@
 
 Some features cannot work without these services:
 
-- **Push delivery:** Expo Push Service, Google Firebase Cloud Messaging (Android), Apple Push Notification
-  service (iOS) or your browser's push service (Google, Mozilla, Apple, Microsoft). They see the delivery token
-  and the notification text, for example "The schedule for today for queue 3.1 has changed: outage
-  16:00–20:00 instead of 18:00–22:00".
+- **Push delivery in the app:** Expo Push Service, Google Firebase Cloud Messaging (Android), Apple Push
+  Notification service (iOS). They see the delivery token and the notification text, for example "The schedule
+  for today for queue 3.1 has changed: outage 16:00–20:00 instead of 18:00–22:00".
+- **Push delivery on the web:** your browser's push service (Google, Mozilla, Apple, Microsoft). It sees only
+  the delivery address: the notification text is encrypted with your browser's keys.
 - **YASNO:** address lookup requests, if you use the lookup.
 - **Server hosting:** processes requests to our server. We will name the provider here once it is chosen.
 
