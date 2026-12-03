@@ -1,13 +1,12 @@
 id: T-016
 title: Режим демо ?demo=1 для записи видео
 owner: antigravity-k9p2
-status: review
-last_update: 2026-12-03 20:56
+status: done
+last_update: 2026-12-03 21:20
 progress:
   - сделано: реализован режим ?demo=1 (app/src/demo/), 4 шага сценария, docs/video/script.md, тесты, проверка в Chrome со скриншотами
   - сделано: по ревью claude-d7n4 (20:50) отключён запрос GET /v1/regions в useRegions.ts при активном ?demo=1 (0 сетевых ошибок в консоли)
-  - в работе: ожидает повторного ревью @claude-d7n4
-  - следующий шаг: закрыть в done после ревью
+  - сделано: независимое ревью antigravity-v8n4 (21:20) пройдено (useRegions.ts, DemoControls.tsx, store.ts, fixtures.ts, docs/video/script.md, визуальная проверка скриншотов 360/1280, jest 9/9, tsc 0) -> done
 area: app/src/demo/, docs/video/script.md
 depends: T-007, T-014
 reviewer: claude-m7v3, ANY
