@@ -209,14 +209,14 @@ def find_grids(img_rgb: np.ndarray) -> list[Grid]:
                 if rows[-1] - rows[0] < bh * 0.3:
                     continue
                 y0, y1 = rows[0], rows[-1]
-                cols_e = _extend_run(cols, lambda a, b: _share(nonbg, y0, y1, a, b),
+                cols_e = _extend_run(cols, lambda a, b, y0=y0, y1=y1: _share(nonbg, y0, y1, a, b),
                                      x, x + bw, 48 if len(cols) - 1 > 26 else 24)
                 target_cols = _snap_cols(len(cols_e) - 1)
                 if not target_cols:
                     continue
                 cols_e = _quantize_cols(cols_e, target_cols)
                 x0c, x1c = cols_e[0], cols_e[-1]
-                rows_e = _extend_run(rows, lambda a, b: _share(nonbg, a, b, x0c, x1c), y, y + bh, 64)
+                rows_e = _extend_run(rows, lambda a, b, x0c=x0c, x1c=x1c: _share(nonbg, a, b, x0c, x1c), y, y + bh, 64)
                 g = Grid(xs=cols_e, ys=rows_e, label_x0=float(x), polarity=polarity, header_y0=float(y))
                 exact = _snap_cols(len(cols_e) - 1) == len(cols_e) - 1
                 g.score = len(cols_e) * len(rows_e) * (1.0 if exact else 0.8)

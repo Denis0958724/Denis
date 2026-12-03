@@ -3,8 +3,10 @@ from __future__ import annotations
 
 import unittest
 
+import numpy as np
 from eval_schedule_parser import normalize_gt_cells
-from schedparse.parse import compress, default_queue_names, to_schedule_days
+from schedparse.grid import _quantize_cols, find_grids
+from schedparse.parse import _day_layout, compress, default_queue_names, to_schedule_days
 from schedparse.text import TextLine, intervals_to_slots, parse_list_layout, queue_of, times_in
 
 
@@ -75,6 +77,55 @@ class TextFallbackTests(unittest.TestCase):
         queues, notes = parse_list_layout(lines)
         self.assertEqual(queues, {"1.1": [(120, 1110)]})
         self.assertEqual(notes, [])
+
+
+class ColumnSnapTests(unittest.TestCase):
+    def test_run_with_one_extra_boundary_is_rebuilt_at_the_target(self) -> None:
+        cols = [float(i) for i in range(26)]  # 25 detected columns for a 24-column day
+        snapped = _quantize_cols(cols, 24)
+        self.assertEqual(len(snapped), 25)
+        self.assertAlmostEqual(snapped[0], 0.0)
+        self.assertAlmostEqual(snapped[-1], 25.0)
+        steps = {round(b - a, 6) for a, b in zip(snapped, snapped[1:], strict=False)}
+        self.assertEqual(steps, {round(25.0 / 24, 6)})
+
+    def test_exact_run_is_returned_unchanged(self) -> None:
+        cols = [float(i) * 2 for i in range(49)]
+        self.assertEqual(_quantize_cols(cols, 48), cols)
+
+    def test_one_missing_boundary_is_rebuilt_too(self) -> None:
+        cols = [float(i) for i in range(23)] + [24.5]  # 23 columns with a stretched last gap
+        snapped = _quantize_cols(cols, 24)
+        steps = {round(b - a, 6) for a, b in zip(snapped, snapped[1:], strict=False)}
+        self.assertEqual(steps, {round(24.5 / 24, 6)})
+
+
+class LightLineGridTests(unittest.TestCase):
+    """khmelnytskyi tables: white rules between coloured cells (light-line grids)."""
+
+    def _synthetic_light_grid(self) -> np.ndarray:
+        img = np.full((900, 1600, 3), 255, np.uint8)
+        x0, y0, cols, rows, cw, rh, gap = 120, 200, 24, 6, 55, 70, 2
+        for r in range(rows):
+            for c in range(cols):
+                v = 110 if (c + r) % 3 == 0 else 205
+                x = x0 + c * (cw + gap)
+                y = y0 + r * (rh + gap)
+                img[y:y + rh, x:x + cw] = (v, v, v)
+        return img
+
+    def test_light_line_table_is_found_as_24_columns(self) -> None:
+        grids = find_grids(self._synthetic_light_grid())
+        col_counts = sorted(g.n_cols for g in grids)
+        self.assertIn(24, col_counts)
+        self.assertNotIn(25, col_counts)  # a stray extra rule must not kill the grid
+
+    def test_day_layout_accepts_the_snapped_grid(self) -> None:
+        grids = find_grids(self._synthetic_light_grid())
+        g = max(grids, key=lambda x: x.score)
+        parts, layout = _day_layout([g])
+        self.assertTrue(parts)
+        self.assertIn(layout, ("single_hourly", "single_30min"))
 
 
 if __name__ == "__main__":
