@@ -312,6 +312,24 @@ def walk_class(c: Client, entries: list[dict], log) -> "OrderedDict[int, dict]":
         if e.get("exclude"):
             continue
         root = e["category"]
+        if root.startswith("search:"):
+            # full-text search over file pages (namespace 6), bitmaps only, at most `max` results
+            term = root[len("search:"):]
+            cap = int(e.get("max", 300))
+            got = 0
+            for d in c.query_all({"list": "search", "srsearch": f"{term} filetype:bitmap", "srnamespace": "6",
+                                  "srlimit": "100", "srprop": ""}):
+                for m in d.get("query", {}).get("search", []):
+                    if got >= cap:
+                        break
+                    rec = out.setdefault(m["pageid"], {"title": m["title"], "root": root, "found_in": []})
+                    if root not in rec["found_in"]:
+                        rec["found_in"].append(root)
+                    got += 1
+                if got >= cap:
+                    break
+            log(f"    search {term!r}: {got} files")
+            continue
         depth = int(e.get("depth", 0))
         seen_cats = set()
         queue = [(root, 0, root)]

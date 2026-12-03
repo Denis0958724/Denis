@@ -1,78 +1,388 @@
 {
   "powerbank": [
-    {"category": "Powerbanks", "depth": 2, "note": "main category, brand and model subcats (Anker, Xiaomi, Samsung, Sony, Energizer, USB-C power banks ...)"},
-    {"category": "Disassembled powerbanks", "depth": 0, "exclude": true, "note": "internals only, not the device as the user sees it"},
-    {"category": "Powerbank-sharing systems", "depth": 0, "exclude": true, "note": "rental kiosks, not handheld power banks"},
-    {"category": "EnMonster.com 怪獸充電", "depth": 0, "exclude": true, "note": "rental kiosks"}
+    {
+      "category": "Powerbanks",
+      "depth": 2,
+      "note": "main category, brand and model subcats (Anker, Xiaomi, Samsung, Sony, Energizer, USB-C power banks ...)"
+    },
+    {
+      "category": "Disassembled powerbanks",
+      "depth": 0,
+      "exclude": true,
+      "note": "internals only, not the device as the user sees it"
+    },
+    {
+      "category": "Powerbank-sharing systems",
+      "depth": 0,
+      "exclude": true,
+      "note": "rental kiosks, not handheld power banks"
+    },
+    {
+      "category": "EnMonster.com 怪獸充電",
+      "depth": 0,
+      "exclude": true,
+      "note": "rental kiosks"
+    }
   ],
   "power_station": [
-    {"category": "Portable power stations", "depth": 2, "note": "EcoFlow/Bluetti/Jackery/Anker SOLIX/Goal Zero/DJI/Yoshino; Commons has very few such photos"}
+    {
+      "category": "Portable power stations",
+      "depth": 2,
+      "note": "EcoFlow/Bluetti/Jackery/Anker SOLIX/Goal Zero/DJI/Yoshino; Commons has very few such photos"
+    },
+    {
+      "category": "search:EcoFlow",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:Bluetti",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:Jackery",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:Anker Solix",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:portable power station",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:Goal Zero Yeti",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:Allpowers",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:solar generator portable",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    }
   ],
   "ups": [
-    {"category": "Uninterruptible power supply", "depth": 2, "note": "UPS units incl. APC Back-UPS, APC Smart-UPS, MGE, DC output UPS"},
-    {"category": "Battery banks", "depth": 0, "exclude": true, "note": "battery rooms and racks, not UPS units"},
-    {"category": "MGE UPS 6000", "depth": 0, "exclude": true, "note": "industrial UPS internals and cabinets (dry-run review)"},
-    {"category": "DC output UPS", "depth": 0, "exclude": true, "note": "mostly fire alarm control panels (dry-run review)"}
+    {
+      "category": "Uninterruptible power supply",
+      "depth": 2,
+      "note": "UPS units incl. APC Back-UPS, APC Smart-UPS, MGE, DC output UPS"
+    },
+    {
+      "category": "Battery banks",
+      "depth": 0,
+      "exclude": true,
+      "note": "battery rooms and racks, not UPS units"
+    },
+    {
+      "category": "MGE UPS 6000",
+      "depth": 0,
+      "exclude": true,
+      "note": "industrial UPS internals and cabinets (dry-run review)"
+    },
+    {
+      "category": "DC output UPS",
+      "depth": 0,
+      "exclude": true,
+      "note": "mostly fire alarm control panels (dry-run review)"
+    },
+    {
+      "category": "search:APC Back-UPS",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:APC Smart-UPS",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:Eaton UPS",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:CyberPower UPS",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:uninterruptible power supply",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    },
+    {
+      "category": "search:UPS battery backup",
+      "max": 300,
+      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+    }
   ],
   "battery_12v": [
-    {"category": "Lead-acid batteries", "depth": 0, "note": "lead-acid batteries, mostly 12 V blocks"},
-    {"category": "Automobile batteries", "depth": 0, "note": "car batteries"},
-    {"category": "VRLA batteries", "depth": 0, "note": "sealed AGM/gel 12 V batteries (typical UPS/alarm batteries)"},
-    {"category": "Lead-acid batteries by capacity", "depth": 1, "note": "35-80 Ah car batteries"},
-    {"category": "Deep cycle batteries", "depth": 0, "note": ""},
-    {"category": "Lithium iron phosphate batteries", "depth": 0, "exclude": true, "note": "removed after spot check: mostly 3.2 V cells, EV/forklift packs and a trade-show photo with people, only 3-4 real 12 V blocks"}
+    {
+      "category": "Lead-acid batteries",
+      "depth": 0,
+      "note": "lead-acid batteries, mostly 12 V blocks"
+    },
+    {
+      "category": "Automobile batteries",
+      "depth": 0,
+      "note": "car batteries"
+    },
+    {
+      "category": "VRLA batteries",
+      "depth": 0,
+      "note": "sealed AGM/gel 12 V batteries (typical UPS/alarm batteries)"
+    },
+    {
+      "category": "Lead-acid batteries by capacity",
+      "depth": 1,
+      "note": "35-80 Ah car batteries"
+    },
+    {
+      "category": "Deep cycle batteries",
+      "depth": 0,
+      "note": ""
+    },
+    {
+      "category": "Lithium iron phosphate batteries",
+      "depth": 0,
+      "exclude": true,
+      "note": "removed after spot check: mostly 3.2 V cells, EV/forklift packs and a trade-show photo with people, only 3-4 real 12 V blocks"
+    }
   ],
   "rechargeable_lamp": [
-    {"category": "LED flashlights", "depth": 1, "note": "LED flashlights incl. Fenix, Genzo, Little Sun, solar LED flashlights"},
-    {"category": "Flashlights", "depth": 0, "note": "flashlights, files directly in the category only"},
-    {"category": "Flashlights by brand", "depth": 2, "note": "Varta, Daimon, Narva, CEAG, Bosch, Artas ..."},
-    {"category": "Flashlights by country", "depth": 1, "note": "small country subcats"},
-    {"category": "Maglite", "depth": 1, "note": "battery flashlights"},
-    {"category": "Energizer flashlights", "depth": 1, "note": ""},
-    {"category": "Eveready flashlights", "depth": 1, "note": ""},
-    {"category": "Dynamo torches", "depth": 1, "note": "hand-crank / rechargeable torches"},
-    {"category": "Portable emergency lights", "depth": 1, "note": "incl. fluorescent flashlights"},
-    {"category": "Penlight", "depth": 0, "note": "small pen flashlights"},
-    {"category": "Mobile phone flashlights", "depth": 0, "exclude": true, "note": "phones, not lamps"},
-    {"category": "LED head torches", "depth": 0, "exclude": true, "note": "usually worn by people"},
-    {"category": "Tactical lights", "depth": 0, "exclude": true, "note": "weapon lights, mostly soldiers"},
-    {"category": "People with flashlights", "depth": 0, "exclude": true, "note": "people"},
-    {"category": "Charles Lindbergh's flashlight", "depth": 0, "exclude": true, "note": "about 20 near-duplicate museum photos of one object (dry-run review)"},
-    {"category": "Flashlights in Germany", "depth": 0, "exclude": true, "note": "mixed content: book scans, rooms, tunnels (dry-run review)"},
-    {"category": "Disassembled dynamo torches", "depth": 0, "exclude": true, "note": "internals"}
+    {
+      "category": "LED flashlights",
+      "depth": 1,
+      "note": "LED flashlights incl. Fenix, Genzo, Little Sun, solar LED flashlights"
+    },
+    {
+      "category": "Flashlights",
+      "depth": 0,
+      "note": "flashlights, files directly in the category only"
+    },
+    {
+      "category": "Flashlights by brand",
+      "depth": 2,
+      "note": "Varta, Daimon, Narva, CEAG, Bosch, Artas ..."
+    },
+    {
+      "category": "Flashlights by country",
+      "depth": 1,
+      "note": "small country subcats"
+    },
+    {
+      "category": "Maglite",
+      "depth": 1,
+      "note": "battery flashlights"
+    },
+    {
+      "category": "Energizer flashlights",
+      "depth": 1,
+      "note": ""
+    },
+    {
+      "category": "Eveready flashlights",
+      "depth": 1,
+      "note": ""
+    },
+    {
+      "category": "Dynamo torches",
+      "depth": 1,
+      "note": "hand-crank / rechargeable torches"
+    },
+    {
+      "category": "Portable emergency lights",
+      "depth": 1,
+      "note": "incl. fluorescent flashlights"
+    },
+    {
+      "category": "Penlight",
+      "depth": 0,
+      "note": "small pen flashlights"
+    },
+    {
+      "category": "Mobile phone flashlights",
+      "depth": 0,
+      "exclude": true,
+      "note": "phones, not lamps"
+    },
+    {
+      "category": "LED head torches",
+      "depth": 0,
+      "exclude": true,
+      "note": "usually worn by people"
+    },
+    {
+      "category": "Tactical lights",
+      "depth": 0,
+      "exclude": true,
+      "note": "weapon lights, mostly soldiers"
+    },
+    {
+      "category": "People with flashlights",
+      "depth": 0,
+      "exclude": true,
+      "note": "people"
+    },
+    {
+      "category": "Charles Lindbergh's flashlight",
+      "depth": 0,
+      "exclude": true,
+      "note": "about 20 near-duplicate museum photos of one object (dry-run review)"
+    },
+    {
+      "category": "Flashlights in Germany",
+      "depth": 0,
+      "exclude": true,
+      "note": "mixed content: book scans, rooms, tunnels (dry-run review)"
+    },
+    {
+      "category": "Disassembled dynamo torches",
+      "depth": 0,
+      "exclude": true,
+      "note": "internals"
+    }
   ],
   "router": [
-    {"category": "Wi-Fi routers and access points", "depth": 2, "note": "Wi-Fi routers and APs by brand/model"},
-    {"category": "ADSL modems", "depth": 2, "note": "DSL modems and routers (Fritz!Box, Speedport, Livebox, Freebox ...)"},
-    {"category": "Cable modems", "depth": 2, "note": "DOCSIS cable modems"},
-    {"category": "MiFi", "depth": 1, "note": "pocket 3G/4G routers and USB modems"},
-    {"category": "Alternative (Wi-fi) router & access point firmware", "depth": 0, "exclude": true, "note": "firmware screenshots and logos"},
-    {"category": "MikroTik", "depth": 0, "exclude": true, "note": "company category (offices, logos, bare boards)"}
+    {
+      "category": "Wi-Fi routers and access points",
+      "depth": 2,
+      "note": "Wi-Fi routers and APs by brand/model"
+    },
+    {
+      "category": "ADSL modems",
+      "depth": 2,
+      "note": "DSL modems and routers (Fritz!Box, Speedport, Livebox, Freebox ...)"
+    },
+    {
+      "category": "Cable modems",
+      "depth": 2,
+      "note": "DOCSIS cable modems"
+    },
+    {
+      "category": "MiFi",
+      "depth": 1,
+      "note": "pocket 3G/4G routers and USB modems"
+    },
+    {
+      "category": "Alternative (Wi-fi) router & access point firmware",
+      "depth": 0,
+      "exclude": true,
+      "note": "firmware screenshots and logos"
+    },
+    {
+      "category": "MikroTik",
+      "depth": 0,
+      "exclude": true,
+      "note": "company category (offices, logos, bare boards)"
+    }
   ],
   "laptop": [
-    {"category": "Laptop computers with white background", "depth": 0, "note": "clean product shots"},
-    {"category": "Laptops", "depth": 0, "note": "files directly in the category only"},
-    {"category": "Detailed (close-up) views of Laptop computers", "depth": 0, "note": ""}
+    {
+      "category": "Laptop computers with white background",
+      "depth": 0,
+      "note": "clean product shots"
+    },
+    {
+      "category": "Laptops",
+      "depth": 0,
+      "note": "files directly in the category only"
+    },
+    {
+      "category": "Detailed (close-up) views of Laptop computers",
+      "depth": 0,
+      "note": ""
+    }
   ],
   "smartphone": [
-    {"category": "Front of smartphones", "depth": 0, "note": "large category, capped by --max-per-class"},
-    {"category": "Backs of smartphones", "depth": 0, "note": "large category, capped by --max-per-class"},
-    {"category": "Smartphones", "depth": 0, "note": "files directly in the category only"}
+    {
+      "category": "Front of smartphones",
+      "depth": 0,
+      "note": "large category, capped by --max-per-class"
+    },
+    {
+      "category": "Backs of smartphones",
+      "depth": 0,
+      "note": "large category, capped by --max-per-class"
+    },
+    {
+      "category": "Smartphones",
+      "depth": 0,
+      "note": "files directly in the category only"
+    }
   ],
   "tablet": [
-    {"category": "Tablet computers", "depth": 0, "note": "files directly in the category only"},
-    {"category": "E-readers", "depth": 0, "note": "e-book readers belong to tablet per DATA_CONTRACT"}
+    {
+      "category": "Tablet computers",
+      "depth": 0,
+      "note": "files directly in the category only"
+    },
+    {
+      "category": "E-readers",
+      "depth": 0,
+      "note": "e-book readers belong to tablet per DATA_CONTRACT"
+    }
   ],
   "other": [
-    {"category": "Television remote controls", "depth": 0, "note": "remote controls"},
-    {"category": "Full-size computer keyboards", "depth": 0, "note": "keyboards"},
-    {"category": "Solar calculators", "depth": 0, "note": "calculators"},
-    {"category": "Bluetooth speakers", "depth": 0, "note": "speakers"},
-    {"category": "Headphones", "depth": 0, "note": "headphones, people filtered by metadata"},
-    {"category": "Cardboard boxes", "depth": 0, "note": "boxes"},
-    {"category": "Stacks of books", "depth": 0, "note": "books"},
-    {"category": "Corded computer mice", "depth": 0, "note": "mice"},
-    {"category": "USB 2 legacy cables", "depth": 0, "note": "cables"},
-    {"category": "Feature phones", "depth": 0, "note": "button phones are class other per DATA_CONTRACT"}
+    {
+      "category": "Television remote controls",
+      "depth": 0,
+      "note": "remote controls"
+    },
+    {
+      "category": "Full-size computer keyboards",
+      "depth": 0,
+      "note": "keyboards"
+    },
+    {
+      "category": "Solar calculators",
+      "depth": 0,
+      "note": "calculators"
+    },
+    {
+      "category": "Bluetooth speakers",
+      "depth": 0,
+      "note": "speakers"
+    },
+    {
+      "category": "Headphones",
+      "depth": 0,
+      "note": "headphones, people filtered by metadata"
+    },
+    {
+      "category": "Cardboard boxes",
+      "depth": 0,
+      "note": "boxes"
+    },
+    {
+      "category": "Stacks of books",
+      "depth": 0,
+      "note": "books"
+    },
+    {
+      "category": "Corded computer mice",
+      "depth": 0,
+      "note": "mice"
+    },
+    {
+      "category": "USB 2 legacy cables",
+      "depth": 0,
+      "note": "cables"
+    },
+    {
+      "category": "Feature phones",
+      "depth": 0,
+      "note": "button phones are class other per DATA_CONTRACT"
+    }
   ]
 }
