@@ -319,6 +319,7 @@
     "ledA11y": "Light {{n}} of {{total}}",
     "blinking": "The last one blinks",
     "result": "That is about {{level}}",
+    "resultExact": "Will be saved as {{level}}",
     "displayLabel": "Number on the screen",
     "displayError": "From 0 to 100",
     "sliderLabel": "Charge, roughly",

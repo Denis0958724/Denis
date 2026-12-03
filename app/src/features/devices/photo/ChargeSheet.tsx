@@ -145,7 +145,10 @@ export function ChargeSheet({ reading, previousLevel, lang, onSave }: ChargeShee
 
       {answer && state.mode !== 'hidden' ? (
         <Text variant="bodyStrong" tabular>
-          {t('chargeSheet.result', { level: formatCharge(answer.charge, lang) })}
+          {/* A number read off a screen is exact; lights are only "about". */}
+          {t(state.mode === 'display' ? 'chargeSheet.resultExact' : 'chargeSheet.result', {
+            level: formatCharge(answer.charge, lang),
+          })}
         </Text>
       ) : null}
       <Button label={t('common.save')} disabled={!answer} onPress={() => answer && onSave(answer)} />

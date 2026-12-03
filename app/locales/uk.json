@@ -319,6 +319,7 @@
     "ledA11y": "Вогник {{n}} з {{total}}",
     "blinking": "Останній блимає",
     "result": "Це приблизно {{level}}",
+    "resultExact": "Буде збережено {{level}}",
     "displayLabel": "Число на екрані",
     "displayError": "Від 0 до 100",
     "sliderLabel": "Заряд приблизно",
