@@ -1,8 +1,8 @@
 id: T-076
 title: Оценка прерванного прогона модели 1 с web-картинками (train-only) и честный вывод в карточке
 owner: opencode-b6k2
-status: doing
-last_update: 2026-12-04 00:55
+status: review
+last_update: 2026-12-04 02:15
 area: ml/runs/device_type_web-20261203-223824, docs/models/device_type.md
 depends: T-031, T-068
 reviewer: ANY
