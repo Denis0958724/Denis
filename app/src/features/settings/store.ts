@@ -27,12 +27,14 @@ export interface SettingsState {
   address: string | null;
   buildingId: string | null;
   notifyLeadMinutes: number;
+  notificationsEnabled: boolean;
   onboarded: boolean;
   hydrated: boolean;
   setLanguage: (language: Language) => void;
   setThemeMode: (mode: ThemeMode) => void;
   setLocation: (location: Location) => void;
   setNotifyLeadMinutes: (minutes: number) => void;
+  setNotificationsEnabled: (enabled: boolean) => void;
   completeOnboarding: () => void;
   resetOnboarding: () => void;
   resetAllData: () => void;
@@ -49,6 +51,7 @@ export const useSettings = create<SettingsState>()(
       address: null,
       buildingId: null,
       notifyLeadMinutes: 30,
+      notificationsEnabled: false,
       onboarded: false,
       hydrated: false,
       setLanguage: (language) => set({ language }),
@@ -56,6 +59,7 @@ export const useSettings = create<SettingsState>()(
       setLocation: ({ region, queue, provider = null, address = null, buildingId = null }) =>
         set({ region, queue, provider, address, buildingId }),
       setNotifyLeadMinutes: (notifyLeadMinutes) => set({ notifyLeadMinutes }),
+      setNotificationsEnabled: (notificationsEnabled) => set({ notificationsEnabled }),
       completeOnboarding: () => set({ onboarded: true }),
       resetOnboarding: () => set({ onboarded: false }),
       resetAllData: () =>
@@ -66,6 +70,7 @@ export const useSettings = create<SettingsState>()(
           address: null,
           buildingId: null,
           notifyLeadMinutes: 30,
+          notificationsEnabled: false,
           onboarded: false,
         }),
     }),

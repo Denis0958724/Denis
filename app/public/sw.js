@@ -154,12 +154,19 @@ self.addEventListener('push', (event) => {
   const url = typeof payload.url === 'string' ? payload.url : '/';
 
   event.waitUntil(
-    self.registration.showNotification(title, {
-      body,
-      icon: '/icons/icon-192.png',
-      badge: '/icons/icon-192.png',
-      data: { url },
-    }),
+    Promise.all([
+      self.registration.showNotification(title, {
+        body,
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        data: { url },
+      }),
+      self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsList) => {
+        for (const client of clientsList) {
+          client.postMessage({ type: 'PUSH_SCHEDULE_UPDATE', payload });
+        }
+      }),
+    ]),
   );
 });
 
@@ -172,6 +179,9 @@ self.addEventListener('notificationclick', (event) => {
 
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientsList) => {
+      for (const client of clientsList) {
+        client.postMessage({ type: 'PUSH_SCHEDULE_UPDATE' });
+      }
       for (const client of clientsList) {
         if ('focus' in client) {
           return client.focus();

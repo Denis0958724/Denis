@@ -1,4 +1,6 @@
 import { useDevices } from '@/features/devices/store';
+import { cancelAllLocalNotifications } from '@/features/notifications/localScheduler';
+import { disablePush } from '@/features/notifications/pushManager';
 import { cacheKey } from '@/features/schedule/sync/cache';
 import { useSettings } from '@/features/settings/store';
 import { useDoneMarks } from '@/features/today/doneStore';
@@ -37,6 +39,8 @@ export async function clearAllUserData(): Promise<void> {
     }
   }
 
+  await disablePush().catch(() => undefined);
+  await cancelAllLocalNotifications().catch(() => undefined);
   await clearPwaDataCache();
   useSettings.getState().resetAllData();
 }

@@ -1,4 +1,4 @@
-import { ApiError, apiGet, buildUrl, NetworkError } from '../client';
+import { ApiError, apiGet, apiSend, buildUrl, NetworkError } from '../client';
 
 function response(status: number, body: unknown): Response {
   return {
@@ -44,5 +44,36 @@ describe('apiGet', () => {
       throw new TypeError('Network request failed');
     }) as unknown as typeof fetch;
     await expect(apiGet('/regions', undefined, fetchImpl)).rejects.toBeInstanceOf(NetworkError);
+  });
+});
+
+describe('apiSend', () => {
+  it('handles 204 No Content with JSON body', async () => {
+    const fetchImpl = jest.fn(async () => response(204, undefined)) as unknown as typeof fetch;
+    await expect(
+      apiSend('POST', '/push/subscribe', { kind: 'expo', token: 'ExponentPushToken[abc]', region: 'kyiv-city', queue: '1.1', lang: 'uk' }, fetchImpl),
+    ).resolves.toBeUndefined();
+    expect(fetchImpl).toHaveBeenCalledWith(
+      expect.stringContaining('/v1/push/subscribe'),
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({ 'Content-Type': 'application/json' }),
+      }),
+    );
+  });
+
+  it('turns error body into ApiError on DELETE', async () => {
+    const fetchImpl = (async () =>
+      response(429, { error: { code: 'too_many_requests', message: 'slow down' } })) as unknown as typeof fetch;
+    const err = await apiSend('DELETE', '/push/subscribe', { kind: 'expo', token: 'x' }, fetchImpl).catch((e) => e);
+    expect(err).toBeInstanceOf(ApiError);
+    expect(err).toMatchObject({ status: 429, code: 'too_many_requests', message: 'slow down' });
+  });
+
+  it('turns network rejection into NetworkError', async () => {
+    const fetchImpl = (async () => {
+      throw new TypeError('Failed to fetch');
+    }) as unknown as typeof fetch;
+    await expect(apiSend('POST', '/push/subscribe', {}, fetchImpl)).rejects.toBeInstanceOf(NetworkError);
   });
 });

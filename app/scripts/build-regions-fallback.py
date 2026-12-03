@@ -38,7 +38,9 @@ def queues_from_fixtures() -> dict[str, list[str]]:
         if not folder.is_dir():
             continue
         best: set[str] = set()
-        for path in sorted(folder.glob("*.json")):
+        for path in sorted(folder.iterdir()):
+            if not path.is_file() or path.suffix not in {".json", ".html", ".htm", ".xml", ".txt"}:
+                continue
             try:
                 days = parser.parse(path.read_bytes(), datetime.now(timezone.utc))
             except Exception:  # noqa: BLE001 - fixtures of other sources in the same folder

@@ -14,6 +14,7 @@ export function PrivacyCard() {
     { titleKey: 'settings.privacyServerTitle', bodyKey: 'settings.privacyServerBody' },
     { titleKey: 'settings.privacyAddressTitle', bodyKey: 'settings.privacyAddressBody' },
     { titleKey: 'settings.privacyPushTitle', bodyKey: 'settings.privacyPushBody' },
+    { titleKey: 'settings.privacyNotificationsTitle', bodyKey: 'settings.privacyNotificationsBody' },
     { titleKey: 'settings.privacyDeleteTitle', bodyKey: 'settings.privacyDeleteBody' },
   ];
 

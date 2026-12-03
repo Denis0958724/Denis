@@ -14,6 +14,8 @@ export interface ProviderOut {
   source_label_en: string;
   source_url: string;
   updated_at: string | null;
+  address_lookup?: boolean;
+  address_needs_city?: boolean;
 }
 
 export interface RegionOut {
@@ -22,6 +24,7 @@ export interface RegionOut {
   name_en: string;
   coverage: Coverage;
   available: boolean;
+  address_lookup?: boolean;
   providers: ProviderOut[];
   queues: string[];
 }
@@ -42,13 +45,61 @@ export interface ScheduleResponse {
 }
 
 export type OutageState = 'none' | 'suspected' | 'confirmed';
+export type OutageSourceKind = 'schedule_emergency' | 'official_channel' | 'user_reports' | 'air_alert';
+
+export interface OutageSourceOut {
+  kind: OutageSourceKind;
+  label_uk: string;
+  label_en: string;
+  observed_at: string;
+  url: string | null;
+}
 
 export interface OutageStatusResponse {
+  region: string;
+  queue: string;
   state: OutageState;
   since: string | null;
-  sources: string[];
-  alert_active: boolean;
+  sources: OutageSourceOut[];
+  alert_active: boolean | null;
   risk: 'low' | 'elevated' | 'high';
+  updated_at: string;
+}
+
+export interface VapidKeyResponse {
+  public_key: string;
+  updated_at: string;
+}
+
+export interface WebPushKeys {
+  p256dh: string;
+  auth: string;
+}
+
+export interface WebPushSubscription {
+  endpoint: string;
+  keys: WebPushKeys;
+}
+
+export interface PushTarget {
+  kind: 'expo' | 'webpush';
+  token?: string | null;
+  subscription?: WebPushSubscription | null;
+}
+
+export interface PushSubscribeRequest extends PushTarget {
+  region: string;
+  queue: string;
+  provider?: string | null;
+  lang: 'uk' | 'en';
+  lead_minutes?: number | null;
+}
+
+export interface PushUnsubscribeRequest extends PushTarget {
+  region?: string | null;
+  queue?: string | null;
+  provider?: string | null;
+  lang?: 'uk' | 'en' | null;
 }
 
 export interface ApiErrorBody {

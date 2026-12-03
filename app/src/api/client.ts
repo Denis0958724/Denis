@@ -1,6 +1,14 @@
 import { API_URL, REQUEST_TIMEOUT_MS } from '@/config';
 
-import type { ApiErrorBody, OutageStatusResponse, RegionsResponse, ScheduleResponse } from './types';
+import type {
+  ApiErrorBody,
+  OutageStatusResponse,
+  PushSubscribeRequest,
+  PushUnsubscribeRequest,
+  RegionsResponse,
+  ScheduleResponse,
+  VapidKeyResponse,
+} from './types';
 
 /** The server answered with an error body ({"error": {code, message}}) or a non-2xx status. */
 export class ApiError extends Error {
@@ -63,6 +71,35 @@ export async function apiGet<T>(path: string, params?: Params, fetchImpl: typeof
   return (await res.json()) as T;
 }
 
+export async function apiSend<T = void>(
+  method: 'POST' | 'DELETE',
+  path: string,
+  body: unknown,
+  fetchImpl: typeof fetch = fetch,
+): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  let res: Response;
+  try {
+    res = await fetchImpl(buildUrl(`${API_URL}/v1`, path), {
+      method,
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+  } catch (e) {
+    throw new NetworkError(e instanceof Error ? e.message : String(e));
+  } finally {
+    clearTimeout(timer);
+  }
+  if (!res.ok) throw await parseError(res);
+  if (res.status === 204) return undefined as T;
+  return (await res.json()) as T;
+}
+
 export const api = {
   regions: () => apiGet<RegionsResponse>('/regions'),
   schedule: (q: { region: string; queue: string; provider?: string | null; from?: string; days?: number }) =>
@@ -75,4 +112,7 @@ export const api = {
     }),
   outageStatus: (q: { region: string; queue: string; provider?: string | null }) =>
     apiGet<OutageStatusResponse>('/outage/status', q),
+  vapidKey: () => apiGet<VapidKeyResponse>('/push/vapid-key'),
+  subscribePush: (body: PushSubscribeRequest) => apiSend<void>('POST', '/push/subscribe', body),
+  unsubscribePush: (body: PushUnsubscribeRequest) => apiSend<void>('DELETE', '/push/subscribe', body),
 };

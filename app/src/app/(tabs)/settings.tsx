@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
@@ -11,6 +11,8 @@ import { ListRow } from '@/components/ui/ListRow';
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Text } from '@/components/ui/Text';
+import { cancelAllLocalNotifications, ensureLocalNotificationPermission } from '@/features/notifications/localScheduler';
+import { disablePush, enablePush } from '@/features/notifications/pushManager';
 import { findProvider, regionName, useRegions } from '@/features/schedule/sync/useRegions';
 import { clearAllUserData } from '@/features/settings/clearAllData';
 import { PrivacyCard } from '@/features/settings/PrivacyCard';
@@ -35,13 +37,17 @@ export default function SettingsScreen() {
   const queue = useSettings((s) => s.queue);
   const address = useSettings((s) => s.address);
   const notifyLeadMinutes = useSettings((s) => s.notifyLeadMinutes);
+  const notificationsEnabled = useSettings((s) => s.notificationsEnabled);
   const setLanguage = useSettings((s) => s.setLanguage);
   const setThemeMode = useSettings((s) => s.setThemeMode);
   const setNotifyLeadMinutes = useSettings((s) => s.setNotifyLeadMinutes);
+  const setNotificationsEnabled = useSettings((s) => s.setNotificationsEnabled);
 
   const [showPrivacy, setShowPrivacy] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [notifyBusy, setNotifyBusy] = useState(false);
+  const [notifyStatusKey, setNotifyStatusKey] = useState<string | null>(null);
 
   const { region, provider } = useMemo(
     () => findProvider(regions, regionId, providerId),
@@ -76,6 +82,85 @@ export default function SettingsScreen() {
     }
   };
 
+  const handleToggleNotifications = async () => {
+    if (notificationsEnabled) {
+      setNotifyBusy(true);
+      try {
+        await disablePush();
+        await cancelAllLocalNotifications();
+        setNotificationsEnabled(false);
+        setNotifyStatusKey('settings.notificationsStatusOff');
+      } finally {
+        setNotifyBusy(false);
+      }
+      return;
+    }
+
+    if (!regionId || !queue) {
+      setNotifyStatusKey('settings.notificationsNeedLocation');
+      return;
+    }
+
+    setNotifyBusy(true);
+    try {
+      if (Platform.OS !== 'web') {
+        const localPerm = await ensureLocalNotificationPermission();
+        if (localPerm === 'denied') {
+          setNotificationsEnabled(false);
+          setNotifyStatusKey('settings.notificationsStatusDenied');
+          return;
+        }
+        setNotificationsEnabled(true);
+        const pushRes = await enablePush({
+          region: regionId,
+          queue,
+          provider: providerId,
+          lang: language,
+          leadMinutes: notifyLeadMinutes,
+        });
+        setNotifyStatusKey(
+          pushRes.status === 'subscribed'
+            ? 'settings.notificationsStatusActive'
+            : 'settings.notificationsStatusLocalOnly',
+        );
+        return;
+      }
+
+      const pushRes = await enablePush({
+        region: regionId,
+        queue,
+        provider: providerId,
+        lang: language,
+        leadMinutes: notifyLeadMinutes,
+      });
+      if (pushRes.status === 'subscribed') {
+        setNotificationsEnabled(true);
+        setNotifyStatusKey('settings.notificationsStatusActive');
+      } else if (pushRes.status === 'server_unconfigured') {
+        setNotificationsEnabled(true);
+        setNotifyStatusKey('settings.notificationsStatusWebPending');
+      } else if (pushRes.status === 'denied') {
+        setNotificationsEnabled(false);
+        setNotifyStatusKey('settings.notificationsStatusDenied');
+      } else if (pushRes.status === 'unsupported') {
+        setNotificationsEnabled(false);
+        setNotifyStatusKey('settings.notificationsStatusUnsupported');
+      } else {
+        setNotificationsEnabled(false);
+        setNotifyStatusKey('today.errorNoData');
+      }
+    } finally {
+      setNotifyBusy(false);
+    }
+  };
+
+  const notificationStatusText = t(
+    notifyStatusKey ??
+      (notificationsEnabled
+        ? 'settings.notificationsStatusActive'
+        : 'settings.notificationsStatusOff'),
+  );
+
   return (
     <Screen>
       <Text variant="h1" accessibilityRole="header">
@@ -109,6 +194,25 @@ export default function SettingsScreen() {
             { value: '60', label: t('settings.leadMinutesOption', { minutes: 60 }) },
           ]}
         />
+        <Button
+          variant={notificationsEnabled ? 'secondary' : 'primary'}
+          label={
+            notificationsEnabled
+              ? t('settings.notificationsDisable')
+              : t('settings.notificationsEnable')
+          }
+          onPress={handleToggleNotifications}
+          busy={notifyBusy}
+          stretch
+        />
+        <Text variant="caption" tone="text2">
+          {notificationStatusText}
+        </Text>
+        {Platform.OS === 'web' ? (
+          <Text variant="caption" tone="text2">
+            {t('settings.notificationsWebNote')}
+          </Text>
+        ) : null}
       </Card>
 
       <Card>

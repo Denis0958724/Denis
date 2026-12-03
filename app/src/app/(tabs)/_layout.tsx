@@ -1,9 +1,15 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
+import { useNotificationSync } from '@/features/notifications/useNotificationSync';
 import { Icon, type IconName } from '@/icons/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
+
+function NotificationSyncBridge() {
+  useNotificationSync();
+  return null;
+}
 
 const tabs: { name: string; icon: IconName; label: string }[] = [
   { name: 'today', icon: 'tab-today', label: 'tabs.today' },
@@ -17,7 +23,9 @@ export default function TabsLayout() {
   const { t } = useTranslation();
 
   return (
-    <Tabs
+    <>
+      <NotificationSyncBridge />
+      <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
@@ -48,6 +56,7 @@ export default function TabsLayout() {
           }}
         />
       ))}
-    </Tabs>
+      </Tabs>
+    </>
   );
 }
