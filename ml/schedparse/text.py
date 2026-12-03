@@ -8,8 +8,8 @@ design, so "Черга 1.1" reads as "1.1" and "з 15:00 по 18:00" as "15:0018
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import cv2
 import numpy as np
@@ -64,14 +64,18 @@ def detect_lines(img_rgb: np.ndarray, min_h: int = 7) -> list[TextLine]:
     return lines
 
 
-def read_lines(img_rgb: np.ndarray, lines: list[TextLine], reader: Callable[[list[np.ndarray]], list[tuple[str, float]]],
-               pad: float = 0.25) -> list[TextLine]:
+def read_lines(
+    img_rgb: np.ndarray,
+    lines: list[TextLine],
+    reader: Callable[[list[np.ndarray]], list[tuple[str, float]]],
+    pad: float = 0.25,
+) -> list[TextLine]:
     crops = []
     H, W = img_rgb.shape[:2]
     for t in lines:
         p = int(t.h * pad)
         crops.append(img_rgb[max(0, t.y - p):min(H, t.y + t.h + p), max(0, t.x - p):min(W, t.x + t.w + p)])
-    for t, (txt, conf) in zip(lines, reader(crops) if crops else []):
+    for t, (txt, conf) in zip(lines, reader(crops) if crops else [], strict=True):
         t.text, t.conf = txt, conf
     return lines
 
@@ -117,7 +121,7 @@ def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, 
     for t in lines:
         ts = times_in(t.text)
         if len(ts) >= 2 and queue_of(t.text) is None:
-            for a, b in zip(ts[0::2], ts[1::2]):
+            for a, b in zip(ts[0::2], ts[1::2], strict=False):
                 if b == 0:
                     b = 1440
                 if b > a:
@@ -127,7 +131,6 @@ def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, 
         best, best_d = None, 1e9
         for lt, q in labels:
             v_overlap = min(t.y + t.h, lt.y + lt.h) - max(t.y, lt.y)
-            h_overlap = min(t.x + t.w, lt.x + lt.w) - max(t.x, lt.x)
             if v_overlap > 0.3 * min(t.h, lt.h) and lt.cx < t.cx:      # same row, label on the left
                 d = t.x - (lt.x + lt.w)
             elif lt.cy < t.cy:

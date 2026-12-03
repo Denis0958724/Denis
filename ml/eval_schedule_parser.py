@@ -23,7 +23,6 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-
 from common import aug
 from common.utils import ROOT
 from schedparse.text import intervals_to_slots
@@ -68,16 +67,40 @@ def excluded_files() -> set[str]:
     if not MANIFEST.exists():
         return set()
     with open(MANIFEST, encoding="utf-8") as f:
-        return {Path(r["file"]).name for r in csv.DictReader(f) if "exclu" in (r.get("notes", "") + r.get("split", "")).lower()}
+        return {
+            Path(r["file"]).name
+            for r in csv.DictReader(f)
+            if "exclu" in (r.get("notes", "") + r.get("split", "")).lower()
+        }
 
 
-def load_gt(img_path: Path, side: dict, ann_map: dict[str, Path] | None = None) -> tuple[dict[str, list[str]] | None, str]:
+def normalize_gt_cells(annotation: dict) -> dict[str, list[str]] | None:
+    """Return ground truth as 48 half-hour slots; hourly labels are repeated twice."""
+    cells = annotation.get("cells") or {}
+    slot_minutes = annotation.get("slot_minutes", 30)
+    expected = 1440 // slot_minutes if slot_minutes in (30, 60) else 0
+    if not cells or any(len(states) != expected for states in cells.values()):
+        return None
+    unreadable = set(annotation.get("unreadable", []))
+    out = {}
+    for queue, states in cells.items():
+        if queue in unreadable:
+            continue
+        out[queue] = states if slot_minutes == 30 else [state for state in states for _ in range(2)]
+    return out or None
+
+
+def load_gt(
+    img_path: Path,
+    side: dict,
+    ann_map: dict[str, Path] | None = None,
+) -> tuple[dict[str, list[str]] | None, str]:
     lab = (ann_map or {}).get(img_path.name) or ANNOTATIONS / (img_path.stem + ".json")
     if lab.exists():
         d = json.loads(lab.read_text(encoding="utf-8"))
-        cells = d.get("cells") or {}
-        if d.get("slot_minutes", 30) == 30 and cells:
-            return {q: v for q, v in cells.items() if q not in d.get("unreadable", [])}, d.get("label_method", "label")
+        cells = normalize_gt_cells(d)
+        if cells:
+            return cells, d.get("label_method", "label")
     if side.get("paired_text"):
         return gt_from_loe(side["paired_text"]), "operator_text"
     return None, "none"
@@ -151,7 +174,9 @@ def main() -> None:
     rng = np.random.default_rng(0)
     skip = excluded_files()
     ann_map = manifest_annotation_map()
-    per = defaultdict(lambda: {"images": 0, "found": 0, "cells": 0, "cells_ok": 0, "queues": 0, "queues_ok": 0, "no_gt": 0})
+    per = defaultdict(
+        lambda: {"images": 0, "found": 0, "cells": 0, "cells_ok": 0, "queues": 0, "queues_ok": 0, "no_gt": 0}
+    )
     rows = []
     provs = [p for p in a.providers.split(",") if p]
     for side_path in sorted(RAW.glob("*/*.json")):
@@ -180,21 +205,34 @@ def main() -> None:
             p["cells"] += len(truth)
             if pred is None:
                 continue
-            ok = sum(x == y for x, y in zip(pred, truth))
+            ok = sum(x == y for x, y in zip(pred, truth, strict=True))
             p["cells_ok"] += ok
             p["queues_ok"] += int(ok == len(truth))
-        rows.append({"file": img_path.name, "provider": prov, "gt": method, "layout": res.layout,
-                     "found": bool(res.queues), "notes": ";".join(res.notes)})
-    total = {k: sum(p[k] for p in per.values()) for k in ("images", "found", "cells", "cells_ok", "queues", "queues_ok", "no_gt")}
+        rows.append(
+            {
+                "file": img_path.name,
+                "provider": prov,
+                "gt": method,
+                "layout": res.layout,
+                "found": bool(res.queues),
+                "notes": ";".join(res.notes),
+            }
+        )
+    keys = ("images", "found", "cells", "cells_ok", "queues", "queues_ok", "no_gt")
+    total = {k: sum(p[k] for p in per.values()) for k in keys}
     report = {"degrade": a.degrade, "total": total, "per_provider": dict(per)}
     for name, p in list(per.items()) + [("ALL", total)]:
         if p["images"]:
-            print(f"{name:24s} images={p['images']:4d} found={p['found'] / p['images']:.3f} "
-                  f"cell_acc={p['cells_ok'] / max(1, p['cells']):.4f} queue_exact={p['queues_ok'] / max(1, p['queues']):.4f} no_gt={p['no_gt']}")
+            print(
+                f"{name:24s} images={p['images']:4d} found={p['found'] / p['images']:.3f} "
+                f"cell_acc={p['cells_ok'] / max(1, p['cells']):.4f} "
+                f"queue_exact={p['queues_ok'] / max(1, p['queues']):.4f} no_gt={p['no_gt']}"
+            )
         elif p["no_gt"]:
             print(f"{name:24s} no ground truth yet: {p['no_gt']} images")
     if a.out:
-        Path(a.out).write_text(json.dumps({"report": report, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+        report_json = json.dumps({"report": report, "rows": rows}, indent=2, ensure_ascii=False)
+        Path(a.out).write_text(report_json, encoding="utf-8")
 
 
 if __name__ == "__main__":

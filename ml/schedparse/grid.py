@@ -164,6 +164,20 @@ def _snap_cols(n: int) -> int | None:
     return None
 
 
+def _quantize_cols(cols: list[float], target: int) -> list[float]:
+    """Rebuild a column run that has one spurious or missing boundary at the exact target.
+
+    The time grid is equally spaced by definition, so when the detected count differs from the
+    target by one (a faint extra rule or a line the morphology missed) the boundaries are rebuilt
+    from the run's own extent. Without this, ``_day_layout`` rejects an otherwise good grid
+    (khmelnytskyi light-line tables: 25 detected columns for a 24-column day).
+    """
+    if len(cols) - 1 == target:
+        return cols
+    step = (cols[-1] - cols[0]) / target
+    return [cols[0] + i * step for i in range(target + 1)]
+
+
 def find_grids(img_rgb: np.ndarray) -> list[Grid]:
     gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
     h, w = gray.shape
@@ -197,8 +211,10 @@ def find_grids(img_rgb: np.ndarray) -> list[Grid]:
                 y0, y1 = rows[0], rows[-1]
                 cols_e = _extend_run(cols, lambda a, b: _share(nonbg, y0, y1, a, b),
                                      x, x + bw, 48 if len(cols) - 1 > 26 else 24)
-                if not _snap_cols(len(cols_e) - 1):
+                target_cols = _snap_cols(len(cols_e) - 1)
+                if not target_cols:
                     continue
+                cols_e = _quantize_cols(cols_e, target_cols)
                 x0c, x1c = cols_e[0], cols_e[-1]
                 rows_e = _extend_run(rows, lambda a, b: _share(nonbg, a, b, x0c, x1c), y, y + bh, 64)
                 g = Grid(xs=cols_e, ys=rows_e, label_x0=float(x), polarity=polarity, header_y0=float(y))
