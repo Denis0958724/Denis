@@ -76,6 +76,8 @@ def main() -> int:
     ap.add_argument("sheet")
     ap.add_argument("--reject", default="")
     ap.add_argument("--reason-reject", default="wrong object or unusable")
+    ap.add_argument("--reject2", default="")
+    ap.add_argument("--reason-reject2", default="wrong object or unusable")
     ap.add_argument("--people", default="", help="reject: person, face or body part in frame")
     ap.add_argument("--dup", default="", help="reject: same object as another kept image")
     ap.add_argument("--bad", default="", help="reject: partial, sliver, blurred or too small crop")
@@ -94,7 +96,7 @@ def main() -> int:
     source, sheet_class, _nn = a.sheet.split("__")
     rows = load()
     reasons: dict[int, str] = {}
-    for opt, why in ((a.reject, a.reason_reject), (a.bad, "partial, sliver, blurred or too small"),
+    for opt, why in ((a.reject, a.reason_reject), (a.reject2, a.reason_reject2), (a.bad, "partial, sliver, blurred or too small"),
                      (a.dup, "same object as another kept image"), (a.people, "person, face or body part in frame"),
                      (a.private, "document, badge, network key or serial label in frame"),
                      (a.packaging, "product box, advert or packaging")):

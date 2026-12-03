@@ -1,6 +1,6 @@
 # Атрибуция: изображения, собранные image-hunter (T-064)
 
-Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T04:44:43+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
+Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T06:05:11+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
 
 | Файл | Название | Автор | Лицензия | Источник |
 |---|---|---|---|---|
@@ -15,8 +15,26 @@
 | cc_3040249233.jpg | MacBook Light | DeclanTM | CC-BY-2.0 | https://www.flickr.com/photos/36006949@N00/3040249233/ |
 | cc_3072525427.jpg | Meizu M8: Standby | bfishadow | CC-BY-2.0 | https://www.flickr.com/photos/61368956@N00/3072525427/ |
 | cc_3073364018.jpg | Meizu M8: Main Screen | bfishadow | CC-BY-2.0 | https://www.flickr.com/photos/61368956@N00/3073364018/ |
+| cc_1014951114.jpg | Three used car batteries are stacked haphazardly against a weathered wooden wall | LosAnheles | CC-BY-2.0 | https://www.flickr.com/photos/37319092@N00/1014951114/ |
+| cc_1198901607.jpg | Trunk | Ryan Frost | CC-BY-2.0 | https://www.flickr.com/photos/10666258@N07/1198901607/ |
+| cc_2046238900.jpg | A close-up, side-profile view reveals the exposed internal mechanics of a vehicl | fasteddy760 | CC-BY-2.0 | https://www.flickr.com/photos/12325836@N06/2046238900/ |
+| cc_2254069550.jpg | The open hood of a dark blue car frames a close-up view of a dusty, off-white ca | Draco2008 | CC-BY-2.0 | https://www.flickr.com/photos/23448975@N04/2254069550/ |
+| cc_3148183090.jpg | Rabbit | SNappa2006 | CC-BY-2.0 | https://www.flickr.com/photos/65613740@N00/3148183090/ |
+| cc_3849332031.jpg | Gettin' juiced | Charles Williams | CC-BY-2.0 | https://www.flickr.com/photos/99652207@N00/3849332031/ |
+| cc_3849340725.jpg | Gettin' juiced | Charles Williams | CC-BY-2.0 | https://www.flickr.com/photos/99652207@N00/3849340725/ |
+| cc_3850135778.jpg | Gettin' juiced | Charles Williams | CC-BY-2.0 | https://www.flickr.com/photos/99652207@N00/3850135778/ |
 | cc_423164320.jpg | Wavehunt Router   Battery | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/423164320/ |
 | cc_4775634766.jpg | Bank | Todd Huffman | CC-BY-2.0 | https://www.flickr.com/photos/99287245@N00/4775634766/ |
+| cc_4921571165.jpg | 100W panel set up | ryochiji | CC-BY-2.0 | https://www.flickr.com/photos/66685169@N00/4921571165/ |
+| cc_50896674.jpg | Side valve | Elsie esq. | CC-BY-2.0 | https://www.flickr.com/photos/61132483@N00/50896674/ |
+| cc_6947654888.jpg | Fuse Holder and Connection off Starting Battery | andyarthur | CC-BY-2.0 | https://www.flickr.com/photos/45846171@N04/6947654888/ |
+| cc_6947657704.jpg | Second (Inverter) Battery, Battery Isolator (Relay), Second Fuse Tap | andyarthur | CC-BY-2.0 | https://www.flickr.com/photos/45846171@N04/6947657704/ |
+| cc_6947660202.jpg | Second Battery (Marine) for Powering Inverter | andyarthur | CC-BY-2.0 | https://www.flickr.com/photos/45846171@N04/6947660202/ |
+| cc_6947668682.jpg | Fuse Tap from Throttle Position Sensor to Excite Battery Isolator Relay | andyarthur | CC-BY-2.0 | https://www.flickr.com/photos/45846171@N04/6947668682/ |
+| cc_72610850.jpg | Uh-oh... | sylvar | CC-BY-2.0 | https://www.flickr.com/photos/44124401501@N01/72610850/ |
+| cc_831416888.jpg | Can't get a better earth than this? | exfordy | CC-BY-2.0 | https://www.flickr.com/photos/32659528@N00/831416888/ |
+| cc_8480754316.jpg | Step 8: 2012 Jeep Wrangler JK stability control / traction control / ESP kill sw | zombieite | CC-BY-2.0 | https://www.flickr.com/photos/78593866@N00/8480754316/ |
+| cc_8611287771.jpg | Airstrike winch & battery | MikeBlogs | CC-BY-2.0 | https://www.flickr.com/photos/31477768@N00/8611287771/ |
 | cc_10185792214.jpg | A black smartphone with a yellow protective case rests on the left side of a wea | bebal | CC-BY-2.0 | https://www.flickr.com/photos/54881156@N00/10185792214/ |
 | cc_10227129553.jpg | A display of mophie portable power accessories is arranged on a smooth, off-whit | Compudemano | CC-BY-2.0 | https://www.flickr.com/photos/44797427@N08/10227129553/ |
 | cc_10259602896.jpg | A silver rectangular power bank sits to the left of a white smartphone on a dark | uka0310 | CC-BY-2.0 | https://www.flickr.com/photos/22867977@N03/10259602896/ |
@@ -90,24 +108,42 @@
 | cc_2777962793.jpg | Lightpainting Tools | geishaboy500 | CC-BY-2.0 | https://www.flickr.com/photos/49503154413@N01/2777962793/ |
 | cc_3008518148.jpg | My Surefire E1L - Small and Handy | koalazymonkey | CC-BY-2.0 | https://www.flickr.com/photos/9544998@N04/3008518148/ |
 | cc_335150467.jpg | Torchlight | sonictk | CC-BY-2.0 | https://www.flickr.com/photos/22349721@N00/335150467/ |
+| cc_1199129709.jpg | A white landline telephone with a coiled cord and matching handset sits on a dar | Dirkusmaximus | CC-BY-2.0 | https://www.flickr.com/photos/9558858@N02/1199129709/ |
+| cc_13099440374.jpg | A white square wireless access point with four external antennas mounts directly | ㌍㍍ a.k.a. d.Joker | CC-BY-2.0 | https://www.flickr.com/photos/115719799@N03/13099440374/ |
+| cc_13946524644.jpg | A cluster of electronic networking devices sits haphazardly on a speckled terraz | kirby wu | CC-BY-2.0 | https://www.flickr.com/photos/14424948@N08/13946524644/ |
 | cc_1448796172.jpg | D-Link DI-524 dressed | schoschie | CC-BY-2.0 | https://www.flickr.com/photos/87569910@N00/1448796172/ |
+| cc_1464606533.jpg | A blue plastic wireless access point router sits prominently on a wooden surface | roland | CC-BY-2.0 | https://www.flickr.com/photos/35034347371@N01/1464606533/ |
+| cc_163722081.jpg | A silver D-Link DSL-G604T ADSL router stands vertically atop a blue Linksys Wire | googlisti | CC-BY-2.0 | https://www.flickr.com/photos/33257058@N00/163722081/ |
+| cc_2056968850.jpg | A blue and black Linksys broadband wireless router sits prominently on a simple  | hr.icio | CC-BY-2.0 | https://www.flickr.com/photos/20425995@N00/2056968850/ |
+| cc_2100796421.jpg | Back Of The Router | DeclanTM | CC-BY-2.0 | https://www.flickr.com/photos/36006949@N00/2100796421/ |
 | cc_237953.jpg | iBook G4 | mrbill | CC-BY-2.0 | https://www.flickr.com/photos/41894183508@N01/237953/ |
+| cc_24076634.jpg | A black and blue Linksys wireless router sits centrally on a light-colored woode | Jemimus | CC-BY-2.0 | https://www.flickr.com/photos/12967790@N00/24076634/ |
 | cc_2782030448.jpg | Asus WL-500g Premium V.2 | feesta | CC-BY-2.0 | https://www.flickr.com/photos/45527691@N00/2782030448/ |
 | cc_2835160856.jpg | DD-WRT'd | Ben Mason | CC-BY-2.0 | https://www.flickr.com/photos/8477934@N03/2835160856/ |
 | cc_3409580561.jpg | 4G and 3G and Wifi Router by CradlePoint | nan palmero | CC-BY-2.0 | https://www.flickr.com/photos/97402086@N00/3409580561/ |
 | cc_3502785071.jpg | IMG_0424 cable modem | kainr | CC-BY-2.0 | https://www.flickr.com/photos/23401759@N00/3502785071/ |
 | cc_3920087337.jpg | work | jeffisageek | CC-BY-2.0 | https://www.flickr.com/photos/99628798@N00/3920087337/ |
 | cc_3937718731.jpg | Me and my MiFi | whatleydude | CC-BY-2.0 | https://www.flickr.com/photos/85318305@N00/3937718731/ |
+| cc_4061199414.jpg | Dial up modem | andrewrendell | CC-BY-2.0 | https://www.flickr.com/photos/27526427@N05/4061199414/ |
 | cc_416517158.jpg | Orange Internet | Cristiano Betta | CC-BY-2.0 | https://www.flickr.com/photos/45488928@N00/416517158/ |
 | cc_421395397.jpg | Linksys Routers | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/421395397/ |
 | cc_421395410.jpg | Linksys Routers | david.dolphin | CC-BY-2.0 | https://www.flickr.com/photos/33539684@N00/421395410/ |
+| cc_4257188606.jpg | new router set up | Sean MacEntee | CC-BY-2.0 | https://www.flickr.com/photos/18090920@N07/4257188606/ |
 | cc_4271097701.jpg | FONERA 2.0n | Andrew Currie | CC-BY-2.0 | https://www.flickr.com/photos/54329815@N00/4271097701/ |
 | cc_458064928.jpg | Our home wireless router | tawalker | CC-BY-2.0 | https://www.flickr.com/photos/30139045@N00/458064928/ |
+| cc_4932198489.jpg | wireless office ready to handle 80  developers | Nima Badiey | CC-BY-2.0 | https://www.flickr.com/photos/63298932@N00/4932198489/ |
 | cc_5309867377.jpg | Network Corner | bfishadow | CC-BY-2.0 | https://www.flickr.com/photos/61368956@N00/5309867377/ |
 | cc_5377257505.jpg | Home server setup (2011 version) | tawalker | CC-BY-2.0 | https://www.flickr.com/photos/30139045@N00/5377257505/ |
 | cc_5494659909.jpg | Cisco Wireless Access Point | Per Olof Forsberg | CC-BY-2.0 | https://www.flickr.com/photos/55907694@N04/5494659909/ |
 | cc_5495250916.jpg | Cisco Wireless Access Point | Per Olof Forsberg | CC-BY-2.0 | https://www.flickr.com/photos/55907694@N04/5495250916/ |
+| cc_6058332451.jpg | Less 365 | bandyroos | CC-BY-2.0 | https://www.flickr.com/photos/71482150@N00/6058332451/ |
 | cc_6168483285.jpg | A Billion times better Project 365(3) Day 231 | Keith Williamson | CC-BY-2.0 | https://www.flickr.com/photos/34673186@N03/6168483285/ |
+| cc_6411094853.jpg | OSM Hack Weekend (Saturday) | Alexander Kachkaev | CC-BY-2.0 | https://www.flickr.com/photos/42892566@N08/6411094853/ |
+| cc_6625454.jpg | Wireless Mini | mrbill | CC-BY-2.0 | https://www.flickr.com/photos/41894183508@N01/6625454/ |
+| cc_7078398327.jpg | Blue leds added to fonera. | openfly | CC-BY-2.0 | https://www.flickr.com/photos/31040609@N02/7078398327/ |
+| cc_7188406792.jpg | Free wi-fi, cool! | Tilemahos Efthimiadis | CC-BY-2.0 | https://www.flickr.com/photos/64379474@N00/7188406792/ |
+| cc_8728994145.jpg | Wall mounted digital thermometer, Gigaset basestation & TP-LINK TL-WR1043ND | Kai Hendry | CC-BY-2.0 | https://www.flickr.com/photos/16105436@N00/8728994145/ |
+| cc_9711493180.jpg | Network Cupboard tidyup | Docklandsboy | CC-BY-2.0 | https://www.flickr.com/photos/40246732@N00/9711493180/ |
 | cc_9736658840.jpg | wireless router | Sean MacEntee | CC-BY-2.0 | https://www.flickr.com/photos/18090920@N07/9736658840/ |
 | cc_2635516072.jpg | A close-up view captures the illuminated control panel of a dark gray APC Back-U | harrysachz | CC-BY-2.0 | https://www.flickr.com/photos/86421529@N00/2635516072/ |
 | cc_3837185723.jpg | A black APC Back-UPS RS 1200 power supply unit sits upright on a tiled floor, it | LeandroPerini | CC-BY-2.0 | https://www.flickr.com/photos/31235649@N03/3837185723/ |
