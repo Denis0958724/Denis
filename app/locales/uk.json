@@ -364,7 +364,20 @@
     "backToWeek": "До списку тижня",
     "photoButton": "Фото графіка",
     "photoSoonTitle": "Розпізнавання фото графіка готується",
-    "photoSoonBody": "Незабаром тут можна буде сфотографувати таблицю з каналу чи сайту оператора."
+    "photoSoonBody": "Незабаром тут можна буде сфотографувати таблицю з каналу чи сайту оператора.",
+    "manualButton": "Ввести графік вручну",
+    "manualEditButton": "Змінити ручний графік",
+    "manualTitle": "Ручний графік: {{day}}",
+    "manualHint": "Торкайтеся годин: 1 раз — немає світла, 2 рази — можливо, 3 рази — є світло.",
+    "manualShortOn": "Є",
+    "manualShortOff": "Немає",
+    "manualShortMaybe": "Можл.",
+    "stateOn": "світло є",
+    "stateOff": "світла немає",
+    "stateMaybe": "можливе відключення",
+    "manualCellA11y": "З {{start}} до {{end}}: {{state}}",
+    "manualReset": "Усе зі світлом",
+    "manualRemove": "Прибрати ручний"
   },
   "notify": {
     "charge": {

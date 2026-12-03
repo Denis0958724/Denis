@@ -364,7 +364,20 @@
     "backToWeek": "Back to week",
     "photoButton": "Photo of schedule",
     "photoSoonTitle": "Schedule photo reading is coming soon",
-    "photoSoonBody": "Soon you will be able to take a photo of an operator's schedule table here."
+    "photoSoonBody": "Soon you will be able to take a photo of an operator's schedule table here.",
+    "manualButton": "Enter schedule manually",
+    "manualEditButton": "Edit manual schedule",
+    "manualTitle": "Manual schedule: {{day}}",
+    "manualHint": "Tap hours: once for no power, twice for possible outage, three times for power on.",
+    "manualShortOn": "On",
+    "manualShortOff": "Off",
+    "manualShortMaybe": "Maybe",
+    "stateOn": "power on",
+    "stateOff": "no power",
+    "stateMaybe": "possible outage",
+    "manualCellA11y": "From {{start}} to {{end}}: {{state}}",
+    "manualReset": "All on",
+    "manualRemove": "Remove manual"
   },
   "notify": {
     "charge": {

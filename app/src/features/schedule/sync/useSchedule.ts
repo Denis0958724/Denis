@@ -8,6 +8,9 @@ import { DEMO_LOCATION, getDemoScheduleResponse } from '@/demo/fixtures';
 import { useDemoStore } from '@/demo/store';
 import type { ScheduleDay } from '@/domain/types';
 import { useIsOffline } from '@/features/network/useNetwork';
+import { mergeScheduleDays } from '@/features/schedule/manual/manualSchedule';
+import { manualLocationKey, useManualSchedules } from '@/features/schedule/manual/store';
+import { findProvider, useRegions } from '@/features/schedule/sync/useRegions';
 import { useSettings } from '@/features/settings/store';
 import { kv } from '@/storage/kv';
 
@@ -48,11 +51,15 @@ export function useSchedule(): ScheduleState {
   const demoStep = useDemoStore((s) => s.step);
   const location = useLocation();
   const offline = useIsOffline();
+  const { regions } = useRegions();
+  const { region: regionInfo } = findProvider(regions, location?.region ?? null, location?.provider);
+  const isAutoRegion = !regionInfo || regionInfo.coverage === 'auto';
+  const manualByDate = useManualSchedules((s) => (location ? s.byLocation[manualLocationKey(location)] : undefined));
   const key = location ? cacheKey(location) : '';
   const [cache, setCache] = useState<{ key: string; value: CachedSchedule | null } | null>(null);
 
   useEffect(() => {
-    if (demoActive || !location) return;
+    if (demoActive || !location || !isAutoRegion) return;
     let alive = true;
     loadCachedSchedule(kv, location).then((value) => {
       if (alive) setCache({ key: cacheKey(location), value });
@@ -60,14 +67,14 @@ export function useSchedule(): ScheduleState {
     return () => {
       alive = false;
     };
-  }, [demoActive, location]);
+  }, [demoActive, isAutoRegion, location]);
 
-  const cacheReady = !location || cache?.key === key;
-  const cached = cache?.key === key ? cache.value : null;
+  const cacheReady = !location || !isAutoRegion || cache?.key === key;
+  const cached = isAutoRegion && cache?.key === key ? cache.value : null;
 
   const query = useQuery({
     queryKey: scheduleQueryKey(location),
-    enabled: !demoActive && location !== null,
+    enabled: !demoActive && location !== null && isAutoRegion,
     staleTime: SCHEDULE_STALE_MS,
     queryFn: async (): Promise<CachedSchedule> => {
       const loc = location as LocationKey;
@@ -77,6 +84,15 @@ export function useSchedule(): ScheduleState {
       return value;
     },
   });
+
+  const fresh = isAutoRegion ? (query.data ?? null) : null;
+  const shown = fresh ?? cached;
+  const manualDays = useMemo(() => (manualByDate ? Object.values(manualByDate) : []), [manualByDate]);
+  const officialDays = shown?.response.days;
+  const mergedDays = useMemo(
+    () => mergeScheduleDays(officialDays ?? [], manualDays),
+    [officialDays, manualDays],
+  );
 
   if (demoActive) {
     const response = getDemoScheduleResponse(demoStep);
@@ -94,20 +110,22 @@ export function useSchedule(): ScheduleState {
     };
   }
 
-  const fresh = query.data ?? null;
-  const shown = fresh ?? cached;
+  const latestManualAt = manualDays.reduce<string | null>(
+    (latest, d) => (!latest || d.fetched_at > latest ? d.fetched_at : latest),
+    null,
+  );
   return {
     location,
     response: shown?.response ?? null,
-    days: shown?.response.days ?? [],
-    receivedAt: shown?.receivedAt ?? null,
-    loading: location !== null && !shown && (!cacheReady || query.isPending) && !query.isError,
-    refreshing: query.isFetching,
-    error: query.error ?? null,
+    days: mergedDays,
+    receivedAt: shown?.receivedAt ?? latestManualAt,
+    loading: isAutoRegion && location !== null && !shown && manualDays.length === 0 && (!cacheReady || query.isPending) && !query.isError,
+    refreshing: isAutoRegion ? query.isFetching : false,
+    error: isAutoRegion ? (query.error ?? null) : null,
     offline,
-    fromCache: !fresh && !!cached,
+    fromCache: isAutoRegion ? !fresh && !!cached : false,
     refresh: () => {
-      query.refetch().catch(() => undefined);
+      if (isAutoRegion) query.refetch().catch(() => undefined);
     },
   };
 }

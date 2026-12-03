@@ -10,10 +10,13 @@ import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
+import { useDemoStore } from '@/demo/store';
 import { useIsOffline } from '@/features/network/useNetwork';
+import { manualLocationKey, useManualSchedules } from '@/features/schedule/manual/store';
 import { DayScheduleView } from '@/features/schedule/screen/DayScheduleView';
 import { formatShortDate, pickDayForSegment, type ScheduleSegment } from '@/features/schedule/screen/helpers';
 import { useScheduleHistory } from '@/features/schedule/screen/historyApi';
+import { ManualScheduleCard } from '@/features/schedule/screen/ManualScheduleCard';
 import { PhotoScheduleCard } from '@/features/schedule/screen/PhotoScheduleCard';
 import { WeekScheduleView } from '@/features/schedule/screen/WeekScheduleView';
 import { findProvider, regionName, sourceLabel, useRegions } from '@/features/schedule/sync/useRegions';
@@ -27,10 +30,16 @@ import { space } from '@/theme/tokens';
 export default function ScheduleScreen() {
   const { t } = useTranslation();
   const lang = useSettings((s) => s.language);
+  const demoActive = useDemoStore((s) => s.active);
   const now = useMinuteNow();
   const offline = useIsOffline();
   const schedule = useSchedule();
   const { regions } = useRegions();
+  const saveManualDay = useManualSchedules((s) => s.saveDay);
+  const removeManualDay = useManualSchedules((s) => s.removeDay);
+  const manualByDate = useManualSchedules((s) =>
+    schedule.location ? s.byLocation[manualLocationKey(schedule.location)] : undefined,
+  );
 
   const [segment, setSegment] = useState<ScheduleSegment>('today');
   const [pickedWeekDate, setPickedWeekDate] = useState<string | null>(null);
@@ -56,7 +65,8 @@ export default function ScheduleScreen() {
     return pickDayForSegment(days, segment, now);
   }, [days, segment, pickedWeekDate, todayIso, now]);
 
-  const historyDate = segment !== 'week' || pickedWeekDate ? activeDayPick.targetDate : null;
+  const historyDate =
+    region?.coverage === 'auto' && (segment !== 'week' || pickedWeekDate) ? activeDayPick.targetDate : null;
   const historyQuery = useScheduleHistory(location, historyDate);
 
   if (!location) {
@@ -180,6 +190,25 @@ export default function ScheduleScreen() {
           />
         </View>
       )}
+
+      {!demoActive && (segment !== 'week' || pickedWeekDate) ? (
+        <ManualScheduleCard
+          key={activeDayPick.targetDate}
+          location={location}
+          targetDate={activeDayPick.targetDate}
+          dayTitle={
+            segment === 'today'
+              ? t('schedule.segmentToday')
+              : segment === 'tomorrow'
+                ? t('schedule.segmentTomorrow')
+                : formatShortDate(activeDayPick.targetDate, lang)
+          }
+          currentDay={activeDayPick.day}
+          hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate])}
+          onSave={(day) => saveManualDay(location, day)}
+          onRemove={() => removeManualDay(location, activeDayPick.targetDate)}
+        />
+      ) : null}
 
       <PhotoScheduleCard />
 
