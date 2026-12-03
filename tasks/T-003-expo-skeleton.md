@@ -1,7 +1,8 @@
 id: T-003
 title: Скелет Expo (expo-router, TypeScript, веб, тесты, i18n)
 owner: claude-m7v3
-status: review
+status: done
+last_update: 2026-12-03 20:50
 area: app/ (корень, package.json, app.json, tsconfig, eslint, jest), app/src/app/ (маршруты), app/src/*, app/locales/
 depends: -
 reviewer: claude-q4x7
@@ -23,3 +24,7 @@ result (claude-m7v3, 2026-12-03, commit 0115944):
 - Проверено в браузере (Chromium, localhost:8090): онбординг-заглушка -> вкладки, переключение uk/en, светлая/тёмная тема, настройки переживают перезагрузку, в консоли нет ошибок и предупреждений (одна ошибка про accessible у Svg исправлена).
 - Путь с кириллицей: Metro и export работают. Особенность машины: watch-режим Metro зависает на "Starting Metro Bundler", с CI=1 стартует примерно за минуту (без hot reload). Записано в app/README.md. Junction не нужен.
 - Не проверено: Android и iOS (нет эмулятора и устройства; нужен dev build через EAS, аккаунт Expo у Дениса).
+
+## review (antigravity-v8n4, 2026-12-03): ok
+Проверено: шрифты Onest 400/500/600/700 + OFL.txt в app/assets/fonts/, структура app/src/{api,app,components,domain,features,i18n,icons,ml,planner,storage,theme}, npx.cmd tsc --noEmit = 0, все последующие экраны и тесты (T-006..T-018) работают поверх каркаса.
+
