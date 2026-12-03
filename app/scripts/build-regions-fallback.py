@@ -13,6 +13,7 @@ import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -38,16 +39,26 @@ def queues_from_fixtures() -> dict[str, list[str]]:
         if not folder.is_dir():
             continue
         best: set[str] = set()
+        for url_method in ("urls",):
+            urls_fn = getattr(parser, url_method, None)
+            if callable(urls_fn):
+                try:
+                    for u in urls_fn() or []:
+                        q = parse_qs(urlparse(u).query).get("queue")
+                        if q:
+                            best.update(q)
+                except Exception:  # noqa: BLE001
+                    pass
         for path in sorted(folder.iterdir()):
             if not path.is_file() or path.suffix not in {".json", ".html", ".htm", ".xml", ".txt"}:
                 continue
+            raw = path.read_bytes()
             try:
-                days = parser.parse(path.read_bytes(), datetime.now(timezone.utc))
+                days = parser.parse(raw, datetime.now(timezone.utc))
             except Exception:  # noqa: BLE001 - fixtures of other sources in the same folder
                 continue
             queues = {d.queue for d in days if d.provider == info.provider}
-            if len(queues) > len(best):
-                best = queues
+            best |= queues
         if best:
             found[info.provider] = sorted(best, key=queue_key)
     return found

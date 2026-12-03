@@ -1,5 +1,6 @@
 import { api, ApiError } from '@/api/client';
 import type { PushTarget } from '@/api/types';
+import { kyivDate } from '@/planner/time';
 import { kv } from '@/storage/kv';
 
 import { urlBase64ToUint8Array } from './format';
@@ -8,7 +9,7 @@ import type { PushResult, PushSyncParams } from './types';
 
 export type { PushResult, PushSyncParams } from './types';
 
-function makeSyncKey(params: PushSyncParams, endpoint: string): string {
+function makeSyncKey(params: PushSyncParams, endpoint: string, dayKey: string): string {
   return JSON.stringify([
     endpoint,
     params.region,
@@ -16,6 +17,7 @@ function makeSyncKey(params: PushSyncParams, endpoint: string): string {
     params.queue,
     params.lang,
     params.leadMinutes,
+    dayKey,
   ]);
 }
 
@@ -44,7 +46,10 @@ function toPushTarget(sub: PushSubscription): PushTarget | null {
   };
 }
 
-export async function enablePush(params: PushSyncParams): Promise<PushResult> {
+export async function enablePush(
+  params: PushSyncParams,
+  nowMs: number = Date.now(),
+): Promise<PushResult> {
   if (!isWebPushSupported()) {
     return { status: 'unsupported' };
   }
@@ -96,7 +101,7 @@ export async function enablePush(params: PushSyncParams): Promise<PushResult> {
 
     await savePushState({
       target,
-      syncKey: makeSyncKey(params, target.subscription.endpoint),
+      syncKey: makeSyncKey(params, target.subscription.endpoint, kyivDate(nowMs)),
     });
 
     return { status: 'subscribed', target };
@@ -108,7 +113,10 @@ export async function enablePush(params: PushSyncParams): Promise<PushResult> {
   }
 }
 
-export async function syncPushSubscription(params: PushSyncParams): Promise<PushResult | null> {
+export async function syncPushSubscription(
+  params: PushSyncParams,
+  nowMs: number = Date.now(),
+): Promise<PushResult | null> {
   if (!isWebPushSupported() || Notification.permission !== 'granted') {
     return null;
   }
@@ -129,7 +137,7 @@ export async function syncPushSubscription(params: PushSyncParams): Promise<Push
   }
 
   const saved = await loadPushState();
-  const nextSyncKey = makeSyncKey(params, target.subscription.endpoint);
+  const nextSyncKey = makeSyncKey(params, target.subscription.endpoint, kyivDate(nowMs));
   if (saved?.syncKey === nextSyncKey) {
     return { status: 'subscribed', target };
   }

@@ -3,6 +3,7 @@ import { createInstance } from 'i18next';
 
 import { api, ApiError } from '@/api/client';
 import type { Device, ScheduleDay } from '@/domain/types';
+import { deviceDisplayName } from '@/features/devices/displayName';
 import { clearAllUserData } from '@/features/settings/clearAllData';
 import { useSettings } from '@/features/settings/store';
 import en from '@/../locales/en.json';
@@ -13,12 +14,17 @@ import { kv } from '@/storage/kv';
 
 import { formatPlannedNotification, urlBase64ToUint8Array } from '../format';
 import { cancelAllLocalNotifications, syncLocalNotifications } from '../localScheduler';
+/* eslint-disable import/no-duplicates */
+import {
+  subscribeIncomingPush as subscribeNativeIncomingPush,
+} from '../pushManager';
 import {
   disablePush as disableWebPush,
   enablePush as enableWebPush,
   subscribeIncomingPush as subscribeWebIncomingPush,
   syncPushSubscription as syncWebPushSubscription,
 } from '../pushManager.web';
+/* eslint-enable import/no-duplicates */
 import {
   loadPushState,
   loadScheduledState,
@@ -203,6 +209,37 @@ describe('formatPlannedNotification', () => {
       expect(formattedUk.body).toContain('Павербанк Baseus');
       expect(formattedUk.body).toContain('12:00');
     }
+
+    // BUG-015: unnamed type-named devices saved in uk ("Павербанк", "Роутер") translate to English when mapped with deviceDisplayName
+    const unnamedDevices: Device[] = [
+      { ...SAMPLE_DEVICES[0], name: 'Павербанк' },
+      { ...SAMPLE_DEVICES[1], name: 'Роутер' },
+    ];
+    const mappedEn = unnamedDevices.map((d) => ({ ...d, name: deviceDisplayName(d, i18nEn.t.bind(i18nEn)) }));
+    const planEn = buildPlan({
+      now: nowIso,
+      horizonHours: 48,
+      days,
+      powerNow: 'on',
+      outageConfirmed: false,
+      risk: 'low',
+      devices: mappedEn,
+      prefs: { leadMinutes: 30 },
+    });
+    const plannedEn = buildNotificationSchedule({
+      now: nowIso,
+      days,
+      plan: planEn,
+      devices: mappedEn,
+      prefs: { leadMinutes: 30 },
+    });
+    const chargeEn = plannedEn.find((p) => p.kind === 'charge');
+    expect(chargeEn).toBeDefined();
+    if (chargeEn) {
+      const formattedEn = formatPlannedNotification(chargeEn, i18nEn.t.bind(i18nEn));
+      expect(formattedEn.body).toContain('Power bank');
+      expect(formattedEn.body).not.toContain('Павербанк');
+    }
   });
 });
 
@@ -366,39 +403,65 @@ describe('web push manager', () => {
     const subSpy = jest.spyOn(api, 'subscribePush').mockResolvedValue(undefined);
     const unsubSpy = jest.spyOn(api, 'unsubscribePush').mockResolvedValue(undefined);
 
-    const res = await enableWebPush({
-      region: 'kyiv-city',
-      queue: '19.1',
-      provider: 'dtek-kyiv',
-      lang: 'uk',
-      leadMinutes: 30,
-    });
+    const day1Ms = Date.parse('2026-12-03T10:00:00+02:00');
+    const day2Ms = Date.parse('2026-12-04T09:00:00+02:00');
+
+    const res = await enableWebPush(
+      {
+        region: 'kyiv-city',
+        queue: '19.1',
+        provider: 'dtek-kyiv',
+        lang: 'uk',
+        leadMinutes: 30,
+      },
+      day1Ms,
+    );
     expect(res.status).toBe('subscribed');
     expect(vapidSpy).toHaveBeenCalledTimes(1);
     expect(subSpy).toHaveBeenCalledTimes(1);
     expect(await loadPushState()).not.toBeNull();
 
-    // Re-sync with identical params -> no extra POST
-    const dup = await syncWebPushSubscription({
-      region: 'kyiv-city',
-      queue: '19.1',
-      provider: 'dtek-kyiv',
-      lang: 'uk',
-      leadMinutes: 30,
-    });
+    // Re-sync with identical params on same Kyiv day -> no extra POST
+    const dup = await syncWebPushSubscription(
+      {
+        region: 'kyiv-city',
+        queue: '19.1',
+        provider: 'dtek-kyiv',
+        lang: 'uk',
+        leadMinutes: 30,
+      },
+      day1Ms + 60_000,
+    );
     expect(dup?.status).toBe('subscribed');
     expect(subSpy).toHaveBeenCalledTimes(1);
 
-    // Re-sync with changed leadMinutes -> sends updated subscription
-    const updated = await syncWebPushSubscription({
-      region: 'kyiv-city',
-      queue: '19.1',
-      provider: 'dtek-kyiv',
-      lang: 'uk',
-      leadMinutes: 15,
-    });
-    expect(updated?.status).toBe('subscribed');
+    // BUG-017: Re-sync on the next Kyiv day with identical params -> re-subscribes once per day
+    const nextDay = await syncWebPushSubscription(
+      {
+        region: 'kyiv-city',
+        queue: '19.1',
+        provider: 'dtek-kyiv',
+        lang: 'uk',
+        leadMinutes: 30,
+      },
+      day2Ms,
+    );
+    expect(nextDay?.status).toBe('subscribed');
     expect(subSpy).toHaveBeenCalledTimes(2);
+
+    // Re-sync with changed leadMinutes -> sends updated subscription
+    const updated = await syncWebPushSubscription(
+      {
+        region: 'kyiv-city',
+        queue: '19.1',
+        provider: 'dtek-kyiv',
+        lang: 'uk',
+        leadMinutes: 15,
+      },
+      day2Ms + 60_000,
+    );
+    expect(updated?.status).toBe('subscribed');
+    expect(subSpy).toHaveBeenCalledTimes(3);
     expect(subSpy).toHaveBeenLastCalledWith(
       expect.objectContaining({ lang: 'uk', lead_minutes: 15, queue: '19.1' }),
     );
@@ -475,5 +538,33 @@ describe('clearAllUserData notification cleanup', () => {
     expect(Notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalledTimes(1);
     expect(unsubSpy).toHaveBeenCalledTimes(1);
     expect(await kv.getItem(PUSH_TARGET_KV_KEY)).toBeNull();
+  });
+});
+
+describe('native subscribeIncomingPush filtering', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('ignores local reminder kinds and triggers callback on remote push notifications', () => {
+    const onUpdate = jest.fn();
+    const stop = subscribeNativeIncomingPush(onUpdate);
+
+    const receivedCb = (Notifications.addNotificationReceivedListener as jest.Mock).mock.calls[0][0];
+    receivedCb({ request: { content: { data: { kind: 'before_off' } } } });
+    receivedCb({ request: { content: { data: { kind: 'charge' } } } });
+    expect(onUpdate).toHaveBeenCalledTimes(0);
+
+    receivedCb({ request: { content: { data: { type: 'schedule_changed' } } } });
+    expect(onUpdate).toHaveBeenCalledTimes(1);
+
+    const responseCb = (Notifications.addNotificationResponseReceivedListener as jest.Mock).mock.calls[0][0];
+    responseCb({ notification: { request: { content: { data: { kind: 'power_back' } } } } });
+    expect(onUpdate).toHaveBeenCalledTimes(1);
+
+    responseCb({ notification: { request: { content: { data: {} } } } });
+    expect(onUpdate).toHaveBeenCalledTimes(2);
+
+    stop();
   });
 });

@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications';
 
 import { api, ApiError } from '@/api/client';
 import type { PushTarget } from '@/api/types';
+import { kyivDate } from '@/planner/time';
 import { kv } from '@/storage/kv';
 
 import { ensureLocalNotificationPermission } from './localScheduler';
@@ -12,7 +13,9 @@ import type { PushResult, PushSyncParams } from './types';
 
 export type { PushResult, PushSyncParams } from './types';
 
-function makeSyncKey(params: PushSyncParams, token: string): string {
+const LOCAL_KINDS = new Set(['before_off', 'charge', 'power_back']);
+
+function makeSyncKey(params: PushSyncParams, token: string, dayKey: string): string {
   return JSON.stringify([
     token,
     params.region,
@@ -20,6 +23,7 @@ function makeSyncKey(params: PushSyncParams, token: string): string {
     params.queue,
     params.lang,
     params.leadMinutes,
+    dayKey,
   ]);
 }
 
@@ -36,7 +40,10 @@ function getEasProjectId(): string | null {
   return null;
 }
 
-export async function enablePush(params: PushSyncParams): Promise<PushResult> {
+export async function enablePush(
+  params: PushSyncParams,
+  nowMs: number = Date.now(),
+): Promise<PushResult> {
   const permission = await ensureLocalNotificationPermission();
   if (permission !== 'granted') {
     return { status: 'denied' };
@@ -64,7 +71,7 @@ export async function enablePush(params: PushSyncParams): Promise<PushResult> {
     });
     await savePushState({
       target,
-      syncKey: makeSyncKey(params, tokenRes.data),
+      syncKey: makeSyncKey(params, tokenRes.data, kyivDate(nowMs)),
     });
     return { status: 'subscribed', target };
   } catch (err) {
@@ -75,12 +82,15 @@ export async function enablePush(params: PushSyncParams): Promise<PushResult> {
   }
 }
 
-export async function syncPushSubscription(params: PushSyncParams): Promise<PushResult | null> {
+export async function syncPushSubscription(
+  params: PushSyncParams,
+  nowMs: number = Date.now(),
+): Promise<PushResult | null> {
   const saved = await loadPushState();
   if (!saved || saved.target.kind !== 'expo' || !saved.target.token) {
     return null;
   }
-  const nextSyncKey = makeSyncKey(params, saved.target.token);
+  const nextSyncKey = makeSyncKey(params, saved.target.token, kyivDate(nowMs));
   if (saved.syncKey === nextSyncKey) {
     return { status: 'subscribed', target: saved.target };
   }
@@ -109,11 +119,19 @@ export async function disablePush(): Promise<void> {
 }
 
 export function subscribeIncomingPush(onUpdate: () => void): () => void {
-  const sub1 = Notifications.addNotificationReceivedListener(() => {
-    onUpdate();
+  const isRemotePush = (notification: Notifications.Notification): boolean => {
+    const kind = notification.request?.content?.data?.kind;
+    return typeof kind !== 'string' || !LOCAL_KINDS.has(kind);
+  };
+  const sub1 = Notifications.addNotificationReceivedListener((notification) => {
+    if (isRemotePush(notification)) {
+      onUpdate();
+    }
   });
-  const sub2 = Notifications.addNotificationResponseReceivedListener(() => {
-    onUpdate();
+  const sub2 = Notifications.addNotificationResponseReceivedListener((response) => {
+    if (isRemotePush(response.notification)) {
+      onUpdate();
+    }
   });
   return () => {
     sub1.remove();

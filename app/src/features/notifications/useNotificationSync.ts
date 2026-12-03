@@ -1,7 +1,8 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { deviceDisplayName } from '@/features/devices/displayName';
 import { useDevices } from '@/features/devices/store';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
@@ -25,7 +26,12 @@ export function useNotificationSync(): void {
   const provider = useSettings((s) => s.provider);
   const queue = useSettings((s) => s.queue);
 
-  const devices = useDevices((s) => s.devices);
+  const storedDevices = useDevices((s) => s.devices);
+  // Reasons name devices: unnamed ones get their type in the current language (BUG-015).
+  const devices = useMemo(
+    () => storedDevices.map((d) => ({ ...d, name: deviceDisplayName(d, t) })),
+    [storedDevices, t],
+  );
   const schedule = useSchedule();
   const { days, response } = schedule;
   const wasEnabled = useRef(notificationsEnabled);
@@ -46,7 +52,10 @@ export function useNotificationSync(): void {
     }
     wasEnabled.current = true;
 
-    if (days.length === 0) return;
+    if (days.length === 0) {
+      cancelAllLocalNotifications().catch(() => undefined);
+      return;
+    }
 
     const nowIso = fmtIso(Date.now());
     try {

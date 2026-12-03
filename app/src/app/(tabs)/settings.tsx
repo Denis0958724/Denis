@@ -135,7 +135,7 @@ export default function SettingsScreen() {
       });
       if (pushRes.status === 'subscribed') {
         setNotificationsEnabled(true);
-        setNotifyStatusKey('settings.notificationsStatusActive');
+        setNotifyStatusKey('settings.notificationsStatusWebActive');
       } else if (pushRes.status === 'server_unconfigured') {
         setNotificationsEnabled(true);
         setNotifyStatusKey('settings.notificationsStatusWebPending');
@@ -154,11 +154,14 @@ export default function SettingsScreen() {
     }
   };
 
+  const defaultActiveKey =
+    Platform.OS === 'web'
+      ? 'settings.notificationsStatusWebActive'
+      : 'settings.notificationsStatusActive';
+
   const notificationStatusText = t(
     notifyStatusKey ??
-      (notificationsEnabled
-        ? 'settings.notificationsStatusActive'
-        : 'settings.notificationsStatusOff'),
+      (notificationsEnabled ? defaultActiveKey : 'settings.notificationsStatusOff'),
   );
 
   return (
@@ -180,20 +183,22 @@ export default function SettingsScreen() {
       <Card>
         <ListRow
           label={t('settings.notifications')}
-          description={t('settings.notificationsLeadHint')}
+          description={Platform.OS === 'web' ? undefined : t('settings.notificationsLeadHint')}
           leading={<Icon name="bell" size={20} color={colors.text2} />}
           last
         />
-        <SegmentedControl<LeadChoice>
-          accessibilityLabel={t('settings.notifications')}
-          value={leadValue}
-          onChange={(val) => setNotifyLeadMinutes(Number(val))}
-          segments={[
-            { value: '15', label: t('settings.leadMinutesOption', { minutes: 15 }) },
-            { value: '30', label: t('settings.leadMinutesOption', { minutes: 30 }) },
-            { value: '60', label: t('settings.leadMinutesOption', { minutes: 60 }) },
-          ]}
-        />
+        {Platform.OS !== 'web' ? (
+          <SegmentedControl<LeadChoice>
+            accessibilityLabel={t('settings.notifications')}
+            value={leadValue}
+            onChange={(val) => setNotifyLeadMinutes(Number(val))}
+            segments={[
+              { value: '15', label: t('settings.leadMinutesOption', { minutes: 15 }) },
+              { value: '30', label: t('settings.leadMinutesOption', { minutes: 30 }) },
+              { value: '60', label: t('settings.leadMinutesOption', { minutes: 60 }) },
+            ]}
+          />
+        ) : null}
         <Button
           variant={notificationsEnabled ? 'secondary' : 'primary'}
           label={
