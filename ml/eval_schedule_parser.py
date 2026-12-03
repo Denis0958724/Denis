@@ -29,8 +29,21 @@ from common.utils import ROOT
 from schedparse.text import intervals_to_slots
 
 RAW = ROOT / "data" / "schedule_images" / "raw"
-LABELS = ROOT / "ml" / "datasets" / "schedule_images" / "labels"
+ANNOTATIONS = ROOT / "ml" / "datasets" / "schedule_images" / "annotations"
 MANIFEST = ROOT / "ml" / "datasets" / "schedule_images" / "manifest.csv"
+
+
+def manifest_annotation_map() -> dict[str, Path]:
+    """file name -> annotation path from manifest.csv column annotation_file (T-063 puts them in annotations/)."""
+    out: dict[str, Path] = {}
+    if not MANIFEST.exists():
+        return out
+    with open(MANIFEST, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            af = (r.get("annotation_file") or "").strip()
+            if af:
+                out[Path(r["file"]).name] = ROOT / af
+    return out
 
 LOE_LINE = re.compile(r"Група\s+(\d+\.\d)\.\s*(.*?)</p>", re.S)
 LOE_IV = re.compile(r"з\s*(\d{1,2}):(\d{2})\s*до\s*(\d{1,2}):(\d{2})")
@@ -58,8 +71,8 @@ def excluded_files() -> set[str]:
         return {Path(r["file"]).name for r in csv.DictReader(f) if "exclu" in (r.get("notes", "") + r.get("split", "")).lower()}
 
 
-def load_gt(img_path: Path, side: dict) -> tuple[dict[str, list[str]] | None, str]:
-    lab = LABELS / (img_path.stem + ".json")
+def load_gt(img_path: Path, side: dict, ann_map: dict[str, Path] | None = None) -> tuple[dict[str, list[str]] | None, str]:
+    lab = (ann_map or {}).get(img_path.name) or ANNOTATIONS / (img_path.stem + ".json")
     if lab.exists():
         d = json.loads(lab.read_text(encoding="utf-8"))
         cells = d.get("cells") or {}
@@ -91,6 +104,40 @@ def degrade(img: np.ndarray, kind: str, rng: np.random.Generator) -> np.ndarray:
     return img
 
 
+def make_digits_reader():
+    """CRNN digits reader over a list of RGB crops, using ml/models/digits.onnx (T-033)."""
+    try:
+        import onnxruntime as ort
+        from infer.runtime import ctc_greedy, letterbox
+    except Exception:
+        return None
+    man = json.loads((ROOT / "ml" / "models" / "manifest.json").read_text(encoding="utf-8"))
+    e = next((m for m in man["models"] if m["name"] == "digits"), None)
+    if e is None:
+        return None
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 2
+    sess = ort.InferenceSession(str(ROOT / "ml" / "models" / e["file"]), so, providers=["CPUExecutionProvider"])
+    _, _, h, w = e["input"]["shape"]
+    charset = e["output"]["charset"]
+    iname = e["input"]["name"]
+
+    def reader(crops):
+        import cv2
+        import numpy as np
+        batch = []
+        for c in crops:
+            g = letterbox(cv2.cvtColor(c, cv2.COLOR_RGB2GRAY), h, w)
+            batch.append(((g.astype(np.float32) / 255 - 0.5) / 0.5)[None, None])
+        if not batch:
+            return []
+        x = np.concatenate(batch, 0)
+        logp = sess.run(None, {iname: x})[0]
+        return [ctc_greedy(logp[i], charset) for i in range(x.shape[0])]
+
+    return reader
+
+
 def main() -> None:
     from schedparse.parse import parse_image
     ap = argparse.ArgumentParser()
@@ -98,9 +145,12 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--providers", default="")
     ap.add_argument("--out", default="")
+    ap.add_argument("--no-text", action="store_true", help="disable the CRNN text fallback")
     a = ap.parse_args()
+    text_reader = None if a.no_text else make_digits_reader()
     rng = np.random.default_rng(0)
     skip = excluded_files()
+    ann_map = manifest_annotation_map()
     per = defaultdict(lambda: {"images": 0, "found": 0, "cells": 0, "cells_ok": 0, "queues": 0, "queues_ok": 0, "no_gt": 0})
     rows = []
     provs = [p for p in a.providers.split(",") if p]
@@ -112,7 +162,7 @@ def main() -> None:
         img_path = side_path.with_name(side.get("file_name", side_path.stem + ".png"))
         if not img_path.exists() or img_path.name in skip:
             continue
-        gt, method = load_gt(img_path, side)
+        gt, method = load_gt(img_path, side, ann_map)
         p = per[prov]
         if gt is None:
             p["no_gt"] += 1
@@ -121,7 +171,7 @@ def main() -> None:
             continue
         img = cv2.cvtColor(cv2.imdecode(np.fromfile(str(img_path), np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
         img = degrade(img, a.degrade, rng)
-        res = parse_image(img)
+        res = parse_image(img, text_reader=text_reader)
         p["images"] += 1
         p["found"] += int(bool(res.queues))
         for q, truth in gt.items():

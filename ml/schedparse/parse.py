@@ -64,13 +64,44 @@ def _day_layout(grids: list[Grid]) -> tuple[list[tuple[Grid, int, int]], str]:
     return [], "unsupported"
 
 
-def parse_image(img_rgb: np.ndarray, palette_model=None) -> ParseResult:
+def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
+    """Fallback for list/card layouts (Chernihiv, Lviv, Sumy): text lines read by the digit CRNN.
+
+    text_reader: callable(list of RGB crops) -> list[(text, conf)]. Returns queues as 48 slots.
+    """
+    from schedparse.text import detect_lines, intervals_to_slots, parse_list_layout, read_lines
+
+    res = ParseResult()
+    res.layout = "text_list"
+    lines = detect_lines(img_rgb)
+    if not lines or text_reader is None:
+        res.notes.append("no_text_lines")
+        return res
+    lines = read_lines(img_rgb, lines, text_reader)
+    per_queue, notes = parse_list_layout(lines)
+    res.notes.extend(notes)
+    for q, ivs in per_queue.items():
+        if not ivs:
+            continue
+        res.queues[q] = intervals_to_slots(ivs)
+        res.confidence[q] = [0.5] * SLOTS
+    if not res.queues:
+        res.notes.append("no_queues_in_text")
+    return res
+
+
+def parse_image(img_rgb: np.ndarray, palette_model=None, text_reader=None) -> ParseResult:
     res = ParseResult()
     grids = find_grids(img_rgb)
     parts, layout = _day_layout(grids)
     res.layout = layout
     if not parts:
         res.notes.append("table_not_found")
+        if text_reader is not None:
+            tr = parse_text_image(img_rgb, text_reader)
+            if tr.queues:
+                tr.notes.extend(res.notes)
+                return tr
         return res
     n_rows = parts[0][0].n_rows
     lab = np.zeros((n_rows, SLOTS, 3), np.float32)
