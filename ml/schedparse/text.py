@@ -15,6 +15,8 @@ import cv2
 import numpy as np
 
 TIME_RE = re.compile(r"([0-2]?\d):([0-5]\d)")
+# 4-digit groups like "0230" or "2000" that the CRNN emits when it drops the colon
+HHMM_RE = re.compile(r"(?<![\d:])(\d{2})(\d{2})(?![\d:])")
 QUEUE_RE = re.compile(r"^(\d{1,2})[.\-/](\d)$")
 
 
@@ -75,14 +77,28 @@ def read_lines(img_rgb: np.ndarray, lines: list[TextLine], reader: Callable[[lis
 
 
 def times_in(text: str) -> list[int]:
-    """Minutes since midnight for every HH:MM in the text; 24:00 allowed as the end of the day."""
-    out = []
+    """Minutes since midnight for every time in the text, left to right; 24:00 allowed as day end.
+
+    Recovers bare 4-digit HHMM groups (CRNN often drops the colon: "0230" -> 02:30),
+    skipping groups that overlap an explicit HH:MM match.
+    """
+    found: list[tuple[int, int]] = []  # (position, minutes)
+    spans: list[tuple[int, int]] = []
     for m in TIME_RE.finditer(text):
         h, mi = int(m.group(1)), int(m.group(2))
+        spans.append((m.start(), m.end()))
         if h > 24 or (h == 24 and mi):
             continue
-        out.append(h * 60 + mi)
-    return out
+        found.append((m.start(), h * 60 + mi))
+    for m in HHMM_RE.finditer(text):
+        if any(m.start() >= s and m.start() < e for s, e in spans):
+            continue
+        h, mi = int(m.group(1)), int(m.group(2))
+        if h > 24 or mi > 59:
+            continue
+        found.append((m.start(), h * 60 + mi))
+    found.sort()
+    return [v for _, v in found]
 
 
 def queue_of(text: str) -> str | None:
@@ -114,8 +130,10 @@ def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, 
             h_overlap = min(t.x + t.w, lt.x + lt.w) - max(t.x, lt.x)
             if v_overlap > 0.3 * min(t.h, lt.h) and lt.cx < t.cx:      # same row, label on the left
                 d = t.x - (lt.x + lt.w)
-            elif lt.cy < t.cy and (h_overlap > 0 or abs(lt.x - t.x) < 3 * lt.h):  # card: label above
-                d = (t.y - (lt.y + lt.h)) * 1.5
+            elif lt.cy < t.cy:
+                # card: label above; prefer the same column (x-centre within half a card width)
+                col_penalty = abs(lt.cx - t.cx) / max(1.0, lt.w)
+                d = (t.y - (lt.y + lt.h)) * 1.5 + col_penalty * lt.h
             else:
                 continue
             if d >= -lt.h and d < best_d:
