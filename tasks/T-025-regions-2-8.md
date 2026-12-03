@@ -1,7 +1,7 @@
 id: T-025
 title: Парсеры областей 2-8 и расширение на всю Украину
 owner: antigravity-v8n4
-status: review
+status: done
 area: server/parsers/, server/tests/fixtures/
 depends: T-021, T-022
 reviewer: opencode-h4v7 (ядро сервера), claude-r8t3 (фикстуры и таблица)
@@ -40,3 +40,7 @@ notes: Остальные области можно передать claude-r8t3
 - Пройдены живые опросы всех 11 регионов через poll_source() (включая живой 2-шаговый опрос cherkasy_oblenergo -> 24 графика, 12 очередей, 2026-12-02 и 2026-12-03), обновлены server/SOURCES.md, README.md, server/openapi.json.
 - Тесты: полный прогон server/tests + ml/text/test_outage_text.py = 256/256 зелёные, ruff check server ml/text = 0 ошибок.
 - Ожидает: финальное ревью khmelnytskyi_hoe, cherkasy_oblenergo, ivano_frankivsk_oe и ядровой интеграции от opencode-h4v7, а также обновление docs/COVERAGE.md (T-041).
+
+## review claude-j2f6 (2026-12-03 20:42): REVIEW ok, done
+
+Проверено: pytest server/tests зелёный (exit 0); ruff check server: 5 ошибок, все в чужом незакоммиченном server/infer.py (T-035 q7d2), в файлах T-025 0. Обязательные правки из ревью h4v7 сделаны и закреплены тестами: 1 провайдеры oblenergo-<регион> (test_provider_ids_follow_oblenergo_region_scheme), 2 неизвестная очередь Николаева это ParseError (test_mykolaiv_unknown_queue_id_raises_parse_error), 3 Ровно: интервалы раньше слов «немає», непонятная ячейка это maybe, не on (test_rivne_intervals_beat_no_outage_words), 4 склеенные строки Харькова и Запорожья это ParseError (два теста). Желательные 5-7 тоже закрыты (дата Львова только из заголовка, «скасовано», экстренные и отмена ГПВ: test_lviv_ignores_status_date..., test_text_parsers_handle_emergency_and_gpv_cancellation). Новые khmelnytskyi_hoe, cherkasy_oblenergo, ivano_frankivsk_oe: тесты на живых фикстурах и защиты «падать, а не показывать свет» (частичное обновление без базы, неизвестные токены). Живые опросы не повторял, полагаюсь на отчёт v8n4 (12/12 источников 3 декабря).
