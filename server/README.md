@@ -46,7 +46,7 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | Переменная | По умолчанию | Смысл |
 |---|---|---|
 | `SVITLO_DB` | `server/cache/svitlo.db` | файл базы SQLite (папка в `.gitignore`) |
-| `SVITLO_SCHEDULER` | `0` | `1` включает фоновый опрос источников |
+| `SVITLO_SCHEDULER` | `0` | `1` включает фоновый опрос источников графиков и официальных Telegram-каналов |
 | `SVITLO_MIN_HOST_INTERVAL` | `5` | минимальная пауза между запросами к одному хосту, секунды |
 | `SVITLO_RESPECT_ROBOTS` | `1` | читать и соблюдать `robots.txt` |
 | `SVITLO_HTTP_TIMEOUT` | `20` | таймаут запроса, секунды |
@@ -59,6 +59,7 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | `SVITLO_ADDRESS_WINDOW` | `600` | длина окна, секунды |
 | `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY` | нет | ключи Web Push; создаются командой `python -m server.cli vapid-init` и лежат только в `.env` |
 | `VAPID_SUBJECT` | нет | контакт отправителя для push-служб: `https://<хост веб-приложения>` без пути или `mailto:<адрес>` |
+| `ALERTS_IN_UA_TOKEN` | нет | токен API `alerts.in.ua` для статуса воздушных тревог (без токена поле `alert_active` отвечает `false`/`null`) |
 
 Секретов в коде и в репозитории нет. Ключи (VAPID, токен тревог) читаются только из `.env` в
 корне проекта. Значения из `.env` не выводятся ни в журнал, ни в ответы API.
@@ -96,9 +97,10 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | `i18n/` | строки push-уведомлений, `uk.json` и `en.json` |
 | `push/` | рассылка: Expo Push и Web Push (VAPID), проверка адресов подписки |
 | `ratelimit.py` | ограничение частоты запросов в памяти |
-| `scheduler.py` | фоновый опрос источников |
+| `scheduler.py` | фоновый опрос источников графиков и официальных Telegram-каналов |
+| `outage/` | мониторинг внезапных отключений (`GET /v1/outage/status`, `POST /v1/outage/report`), чтение 7 верифицированных каналов `t.me/s/` с моделью 4 (`outage_text`), тревоги `alerts.in.ua`, анонимные отметки |
 | `address.py`, `api_address.py` | поиск группы по адресу через справочник оператора |
-| `api.py`, `main.py` | API v1 и приложение FastAPI |
+| `api.py`, `main.py` | API v1 (графики, история, регионы, push, каталог устройств `/v1/catalog/devices`) и приложение FastAPI |
 | `cli.py` | команды для разработки |
 
 ## Поиск группы по адресу
@@ -179,13 +181,16 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | `zaporizhzhia_zoe` | Запорізька область | Запоріжжяобленерго | текст в HTML |
 | `mykolaiv_mk` | Миколаївська область | Миколаївобленерго | JSON |
 | `rivne_roe` | Рівненська область | Рівнеобленерго | HTML-таблица |
-| `chernivtsi_cv` | Чернівецька область | Чернівціобленерго | HTML, получасовые ячейки |
+| `chernivtsi_cv` | Чернівецька область | Чернівціобленерго | HTML, получасовые ячейки (`/` и `?next`) |
+| `khmelnytskyi_hoe` | Хмельницька область | Хмельницькобленерго | текст в HTML (база + доп. часы) |
+| `cherkasy_oblenergo` | Черкаська область | Черкасиобленерго | CMS JSON/HTML (двухшаговый опрос + частичные обновления) |
+| `ivano_frankivsk_oe` | Івано-Франківська область | Прикарпаттяобленерго | JSON, 12 запросов по очередям |
 
-Полная картина по всем регионам, включая те, где автоматический источник закрыт или запрещён:
-`server/SOURCES.md`.
+Полная картина по всем 26 регионам, включая те, где автоматический источник закрыт или запрещён:
+`server/SOURCES.md` и `docs/COVERAGE.md`.
 
 Сервер делает не больше одного запроса в 5 секунд на хост и опрашивает каждый источник раз в
-10 минут.
+10-15 минут (веб-каналы отключений — раз в 5 минут).
 
 ### Что честно известно про доступ к YASNO (проверено 2 декабря 2026)
 
@@ -197,8 +202,8 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 - У соседнего хоста `yasno.ua` в `robots.txt` есть строка `Disallow: /api/`. По стандарту
   `robots.txt` действует на свой хост, а API живёт на другом, но намерение владельца стоит
   учитывать.
-- Вывод: защиту мы не обходим и запрета для этого хоста не нарушаем, но явного разрешения нет.
-  В `NEEDS_DENIS.md` есть пункт с просьбой написать в YASNO и спросить разрешение.
+- Вывод: защиту мы не обходим и запрета для этого хоста не нарушаем, но явного разрешения нет;
+  перед широким публичным запуском требуется запросить разрешение у YASNO.
 
 ### Правила `robots.txt` в коде (RFC 9309)
 
