@@ -224,9 +224,9 @@ handled in memory and is not written to disk or to logs. The policy is in
 
 ### Tests
 
-254 backend tests, 399 client tests, a strict TypeScript configuration and a clean lint run.
-Schedule parsers are tested against saved fixtures, the planner against real schedules, and
-the models against a held-out test split that is never used for tuning.
+As of 2026-12-03: 254 backend tests and 408 client tests, a strict TypeScript configuration
+and a clean lint run. Schedule parsers are tested against saved fixtures, the planner against
+real schedules, and the models against a held-out test split that is never used for tuning.
 
 ## Challenges we ran into
 
