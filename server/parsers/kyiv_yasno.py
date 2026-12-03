@@ -16,6 +16,7 @@ INFO = SourceInfo(
     label_uk="ДТЕК Київські електромережі, дані YASNO",
     label_en="DTEK Kyiv Electric Networks, YASNO data",
     poll_minutes=10,
+    default_queues=tuple(f"{i}.1" for i in range(1, 61)),
 )
 
 parser = YasnoPlannedParser(INFO)

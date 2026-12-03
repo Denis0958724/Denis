@@ -36,6 +36,7 @@ INFO = SourceInfo(
     label_uk="Чернівціобленерго",
     label_en="Chernivtsioblenergo",
     poll_minutes=10,
+    default_queues=tuple(str(i) for i in range(1, 13)),
 )
 
 # Active date tab inside <div id="gsv_t">: <b>02.12.2026</b> (inactive tab is an <a> link).

@@ -16,6 +16,7 @@ DNEM_INFO = SourceInfo(
     label_uk="ДТЕК Дніпровські електромережі, дані YASNO",
     label_en="DTEK Dnipro Electric Networks, YASNO data",
     poll_minutes=10,
+    default_queues=tuple(f"{i}.1" for i in range(1, 19)),
 )
 
 CEK_INFO = SourceInfo(

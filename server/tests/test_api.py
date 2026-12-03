@@ -92,6 +92,27 @@ def test_regions_list(client: TestClient) -> None:
     assert regions["crimea"]["available"] is False
 
 
+def test_regions_default_queues_on_empty_db(storage: Storage) -> None:
+    app = create_app(Settings(scheduler_enabled=False), storage=storage)
+    with TestClient(app) as empty_client:
+        body = empty_client.get("/v1/regions").json()
+    regions = {region["id"]: region for region in body["regions"]}
+    assert len(regions["kyiv-city"]["queues"]) == 60
+    assert regions["kyiv-city"]["queues"][0] == "1.1"
+    assert regions["kyiv-city"]["queues"][-1] == "60.1"
+    dnipro_providers = {p["id"]: p for p in regions["dnipropetrovsk"]["providers"]}
+    assert len(dnipro_providers["dtek-dnipropetrovsk"]["queues"]) == 18
+    assert dnipro_providers["dtek-dnipropetrovsk"]["queues"][-1] == "18.1"
+    assert len(dnipro_providers["cek-dnipropetrovsk"]["queues"]) == 12
+    assert dnipro_providers["cek-dnipropetrovsk"]["queues"][:2] == ["1.1", "1.2"]
+    assert regions["chernivtsi"]["queues"] == [str(i) for i in range(1, 13)]
+    for rid in ("cherkasy", "ivano-frankivsk", "kharkiv", "khmelnytskyi", "lviv", "mykolaiv", "rivne", "zaporizhzhia"):
+        assert len(regions[rid]["queues"]) == 12
+        assert regions[rid]["queues"][0] == "1.1"
+        assert regions[rid]["queues"][-1] == "6.2"
+        assert regions[rid]["providers"][0]["queues"] == regions[rid]["queues"]
+
+
 def test_schedule_for_queue(client: TestClient) -> None:
     params = {"region": "kyiv-city", "queue": "1.1", "from": "2026-12-02", "days": 2}
     response = client.get("/v1/schedule", params=params)

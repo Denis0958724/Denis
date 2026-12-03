@@ -143,7 +143,7 @@ def list_regions(request: Request) -> RegionsResponse:
                     name_uk=info.provider_name_uk,
                     name_en=info.provider_name_en,
                     coverage="auto",
-                    queues=storage.known_queues(info.region, info.provider),
+                    queues=storage.known_queues(info.region, info.provider) or list(info.default_queues),
                     source_label_uk=info.label_uk,
                     source_label_en=info.label_en,
                     source_url=info.public_url,

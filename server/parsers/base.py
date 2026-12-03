@@ -11,6 +11,22 @@ class ParseError(Exception):
     """The source answered, but the content is not in the format the parser knows."""
 
 
+STANDARD_SUBQUEUES: tuple[str, ...] = (
+    "1.1",
+    "1.2",
+    "2.1",
+    "2.2",
+    "3.1",
+    "3.2",
+    "4.1",
+    "4.2",
+    "5.1",
+    "5.2",
+    "6.1",
+    "6.2",
+)
+
+
 @dataclass(frozen=True)
 class SourceInfo:
     source_id: str
@@ -26,6 +42,8 @@ class SourceInfo:
     label_uk: str
     label_en: str
     poll_minutes: int = 10
+    # Canonical queues returned by /v1/regions when the DB has no schedules yet.
+    default_queues: tuple[str, ...] = STANDARD_SUBQUEUES
 
 
 class SourceParser(ABC):
