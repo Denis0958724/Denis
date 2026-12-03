@@ -13,7 +13,8 @@ app/
 data/
 design/
 docs/
-# Keep only the pure-Python Model 4 inference files (~1.25 MB) out of ml/.
+# Keep pure-Python Model 4 inference files (~1.25 MB) and optional ONNX models (~14.5 MB,
+# included in the final image only when built with --build-arg INSTALL_INFER=1).
 ml/*
 !ml/text/
 ml/text/*
@@ -26,6 +27,7 @@ ml/models/*
 !ml/models/outage_text_vocab.json
 !ml/models/outage_text_weights.json
 !ml/models/manifest.json
+!ml/models/*.onnx
 tasks/
 chat/
 locks/

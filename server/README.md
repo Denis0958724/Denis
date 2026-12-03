@@ -60,6 +60,11 @@ server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.t
 | `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY` | нет | ключи Web Push; создаются командой `python -m server.cli vapid-init` и лежат только в `.env` |
 | `VAPID_SUBJECT` | нет | контакт отправителя для push-служб: `https://<хост веб-приложения>` без пути или `mailto:<адрес>` |
 | `ALERTS_IN_UA_TOKEN` | нет | токен API `alerts.in.ua` для статуса воздушных тревог (без токена поле `alert_active` отвечает `false`/`null`) |
+| `SVITLO_MODELS_DIR` | `<корень>/ml/models` | каталог с `manifest.json` и ONNX-моделями для запасных маршрутов `/v1/infer/*` |
+
+Опциональный серверный инференс фото (`POST /v1/infer/{device,charge,schedule-image}`):
+- Локально: `server\.venv\Scripts\python.exe -m pip install -r server/requirements-infer.txt`.
+- В Docker: по умолчанию образ собирается лёгким (`INSTALL_INFER=0`, маршруты `/v1/infer/*` отвечают `503 infer_not_configured`); чтобы включить их, соберите образ с `--build-arg INSTALL_INFER=1` (установит `requirements-infer.txt` и скопирует `ml/models/*.onnx` + `manifest.json`).
 
 Секретов в коде и в репозитории нет. Ключи (VAPID, токен тревог) читаются только из `.env` в
 корне проекта. Значения из `.env` не выводятся ни в журнал, ни в ответы API.
