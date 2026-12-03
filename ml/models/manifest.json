@@ -2,6 +2,65 @@
   "schema": 1,
   "models": [
     {
+      "name": "charge_led",
+      "version": "2026-12-03",
+      "file": "charge_led.onnx",
+      "sha256": "98a6a54d99517230e37b9c0fbef06c1bb53f9eb6ae96fbca7a36952950e50dc3",
+      "size_bytes": 7274820,
+      "precision": "fp32",
+      "arch": "MobileNetV3-Small + 2 heads",
+      "input": {
+        "name": "image",
+        "shape": [
+          1,
+          3,
+          80,
+          240
+        ],
+        "dtype": "float32",
+        "layout": "NCHW",
+        "preprocess": {
+          "crop": "guide frame, aspect 3:1",
+          "letterbox": "keep aspect, pad with median border colour",
+          "scale": 0.00392156862745098,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "output": {
+        "name": "probs",
+        "shape": [
+          1,
+          10
+        ],
+        "layout": "lit 0..5 (6) | total 2..5 (4)",
+        "postprocess": "percent range = ((lit-1)/total, lit/total], total from device profile when known"
+      },
+      "metrics": {
+        "synth_val_n": 3000,
+        "synth_val_lit_acc_fp32": 0.944,
+        "synth_val_lit_acc_int8": 0.4177,
+        "synth_val_total_acc_visible": 0.839,
+        "real_test_n": 13,
+        "real_test_lit_acc": 1.0,
+        "real_all_verified_n": 18,
+        "real_all_verified_lit_acc": 0.9444,
+        "real_all_verified_within_1": 1.0,
+        "real_classical_baseline_lit_acc": 0.6667,
+        "onnx_vs_torch_max_abs": 5.5e-06,
+        "cpu_latency_ms": 18.4
+      },
+      "license": "weights: own training on synthetic data (MIT, this repo); backbone ImageNet-pretrained via torchvision (BSD-3-Clause)"
+    },
+    {
       "name": "digits",
       "version": "2026-12-03",
       "file": "digits.onnx",

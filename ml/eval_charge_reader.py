@@ -190,7 +190,7 @@ def evaluate_digits_real(onnx_path: Path, h: int, w: int) -> dict:
         idx = lp.argmax(-1)
         probs = np.exp(lp.max(-1))
         out, conf, prev = [], 1.0, 0
-        for i, pi in zip(idx, probs):
+        for i, pi in zip(idx, probs, strict=True):
             if i != 0 and i != prev:
                 out.append(CHARSET[int(i) - 1])
                 conf = min(conf, float(pi))
@@ -306,8 +306,8 @@ def export_digits(ckpt_path: Path, max_drop: float, *, val_size: int = 1000) -> 
 
     def eval_arr(lp: np.ndarray, ys: list[str]) -> tuple[float, float]:
         preds = greedy_decode(torch.from_numpy(lp))
-        seq = float(np.mean([p == g for (p, _), g in zip(preds, ys)]))
-        edits = sum(lev(p, g) for (p, _), g in zip(preds, ys))
+        seq = float(np.mean([p == g for (p, _), g in zip(preds, ys, strict=True)]))
+        edits = sum(lev(p, g) for (p, _), g in zip(preds, ys, strict=True))
         chars = sum(len(g) for g in ys)
         return round(seq, 4), round(1.0 - edits / max(1, chars), 4)
 
@@ -448,7 +448,12 @@ def evaluate_led_real(onnx_path: Path, h: int, w: int) -> dict:
     hunter_clean = eval_manifest(
         ROOT / "ml" / "datasets" / "charge_led" / "manifest_hunter.csv", {"train", "test", "val"}, skip_unknown=True
     )
-    all_details = wm_all["details"] + hunter_clean["details"]
+    seen_files: set[str] = set()
+    all_details: list[dict] = []
+    for item in wm_all["details"] + hunter_clean["details"]:
+        if item["file"] not in seen_files:
+            seen_files.add(item["file"])
+            all_details.append(item)
     n_all = len(all_details)
     combined = {
         "n": n_all,
@@ -561,7 +566,10 @@ def export_charge_led(ckpt_path: Path, max_drop: float) -> dict:
             "onnx_vs_torch_max_abs": round(diff, 7),
             "cpu_latency_ms": lat_ms,
         },
-        "license": "weights: own training on synthetic data (MIT, this repo); backbone ImageNet-pretrained via torchvision (BSD-3-Clause)",
+        "license": (
+            "weights: own training on synthetic data (MIT, this repo); "
+            "backbone ImageNet-pretrained via torchvision (BSD-3-Clause)"
+        ),
     }
     update_manifest_locked(entry)
     report = {"entry": entry, "real_eval": real_eval, "ckpt": str(ckpt_path)}
