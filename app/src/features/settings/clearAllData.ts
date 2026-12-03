@@ -1,3 +1,4 @@
+import { useReadings } from '@/features/devices/readings';
 import { useDevices } from '@/features/devices/store';
 import { cancelAllLocalNotifications } from '@/features/notifications/localScheduler';
 import { disablePush } from '@/features/notifications/pushManager';
@@ -16,6 +17,8 @@ export async function clearAllUserData(): Promise<void> {
   const { region, queue, provider } = useSettings.getState();
 
   useDevices.getState().clear();
+  // Level readings for personal estimates (T-019) live only here and go with the devices.
+  useReadings.getState().clear();
   useDoneMarks.setState({ marks: {} });
   await kv.removeItem('plan-done.v2').catch(() => undefined);
   await kv.removeItem(BUILDING_RECHECK_KV_KEY).catch(() => undefined);
