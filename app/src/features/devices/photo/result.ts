@@ -43,7 +43,10 @@ export const AUTO_SAVE_MIN_DIGITS_PERCENT = 10;
 
 export function isSureCharge(reading: ChargeReading | null): boolean {
   if (reading === null || reading.confidence < AUTO_SAVE_CONFIDENCE[reading.mode]) return false;
-  return reading.mode === 'led' || reading.percent.value >= AUTO_SAVE_MIN_DIGITS_PERCENT;
+  // "No light is on" is also what the LED model says, very sure, about a dark or empty photo (0.958 on a plain
+  // grey picture, checked on /v1/infer/charge): never save 0 % without asking.
+  if (reading.mode === 'led') return (reading.segments?.lit ?? 0) > 0;
+  return reading.percent.value >= AUTO_SAVE_MIN_DIGITS_PERCENT;
 }
 
 /**

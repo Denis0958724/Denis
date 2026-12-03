@@ -43,6 +43,11 @@ describe('isSureCharge (auto-save without asking, thresholds from docs/models/ch
     expect(isSureCharge(null)).toBe(false);
   });
 
+  test('"no light is on" is never saved without asking: the model says it about dark or empty photos too', () => {
+    expect(isSureCharge({ ...led(0.96), segments: { total: 4, lit: 0 } })).toBe(false);
+    expect(isSureCharge({ ...led(0.96), segments: { total: 4, lit: 1 } })).toBe(true);
+  });
+
   test('a single digit on a screen (below 10 %) is never saved without asking', () => {
     expect(isSureCharge(digits(0.99, 9))).toBe(false);
     expect(isSureCharge(digits(0.99, 10))).toBe(true);
