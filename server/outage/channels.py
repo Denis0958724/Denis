@@ -341,6 +341,37 @@ class RuleBasedOutageClassifier:
         )
 
 
+class ModelOutageClassifier:
+    """Adapter wrapping the trained Model 4 (ml/text/infer.py, ONNX or pure-Python sparse backend)."""
+
+    def __init__(self, model: object) -> None:
+        self._model = model
+
+    @classmethod
+    def load(cls, models_dir: str | None = None) -> ModelOutageClassifier:
+        from ml.text.infer import DEFAULT_MODELS_DIR, OutageTextModel
+
+        target = DEFAULT_MODELS_DIR if models_dir is None else models_dir
+        return cls(OutageTextModel.load(target))
+
+    def classify(self, text: str, *, default_region: str | None = None) -> TextClassification:
+        raw = self._model.classify(text, default_region=default_region)  # type: ignore[attr-defined]
+        return TextClassification(
+            type=raw["type"],
+            entities=TextEntities(**raw["entities"]),
+            confidence=float(raw["confidence"]),
+        )
+
+
+def load_default_classifier() -> OutageTextClassifier:
+    """Load trained Model 4 when artifacts are present; otherwise fall back to RuleBasedOutageClassifier."""
+    try:
+        return ModelOutageClassifier.load()
+    except Exception as exc:
+        logger.info("outage_text model unavailable (%s), using RuleBasedOutageClassifier", type(exc).__name__)
+        return RuleBasedOutageClassifier()
+
+
 class ChannelMonitor:
     """Polite cached reader of official t.me/s/ channels that persists outage signals."""
 
@@ -355,7 +386,7 @@ class ChannelMonitor:
     ) -> None:
         self._fetcher = fetcher
         self._store = store
-        self._classifier = classifier or RuleBasedOutageClassifier()
+        self._classifier = classifier or load_default_classifier()
         self._channels = channels
         self._cache_ttl = max(60.0, float(cache_ttl_seconds))
         self._last_polled: dict[str, float] = {}

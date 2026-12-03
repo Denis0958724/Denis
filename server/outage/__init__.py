@@ -16,9 +16,11 @@ from server.outage.channels import (
     OFFICIAL_CHANNELS,
     ChannelMonitor,
     ChannelPost,
+    ModelOutageClassifier,
     OfficialChannel,
     OutageTextClassifier,
     RuleBasedOutageClassifier,
+    load_default_classifier,
     parse_telegram_channel_html,
 )
 from server.outage.models import OutageReportRequest, OutageSourceOut, OutageStatusResponse, TextClassification
@@ -37,6 +39,7 @@ __all__ = [
     "ChannelPost",
     "ChannelSignal",
     "CrowdSummary",
+    "ModelOutageClassifier",
     "OfficialChannel",
     "OutageReportRequest",
     "OutageService",
@@ -51,6 +54,7 @@ __all__ = [
     "TextClassification",
     "build_alerts_client",
     "evaluate_outage_status",
+    "load_default_classifier",
     "parse_iot_alerts_string",
     "parse_telegram_channel_html",
     "router",

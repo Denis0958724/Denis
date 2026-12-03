@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "name": "outage_text",
+      "version": "1.0.0",
+      "file": "outage_text.onnx",
+      "aux_files": [
+        "outage_text_vocab.json",
+        "outage_text_weights.json"
+      ],
+      "sha256": "5d1791bb540c55572be7c057313472aab64f792c3edeb13b8e11ab0720773719",
+      "size_bytes": 320751,
+      "precision": "fp32",
+      "exported_at": "2026-12-03",
+      "input": {
+        "name": "features",
+        "dtype": "float32",
+        "shape": [
+          1,
+          16023
+        ]
+      },
+      "output": {
+        "name": "logits",
+        "dtype": "float32",
+        "shape": [
+          1,
+          5
+        ],
+        "classes": [
+          "new_schedule",
+          "schedule_change",
+          "emergency_outage",
+          "restoration",
+          "offtopic"
+        ]
+      },
+      "metrics": {
+        "val_macro_f1": 0.9163,
+        "val_weighted_f1": 0.9406,
+        "test_macro_f1": 0.7612,
+        "test_weighted_f1": 0.8684,
+        "test_new_provider_macro_f1": 0.6356,
+        "test_new_provider_weighted_f1": 0.815,
+        "test_time_macro_f1": 0.876,
+        "test_time_weighted_f1": 0.9481,
+        "test_entity_queue_f1": 0.9926,
+        "test_entity_start_f1": 0.9959,
+        "test_entity_end_f1": 0.9969
+      },
+      "license": "MIT (trained on public official utility posts, D4)"
+    }
+  ]
+}

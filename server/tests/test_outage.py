@@ -18,6 +18,7 @@ from server.outage import (
     OFFICIAL_CHANNELS,
     AlertsInUaClient,
     ChannelMonitor,
+    ModelOutageClassifier,
     OutageReportRequest,
     OutageService,
     OutageStore,
@@ -27,6 +28,7 @@ from server.outage import (
     StubAlertsClient,
     build_alerts_client,
     evaluate_outage_status,
+    load_default_classifier,
     parse_iot_alerts_string,
     parse_telegram_channel_html,
 )
@@ -221,6 +223,14 @@ def test_parse_telegram_html_strips_emoji_and_ignores_prompt_injection() -> None
     assert clf.classify("Світло повернулося? Не поспішайте вмикати всі електроприлади.").type == "offtopic"
     assert clf.classify("Чому зараз є відключення? Під час аварійних відключень графіки не діють.").type == "offtopic"
     assert clf.classify("В 14:05 відміна дії графіку ГАВ.").type == "restoration"
+
+    # Trained Model 4 (T-027) loads via load_default_classifier() without heavy ML dependencies.
+    model_clf = load_default_classifier()
+    assert isinstance(model_clf, ModelOutageClassifier)
+    m_em = model_clf.classify(posts[0].text)
+    assert m_em.type == "emergency_outage"
+    assert m_em.entities.region == "kyiv-oblast"
+    assert model_clf.classify(posts[1].text).type == "offtopic"
 
 
 @pytest.mark.anyio

@@ -1,0 +1,41 @@
+# Model 4: outage_text (utility outage message classifier + entity extractor, T-027)
+name: outage_text
+version: "1.0.0"
+seed: 20261203
+classes: [new_schedule, schedule_change, emergency_outage, restoration, offtopic]
+
+data:
+  dataset: ml/datasets/outage_text/posts.jsonl
+
+features:
+  mask_providers: true
+  word:
+    min_n: 1
+    max_n: 2
+    min_df: 2
+    max_features: 6000
+    weight: 1.0
+  char_wb:
+    min_n: 3
+    max_n: 5
+    min_df: 3
+    max_features: 8000
+    weight: 1.0
+  head:
+    min_n: 1
+    max_n: 2
+    min_df: 2
+    max_features: 2000
+    weight: 0.7
+  scalar_weight: 0.9
+
+model:
+  type: logreg_l2
+  C: 4.0
+  class_weight: balanced
+  max_iter: 400
+
+export:
+  models_dir: ml/models
+  opset: 17
+  max_bytes: 15728640
