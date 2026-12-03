@@ -69,6 +69,8 @@ key-value layer for the schedule cache. Notifications are expo-notifications (lo
 from the cached schedule) plus Expo Push and Web Push with VAPID for schedule changes. Inference
 runs through ONNX Runtime (`onnxruntime-web` in the browser, `onnxruntime-react-native` on
 native, with a server-side fallback for the cases where a native runtime is not available).
+The fallback never runs by itself: the screen offers a "recognise on the server" action, the
+photo is processed in memory and is never written to disk or to logs.
 
 ### The backend
 
@@ -147,12 +149,36 @@ falls as measurements accumulate:
 This is a simulation, not real batteries; the assumptions (log-normal spread, constant load)
 are written down in [docs/models/personal_energy.md](docs/models/personal_energy.md).
 
-**Models 1-3 (on device, in training).** Device type from a photo (10 classes), charge level
-from a photo (LED bars, digital screens, battery screenshots) and parsing of a schedule table
-image. Their datasets are built and documented, the training and export pipelines exist, and
-the measured metrics will be published in `docs/models/device_type.md`,
-`docs/models/charge_reader.md` and `docs/models/schedule_image_parser.md` when the runs
-finish. We do not quote numbers we have not measured.
+**Model 2 - `charge_reader` (on device, two ONNX models).** Reading a charge level from a photo
+has three different failure modes, so it is two small models with one shared contract: a
+MobileNetV3-Small with two heads (`charge_led.onnx`, 7.27 MB FP32) counts the lit segments of
+an LED bar and the total number of segments, and a convolutional CRNN with CTC
+(`digits.onnx`, 2.52 MB INT8) reads the percentage on a seven-segment display or on a battery
+screenshot. Both run on the device; the server fallback is only reachable after an explicit
+user action (see Privacy).
+
+Training used only synthetic renders (60 000 LED strips and 140 000 display frames generated
+programmatically), and the real photos were kept strictly for testing.
+
+| Model | Real test set | Result | Classical baseline |
+|---|---|---|---|
+| `charge_led`, exact lit segments | 13 real LED bars | **13/13 (1.0000)** | 10/13 (0.7692) |
+| `charge_led`, all unique real bars (lit = 0, 2, 3, 4, 5) | 18 photos | **17/18 (0.9444)** exact, 18/18 within one segment | 12/18 (0.6667) |
+| `digits`, real single-line displays | 3 photos | 2/3 exact sequences, **0.9000** character accuracy | - |
+| `digits`, real seven-segment displays | 55 photos | **0.8000** character accuracy | - |
+
+On synthetic validation the LED model reaches 0.9440 exact and 0.9833 within one segment, the
+display model 0.9850 exact sequences on displays. Inference takes 9.92 ms per frame on CPU.
+
+Two things we keep visible: the real test set is small (18 LED photos and 3 real device
+displays), and static INT8 quantization broke the LED model (0.9440 -> 0.4177), so it ships in
+FP32 at 7.27 MB, under the 15 MB limit.
+
+**Models 1 and 3 (on device, in training).** Device type from a photo (10 classes) and parsing
+of a schedule table image. Their datasets are built and documented, the training and export
+pipelines exist, and the measured metrics will be published in `docs/models/device_type.md` and
+`docs/models/schedule_image_parser.md` when the runs finish. We do not quote numbers we have
+not measured.
 
 ### Datasets and licensing
 
@@ -179,12 +205,22 @@ We do not use photos from marketplaces or vendor product pages. Labels for D4 we
 deterministic rules and assisted review, not by human annotators, and a blind re-check of a
 15 % sample found about 5.5 % type errors; that noise is part of the measured numbers.
 
+One dataset has a weaker provenance and we state it plainly: to cover classes that are rare in
+openly licensed sources (power stations, UPS units, 12 V batteries, rechargeable lamps) we also
+collected 1715 images from ordinary image search results whose license is unknown. They are
+used for training only, never for validation or testing, they are not redistributed (not in the
+repository, not in this submission, not in the video), and the model cards say so next to the
+measured metrics.
+
 ### Privacy
 
 There are no user accounts. Device data, charge history and personal estimates stay in the
 local SQLite database. The backend runs with HTTP access logging disabled, so client IP
 addresses are never written to disk. Address lookup uses POST JSON, and the query is never
-written to logs or databases. The policy is in [docs/PRIVACY.md](docs/PRIVACY.md).
+written to logs or databases. Photos are processed on the device; the server-side recognition
+fallback only runs when the user explicitly taps "recognise on the server", the image is
+handled in memory and is not written to disk or to logs. The policy is in
+[docs/PRIVACY.md](docs/PRIVACY.md).
 
 ### Tests
 
