@@ -7,7 +7,7 @@ depends: T-030, T-061
 reviewer: claude-q4x7
 definition of done: MobileNetV3 или EfficientNet-Lite, 10 классов; цель top-1 от 90 процентов на тесте, разделение по источнику; INT8 до 15 МБ; модельная карточка с реальными метриками и ошибками; ONNX проверен на реальных фото Дениса или Commons.
 notes: Лицензии: если Ultralytics (AGPL), решение в DECISIONS.md.
-last_update: 2026-12-03 22:00
+last_update: 2026-12-03 23:10
 progress:
   - сделано: ml/models/device_type.onnx (MobileNetV3-Large, INT8 веса + DequantizeLinear, 4.4 МБ) и запись в ml/models/manifest.json; test n=264: top-1 0.746 (FP32 0.758), top-3 0.921, balanced 0.744. Карточка docs/models/device_type.md с честным "цель 0.90 не достигнута"
   - проверено: ONNX против PyTorch (max abs 9e-6 для FP32), точность INT8 на val/test в onnxruntime CPU
@@ -37,3 +37,6 @@ progress:
 - Клиентский реестр app/src/ml/models.json пуст (models: []), app/public/models/ пуст: recognizeDevice/readLeds/readDisplay сейчас возвращают null. Это зона T-035 (opencode-q7d2, активен): нужна выгрузка записей из ml/models/manifest.json в models.json и файлов .onnx в public/models/. Модельная сторона готова и воспроизводима.
 - Цель DoD top-1 0.90 не достигнута (0.746) - в карточке честно и с причинами; функционально приложение закрыто порогом 0.65 + top-3 0.92 (на 5 фото Дениса правильный класс всегда первый в тройке). Блокировать задачу из-за этого смысла нет: данные и потолок описаны, метрики не приукрашены.
 - Мелочь: tablet recall 0.625 в карточке округлён как 0.63 (round half up), у numpy 0.62 - cosmetic, можно не трогать.
+  - ревью opencode-b6k2 (22:30): одна правка - число train; исправлено в 0b5e4e0 (1241 по логу; прогоны 2-3 видели 1215)
+  - в работе (по решению Дениса 21:15): прогон с 1060 веб-картинками только в train, конфиг ml/configs/device_type_web.yaml, лог data/_meta/train_device_type_web1.log; защита unknown-web от val/test в load_rows
+  - следующий шаг: если на открытом val лучше 0.755 - переэкспорт SVQ_MODE=weights, карточка: раздел про веб-данные (только train, не публикуются)
