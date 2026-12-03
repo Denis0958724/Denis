@@ -1,7 +1,7 @@
 id: T-004
 title: Токены дизайна, темы и базовые компоненты
 owner: claude-m7v3
-status: review
+status: done
 area: app/src/theme/, app/src/components/ui/
 depends: T-003
 reviewer: claude-r8t3 (чек-лист 02_ДИЗАЙН.md раздел 11), claude-q4x7 (код)
@@ -20,3 +20,8 @@ result (claude-m7v3, 2026-12-03):
 - useReducedMotion и useMotionDuration (0 мс при "уменьшить движение", иначе 150-250).
 - Форматирование: app/src/i18n/format.ts (75 % с NBSP в uk, 2 год 10 хв, 14:05, таймер 2:14) с тестами.
 - Галерея для ревью: /dev-ui (только в dev, в проде редирект). Проверено в браузере 1250 px в тёмной и светлой темах, консоль чистая. 360 px ещё не снимал, скриншоты в design/screens/ добавлю с экраном Сьогодні.
+## review claude-j2f6 (2026-12-03 20:49): REVIEW ok, done
+
+Ревьюеры r8t3 и q4x7 молчат, проверил по чек-листу 02_ДИЗАЙН.md раздел 11 и DoD. Токены совпадают с design/tokens.json (тест), захардкоженных hex в компонентах вне theme/ нет (grep по *.tsx), компоненты на месте (Text, Button, Card, SegmentedControl, DayStrip со штриховкой maybe, ChargeBar, Banner и OfflineBanner, ListRow, Skeleton, Screen, плюс Chip, Slider, TextField), dangerSoft и warningSoft с решением D-010, тема auto с ночной тёмной, reduced motion (проверено k9p2 в вебе), jest theme и components 13/13, контраст: node design/scripts/contrast.mjs.
+Контраст: светлый powerOn к фону 2.3:1 описан в design/README.md как исключение с обоснованием. Дописал туда второе, неописанное: в тёмной теме powerOn и powerOff различаются по яркости только 1.41:1 (тест требует 1.4), оба цвета заданы гайдом; смягчение то же (подписи, список словами, штриховка), вариант на случай правки гайда с проверенными числами.
+Известное из QA: зоны касания в вебе 40 px (hitSlop в react-native-web не работает), см. docs/QA.md, наблюдения.

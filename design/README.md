@@ -28,6 +28,12 @@ In the light theme `powerOn` (#D9961A) against `bg` and `surface` is 2.3-2.5:1, 
 - on the day strip a `powerOn` segment always sits next to `powerOff` segments (8.2:1 against the background) inside a track with a 1 px `border`;
 - the state is never shown by color alone: every strip has a text label and an accessibility label, the schedule list repeats the windows in words, and `maybe` is hatched.
 
+In the dark theme `powerOn` (#E2A73A) and `powerOff` (#8796A6), both from the guide, differ mostly in hue: 1.41:1 in
+lightness (the jest test only asks for 1.4). Amber against blue-grey stays apart for the common red-green colour
+blindness, but in greyscale the two segments look alike. The same mitigation applies (labels, the list in words,
+hatching for `maybe`). If the guide is revised, a darker `powerOff` (about #5E6B78) would give about 2.5:1 to `powerOn`
+while staying above 3:1 against `bg` (3.4:1) and `surface` (3.1:1). Noted in the T-004 review, 2026-12-03.
+
 ## text3 is for inactive things only
 
 `text3` on `bg` is 3.0:1, enough only for large or non-essential text. The line "Джерело ... · оновлено 14:05" is small and important (honesty principle), so it uses `text2` (5.8:1), not `text3` as the guide's 6.1 suggests. `text3` stays for disabled controls and placeholders.
