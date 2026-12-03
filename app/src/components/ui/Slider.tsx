@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PanResponder, Platform, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
@@ -24,7 +24,6 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessi
   const widthRef = useRef(0);
   const startX = useRef(0);
   const onChangeRef = useRef(onChange);
-  onChangeRef.current = onChange;
 
   const clampStep = (v: number) => {
     const stepped = Math.round((v - min) / step) * step + min;
@@ -35,18 +34,28 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessi
     return clampStep(min + ((x - THUMB / 2) / w) * (max - min));
   };
 
-  const pan = useRef(
+  // Handlers read the latest props through refs, updated after each render (refs are not touched while rendering).
+  const fromXRef = useRef(fromX);
+  useEffect(() => {
+    onChangeRef.current = onChange;
+    fromXRef.current = fromX;
+  });
+
+  // Created once. PanResponder calls these handlers only on touch events, never while rendering, so the refs
+  // they read are not render-time reads; the lint rule cannot see that through PanResponder.create.
+  // eslint-disable-next-line react-hooks/refs
+  const [pan] = useState(() =>
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => {
         startX.current = e.nativeEvent.locationX;
-        onChangeRef.current(fromX(startX.current));
+        onChangeRef.current(fromXRef.current(startX.current));
       },
-      onPanResponderMove: (_e, g) => onChangeRef.current(fromX(startX.current + g.dx)),
+      onPanResponderMove: (_e, g) => onChangeRef.current(fromXRef.current(startX.current + g.dx)),
     }),
-  ).current;
+  );
 
   const onLayout = (e: LayoutChangeEvent) => {
     widthRef.current = e.nativeEvent.layout.width;
