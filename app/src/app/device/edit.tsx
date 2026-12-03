@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Chip, ChipGroup } from '@/components/ui/Chip';
@@ -59,6 +60,7 @@ export default function DeviceEditScreen() {
     return initialForm(params);
   });
   const [submitted, setSubmitted] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const errors = validate(form);
   const shownErrors = submitted ? errors : {};
   const set = (patch: Partial<DeviceForm>) => setForm((f) => ({ ...f, ...patch }));
@@ -166,6 +168,14 @@ export default function DeviceEditScreen() {
               accessibilityLabel={t('device.level')}
               valueText={formatPercent(form.level, lang)}
             />
+            {existing ? (
+              <Button
+                label={t('device.photo.updateCharge')}
+                variant="text"
+                onPress={() => router.push({ pathname: '/device/photo', params: { id: existing.id } })}
+                style={styles.start}
+              />
+            ) : null}
           </View>
           <TextField
             label={t('device.chargeInput')}
@@ -220,15 +230,27 @@ export default function DeviceEditScreen() {
       </Card>
 
       <Button label={t('common.save')} onPress={save} stretch />
-      {existing ? (
-        <Button
-          label={t('device.delete')}
-          variant="text"
-          onPress={() => {
-            remove(existing.id);
-            router.replace('/devices');
-          }}
-        />
+      {existing && confirmDelete ? (
+        <Banner
+          tone="danger"
+          showAlertIcon
+          title={t('device.deleteConfirmTitle', { name: existing.name })}
+          body={t('device.deleteConfirmBody')}
+        >
+          <View style={styles.confirmRow}>
+            <Button variant="secondary" label={t('common.cancel')} onPress={() => setConfirmDelete(false)} style={styles.grow} />
+            <Button
+              label={t('device.deleteConfirmAction')}
+              onPress={() => {
+                remove(existing.id);
+                router.replace('/devices');
+              }}
+              style={styles.grow}
+            />
+          </View>
+        </Banner>
+      ) : existing ? (
+        <Button label={t('device.delete')} variant="text" onPress={() => setConfirmDelete(true)} />
       ) : null}
     </Screen>
   );
@@ -239,4 +261,7 @@ const styles = StyleSheet.create({
   block: { gap: space.xs },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   levelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  start: { alignSelf: 'flex-start' },
+  confirmRow: { flexDirection: 'row', gap: space.sm, marginTop: space.xs },
+  grow: { flex: 1 },
 });

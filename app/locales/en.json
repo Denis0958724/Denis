@@ -229,6 +229,9 @@
       "4": "Other"
     },
     "delete": "Delete device",
+    "deleteConfirmTitle": "Delete \"{{name}}\"?",
+    "deleteConfirmBody": "The device and its charge history will be removed from this phone or browser. This cannot be undone.",
+    "deleteConfirmAction": "Delete",
     "kind": {
       "powerbank": "Power bank",
       "power_station": "Power station",
@@ -249,8 +252,6 @@
     "noBackup": "no backup power",
     "estimated": "charge estimated",
     "forecastNote": "Forecasts use the schedule, the charging plan and consumption.",
-    "photoSoonTitle": "Device photo",
-    "photoSoonBody": "Photo recognition is still on its way. For now, enter the details by hand, it takes a minute.",
     "photo": {
       "title": "Device photo",
       "updateTitle": "Charge from a photo: {{name}}",
@@ -276,6 +277,7 @@
       "rangeHint": "A blinking segment cannot be told apart in one photo, so a range is shown.",
       "otherType": "Wrong type? Choose another",
       "retry": "Take another photo",
+      "updateCharge": "Update charge from a photo",
       "unavailableTitle": "Photo recognition is not available yet",
       "unavailableBody": "Enter the details manually, it takes a minute."
     },
