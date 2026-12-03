@@ -2,6 +2,67 @@
   "schema": 1,
   "models": [
     {
+      "name": "digits",
+      "version": "2026-12-03",
+      "file": "digits.onnx",
+      "sha256": "cdf7e9936c43e77d2999355f554a67165845c7979d683989c47cd2f5f42641c9",
+      "size_bytes": 2523574,
+      "precision": "int8",
+      "arch": "conv CRNN + CTC",
+      "input": {
+        "name": "image",
+        "shape": [
+          1,
+          1,
+          64,
+          192
+        ],
+        "dtype": "float32",
+        "layout": "NCHW",
+        "preprocess": {
+          "grayscale": "0.299R+0.587G+0.114B",
+          "letterbox": "keep aspect, pad with median border value",
+          "scale": 0.00392156862745098,
+          "mean": [
+            0.5
+          ],
+          "std": [
+            0.5
+          ]
+        }
+      },
+      "output": {
+        "name": "logprobs",
+        "shape": [
+          1,
+          48,
+          15
+        ],
+        "blank": 0,
+        "charset": "0123456789%.:-",
+        "postprocess": "ctc greedy; confidence = min max-prob over emitted chars"
+      },
+      "metrics": {
+        "synth_val_n": 1000,
+        "synth_val_seq_acc_fp32": 0.85,
+        "synth_val_char_acc_fp32": 0.9134,
+        "synth_val_seq_acc_int8": 0.852,
+        "synth_val_char_acc_int8": 0.9142,
+        "synth_display_seq_acc": 0.985,
+        "synth_display_char_acc": 0.9931,
+        "synth_line_seq_acc": 0.6525,
+        "synth_line_char_acc": 0.8591,
+        "real_single_line_n": 3,
+        "real_single_line_seq_acc": 0.6667,
+        "real_single_line_char_acc": 0.9,
+        "real_bp_top_line_n": 55,
+        "real_bp_top_line_char_acc": 0.8,
+        "onnx_vs_torch_max_abs": 3.05e-05,
+        "cpu_latency_ms": 119.41
+      },
+      "license": "weights: own training on synthetic data (MIT, this repo); fonts used for synthesis are OFL-1.1"
+    },
+    {
       "name": "outage_text",
       "version": "1.0.0",
       "file": "outage_text.onnx",
