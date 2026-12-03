@@ -1,0 +1,10 @@
+# Optional dependencies for the fallback inference endpoints /v1/infer/* (server/infer.py).
+# Install into server/.venv only when server-side recognition is wanted:
+#   python -m pip install -r server/requirements-infer.txt
+# Without them the endpoints answer 503 infer_not_configured and the app uses
+# on-device models or manual input. Kept out of requirements.txt so the base
+# install (and the Docker image) stay lean - see chat PROPOSE 2026-12-03 20:40.
+numpy>=1.26,<3
+pillow>=10.3,<12
+onnxruntime>=1.19,<2
+python-multipart>=0.0.9,<1

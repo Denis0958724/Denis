@@ -23,6 +23,7 @@ from server.api import ApiError, router
 from server.api_address import router as address_router
 from server.config import Settings, get_settings
 from server.http_client import PoliteFetcher
+from server.infer import router as infer_router
 from server.outage.reports import OutageStore
 from server.outage.router import OutageService
 from server.outage.router import router as outage_router
@@ -138,6 +139,7 @@ def create_app(
     app.include_router(router)
     app.include_router(address_router)
     app.include_router(outage_router)
+    app.include_router(infer_router)
     return app
 
 
