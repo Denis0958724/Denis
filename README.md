@@ -6,11 +6,12 @@ Submitted to **Arbiter Hacks V1** (General Track).
 
 ## What it does
 
-- **Outage schedules in one format:** Tracks official regional schedules (`schedule`, `waiting`, `emergency` statuses; `on`, `off`, `maybe` slots) with change history, diff summaries, and address-to-queue lookup where utilities publish open directories (Kyiv city and Dnipropetrovsk Oblast).
+- **Outage schedules in one format:** Tracks official regional schedules (`schedule`, `waiting`, `emergency` statuses; `on`, `off`, `maybe` slots) with change history, diff summaries, address-to-queue lookup where utilities publish open directories (Kyiv city and Dnipropetrovsk Oblast), and an offline 24-hour manual schedule editor for manual/photo regions.
 - **Charging planner:** Given your devices (powerbank, power station, laptop, router, UPS, lamp, etc.), capacities, charge rates, outlet power limit, and power chains (for example, a router powered by a powerbank), builds a concrete step-by-step plan of what to charge, when, and to what target before the next outage.
-- **Sudden outage monitoring:** Combines official schedule emergency status, verified official utility Telegram channels (`t.me/s/`), optional air-raid alert risk signals (`alerts.in.ua`), and anonymous crowd reports (capped at `suspected`; `confirmed` requires an official source).
-- **On-device photo recognition, text classification, and personalization (ML):** Models for device type classification, charge level reading (LED bars, digital screens, battery screenshots), schedule table image parsing (fallback for image-only regions), utility outage message classification ([docs/models/outage_text.md](docs/models/outage_text.md)), and per-device energy parameter estimation (`personal_energy`).
-- **Offline-first and private by default:** No accounts, no phone numbers, no email, no location tracking, no ads, no third-party analytics. Devices, charge history, and schedules stay cached on your device; the backend runs without HTTP access logs so client IP addresses are never written to disk.
+- **Sudden outage monitoring:** Combines official schedule emergency status, verified official utility Telegram channels (`t.me/s/`), optional air-raid alert risk signals (`alerts.in.ua`), and anonymous crowd reports (capped at `suspected`; `confirmed` requires an official source; local report persisted with 3-hour TTL and removable via "Delete all data").
+- **On-device photo recognition, text classification, and personalization (ML):** Shipped ONNX models for device type classification ([docs/models/device_type.md](docs/models/device_type.md), 4.4 MB INT8) and charge level reading ([docs/models/charge_reader.md](docs/models/charge_reader.md), LED bars + 7-segment displays/screenshots, calibrated autosave guards), optional explicit-consent server fallback (`POST /v1/infer/*`, only when the user taps "Recognize on the server"), schedule table image parser (`T-034`, in progress), utility outage message classifier ([docs/models/outage_text.md](docs/models/outage_text.md)), and per-device energy parameter estimation ([docs/models/personal_energy.md](docs/models/personal_energy.md)).
+- **Offline-first and private by default:** No accounts, no phone numbers, no email, no location tracking, no ads, no third-party analytics. Devices, charge history, manual schedules, and caches stay on your device; the backend runs without HTTP access logs so client IP addresses are never written to disk.
+- **Interactive demo mode:** Open the web app with `?demo=1` for a deterministic 4-step scenario (normal schedule, schedule change + push preview, emergency outage, offline cache) backed by a persistent snapshot that automatically restores real user data when reopening without `?demo=1`.
 
 ## Repository layout
 
@@ -85,7 +86,7 @@ cd app
 npm run build:web
 ```
 
-See [app/README.md](app/README.md) for mobile development build notes and architecture details.
+See [app/README.md](app/README.md) for architecture details and [docs/BUILD_MOBILE.md](docs/BUILD_MOBILE.md) for Android APK and iOS cloud builds via Expo EAS Build.
 
 ## Tests and checks
 
@@ -106,8 +107,11 @@ npx.cmd expo lint
 The backend container in [server/Dockerfile](server/Dockerfile) runs as non-root `uid 1000`, listens on `PORT` (default `7860` for Hugging Face Spaces), bundles the pure-Python `outage_text` Model 4 weights (~1.25 MB, zero extra ML packages), starts with background schedule polling enabled (`SVITLO_SCHEDULER=1`), and disables HTTP access logging.
 
 ```bash
-# Build from the repository root
+# Build lean default image from the repository root (/v1/infer/* responds 503)
 docker build -f server/Dockerfile -t svitlo-server .
+
+# Optional: build with ONNX server-side photo recognition (/v1/infer/* enabled)
+docker build -f server/Dockerfile --build-arg INSTALL_INFER=1 -t svitlo-server-infer .
 
 # Run locally on port 7860
 docker run --rm -p 7860:7860 \
