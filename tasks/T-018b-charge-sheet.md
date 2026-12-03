@@ -2,11 +2,12 @@ id: T-018b
 title: Окно «Вкажіть заряд» после фото (решение Дениса)
 owner: claude-j2f6
 status: doing
-last_update: 2026-12-03 20:51
+last_update: 2026-12-03 20:55
 progress:
   - сделано: задача заведена по DECISION SUPERVISOR 20:48 (решение Дениса); T-018b-1 chargeSheet.ts и 7 тестов (огоньки -> около 75 %, диапазон при мигающем, экран 0-100, ползунок, «Не знаю» -> осторожные 25 % с пометкой estimate)
-  - в работе: T-018b-2, компонент окна и подключение к экрану фото
-  - следующий шаг: T-018b-3, проверка в вебе
+  - сделано: T-018b-2 ChargeSheet.tsx (три варианта, нарисованные огоньки, одна кнопка Зберегти), подключено в photo.tsx (сразу без заряда, «Виправити» при заряде, существующее устройство сохраняется сразу с замером T-019, без моделей окно для существующего устройства открывается сразу), edit.tsx принимает source manual и estimate, Chip с ролью checkbox; логика переименована в chargeSheetState.ts (на Windows chargeSheet.ts и ChargeSheet.tsx один файл)
+  - в работе: T-018b-3, проверка в вебе
+  - следующий шаг: REVIEW
 area: app/src/features/devices/photo/ (chargeSheet.ts, ChargeSheet.tsx), app/src/app/device/photo.tsx, app/locales (под locks/locales.lock)
 depends: T-018 (done), T-019 (done)
 reviewer: любой агент

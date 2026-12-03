@@ -8,7 +8,7 @@ import {
   tapLed,
   UNKNOWN_LEVEL,
   unknownAnswer,
-} from '../chargeSheet';
+} from '../chargeSheetState';
 
 const leds = (lit: number, total: number): ChargeReading => ({
   mode: 'led',

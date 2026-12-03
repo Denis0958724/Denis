@@ -13,8 +13,8 @@ export interface ChipProps {
   /** Device-type silhouettes only (02_ДИЗАЙН.md section 5, item 4). */
   icon?: ReactNode;
   accessibilityLabel?: string;
-  /** 'radio' inside a single-choice group, 'button' for suggestions. */
-  role?: 'radio' | 'button';
+  /** 'radio' inside a single-choice group, 'checkbox' for an on/off option, 'button' for suggestions. */
+  role?: 'radio' | 'checkbox' | 'button';
 }
 
 export function Chip({ label, selected = false, onPress, icon, accessibilityLabel, role = 'radio' }: ChipProps) {
@@ -23,7 +23,7 @@ export function Chip({ label, selected = false, onPress, icon, accessibilityLabe
     <Pressable
       onPress={onPress}
       role={role}
-      aria-checked={role === 'radio' ? selected : undefined}
+      aria-checked={role === 'button' ? undefined : selected}
       accessibilityLabel={accessibilityLabel ?? label}
       hitSlop={{ top: space.xxs, bottom: space.xxs }}
       style={({ focused }: { pressed: boolean; focused?: boolean }) => [

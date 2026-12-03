@@ -33,11 +33,15 @@ import { space } from '@/theme/tokens';
 
 const PRIORITIES: Priority[] = [1, 2, 3, 4];
 
+/** Where the level in the route came from: the photo, the "Вкажіть заряд" sheet, or "Не знаю" there. */
+function sourceParam(source?: string): LevelSource {
+  return source === 'photo' || source === 'estimate' ? source : 'manual';
+}
+
 function initialForm(params: { kind?: string; level?: string; source?: string }): DeviceForm {
   const kind = DEVICE_KINDS.includes(params.kind as DeviceKind) ? (params.kind as DeviceKind) : 'powerbank';
   const level = params.level !== undefined ? Math.min(1, Math.max(0, parseFloat(params.level))) : undefined;
-  const levelSource: LevelSource = params.source === 'photo' ? 'photo' : 'manual';
-  return formForKind(kind, { level: Number.isFinite(level) ? level : undefined, levelSource });
+  return formForKind(kind, { level: Number.isFinite(level) ? level : undefined, levelSource: sourceParam(params.source) });
 }
 
 export default function DeviceEditScreen() {
@@ -57,8 +61,8 @@ export default function DeviceEditScreen() {
   const [form, setForm] = useState<DeviceForm>(() => {
     if (existing) {
       const f = formFromDevice(existing);
-      if (params.source === 'photo' && params.level !== undefined) {
-        return { ...f, level: Math.min(1, Math.max(0, parseFloat(params.level))), levelSource: 'photo' };
+      if (params.source !== undefined && params.level !== undefined) {
+        return { ...f, level: Math.min(1, Math.max(0, parseFloat(params.level))), levelSource: sourceParam(params.source) };
       }
       return f;
     }
