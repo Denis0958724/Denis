@@ -92,7 +92,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: space.xs,
   },
+  // A basis instead of flex: 1, so on a narrow phone the reset button wraps under the text
+  // instead of squeezing it into a column of one or two words (BUG-025).
   hint: {
-    flex: 1,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 200,
   },
 });
