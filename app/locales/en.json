@@ -292,6 +292,9 @@
       "otherType": "Wrong type? Choose another",
       "retry": "Take another photo",
       "fix": "Correct",
+      "ledsCharge": "{{lit}} of {{total}} lights ≈ {{level}}",
+      "savedTitle": "Recognized: {{name}}, {{charge}}",
+      "savedNote": "Charge saved.",
       "updateCharge": "Update charge from a photo",
       "unavailableTitle": "Photo recognition is not available yet",
       "unavailableBody": "Enter the details manually, it takes a minute."
