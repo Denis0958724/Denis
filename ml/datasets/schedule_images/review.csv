@@ -1,0 +1,35 @@
+file,decision,new_class,reviewer,reason
+data/schedule_images/raw/chernihivoblenergo/chernihivoblenergo_20261116_1.jpg,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read from the picture, every range and the header date match"
+data/schedule_images/raw/chernihivoblenergo/chernihivoblenergo_20261123_1.jpg,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read from the picture, every range and the header date match"
+data/schedule_images/raw/chernihivoblenergo/chernihivoblenergo_20261128_1.jpg,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read from the picture, every range and the header date match"
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260313_1.png,reject,,opencode-v3k8,"no annotation_file in manifest.csv: the row is in the dataset but carries no label, so it cannot be used"
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260314_1.png,keep,,opencode-v3k8,grid: 288/288 hourly cells match; 24 cells at slot_minutes 60 is inside the DATA_CONTRACT but differs from the 48-cell rows of the other providers
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260319_1.png,reject,,opencode-v3k8,"no annotation_file in manifest.csv: the row is in the dataset but carries no label, so it cannot be used"
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260320_1.png,reject,,opencode-v3k8,"no annotation_file in manifest.csv: the row is in the dataset but carries no label, so it cannot be used"
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260403_1.png,reject,,opencode-v3k8,"no annotation_file in manifest.csv: the row is in the dataset but carries no label, so it cannot be used"
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260409_1.png,keep,,opencode-v3k8,grid: 288/288 hourly cells match
+data/schedule_images/raw/khmelnytskoblenergo/khmelnytskoblenergo_20260409_4.png,keep,,opencode-v3k8,grid: 288/288 hourly cells match
+data/schedule_images/raw/loe-lviv/loe-lviv_20251119_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues with ranges re-read one by one, every range matches"
+data/schedule_images/raw/loe-lviv/loe-lviv_20251125_2.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, every range and the header date match the paired JSON"
+data/schedule_images/raw/loe-lviv/loe-lviv_20251224_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read on the full-image render, every range matches"
+data/schedule_images/raw/loe-lviv/loe-lviv_20260202_1.png,keep,,opencode-v3k8,"cards: 4.2, 5.1 and 6.2 carry 06:00-07:00 in the picture and in the annotation, the other nine cards green"
+data/schedule_images/raw/loe-lviv/loe-lviv_20260202_3.png,keep,,opencode-v3k8,"cards: mobile variant of the same date, the same three ranges, matches"
+data/schedule_images/raw/loe-lviv/loe-lviv_20260207_2.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, five queues with ranges, every one matches"
+data/schedule_images/raw/loe-lviv/loe-lviv_20260318_3.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, every range and the header date match the paired JSON"
+data/schedule_images/raw/loe-lviv/loe-lviv_20260403_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, only 1.1, 1.2, 4.1 and 5.1 carry outages and the ranges match"
+data/schedule_images/raw/loe-lviv/loe-lviv_20260630_3.png,keep,,opencode-v3k8,cards: 3.1 18:00-20:00 and 4.2 20:00-22:00 present in the picture and in the annotation
+data/schedule_images/raw/loe-lviv/loe-lviv_20261122_3.png,keep,,opencode-v3k8,"cards: mobile variant, all 12 cards green, annotation claims light all day"
+data/schedule_images/raw/loe-lviv/loe-lviv_20261124_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, eight queues with ranges, every one matches"
+data/schedule_images/raw/loe-lviv/loe-lviv_20261126_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, eleven queues with ranges, every one matches"
+data/schedule_images/raw/loe-lviv/loe-lviv_20261129_2.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read, every range and the header date match the paired JSON"
+data/schedule_images/raw/sumyoblenergo/sumyoblenergo_20261104_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read from the picture, every range and the header date match"
+data/schedule_images/raw/sumyoblenergo/sumyoblenergo_20261116_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read from the picture, every range and the header date match"
+data/schedule_images/raw/sumyoblenergo/sumyoblenergo_20261203_1.png,keep,,opencode-v3k8,"cards: all 12 sub-queues re-read from the picture, every range and the header date match"
+data/schedule_images/raw/volynoblenergo/volynoblenergo_20260317_1.png,keep,,opencode-v3k8,grid: 576/576 cells match on an independent pixel re-read
+data/schedule_images/raw/volynoblenergo/volynoblenergo_20261019_1.png,keep,,opencode-v3k8,grid: 576/576 cells match on an independent pixel re-read
+data/schedule_images/raw/volynoblenergo/volynoblenergo_20261128_1.png,keep,,opencode-v3k8,grid: 576/576 cells re-derived from the pixels match the annotation (two-grid layout detected independently)
+data/schedule_images/raw/zakarpattiaoblenergo/zakarpattiaoblenergo_20260209_1.png,keep,,opencode-v3k8,"grid: 576/576 cells match with the saturation rule (off = the queue's own colour, on = white)"
+data/schedule_images/raw/zakarpattiaoblenergo/zakarpattiaoblenergo_20261120_2.png,reject,,opencode-v3k8,"no annotation_file in manifest.csv: the row is in the dataset but carries no label, so it cannot be used"
+data/schedule_images/raw/zakarpattiaoblenergo/zakarpattiaoblenergo_20261125_1.png,keep,,opencode-v3k8,grid: 576/576 cells match with the saturation rule
+data/schedule_images/raw/zakarpattiaoblenergo/zakarpattiaoblenergo_20261127_1.png,keep,,opencode-v3k8,grid: 576/576 cells match with the saturation rule
+data/schedule_images/raw/zakarpattiaoblenergo/zakarpattiaoblenergo_20261128_3.png,keep,,opencode-v3k8,grid: 576/576 cells match with the saturation rule
