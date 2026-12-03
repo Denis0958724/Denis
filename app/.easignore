@@ -1,0 +1,12 @@
+# Keep EAS cloud upload small and free of web-only or local build artifacts.
+node_modules/
+.expo/
+dist/
+web-build/
+android/
+ios/
+public/ort/
+public/models/
+*.log
+*.tsbuildinfo
+.env*.local
