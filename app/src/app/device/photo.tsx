@@ -22,6 +22,7 @@ import { discardPhoto } from '@/features/devices/photo/discard';
 import {
   formatCharge,
   formParams,
+  isSureCharge,
   kindInSentence,
   photoOutcome,
   type ChargeView,
@@ -47,9 +48,13 @@ interface ConfirmedCharge {
   levelSource: LevelSource;
 }
 
-/** The sheet opens by itself when the photo gave no usable charge (Denis's decision, 02_ДИЗАЙН.md 6.3). */
-function needsSheet(outcome: PhotoOutcome): boolean {
-  return outcome.status === 'failed' || (outcome.status !== 'charge' && outcome.charge === null);
+/**
+ * The sheet opens by itself when the photo gave no charge or one the reader is not sure of (Denis's decision,
+ * 02_ДИЗАЙН.md 6.3); a sure one is shown, or saved at once for an existing device, with a quiet "Виправити".
+ */
+function needsSheet(outcome: PhotoOutcome, reading: ChargeReading | null): boolean {
+  if (outcome.status === 'failed' || outcome.charge === null) return true;
+  return !isSureCharge(reading);
 }
 
 /**
@@ -101,12 +106,14 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const [kind, setKind] = useState<DeviceKind | null>(
     devStart?.name === 'result' && devStart.outcome.status === 'recognized' ? devStart.outcome.kind : null,
   );
-  const [sheetOpen, setSheetOpen] = useState(devStart?.name === 'result' ? needsSheet(devStart.outcome) : false);
+  const [sheetOpen, setSheetOpen] = useState(devStart?.name === 'result' ? needsSheet(devStart.outcome, devStart.reading) : false);
   const [confirmed, setConfirmed] = useState<ConfirmedCharge | null>(null);
   // A confident charge of an existing device is saved at once (Denis, 6.3); shown with a quiet "Виправити".
   const [autoSaved, setAutoSaved] = useState<ChargeView | null>(() =>
     // Dev review of the saved card: ?id=<device>&devState=charge shows it without saving anything.
-    devStart?.name === 'result' && devStart.outcome.status === 'charge' && existing ? devStart.outcome.charge : null,
+    devStart?.name === 'result' && devStart.outcome.status === 'charge' && isSureCharge(devStart.reading) && existing
+      ? devStart.outcome.charge
+      : null,
   );
   const available = devState ? true : recognizer.available;
   const pending = useRef<string | null>(null);
@@ -140,8 +147,8 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
     const outcome = photoOutcome(guess, reading, Boolean(existing));
     setKind(outcome.status === 'recognized' ? outcome.kind : null);
     setConfirmed(null);
-    setSheetOpen(needsSheet(outcome));
-    if (existing && outcome.status === 'charge') {
+    setSheetOpen(needsSheet(outcome, reading));
+    if (existing && outcome.status === 'charge' && isSureCharge(reading)) {
       // Nothing to confirm: the charge was seen clearly, so it is saved now; "Виправити" can still change it.
       applyCharge(outcome.charge, 'photo');
       setAutoSaved(outcome.charge);

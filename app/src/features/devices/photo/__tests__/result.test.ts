@@ -7,9 +7,28 @@ import {
   formParams,
   frameToPhoto,
   guideFrame,
+  isSureCharge,
   kindInSentence,
   photoOutcome,
 } from '../result';
+
+describe('isSureCharge (auto-save without asking, thresholds from docs/models/charge_reader.md)', () => {
+  const led = (confidence: number): ChargeReading => ({
+    mode: 'led',
+    percent: { value: 65, min: 50, max: 75 },
+    segments: { total: 4, lit: 3 },
+    confidence,
+  });
+  const digits = (confidence: number): ChargeReading => ({ mode: 'display', percent: { value: 81, min: 81, max: 81 }, confidence });
+
+  test('lights are saved from 0.90, digits from 0.80; below that the sheet opens filled in', () => {
+    expect(isSureCharge(led(0.9))).toBe(true);
+    expect(isSureCharge(led(0.89))).toBe(false);
+    expect(isSureCharge(digits(0.8))).toBe(true);
+    expect(isSureCharge(digits(0.79))).toBe(false);
+    expect(isSureCharge(null)).toBe(false);
+  });
+});
 
 const guess = (accepted: boolean, ...kinds: DeviceGuess['kind'][]): DeviceGuess => ({
   kind: kinds[0],

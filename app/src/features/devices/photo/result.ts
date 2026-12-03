@@ -29,6 +29,17 @@ export type PhotoOutcome =
   /** Nothing usable: the screen offers manual input. */
   | { status: 'failed' };
 
+/**
+ * Confidence from which a charge reading is saved without asking (Denis, 02_ДИЗАЙН.md 6.3). Calibrated on val
+ * in docs/models/charge_reader.md: LEDs 1 % errors at 0.90, digits 0 % at 0.80. Readings below it (but above the
+ * reader's own minimum, otherwise they are null) open the "Вкажіть заряд" sheet already filled in.
+ */
+export const AUTO_SAVE_CONFIDENCE: Record<ChargeReading['mode'], number> = { led: 0.9, display: 0.8, screenshot: 0.8 };
+
+export function isSureCharge(reading: ChargeReading | null): boolean {
+  return reading !== null && reading.confidence >= AUTO_SAVE_CONFIDENCE[reading.mode];
+}
+
 /** Offered when the photo gave a charge but no type at all: the devices people photograph most. */
 export const FALLBACK_OPTIONS: readonly DeviceKind[] = ['powerbank', 'power_station', 'ups'];
 
