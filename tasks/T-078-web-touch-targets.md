@@ -2,7 +2,7 @@ id: T-078
 title: Зона касания 48 px в вебе у Chip и SegmentedControl
 owner: claude-j2f6
 status: review
-last_update: 2026-12-04 01:47
+last_update: 2026-12-04 01:44
 area: app/src/components/ui/Chip.tsx, app/src/components/ui/SegmentedControl.tsx, app/src/components/ui/__tests__/
 depends: T-004
 reviewer: ANY
