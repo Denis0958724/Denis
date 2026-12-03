@@ -9,7 +9,7 @@ Submitted to **Arbiter Hacks V1** (General Track).
 - **Outage schedules in one format:** Tracks official regional schedules (`schedule`, `waiting`, `emergency` statuses; `on`, `off`, `maybe` slots) with change history, diff summaries, and address-to-queue lookup where utilities publish open directories (Kyiv city and Dnipropetrovsk Oblast).
 - **Charging planner:** Given your devices (powerbank, power station, laptop, router, UPS, lamp, etc.), capacities, charge rates, outlet power limit, and power chains (for example, a router powered by a powerbank), builds a concrete step-by-step plan of what to charge, when, and to what target before the next outage.
 - **Sudden outage monitoring:** Combines official schedule emergency status, verified official utility Telegram channels (`t.me/s/`), optional air-raid alert risk signals (`alerts.in.ua`), and anonymous crowd reports (capped at `suspected`; `confirmed` requires an official source).
-- **On-device photo recognition and personalization (ML):** Models for device type classification, charge level reading (LED bars, digital screens, battery screenshots), schedule table image parsing (fallback for image-only regions), utility outage message classification, and per-device energy parameter estimation (`personal_energy`).
+- **On-device photo recognition, text classification, and personalization (ML):** Models for device type classification, charge level reading (LED bars, digital screens, battery screenshots), schedule table image parsing (fallback for image-only regions), utility outage message classification ([docs/models/outage_text.md](docs/models/outage_text.md)), and per-device energy parameter estimation (`personal_energy`).
 - **Offline-first and private by default:** No accounts, no phone numbers, no email, no location tracking, no ads, no third-party analytics. Devices, charge history, and schedules stay cached on your device; the backend runs without HTTP access logs so client IP addresses are never written to disk.
 
 ## Repository layout
@@ -91,9 +91,9 @@ See [app/README.md](app/README.md) for mobile development build notes and archit
 ## Tests and checks
 
 ```powershell
-# Backend tests and lint
-server\.venv\Scripts\python.exe -m pytest server/tests
-server\.venv\Scripts\python.exe -m ruff check server --config server/pyproject.toml
+# Backend and Model 4 tests and lint
+server\.venv\Scripts\python.exe -m pytest server/tests ml/text/test_outage_text.py
+server\.venv\Scripts\python.exe -m ruff check server ml/text --config server/pyproject.toml
 
 # Frontend tests, typecheck, and lint
 cd app
@@ -104,7 +104,7 @@ npx.cmd expo lint
 
 ## Deploying the server with Docker / Hugging Face Spaces
 
-The backend container in [server/Dockerfile](server/Dockerfile) runs as non-root `uid 1000`, listens on `PORT` (default `7860` for Hugging Face Spaces), starts with background schedule polling enabled (`SVITLO_SCHEDULER=1`), and disables HTTP access logging.
+The backend container in [server/Dockerfile](server/Dockerfile) runs as non-root `uid 1000`, listens on `PORT` (default `7860` for Hugging Face Spaces), bundles the pure-Python `outage_text` Model 4 weights (~1.25 MB, zero extra ML packages), starts with background schedule polling enabled (`SVITLO_SCHEDULER=1`), and disables HTTP access logging.
 
 ```bash
 # Build from the repository root
@@ -116,7 +116,9 @@ docker run --rm -p 7860:7860 \
   svitlo-server
 ```
 
-To persist SQLite across restarts, mount a volume and set `SVITLO_DB=/data/svitlo.db`. To enable Web Push or live air-raid alert status, pass `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`, and `ALERTS_IN_UA_TOKEN` as container secrets.
+**Storage and persistence note:** If `SVITLO_DB` is not explicitly set, the container automatically stores SQLite at `/data/svitlo.db` when a writable `/data` mount is present, and otherwise falls back to `/tmp/svitlo/svitlo.db`. On Hugging Face Spaces free tier (without paid Persistent Storage mounted at `/data`), `/tmp` is ephemeral and wiped on restart or sleep: schedule caches repopulate automatically on startup via `SVITLO_SCHEDULER=1`, but stored push subscriptions and recent crowd reports are cleared on restart unless persistent `/data` storage (or `-v svitlo-data:/data`) is attached or clients periodically re-register push subscriptions.
+
+To enable Web Push or live air-raid alert status, pass `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`, and `ALERTS_IN_UA_TOKEN` as container secrets.
 
 ## Privacy
 

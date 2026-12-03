@@ -13,7 +13,19 @@ app/
 data/
 design/
 docs/
-ml/
+# Keep only the pure-Python Model 4 inference files (~1.25 MB) out of ml/.
+ml/*
+!ml/text/
+ml/text/*
+!ml/text/__init__.py
+!ml/text/features.py
+!ml/text/entities.py
+!ml/text/infer.py
+!ml/models/
+ml/models/*
+!ml/models/outage_text_vocab.json
+!ml/models/outage_text_weights.json
+!ml/models/manifest.json
 tasks/
 chat/
 locks/
