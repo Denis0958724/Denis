@@ -2,12 +2,14 @@ import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
 import { useNotificationSync } from '@/features/notifications/useNotificationSync';
+import { useBuildingGroupRecheck } from '@/features/onboarding/useBuildingGroupRecheck';
 import { Icon, type IconName } from '@/icons/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
 
-function NotificationSyncBridge() {
+function AppSyncBridge() {
   useNotificationSync();
+  useBuildingGroupRecheck();
   return null;
 }
 
@@ -24,7 +26,7 @@ export default function TabsLayout() {
 
   return (
     <>
-      <NotificationSyncBridge />
+      <AppSyncBridge />
       <Tabs
       screenOptions={{
         headerShown: false,

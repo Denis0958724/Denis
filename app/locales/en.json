@@ -101,6 +101,7 @@
     "foundQueue": "Detected queue: {{queue}}",
     "addressPrivacyHint": "Your address query goes to our server and the grid operator only to look up the queue and is not stored on the server.",
     "addressFailed": "Could not look up the address. Choose your queue manually.",
+    "addressOffline": "Cannot reach the server. Choose your queue manually.",
     "switchManual": "Choose manually",
     "queueFilterPlaceholder": "Filter queues, e.g. 19.1",
     "queueChipA11y": "Queue {{queue}}",

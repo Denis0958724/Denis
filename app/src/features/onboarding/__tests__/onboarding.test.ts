@@ -1,9 +1,16 @@
+import { ApiError, NetworkError } from '@/api/client';
 import { useDevices } from '@/features/devices/store';
 import { cacheKey } from '@/features/schedule/sync/cache';
 import { clearAllUserData } from '@/features/settings/clearAllData';
 import { useSettings } from '@/features/settings/store';
 import { kv } from '@/storage/kv';
 
+import { addressErrorKey } from '../addressApi';
+import {
+  BUILDING_RECHECK_KV_KEY,
+  RECHECK_INTERVAL_MS,
+  recheckBuildingGroup,
+} from '../buildingRecheck';
 import { filterQueues, filterRegions, needsCityLookup, normalizeManualQueue, supportsAddressLookup } from '../helpers';
 
 jest.mock('@/storage/kv', () => {
@@ -133,6 +140,7 @@ describe('clearAllUserData', () => {
     });
     const key = cacheKey({ region: 'kyiv-city', provider: 'dtek-kyiv', queue: '19.1' });
     await kv.setItem(key, JSON.stringify({ response: { days: [] }, receivedAt: '2026-12-03T00:00:00+02:00' }));
+    await kv.setItem(BUILDING_RECHECK_KV_KEY, JSON.stringify({ buildingId: 'b123', checkedAt: 1000 }));
 
     await clearAllUserData();
 
@@ -143,5 +151,100 @@ describe('clearAllUserData', () => {
     expect(useSettings.getState().address).toBeNull();
     expect(useSettings.getState().buildingId).toBeNull();
     expect(await kv.getItem(key)).toBeNull();
+    expect(await kv.getItem(BUILDING_RECHECK_KV_KEY)).toBeNull();
+  });
+});
+
+describe('addressErrorKey', () => {
+  it('classifies network and upstream 502/503 errors as addressOffline and other errors as addressFailed', () => {
+    expect(addressErrorKey(new NetworkError('offline'))).toBe('onboarding.addressOffline');
+    expect(addressErrorKey(new ApiError(502, 'bad_gateway', 'bad gateway'))).toBe('onboarding.addressOffline');
+    expect(addressErrorKey(new ApiError(503, 'unavailable', 'unavailable'))).toBe('onboarding.addressOffline');
+    expect(addressErrorKey(new ApiError(400, 'bad_request', 'invalid query'))).toBe('onboarding.addressFailed');
+    expect(addressErrorKey(new Error('other'))).toBe('onboarding.addressFailed');
+  });
+});
+
+describe('recheckBuildingGroup', () => {
+  beforeEach(async () => {
+    await kv.removeItem(BUILDING_RECHECK_KV_KEY);
+  });
+
+  it('re-checks once per 24h, detects queue changes, and skips redundant checks within interval', async () => {
+    const fetchGroup = jest.fn(async () => ({
+      building_id: 'b123',
+      provider: 'dtek-kyiv',
+      days: [{ date: '2026-12-03', queue: '20.2' }],
+      updated_at: '2026-12-03T07:00:00+02:00',
+    }));
+
+    const t0 = 1_700_000_000_000;
+    const res1 = await recheckBuildingGroup({
+      region: 'kyiv-city',
+      provider: 'dtek-kyiv',
+      queue: '19.1',
+      buildingId: 'b123',
+      nowMs: t0,
+      fetchGroup,
+    });
+    expect(res1).toEqual({
+      checked: true,
+      changed: true,
+      nextQueue: '20.2',
+      nextProvider: 'dtek-kyiv',
+    });
+    expect(fetchGroup).toHaveBeenCalledTimes(1);
+
+    // Within 24h: skipped
+    const res2 = await recheckBuildingGroup({
+      region: 'kyiv-city',
+      provider: 'dtek-kyiv',
+      queue: '20.2',
+      buildingId: 'b123',
+      nowMs: t0 + RECHECK_INTERVAL_MS - 1_000,
+      fetchGroup,
+    });
+    expect(res2).toEqual({ checked: false, changed: false });
+    expect(fetchGroup).toHaveBeenCalledTimes(1);
+
+    // After 24h: runs again
+    const res3 = await recheckBuildingGroup({
+      region: 'kyiv-city',
+      provider: 'dtek-kyiv',
+      queue: '20.2',
+      buildingId: 'b123',
+      nowMs: t0 + RECHECK_INTERVAL_MS + 1_000,
+      fetchGroup,
+    });
+    expect(res3).toEqual({ checked: true, changed: false });
+    expect(fetchGroup).toHaveBeenCalledTimes(2);
+
+    // Different buildingId: runs immediately
+    const res4 = await recheckBuildingGroup({
+      region: 'kyiv-city',
+      provider: 'dtek-kyiv',
+      queue: '20.2',
+      buildingId: 'b999',
+      nowMs: t0 + RECHECK_INTERVAL_MS + 2_000,
+      fetchGroup,
+    });
+    expect(res4).toEqual({ checked: true, changed: false });
+    expect(fetchGroup).toHaveBeenCalledTimes(3);
+  });
+
+  it('ignores offline errors without caching timestamp', async () => {
+    const fetchGroup = jest.fn(async () => {
+      throw new NetworkError('offline');
+    });
+    const res = await recheckBuildingGroup({
+      region: 'kyiv-city',
+      provider: 'dtek-kyiv',
+      queue: '19.1',
+      buildingId: 'b123',
+      nowMs: 1_700_000_000_000,
+      fetchGroup,
+    });
+    expect(res).toEqual({ checked: false, changed: false });
+    expect(await kv.getItem(BUILDING_RECHECK_KV_KEY)).toBeNull();
   });
 });

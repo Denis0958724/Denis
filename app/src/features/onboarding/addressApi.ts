@@ -73,3 +73,13 @@ export function isAddressLookupError(err: unknown): boolean {
   }
   return false;
 }
+
+export function addressErrorKey(
+  err: unknown,
+): 'onboarding.addressOffline' | 'onboarding.addressFailed' {
+  if (err instanceof NetworkError) return 'onboarding.addressOffline';
+  if (err instanceof ApiError && (err.status === 502 || err.status === 503)) {
+    return 'onboarding.addressOffline';
+  }
+  return 'onboarding.addressFailed';
+}

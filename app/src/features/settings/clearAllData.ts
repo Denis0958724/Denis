@@ -1,6 +1,7 @@
 import { useDevices } from '@/features/devices/store';
 import { cancelAllLocalNotifications } from '@/features/notifications/localScheduler';
 import { disablePush } from '@/features/notifications/pushManager';
+import { BUILDING_RECHECK_KV_KEY } from '@/features/onboarding/buildingRecheck';
 import { cacheKey } from '@/features/schedule/sync/cache';
 import { useSettings } from '@/features/settings/store';
 import { useDoneMarks } from '@/features/today/doneStore';
@@ -17,6 +18,7 @@ export async function clearAllUserData(): Promise<void> {
   useDevices.getState().clear();
   useDoneMarks.setState({ marks: {} });
   await kv.removeItem('plan-done.v2').catch(() => undefined);
+  await kv.removeItem(BUILDING_RECHECK_KV_KEY).catch(() => undefined);
 
   if (region && queue) {
     await kv.removeItem(cacheKey({ region, queue, provider })).catch(() => undefined);

@@ -10,7 +10,7 @@ import { Text } from '@/components/ui/Text';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, layout, radius, space } from '@/theme/tokens';
 
-import { addressApi, type AddressItem, type HouseItem } from './addressApi';
+import { addressApi, addressErrorKey, type AddressItem, type HouseItem } from './addressApi';
 
 export interface AddressSelection {
   queue: string;
@@ -56,7 +56,7 @@ export function AddressQueuePicker({
   const [loadingHouses, setLoadingHouses] = useState(false);
 
   const [loadingGroup, setLoadingGroup] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorKey, setErrorKey] = useState<string | null>(null);
 
   // City search (where required, e.g. Dnipropetrovsk).
   useEffect(() => {
@@ -66,14 +66,14 @@ export function AddressQueuePicker({
     let alive = true;
     const timer = setTimeout(() => {
       setLoadingCities(true);
-      setErrorMsg(null);
+      setErrorKey(null);
       addressApi
         .cities({ region: regionId, provider: providerId, q })
         .then((res) => {
           if (alive) setCities(res.cities);
         })
-        .catch(() => {
-          if (alive) setErrorMsg(t('onboarding.addressFailed'));
+        .catch((err) => {
+          if (alive) setErrorKey(addressErrorKey(err));
         })
         .finally(() => {
           if (alive) setLoadingCities(false);
@@ -83,7 +83,7 @@ export function AddressQueuePicker({
       alive = false;
       clearTimeout(timer);
     };
-  }, [needsCity, city, cityQuery, regionId, providerId, t]);
+  }, [needsCity, city, cityQuery, regionId, providerId]);
 
   // Street search (min 3 characters, 700 ms debounce).
   useEffect(() => {
@@ -93,14 +93,14 @@ export function AddressQueuePicker({
     let alive = true;
     const timer = setTimeout(() => {
       setLoadingStreets(true);
-      setErrorMsg(null);
+      setErrorKey(null);
       addressApi
         .streets({ region: regionId, provider: providerId, q, city_id: city?.id ?? null })
         .then((res) => {
           if (alive) setStreets(res.streets);
         })
-        .catch(() => {
-          if (alive) setErrorMsg(t('onboarding.addressFailed'));
+        .catch((err) => {
+          if (alive) setErrorKey(addressErrorKey(err));
         })
         .finally(() => {
           if (alive) setLoadingStreets(false);
@@ -110,7 +110,7 @@ export function AddressQueuePicker({
       alive = false;
       clearTimeout(timer);
     };
-  }, [needsCity, city, street, streetQuery, regionId, providerId, t]);
+  }, [needsCity, city, street, streetQuery, regionId, providerId]);
 
   // House search after street is chosen.
   useEffect(() => {
@@ -118,7 +118,7 @@ export function AddressQueuePicker({
     let alive = true;
     const timer = setTimeout(() => {
       setLoadingHouses(true);
-      setErrorMsg(null);
+      setErrorKey(null);
       addressApi
         .houses({
           region: regionId,
@@ -129,8 +129,8 @@ export function AddressQueuePicker({
         .then((res) => {
           if (alive) setHouses(res.houses);
         })
-        .catch(() => {
-          if (alive) setErrorMsg(t('onboarding.addressFailed'));
+        .catch((err) => {
+          if (alive) setErrorKey(addressErrorKey(err));
         })
         .finally(() => {
           if (alive) setLoadingHouses(false);
@@ -140,11 +140,11 @@ export function AddressQueuePicker({
       alive = false;
       clearTimeout(timer);
     };
-  }, [street, houseQuery, regionId, providerId, t]);
+  }, [street, houseQuery, regionId, providerId]);
 
   const handleCityQueryChange = (text: string) => {
     setCityQuery(text);
-    setErrorMsg(null);
+    setErrorKey(null);
     if (text.trim().length < 3) {
       setCities([]);
       setLoadingCities(false);
@@ -153,7 +153,7 @@ export function AddressQueuePicker({
 
   const handleStreetQueryChange = (text: string) => {
     setStreetQuery(text);
-    setErrorMsg(null);
+    setErrorKey(null);
     if (text.trim().length < 3) {
       setStreets([]);
       setLoadingStreets(false);
@@ -163,7 +163,7 @@ export function AddressQueuePicker({
   const handleSelectHouse = async (house: HouseItem) => {
     if (!street) return;
     setLoadingGroup(true);
-    setErrorMsg(null);
+    setErrorKey(null);
     try {
       const res = await addressApi.group({
         region: regionId,
@@ -172,7 +172,7 @@ export function AddressQueuePicker({
       });
       const queue = res.days[0]?.queue;
       if (!queue) {
-        setErrorMsg(t('onboarding.addressFailed'));
+        setErrorKey('onboarding.addressFailed');
         return;
       }
       const label = city ? `${city.name}, ${street.name}, ${house.number}` : `${street.name}, ${house.number}`;
@@ -182,8 +182,8 @@ export function AddressQueuePicker({
         address: label,
         buildingId: res.building_id,
       });
-    } catch {
-      setErrorMsg(t('onboarding.addressFailed'));
+    } catch (err) {
+      setErrorKey(addressErrorKey(err));
     } finally {
       setLoadingGroup(false);
     }
@@ -201,10 +201,10 @@ export function AddressQueuePicker({
 
   return (
     <View style={styles.container}>
-      {errorMsg ? (
+      {errorKey ? (
         <Banner
           tone="warning"
-          title={errorMsg}
+          title={t(errorKey)}
           actionLabel={t('onboarding.switchManual')}
           onAction={onSwitchToManual}
         />
