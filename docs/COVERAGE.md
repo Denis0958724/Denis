@@ -46,7 +46,7 @@
 | Одеська (`odesa`) | ДТЕК Одеські електромережі | `dtek-oem.com.ua/ua/shutdowns` | - | manual | нет автоисточника | 2026-12-02 | `robots.txt`: `User-agent: *` `Disallow: /`; сторонние зеркала ДТЕК не используются по D-013 |
 | Полтавська (`poltava`) | Полтаваобленерго | `poe.pl.ua/disconnection/power-outages/` | - | manual | нет автоисточника | 2026-12-02 | Данные доступны только через отправку POST-формы |
 | Рівненська (`rivne`) | Рівнеобленерго (`oblenergo-rivne`) | `roe.vsei.ua/disconnections`, `rivne_roe` | HTML-таблица | auto | работает | 2026-12-03 | `server/tests/fixtures/rivne/`. 12 очередей, публикуются сегодня и завтра |
-| Сумська (`sumy`) | Сумиобленерго | `t.me/s/SumyEnergo` | PNG | photo | ждёт модель 3 | 2026-12-02 | В `/v1/regions` пока `manual`; API сайта отдаёт 403; 30 картинок в D3 |
+| Сумська (`sumy`) | Сумиобленерго | `www.soe.com.ua` (`/press-service/news`, PNG) и `t.me/s/SumyEnergo` | PNG | photo | ждёт модель 3 | 2026-12-02 | В `/v1/regions` пока `manual`; `/api/` сайта отдаёт 403, картинки D3 (30 шт.) взяты с открытых новостей `www.soe.com.ua` (robots разрешает) |
 | Тернопільська (`ternopil`) | Тернопільобленерго | `api-poweron.toe.com.ua/api/a_gpv_g` | - | manual | нет автоисточника | 2026-12-02 | Без служебного заголовка отдаёт пустой ответ; обходные заголовки не используем |
 | Харківська (`kharkiv`) | Харківобленерго (`oblenergo-kharkiv`) | `oblenergo.kharkiv.ua/uk/rss.xml`, `kharkiv_rss` | текст в RSS | auto | работает | 2026-12-03 | `server/tests/fixtures/kharkiv/`. 12 очередей, поддержка аварий и отмены ГПВ |
 | Херсонська (`kherson`) | Херсонобленерго | не найдено | - | manual | нет автоисточника | 2026-12-02 | Раздел отключений на сайте выключен; часть территории временно оккупирована |
