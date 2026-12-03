@@ -3,6 +3,7 @@
 // /device/photo?id=<id>  existing device: only the charge, then the same form
 // The photo stays on the device and is deleted right after recognition.
 import { router, useLocalSearchParams } from 'expo-router';
+import type { TFunction } from 'i18next';
 import { useEffect, useRef, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,7 +14,7 @@ import { Chip, ChipGroup } from '@/components/ui/Chip';
 import { Screen } from '@/components/ui/Screen';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
-import type { DeviceKind, LevelSource } from '@/domain/types';
+import type { Device, DeviceKind, LevelSource } from '@/domain/types';
 import { CameraCapture, type CapturedPhoto } from '@/features/devices/photo/CameraCapture';
 import { ChargeSheet } from '@/features/devices/photo/ChargeSheet';
 import type { SheetAnswer } from '@/features/devices/photo/chargeSheetState';
@@ -68,7 +69,7 @@ const DEV_INPUTS: Record<string, { guess: DeviceGuess | null; reading: ChargeRea
     guess: { kind: 'ups', confidence: 0.41, accepted: false, top3: [{ kind: 'ups', confidence: 0.41 }, { kind: 'router', confidence: 0.33 }, { kind: 'power_station', confidence: 0.2 }] },
     reading: null,
   },
-  charge: { guess: null, reading: { mode: 'display', percent: { value: 30, min: 30, max: 30 }, confidence: 0.95 }, chargeOnly: true },
+  charge: { guess: null, reading: { mode: 'led', percent: { value: 65, min: 50, max: 75 }, segments: { total: 4, lit: 3 }, confidence: 0.9 }, chargeOnly: true },
   failed: { guess: null, reading: null },
 };
 
@@ -92,6 +93,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const devices = useDevices((s) => s.devices);
   const updateDevice = useDevices((s) => s.update);
   const addReading = useReadings((s) => s.add);
+  const removeReading = useReadings((s) => s.removeSample);
   const { days } = useSchedule();
   const existing = deviceId ? devices.find((d) => d.id === deviceId) : undefined;
   const recognizer = useRecognizer();
@@ -101,8 +103,18 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   );
   const [sheetOpen, setSheetOpen] = useState(devStart?.name === 'result' ? needsSheet(devStart.outcome) : false);
   const [confirmed, setConfirmed] = useState<ConfirmedCharge | null>(null);
+  // A confident charge of an existing device is saved at once (Denis, 6.3); shown with a quiet "Виправити".
+  const [autoSaved, setAutoSaved] = useState<ChargeView | null>(() =>
+    // Dev review of the saved card: ?id=<device>&devState=charge shows it without saving anything.
+    devStart?.name === 'result' && devStart.outcome.status === 'charge' && existing ? devStart.outcome.charge : null,
+  );
   const available = devState ? true : recognizer.available;
   const pending = useRef<string | null>(null);
+  // The device as it was when the screen opened, and the reading this screen last saved. Every save here
+  // measures from the original state and replaces the previous one, so a retake or a correction leaves exactly
+  // one reading for the personal estimates (T-019), with the level the user ended up with.
+  const [original] = useState<Device | undefined>(() => existing);
+  const savedAt = useRef<string | null>(null);
 
   // Leaving the screen in the middle of recognition must not leave the photo behind.
   useEffect(
@@ -129,7 +141,26 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
     setKind(outcome.status === 'recognized' ? outcome.kind : null);
     setConfirmed(null);
     setSheetOpen(needsSheet(outcome));
+    if (existing && outcome.status === 'charge') {
+      // Nothing to confirm: the charge was seen clearly, so it is saved now; "Виправити" can still change it.
+      applyCharge(outcome.charge, 'photo');
+      setAutoSaved(outcome.charge);
+    } else {
+      setAutoSaved(null);
+    }
     setPhase({ name: 'result', outcome, reading });
+  };
+
+  /** Saves a new level for the existing device and its reading for the personal estimates (see `original`). */
+  const applyCharge = (charge: ChargeView, levelSource: LevelSource) => {
+    const base = original ?? existing;
+    if (!base) return;
+    if (savedAt.current) removeReading(base.id, savedAt.current);
+    const updated = { ...base, level: charge.level, levelAt: new Date().toISOString(), levelSource };
+    const sample = sampleFromLevelChange(base, updated, devices.map((d) => (d.id === base.id ? updated : d)), days);
+    if (sample) addReading(sample);
+    savedAt.current = updated.levelAt;
+    updateDevice(base.id, { level: updated.level, levelAt: updated.levelAt, levelSource: updated.levelSource });
   };
 
   const toForm = (charge: ChargeView | null, levelSource: LevelSource) => {
@@ -147,15 +178,8 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const saveCharge = (answer: SheetAnswer) => {
     setSheetOpen(false);
     if (existing) {
-      const updated = {
-        ...existing,
-        level: answer.charge.level,
-        levelAt: new Date().toISOString(),
-        levelSource: answer.levelSource,
-      };
-      const sample = sampleFromLevelChange(existing, updated, devices.map((d) => (d.id === existing.id ? updated : d)), days);
-      if (sample) addReading(sample);
-      updateDevice(existing.id, { level: updated.level, levelAt: updated.levelAt, levelSource: updated.levelSource });
+      // A correction replaces the automatic save: only the corrected level goes into the personal estimates.
+      applyCharge(answer.charge, answer.levelSource);
       router.replace('/devices');
       return;
     }
@@ -166,6 +190,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const retry = () => {
     setKind(null);
     setConfirmed(null);
+    setAutoSaved(null);
     setSheetOpen(false);
     setPhase({ name: 'capture' });
   };
@@ -202,7 +227,18 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
           <Skeleton height={18} width="45%" />
         </Card>
       ) : sheetOpen ? (
-        <ChargeSheet reading={phase.reading} previousLevel={existing?.level} lang={lang} onSave={saveCharge} />
+        <ChargeSheet reading={phase.reading} previousLevel={original?.level} lang={lang} onSave={saveCharge} />
+      ) : autoSaved && existing ? (
+        <Card>
+          <Text variant="h2" role="heading">
+            {t('device.photo.savedTitle', { name: existing.name, charge: chargeLabel(t, autoSaved, lang) })}
+          </Text>
+          <Text tone="text2">{t('device.photo.savedNote')}</Text>
+          <View style={styles.actions}>
+            <Button label={t('common.done')} onPress={() => router.replace('/devices')} />
+            <Button label={t('device.photo.fix')} variant="text" onPress={() => setSheetOpen(true)} />
+          </View>
+        </Card>
       ) : (
         <Result
           outcome={
@@ -222,6 +258,12 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   );
 }
 
+/** "3 з 4 вогників ≈ 75 %" when the lights were counted, otherwise "75 %" (or a range). */
+function chargeLabel(t: TFunction, charge: ChargeView, lang: 'uk' | 'en'): string {
+  const level = formatCharge(charge, lang);
+  return charge.leds ? t('device.photo.ledsCharge', { lit: charge.leds.lit, total: charge.leds.total, level }) : level;
+}
+
 interface ResultProps {
   outcome: PhotoOutcome;
   kind: DeviceKind | null;
@@ -238,7 +280,8 @@ interface ResultProps {
 function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRetry, onFix }: ResultProps) {
   const { t } = useTranslation();
   const retryButton = <Button label={t('device.photo.retry')} variant="text" onPress={onRetry} />;
-  const fixButton = <Button label={t('device.photo.fix')} variant="secondary" onPress={onFix} />;
+  // A quiet link, not a button that asks for attention: the result is usually right (Denis, 6.3).
+  const fixButton = <Button label={t('device.photo.fix')} variant="text" onPress={onFix} />;
 
   if (outcome.status === 'failed') {
     return (
@@ -255,7 +298,7 @@ function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRet
   }
 
   const charge = outcome.charge;
-  const chargeText = charge ? formatCharge(charge, lang) : null;
+  const chargeText = charge ? chargeLabel(t, charge, lang) : null;
   const rangeHint = charge?.isRange ? (
     <Text variant="caption" tone="text2">
       {t('device.photo.rangeHint')}

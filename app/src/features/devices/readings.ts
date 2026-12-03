@@ -52,6 +52,8 @@ export interface ReadingsState {
   /** Kept on this device only; never sent anywhere (docs/PRIVACY.md). */
   samples: EnergySample[];
   add: (sample: EnergySample) => void;
+  /** Drops one reading, for example the automatic one when the user corrects the recognized charge. */
+  removeSample: (deviceId: string, toAt: string) => void;
   removeDevice: (deviceId: string) => void;
   clear: () => void;
 }
@@ -61,6 +63,8 @@ export const useReadings = create<ReadingsState>()(
     (set) => ({
       samples: [],
       add: (sample) => set((s) => ({ samples: withSample(s.samples, sample) })),
+      removeSample: (deviceId, toAt) =>
+        set((s) => ({ samples: s.samples.filter((x) => !(x.deviceId === deviceId && x.toAt === toAt)) })),
       removeDevice: (deviceId) => set((s) => ({ samples: s.samples.filter((x) => x.deviceId !== deviceId) })),
       clear: () => set({ samples: [] }),
     }),

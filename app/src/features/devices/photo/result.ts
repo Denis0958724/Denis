@@ -13,8 +13,10 @@ export interface ChargeView {
   level: number;
   min: number;
   max: number;
-  /** True for LEDs: one photo cannot tell a blinking segment, so a range is shown ("50–75 %"). */
+  /** A range ("50–75 %"): only when the user says the last light blinks (the "Вкажіть заряд" sheet). */
   isRange: boolean;
+  /** Counted lights, when the reader saw them: shown as "3 з 4 вогників ≈ 75 %" (Denis's decision, 6.3). */
+  leds?: { lit: number; total: number };
 }
 
 export type PhotoOutcome =
@@ -33,6 +35,12 @@ export const FALLBACK_OPTIONS: readonly DeviceKind[] = ['powerbank', 'power_stat
 export function chargeView(reading: ChargeReading | null): ChargeView | null {
   if (!reading) return null;
   const clamp = (p: number) => Math.min(1, Math.max(0, p / 100));
+  if (reading.mode === 'led' && reading.segments && reading.segments.total > 0) {
+    // "3 of 4" is about 75 %. A blinking last light cannot be seen on one photo; the user says so in the sheet.
+    const { lit, total } = reading.segments;
+    const level = Math.round(Math.min(1, Math.max(0, lit / total)) * 20) / 20;
+    return { level, min: level, max: level, isRange: false, leds: { lit, total } };
+  }
   const min = clamp(Math.min(reading.percent.min, reading.percent.value));
   const max = clamp(Math.max(reading.percent.max, reading.percent.value));
   return { level: clamp(reading.percent.value), min, max, isRange: max - min > 0.001 };

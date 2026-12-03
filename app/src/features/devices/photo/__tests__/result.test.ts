@@ -68,8 +68,19 @@ describe('photoOutcome', () => {
 });
 
 describe('chargeView', () => {
-  test('LEDs give a range; the level is the middle the reader chose', () => {
-    expect(chargeView(leds(3, 4, 65, 50, 75))).toEqual({ level: 0.65, min: 0.5, max: 0.75, isRange: true });
+  test('counted LEDs are "3 of 4 is about 75 %", not a range (Denis, 02_ДИЗАЙН.md 6.3)', () => {
+    expect(chargeView(leds(3, 4, 65, 50, 75))).toEqual({
+      level: 0.75,
+      min: 0.75,
+      max: 0.75,
+      isRange: false,
+      leds: { lit: 3, total: 4 },
+    });
+  });
+
+  test('an LED reading without counted segments keeps the range the reader gave', () => {
+    const r = { ...leds(3, 4, 65, 50, 75), segments: undefined };
+    expect(chargeView(r)).toEqual({ level: 0.65, min: 0.5, max: 0.75, isRange: true });
   });
 
   test('values outside 0..100 are clamped', () => {
@@ -89,7 +100,7 @@ describe('formatCharge', () => {
   });
 
   test('a range uses an en dash', () => {
-    const c = chargeView(leds(3, 4, 65, 50, 75))!;
+    const c = { level: 0.65, min: 0.5, max: 0.75, isRange: true };
     expect(formatCharge(c, 'uk')).toBe('50–75 %');
     expect(formatCharge(c, 'en')).toBe('50–75%');
   });
