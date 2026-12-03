@@ -23,6 +23,8 @@ No mockups, no retouching, no synthetic screenshots.
 - `settings-360-zoom130-dark.png` - the same screen at 130 % text scale, proof that nothing is
   clipped.
 - `schedule-1280-light.png` - desktop layout of the schedule screen.
+- `T-069-manual-editor-360-light.png` - offline 24-hour manual schedule editor for manual regions.
+- `T-073-demo-bar-360-dark.png` and `T-073-demo-bar-1280-light.png` - non-overlapping top demo bar.
 
 ## How to re-capture
 

@@ -35,7 +35,9 @@ offline.
   states (`schedule`, `waiting`, `emergency`). 11 regions (12 official sources) are read
   automatically today; 4 regions publish schedules only as images; 10 regions have no
   crawlable official source and stay manual; the full table for all 26 regions is in
-  [docs/COVERAGE.md](docs/COVERAGE.md).
+  [docs/COVERAGE.md](docs/COVERAGE.md). For manual and image-only regions (or when offline),
+  a 24-hour manual schedule editor lets the user enter outage hours locally, clearly labelled
+  as hand-entered so it is never confused with an operator source.
 - **Change detection.** Every published version is hashed over its content, so a rewritten
   schedule produces a new version, a diff summary and a push notification. The history of
   versions is kept, which is what lets the app show "changed at 13:40" with the old window
@@ -51,12 +53,16 @@ offline.
   Telegram channels, optional air-raid alert risk signals and anonymous crowd reports are
   merged into one status. A `confirmed` state always requires an official source; crowd
   reports can only raise it to `suspected`.
-- **Photo recognition.** A photo of a device gives its type and charge level: LED indicator
-  bars, digital screens and battery screenshots. A photo of a published schedule table is
-  parsed into the same schedule format the automatic parsers produce.
-- **Offline by design.** The last schedule, the devices, the plan and the local notifications
-  are stored on the device and keep working when the network is gone, which is exactly when
-  they matter most. No accounts, no phone numbers, no ads, no third-party analytics.
+- **Photo recognition.** On the web build, shipped ONNX models recognise a device's type
+  (`device_type.onnx`) and read its charge level (`charge_led.onnx` for LED indicator bars,
+  `digits.onnx` for digital displays and battery screenshots) directly in the browser, backed
+  by an explicit-consent "Recognize on the server" button when on-device recognition is unsure
+  or unavailable. Parsing a photo of a published schedule table (`schedule_image_parser`) is
+  currently in progress and shown as coming soon in the Schedule tab.
+- **Offline by design.** The last schedule, manual schedules, the devices, the plan and the
+  local notifications are stored on the device and keep working when the network is gone,
+  which is exactly when they matter most. No accounts, no phone numbers, no ads, no
+  third-party analytics.
 
 ## How we built it
 
@@ -64,13 +70,16 @@ offline.
 
 The client is Expo (React Native 0.88, SDK 58) with TypeScript and expo-router, so the web
 (PWA), Android and iOS builds come from the same source. State is Zustand, server data is
-TanStack Query with an offline-first policy and a disk cache, storage is expo-sqlite with a
-key-value layer for the schedule cache. Notifications are expo-notifications (local, scheduled
-from the cached schedule) plus Expo Push and Web Push with VAPID for schedule changes. Inference
-runs through ONNX Runtime (`onnxruntime-web` in the browser, `onnxruntime-react-native` on
-native, with a server-side fallback for the cases where a native runtime is not available).
-The fallback never runs by itself: the screen offers a "recognise on the server" action, the
-photo is processed in memory and is never written to disk or to logs.
+TanStack Query with an offline-first policy, and client persistence uses a key-value layer
+backed by `localStorage` on the web and local device storage on native (schedules, devices,
+charge history, manual days and preferences stay on the device). Notifications are
+expo-notifications (local on mobile, scheduled from the cached schedule) plus Expo Push and
+Web Push with VAPID for schedule changes. On-device ML inference runs through
+`onnxruntime-web` (WASM) in the browser; because `onnxruntime-react-native` does not yet build
+out of the box on current Expo SDK, native builds fall back to manual input or an explicit
+"Recognize on the server" button. The server path never runs automatically: a photo leaves the
+device only when the user taps that button, is processed in request memory, and is never
+written to disk or to logs.
 
 ### The backend
 
@@ -82,8 +91,10 @@ bot challenge. We do not use third-party mirrors of DTEK data because that data 
 circumventing the utility's protection.
 
 The API is a small versioned surface (`/v1/regions`, `/v1/schedule`, `/v1/schedule/history`,
-`/v1/outage/status`, `/v1/address/*`, `/v1/push/*`, `/v1/catalog/devices`, `/v1/infer/*`),
-described in [docs/CONTRACTS.md](docs/CONTRACTS.md) and served as OpenAPI.
+`/v1/outage/status`, `/v1/outage/report`, `/v1/address/*`, `/v1/push/*`, `/v1/catalog/devices`,
+`/v1/infer/*`), described in [docs/CONTRACTS.md](docs/CONTRACTS.md) and exported in
+`server/openapi.json`. The Docker image stays lean by default (pure-Python Model 4 only) and
+supports `--build-arg INSTALL_INFER=1` to bundle the optional ONNX server inference stack.
 
 ### The charging planner
 
@@ -91,14 +102,17 @@ The planner is a deterministic, explainable algorithm in pure TypeScript
 ([app/src/planner/](app/src/planner/), specification in [docs/PLANNER.md](docs/PLANNER.md)), not
 a model. It works on the next 24-48 hours of outage windows, sorts loads by priority
 (connectivity first, then light, then work and study), and greedily assigns charge windows
-while respecting the socket power limit, charge curves above 85 %, and power chains. Every
-action carries a reason key that the UI renders in one line ("because the next window of
-mains power is at 06:00"). It is covered by 249 tests, including table-driven cases built from
-real schedules of four utilities.
+while respecting the socket power limit, discharge efficiencies (such as 0.85 for stations and
+UPS units), and power chains. Every action carries a reason key that the UI renders in one
+line ("because the outage starts at 12:00"). It is covered by 249+ planner tests, including
+table-driven cases built from real schedules of four utilities.
 
-Two modes change the behaviour: `economy` when the device reports a low battery, and
-`emergency` when an unplanned outage of unknown duration is confirmed, where the plan keeps the
-router alive and drops everything else.
+Three modes govern the behaviour: `normal` when an active schedule applies, `economy` when no
+schedule is available or the schedule is suspended/mismatched (waiting, emergency status
+without confirmed power loss, power on against schedule, or high unplanned-outage risk while
+mains power is on), and `emergency` when a confirmed unplanned outage of unknown duration is
+active, shedding priority 3-4 loads whenever needed so priority 1-2 loads (connectivity and
+light) survive.
 
 ### The models
 
@@ -167,12 +181,19 @@ programmatically), and the real photos were kept strictly for testing.
 | `digits`, real single-line displays | 3 photos | 2/3 exact sequences, **0.9000** character accuracy | - |
 | `digits`, real seven-segment displays | 55 photos | **0.8000** character accuracy | - |
 
-On synthetic validation the LED model reaches 0.9440 exact and 0.9833 within one segment, the
-display model 0.9850 exact sequences on displays. Inference takes 9.92 ms per frame on CPU.
+On synthetic validation the LED model reaches 0.9440 exact and 0.9833 within one segment, and
+the display model reaches 0.9850 exact sequences on displays. Median CPU inference latency is
+9.92 ms per frame for `charge_led.onnx` and 119.4 ms per frame for `digits.onnx`. To protect
+the charging plan against hard negatives (cluttered multi-block power-station panels or plain
+dark/blank frames that trigger `0/4` LEDs at high confidence), automatic saving for existing
+devices is gated by calibrated guards synced between Python and the app: `confidence >= 0.90`
+with `lit >= 1` for LEDs, and `confidence >= 0.95` with `percent >= 10` for digital displays;
+anything else opens the prefilled confirmation sheet.
 
-Two things we keep visible: the real test set is small (18 LED photos and 3 real device
-displays), and static INT8 quantization broke the LED model (0.9440 -> 0.4177), so it ships in
-FP32 at 7.27 MB, under the 15 MB limit.
+Two things we keep visible: the real test set is small (18 unique open-licensed LED photos
+plus 1 participant home photo, and 4 open-licensed plus 2 participant device displays), and
+static INT8 quantization broke the LED model (0.9440 -> 0.4177), so it ships in FP32 at
+7.27 MB, under the 15 MB limit.
 
 **Model 1 - `device_type` (on device, ONNX).** Ten classes (power bank, power station, laptop,
 smartphone, tablet, router, UPS, rechargeable lamp, 12 V battery, other), transfer learning from
@@ -180,68 +201,85 @@ a MobileNetV3-Large with the convolutional weights quantized to INT8 (4.4 MB, un
 limit). Static activation quantization was rejected because it cost 6 to 18.5 points on
 validation, far above the 1-2 point rule we set ourselves.
 
-On the held-out test split of 264 real photos the model reaches **top-1 0.746**, **top-3
-0.921**, balanced accuracy 0.744 and a calibration error of 0.105. The target of 0.90 top-1 is
-**not met**: the rare classes are simply missing from openly licensed data (11 power station
-and 22 UPS photos in training). What the app does with that is more important than the number:
-below the confidence threshold of 0.65 the screen asks the user to choose, and offers the three
-most likely types - with top-3 at 0.92, the correct type is almost always among them. The
-remaining confusions are honest ones: a black UPS box looks like a router, a phone in a hand
-looks like a power bank.
+The currently shipped checkpoint was trained on 1,241 open-licensed training photos (including
+only 17 power stations and 25 UPS units). On the held-out test split of 264 real photos it
+reaches **top-1 0.746**, **top-3 0.921**, balanced accuracy 0.744 and a calibration error of
+0.105 (on the expanded 269-photo test set including 5 participant home photos: top-1 0.751,
+top-3 0.922, balanced 0.753). The target of 0.90 top-1 is **not met**: rare classes are scarce
+in openly licensed data. Retraining on the expanded dataset is in progress. What the app does
+with uncertainty is more important than the headline score: below the confidence threshold of
+0.65 the screen asks the user to choose from the three most likely types, and with top-3 at
+0.92 the right type is almost always one tap away. The remaining confusions are honest ones: a
+black UPS box looks like a router, a phone in a hand looks like a power bank.
 
-**Model 3 - `schedule_image_parser` (on device, in training).** Parsing a schedule table image
+**Model 3 - `schedule_image_parser` (on device, in progress).** Parsing a schedule table image
 into the same format the automatic parsers produce. The dataset of 240 real tables from 6
-utilities is built and documented, the training and export pipeline exists, and the measured
-metrics will be published in `docs/models/schedule_image_parser.md` when the run finishes. We
-do not quote numbers we have not measured.
+utilities is built, annotated and reviewed, the baseline and TableUNet training/export
+pipelines are in progress, and the measured metrics will be published in
+`docs/models/schedule_image_parser.md` when the run finishes. We do not quote numbers we have
+not measured.
 
 ### Datasets and licensing
 
 We collect only what we are allowed to use, and every image or text has a manifest row with
 its source URL, license, author, class, label and split.
 
-- **D1 device type**: 1955 reviewed photos (1712 in the main manifest plus 243 from the image
-  search) from Open Images V7 (CC BY 2.0, human-verified labels and boxes) and Wikimedia
-  Commons files verified as CC0, CC BY, CC BY-SA or public domain - 13 different license
-  variants in total. 10 classes, duplicate removal by sha256 and perceptual hash, face
-  detection as a rejection filter, and a split by photographer (733 train, 163 validation, 164
-  test groups) so that near-duplicate shots of the same series cannot land in both train and
-  test.
-- **D2 charge indicators**: 27 real LED indicator strips and 114 real digital displays, plus a
-  test set of real seven-segment displays from a public dataset (MIT). Synthetic variants are
-  generated programmatically, not scraped.
+- **D1 device type**: 2,172 reviewed open-licensed photos (`ml/datasets/device_type/manifest.csv`,
+  expanded from 1,712 with human-verified Open Images smartphone/tablet crops and 5 participant
+  home test photos with EXIF stripped): 1,546 train, 298 validation and 328 test across 10
+  classes, sourced from Open Images V7 (CC BY 2.0), Wikimedia Commons (CC0, CC BY, CC BY-SA,
+  public domain), Flickr CC BY 2.0 via CommonCatalog on Hugging Face, and GIZ e-waste
+  (CC BY 4.0) — 15 license variants in total. Duplicate removal uses sha256 and perceptual
+  hash, face detection rejects frames with people, and splits are grouped by photographer or
+  source (922 train, 195 validation, 203 test groups) with zero cross-split group leaks.
+- **D2 charge indicators**: 21 real LED indicator strips (`ml/datasets/charge_led/manifest.csv`,
+  20 open-licensed plus 1 participant home photo in test; 19 unique bars) and 61 real display
+  photos (`ml/datasets/charge_display/manifest.csv`: 55 MIT blood-pressure monitor
+  seven-segment LCDs used solely as a digit-reading test benchmark, 4 open-licensed device
+  displays and 2 participant home device displays in test). Training uses programmatically
+  generated synthetic renders, never scraped product photos.
 - **D3 schedule images**: 240 real schedule tables published by 6 utilities, with cell-level
   annotations produced by color and grid analysis and checked against overlays.
-- **D4 outage messages**: 1700 posts from 14 utility channels and Ukrenergo, split by time and
+- **D4 outage messages**: 1,700 posts from 14 utility channels and Ukrenergo, split by time and
   by provider. Three providers are held out entirely, and their posts never appear in training
   or validation.
 
-We do not use photos from marketplaces or vendor product pages. Labels for D4 were produced by
-deterministic rules and assisted review, not by human annotators, and a blind re-check of a
-15 % sample found about 5.5 % type errors; that noise is part of the measured numbers.
+We do not use photos from marketplaces or vendor product pages in our open manifests. Labels
+for D4 were produced by deterministic rules and assisted review, not by human annotators, and
+a blind re-check of a 15 % sample found about 5.5 % type errors; that noise is part of the
+measured numbers.
 
-One dataset has a weaker provenance and we state it plainly: to cover classes that are rare in
-openly licensed sources (power stations, UPS units, 12 V batteries, rechargeable lamps) we also
-collected 1715 images from ordinary image search results whose license is unknown. They are
-used for training only, never for validation or testing, they are not redistributed (not in the
-repository, not in this submission, not in the video), and the model cards say so next to the
-measured metrics.
+One training supplement has a weaker provenance and we state it plainly: to cover classes that
+are rare in openly licensed sources (power stations, UPS units, 12 V batteries, rechargeable
+lamps) we also collected 1,715 images from ordinary image search results whose license is
+unknown; after deduplication against all validation/test splits and manual visual filtering,
+1,060 clean images remain for training only (`T-068`). They are never used for validation or
+testing, they are not redistributed (not in the repository, not in this submission, not in the
+video), and the currently shipped `device_type.onnx` does not use them yet; if the ongoing
+retrain improves open validation accuracy and replaces the shipped checkpoint, its model card
+will state this next to the measured metrics.
 
 ### Privacy
 
-There are no user accounts. Device data, charge history and personal estimates stay in the
-local SQLite database. The backend runs with HTTP access logging disabled, so client IP
-addresses are never written to disk. Address lookup uses POST JSON, and the query is never
-written to logs or databases. Photos are processed on the device; the server-side recognition
-fallback only runs when the user explicitly taps "recognise on the server", the image is
-handled in memory and is not written to disk or to logs. The policy is in
+There are no user accounts. Device data, charge history, manual schedules and personal
+estimates stay locally on the user's device (`localStorage` on web, local key-value storage on
+native). Anonymous power-outage crowd reports use a random per-device pseudonym (no hardware
+ID, no address), stay active locally for 3 hours, are purged on the server within 24 hours,
+and are erased together with all local data by "Delete all data". The backend runs with HTTP
+access logging disabled, so client IP addresses are never written to disk. Address lookup
+uses POST JSON, and the query is never written to logs or databases. Photos are processed on
+the device; the server-side recognition fallback only runs when the user explicitly taps
+"Recognize on the server", the image is handled in memory and is not written to disk or to
+logs, and the temporary photo is discarded when leaving the screen. The policy is in
 [docs/PRIVACY.md](docs/PRIVACY.md).
 
 ### Tests
 
-As of 2026-12-03: 254 backend tests and 408 client tests, a strict TypeScript configuration
-and a clean lint run. Schedule parsers are tested against saved fixtures, the planner against
-real schedules, and the models against a held-out test split that is never used for tuning.
+As of 2026-12-04: 289 backend tests (`pytest server/tests`, `ruff` clean) and 445 client tests
+across 36 Jest suites, a strict TypeScript configuration (`tsc --noEmit` clean) and a clean
+ESLint run. Schedule parsers are tested against saved fixtures, the planner against real
+schedules, i18n against forbidden terms and tone rules, and the models against held-out test
+splits that are never used for tuning.
 
 ## Challenges we ran into
 
@@ -298,13 +336,15 @@ real schedules, and the models against a held-out test split that is never used 
   screen, the source and the time of the last update always visible) are not decoration; they
   are the difference between a useful app and one that is ignored.
 - **Small, explainable estimators can beat big ones on device.** The personalization model is
-  a Bayesian update with four parameters and it is accurate enough to be useful, while it
-  stays auditable and works offline.
+  a Bayesian update over two per-device scale factors (capacity and charge rate) with their
+  uncertainty, and it is accurate enough to be useful while staying auditable and working
+  offline.
 
 ## What's next
 
-- Finish and publish the metrics of the three on-device models, then connect them to the
-  native build.
+- Finish Model 3 (`schedule_image_parser`), evaluate the retrained `device_type` model on the
+  expanded dataset, and connect `onnxruntime-react-native` to the native mobile builds once
+  Expo SDK compatibility lands.
 - Parse the remaining image-only regions and extend automatic coverage, region by region,
   keeping the coverage table honest.
 - Add a family mode: one shared set of devices for an apartment.
