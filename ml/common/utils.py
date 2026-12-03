@@ -5,7 +5,7 @@ import json
 import os
 import random
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, suppress
 from datetime import datetime
 from pathlib import Path
 
@@ -69,7 +69,5 @@ def gpu_lock(task: str, wait_s: int = 0):
     try:
         yield
     finally:
-        try:
+        with suppress(FileNotFoundError):
             LOCK.unlink()
-        except FileNotFoundError:
-            pass

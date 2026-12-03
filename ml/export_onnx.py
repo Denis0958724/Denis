@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import tempfile
 from datetime import date
 from pathlib import Path
 
@@ -68,11 +69,26 @@ def ort_run(path: Path, x: np.ndarray, bs: int = 64) -> np.ndarray:
 
 
 def quantize(fp32: Path, int8: Path, calib: np.ndarray, in_name: str, per_channel: bool = True) -> None:
-    pre = fp32.with_suffix(".pre.onnx")
-    quant_pre_process(str(fp32), str(pre), skip_symbolic_shape=True)
-    quantize_static(str(pre), str(int8), ArrayReader(in_name, calib), quant_format=QuantFormat.QDQ,
-                    activation_type=QuantType.QUInt8, weight_type=QuantType.QInt8, per_channel=per_channel)
-    pre.unlink(missing_ok=True)
+    """Quantize through ASCII paths: ONNX shape inference cannot use Cyrillic paths on Windows."""
+    int8.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="svitlo_qdq_") as tmp:
+        tmp_path = Path(tmp)
+        local_fp32 = tmp_path / "fp32.onnx"
+        local_pre = tmp_path / "pre.onnx"
+        local_int8 = tmp_path / "int8.onnx"
+        local_fp32.write_bytes(fp32.read_bytes())
+        quant_pre_process(str(local_fp32), str(local_pre), skip_symbolic_shape=True)
+        quantize_static(
+            str(local_pre),
+            str(local_int8),
+            ArrayReader(in_name, calib),
+            quant_format=QuantFormat.QDQ,
+            activation_type=QuantType.QUInt8,
+            weight_type=QuantType.QInt8,
+            per_channel=per_channel,
+        )
+        onnx.checker.check_model(onnx.load(str(local_int8)))
+        int8.write_bytes(local_int8.read_bytes())
 
 
 def update_manifest(entry: dict) -> None:
@@ -85,7 +101,14 @@ def update_manifest(entry: dict) -> None:
     MANIFEST.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def choose(name: str, fp32: Path, int8: Path, score_fp32: float, score_int8: float, max_drop: float) -> tuple[Path, str]:
+def choose(
+    name: str,
+    fp32: Path,
+    int8: Path,
+    score_fp32: float,
+    score_int8: float,
+    max_drop: float,
+) -> tuple[Path, str]:
     final = MODELS_DIR / f"{name}.onnx"
     if score_fp32 - score_int8 <= max_drop:
         final.write_bytes(int8.read_bytes())
@@ -121,7 +144,11 @@ def export_device_type(ckpt_path: Path, max_drop: float) -> None:
 
     def arrays(split):
         ds = ManifestDataset([r for r in rows if r["split"] == split], classes, cfg["data"]["cache_side"], tf)
-        xs = np.stack([ds[i][0].numpy() for i in range(len(ds))]) if len(ds) else np.zeros((0, 3, size, size), np.float32)
+        xs = (
+            np.stack([ds[i][0].numpy() for i in range(len(ds))])
+            if len(ds)
+            else np.zeros((0, 3, size, size), np.float32)
+        )
         ys = np.array([y for _, y, _ in ds.items])
         return xs.astype(np.float32), ys
 
@@ -155,18 +182,23 @@ def export_device_type(ckpt_path: Path, max_drop: float) -> None:
         "name": "device_type", "version": date.today().isoformat(), "file": final.name, "sha256": sha256(final),
         "size_bytes": final.stat().st_size, "precision": prec, "arch": cfg["model"]["arch"],
         "input": {"name": "image", "shape": [1, 3, size, size], "dtype": "float32", "layout": "NCHW",
-                  "preprocess": {"resize_short": size, "center_crop": size, "scale": 1 / 255, "mean": [0.485, 0.456, 0.406],
-                                 "std": [0.229, 0.224, 0.225]}},
+                  "preprocess": {"resize_short": size, "center_crop": size, "scale": 1 / 255,
+                                 "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]}},
         "output": {"name": "logits", "classes": classes, "postprocess": "softmax"},
         "threshold": thr["threshold"],
         "metrics": {"test_top1": mt["top1"], "test_top3": mt["top3"], "test_balanced_acc": mt["balanced_acc"],
                     "test_n": mt["n"], "val_top1_fp32": v32["top1"], "val_top1_int8": v8["top1"],
                     "test_top1_fp32": m32["top1"], "test_top1_int8": m8["top1"], "onnx_vs_torch_max_abs": diff},
-        "license": "weights: own training (MIT, this repo); backbone pretrained on ImageNet via torchvision (BSD-3-Clause)",
+        "license": (
+            "weights: own training (MIT, this repo); "
+            "backbone pretrained on ImageNet via torchvision (BSD-3-Clause)"
+        ),
     }
     update_manifest(entry)
-    (tmp / "device_type.export.json").write_text(json.dumps({"fp32": {"val": v32, "test": m32}, "int8": {"val": v8, "test": m8}},
-                                                            indent=2, ensure_ascii=False), encoding="utf-8")
+    report = {"fp32": {"val": v32, "test": m32}, "int8": {"val": v8, "test": m8}}
+    (tmp / "device_type.export.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     print(json.dumps({k: entry[k] for k in ("file", "size_bytes", "precision", "threshold", "metrics")}, indent=2))
 
 
@@ -195,7 +227,7 @@ def export_digits(ckpt_path: Path, max_drop: float) -> None:
     def seq_acc(lp, ys):
         from nets.crnn import greedy_decode
         preds = greedy_decode(torch.from_numpy(lp))
-        return float(np.mean([p == g for (p, _), g in zip(preds, ys)]))
+        return float(np.mean([p == g for (p, _), g in zip(preds, ys, strict=False)]))
 
     a32, a8 = seq_acc(ort_run(fp32, xv), vy), seq_acc(ort_run(int8, xv), vy)
     real = load_real_test(cfg)
@@ -207,7 +239,8 @@ def export_digits(ckpt_path: Path, max_drop: float) -> None:
         "name": "digits", "version": date.today().isoformat(), "file": final.name, "sha256": sha256(final),
         "size_bytes": final.stat().st_size, "precision": prec, "arch": "conv CRNN + CTC",
         "input": {"name": "image", "shape": [1, 1, h, w], "dtype": "float32", "layout": "NCHW",
-                  "preprocess": {"grayscale": "0.299R+0.587G+0.114B", "letterbox": "keep aspect, pad with median border value",
+                  "preprocess": {"grayscale": "0.299R+0.587G+0.114B",
+                                 "letterbox": "keep aspect, pad with median border value",
                                  "scale": 1 / 255, "mean": [0.5], "std": [0.5]}},
         "output": {"name": "logprobs", "shape": [1, 48, 1 + len(CHARSET)], "blank": 0, "charset": CHARSET,
                    "postprocess": "ctc greedy; confidence = min max-prob over emitted chars"},

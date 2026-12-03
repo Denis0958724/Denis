@@ -12,7 +12,7 @@ import numpy as np
 import onnx
 import torch
 from common.utils import ML_DIR, load_config, seed_everything
-from export_onnx import MAX_BYTES, export, ort_run
+from export_onnx import MAX_BYTES, export, ort_run, quantize
 
 
 class EnvironmentTests(unittest.TestCase):
@@ -56,6 +56,22 @@ class EnvironmentTests(unittest.TestCase):
                 expected = model(torch.from_numpy(x)).numpy()
             actual = ort_run(path, x, bs=2)
             np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-6)
+
+    def test_int8_quantization_handles_non_ascii_paths(self) -> None:
+        seed_everything(20261203)
+        model = torch.nn.Sequential(torch.nn.Flatten(), torch.nn.Linear(6, 4)).eval()
+        sample = torch.zeros(1, 1, 2, 3, dtype=torch.float32)
+        (ML_DIR / "runs").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="_env_smoke_", dir=ML_DIR / "runs") as tmp:
+            fp32 = Path(tmp) / "модель.fp32.onnx"
+            int8 = Path(tmp) / "модель.int8.onnx"
+            export(model, sample, fp32, "image", "logits")
+            calib = np.random.default_rng(20261203).normal(size=(4, 1, 2, 3)).astype(np.float32)
+            quantize(fp32, int8, calib, "image")
+
+            onnx.checker.check_model(onnx.load(str(int8)))
+            actual = ort_run(int8, calib[:2])
+            self.assertEqual(actual.shape, (2, 4))
 
     def test_model_manifest_matches_files(self) -> None:
         path = ML_DIR / "models" / "manifest.json"

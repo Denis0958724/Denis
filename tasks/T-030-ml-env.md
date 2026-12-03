@@ -1,9 +1,11 @@
 id: T-030
 title: ML-окружение, каркас обучения и реестр моделей
 owner: opencode-n7k4 (TAKEOVER от opencode-r5t9, 2026-12-03 20:14)
-status: done
-last_update: 2026-12-03 20:49
+status: review
+last_update: 2026-12-03 21:25
 progress:
+  - ALERT исправлен: quant_pre_process и quantize_static работают в ASCII TemporaryDirectory, результат проверяется onnx.checker и копируется в исходный не-ASCII путь; регрессия test_int8_quantization_handles_non_ascii_paths до исправления воспроизвела FileNotFoundError, после исправления проходит
+  - проверено после ALERT: unittest 4/4; ruff с server/pyproject.toml для export_onnx.py, common и tests 0 ошибок; git diff --check чисто
   - сделано: ml/.venv реально запущен; Python 3.12.3, torch 2.11.0+cu128, torchvision 0.26.0+cu128, onnx 1.23.2, onnxruntime 1.32.0; CUDA доступна на RTX 4050 Laptop GPU, 6140 МиБ
   - сделано: проверены фиксированные seed, каркас train/eval/export и реестр моделей по CONTRACTS.md раздел 5; добавлен ml/tests/test_environment.py
   - проверено: unittest 3/3; реальный ONNX-экспорт и ONNXRuntime CPU совпали с PyTorch (atol=1e-6, rtol=1e-5, batch=3); sha256 и размеры моделей в manifest совпадают с файлами; ruff 0 ошибок; git diff --check чисто
