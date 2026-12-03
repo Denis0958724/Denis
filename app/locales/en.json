@@ -304,6 +304,8 @@
     "emptyDay": "No schedule for this day yet.",
     "emptyWeek": "No weekly data yet.",
     "changedAt": "Changed at {{time}}",
+    "changedAtYesterday": "Changed yesterday at {{time}}",
+    "changedAtDate": "Changed on {{date}} at {{time}}",
     "summaryOff": "Power off {{duration}}",
     "summaryMaybe": "Possible {{duration}}",
     "kindForecast": "Forecast",

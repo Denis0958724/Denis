@@ -13,6 +13,9 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 
 import { formatShortDate, summarizeSpans } from './helpers';
+import { useMinuteNow } from '@/features/today/useNow';
+
+import { changedLabel } from './changedLabel';
 
 export interface WeekScheduleViewProps {
   days: ScheduleDay[];
@@ -32,6 +35,7 @@ export function WeekScheduleView({
   onSelectDate,
 }: WeekScheduleViewProps) {
   const { t } = useTranslation();
+  const now = useMinuteNow();
   const { colors } = useTheme();
 
   if (days.length === 0) {
@@ -48,6 +52,7 @@ export function WeekScheduleView({
         const spans = day.status === 'schedule' ? toSpans(day.slots) : [];
         const summary = summarizeSpans(spans);
         const changedTime = day.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
+  const changed = day.changed_at ? changedLabel(day.changed_at, now, lang) : null;
         const prefix =
           day.date === todayIso
             ? t('schedule.segmentToday')
@@ -72,7 +77,7 @@ export function WeekScheduleView({
                 <Text variant="bodyStrong">{heading}</Text>
                 {changedTime ? (
                   <Text variant="caption" tone="warning" tabular>
-                    {t('schedule.changedAt', { time: changedTime })}
+                    {changed ? t(changed.key, changed.params) : null}
                   </Text>
                 ) : (
                   <Text variant="caption" tone="text2" tabular>

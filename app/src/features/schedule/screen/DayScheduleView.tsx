@@ -23,6 +23,9 @@ import {
   summarizeSpans,
   type HistoryVersion,
 } from './helpers';
+import { useMinuteNow } from '@/features/today/useNow';
+
+import { changedLabel } from './changedLabel';
 
 export interface DayScheduleViewProps {
   day: ScheduleDay | null;
@@ -52,6 +55,7 @@ export function DayScheduleView({
   refreshing,
 }: DayScheduleViewProps) {
   const { t } = useTranslation();
+  const now = useMinuteNow();
   const { colors } = useTheme();
   const [showAllVersions, setShowAllVersions] = useState(false);
 
@@ -67,6 +71,7 @@ export function DayScheduleView({
   );
 
   const changedTime = day?.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
+  const changed = day?.changed_at ? changedLabel(day.changed_at, now, lang) : null;
   const hasChange = Boolean(changedTime || removedSpans.length > 0 || (versions && versions.length > 1));
 
   if (!day) {
@@ -113,7 +118,7 @@ export function DayScheduleView({
           <Text variant="h3">{`${dayTitle} · ${formatShortDate(day.date, lang)}`}</Text>
           {changedTime ? (
             <Text variant="caption" tone="warning" tabular>
-              {t('schedule.changedAt', { time: changedTime })}
+              {changed ? t(changed.key, changed.params) : null}
             </Text>
           ) : null}
         </View>

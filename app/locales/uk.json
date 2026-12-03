@@ -304,6 +304,8 @@
     "emptyDay": "На цей день графіка ще немає.",
     "emptyWeek": "Даних на тиждень поки немає.",
     "changedAt": "Змінено о {{time}}",
+    "changedAtYesterday": "Змінено вчора о {{time}}",
+    "changedAtDate": "Змінено {{date}} о {{time}}",
     "summaryOff": "Без світла {{duration}}",
     "summaryMaybe": "Можливо {{duration}}",
     "kindForecast": "Прогноз",
