@@ -17,6 +17,8 @@ export interface Segment {
   allMaybe: boolean;
   /** True when what follows this segment is unknown (horizon or data ends here). */
   openEnd: boolean;
+  /** When the segment is cut by the horizon but the schedule shows where it really ends: that moment. */
+  fullEnd?: number;
 }
 
 /** Converts the slots of all days with an applicable schedule to sorted instants. */
@@ -45,7 +47,8 @@ export function collectSlots(days: ScheduleDay[]): RawSlot[] {
  * so a day without a published schedule never turns into an invented one.
  * Returns an empty list when the schedule does not cover `from`.
  */
-export function buildTimeline(days: ScheduleDay[], from: number, to: number): Segment[] {
+export function buildTimeline(days: ScheduleDay[], from: number, to: number, lookaheadMs = 0): Segment[] {
+  const limit = to + lookaheadMs;
   const slots = collectSlots(days);
   const pieces: { start: number; end: number; on: boolean; maybe: boolean }[] = [];
   let cursor = from;
@@ -53,11 +56,11 @@ export function buildTimeline(days: ScheduleDay[], from: number, to: number): Se
     if (slot.end <= cursor) continue;
     if (slot.start > cursor + MIN_MS) break;
     const start = Math.max(slot.start, cursor);
-    const end = Math.min(slot.end, to);
+    const end = Math.min(slot.end, limit);
     if (end <= start) continue;
     pieces.push({ start, end, on: slot.state === 'on', maybe: slot.state === 'maybe' });
     cursor = end;
-    if (cursor >= to) break;
+    if (cursor >= limit) break;
   }
   const merged: Segment[] = [];
   for (const piece of pieces) {
@@ -70,8 +73,19 @@ export function buildTimeline(days: ScheduleDay[], from: number, to: number): Se
       merged.push({ start: piece.start, end: piece.end, on: piece.on, hasMaybe: piece.maybe, allMaybe: piece.maybe, openEnd: false });
     }
   }
-  if (merged.length > 0) merged[merged.length - 1].openEnd = true;
-  return merged;
+  // Cut at the horizon. The real end of the last window is kept when the schedule shows it.
+  const clipped: Segment[] = [];
+  for (const seg of merged) {
+    if (seg.start >= to) break;
+    if (seg.end > to) {
+      const known = seg.end < limit;
+      clipped.push({ ...seg, end: to, ...(known ? { fullEnd: seg.end } : {}) });
+    } else {
+      clipped.push(seg);
+    }
+  }
+  if (clipped.length > 0) clipped[clipped.length - 1].openEnd = true;
+  return clipped;
 }
 
 export interface PowerStatus {

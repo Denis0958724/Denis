@@ -171,6 +171,8 @@ export function runEngine(opts: EngineOptions): EngineResult {
 
   let waiting = new Set<number>();
   let prevCharging = new Set<number>();
+  /** Key of the charge record each device is adding to in the current on-segment. */
+  let runKey = new Map<number, string>();
 
   function onStep(t: number, dt: number, si: number): void {
     if (!opts.charge) return;
@@ -187,6 +189,11 @@ export function runEngine(opts: EngineOptions): EngineResult {
       const da = devs[a];
       const db = devs[b];
       if (da.priority !== db.priority) return da.priority - db.priority;
+      // A device that is already charging keeps the socket until it is done; without this two devices of the
+      // same priority swap every step, because the one that has just charged is no longer the emptiest.
+      const stickyA = prevCharging.has(a) ? 0 : 1;
+      const stickyB = prevCharging.has(b) ? 0 : 1;
+      if (stickyA !== stickyB) return stickyA - stickyB;
       const la = energy[a] / (da.capWh ?? 1);
       const lb = energy[b] / (db.capWh ?? 1);
       if (la !== lb) return la - lb;
@@ -209,7 +216,14 @@ export function runEngine(opts: EngineOptions): EngineResult {
       const used = fullStepGain > 0 ? dt * ((energy[i] - startEnergy) / fullStepGain) : dt;
       remaining -= power;
       chargingNow.add(i);
-      const key = `${si}:${i}`;
+      // A charge that was interrupted (a device with a higher priority took the socket) starts a new record
+      // when it resumes. Merged into one, it would cover the pause and overlap the other charge in the plan,
+      // so together they would look like more than the outlet limit (R14).
+      let key = runKey.get(i);
+      if (key === undefined || !prevCharging.has(i)) {
+        key = `${si}:${i}:${t}`;
+        runKey.set(i, key);
+      }
       const record = charges.get(key);
       if (record) {
         record.end = t + used;
@@ -229,12 +243,20 @@ export function runEngine(opts: EngineOptions): EngineResult {
     }
     for (const i of chargingNow) {
       if (!prevCharging.has(i) && waiting.has(i)) {
+        // Name the device that really has to give up the socket: one that still needs charge. A device that
+        // has just reached its target is named only when nobody was pushed out.
+        let pick = -1;
         for (const j of prevCharging) {
-          if (!chargingNow.has(j)) {
-            unplugs.push({ deviceIndex: j, forIndex: i, at: t });
+          if (chargingNow.has(j)) continue;
+          const dj = devs[j];
+          const stillNeeds = dj.capWh !== null && energy[j] < dj.capWh * opts.targetLevel(j, si) - C.epsWh;
+          if (stillNeeds) {
+            pick = j;
             break;
           }
+          if (pick < 0) pick = j;
         }
+        if (pick >= 0) unplugs.push({ deviceIndex: pick, forIndex: i, at: t });
       }
       waiting.delete(i);
     }
@@ -246,6 +268,7 @@ export function runEngine(opts: EngineOptions): EngineResult {
     currentSegment = si;
     prevCharging = new Set<number>();
     waiting = new Set<number>();
+    runKey = new Map<number, string>();
     let t = seg.start;
     while (seg.end - t > 1) {
       const dt = Math.min(C.stepMs, seg.end - t);

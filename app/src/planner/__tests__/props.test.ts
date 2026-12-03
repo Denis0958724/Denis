@@ -18,6 +18,8 @@ import {
   scheduledPower,
 } from '../testing/real/load';
 import { parseIso } from '../time';
+import en from '../../../locales/en.json';
+import uk from '../../../locales/uk.json';
 
 const MIN = 60_000;
 const FULL = process.env.PROPS_FULL === '1';
@@ -38,33 +40,39 @@ function sampleQueues(src: RealSource): string[] {
  */
 const KNOWN_BUG = {
   /** With an outlet limit, devices of equal priority swap the socket every 5-10 minutes; unplug actions repeat. */
-  R14_outletThrash: true,
+  R14_outletThrash: false,
   /** A light window cut by the end of the horizon is treated as open, though the schedule knows when it ends. */
-  R15_horizonCut: true,
+  R15_horizonCut: false,
+  /**
+   * The planner sends context "tomorrow" or "later" with a time, but several keys have no _tomorrow or _later
+   * variant in app/locales, so the text shows "о 06:00" without saying the day.
+   */
+  R16_dayContextKeys: false,
 };
 
-/** Every reason and warning key the planner may emit. A new key must be added here and to app/locales. */
-const REASON_KEYS = new Set([
-  'plan.reason.feedsDevice',
-  'plan.reason.lowLevel',
-  'plan.reason.nextOffWindow',
-  'plan.reason.baseline',
-  'plan.reason.unknownSchedule',
-  'plan.reason.highRisk',
-  'plan.reason.outletBusy',
-  'plan.reason.economyKeeps',
-  'plan.reason.economyExtends',
-]);
-const WARNING_KEYS = new Set([
-  'plan.warning.powerCycle',
-  'plan.warning.noSchedule',
-  'plan.warning.scheduleMismatch',
-  'plan.warning.horizonShort',
-  'plan.warning.staleLevel',
-  'plan.warning.partialCharge',
-  'plan.warning.noBackup',
-  'plan.warning.willNotLast',
-]);
+/** The locale files are the contract for the planner's keys (docs/PLANNER.md, review item R7). */
+const LOCALES = { uk: uk as Record<string, unknown>, en: en as Record<string, unknown> };
+
+function hasKey(tree: Record<string, unknown>, dotted: string): boolean {
+  let node: unknown = tree;
+  for (const part of dotted.split('.')) {
+    if (!node || typeof node !== 'object' || !(part in (node as Record<string, unknown>))) return false;
+    node = (node as Record<string, unknown>)[part];
+  }
+  return typeof node === 'string' && node.length > 0;
+}
+
+/** A key the UI can show: present in both languages, and with the day variant when the planner sends a context. */
+function missingText(key: string, params: Record<string, string | number>): string | null {
+  for (const [lang, tree] of Object.entries(LOCALES)) {
+    if (!hasKey(tree, key)) return `${key} is missing in ${lang}.json`;
+    const context = params.context;
+    if (typeof context === 'string' && !KNOWN_BUG.R16_dayContextKeys && !hasKey(tree, `${key}_${context}`)) {
+      return `${key}_${context} is missing in ${lang}.json (the text would not say which day)`;
+    }
+  }
+  return null;
+}
 
 interface Case {
   label: string;
@@ -276,17 +284,19 @@ describe.each(SCHEDULE_SOURCES.map((s) => [s.name, s] as const))('%s', (_name, s
     });
   });
 
-  test('every reason and warning key is known and its parameters are filled in', () => {
+  test('every reason and warning key has a text in both languages and its parameters are filled in', () => {
     check(list, (_c, p) => {
       for (const a of p.actions) {
-        if (!REASON_KEYS.has(a.reasonKey)) return `unknown reason ${a.reasonKey}`;
+        const missing = missingText(a.reasonKey, a.reasonParams);
+        if (missing) return missing;
         for (const [k, v] of Object.entries(a.reasonParams)) {
           if (typeof v === 'number' ? !Number.isFinite(v) : v === '') return `${a.reasonKey}.${k} is empty`;
           if (k === 'time' && !/^\d\d:\d\d$/.test(String(v))) return `${a.reasonKey}.time is ${v}`;
         }
       }
       for (const w of p.warnings) {
-        if (!WARNING_KEYS.has(w.key)) return `unknown warning ${w.key}`;
+        const missingW = missingText(w.key, w.params);
+        if (missingW) return missingW;
         for (const [k, v] of Object.entries(w.params)) {
           if (typeof v === 'number' && !Number.isFinite(v)) return `${w.key}.${k} is not a number`;
           if (k === 'time' && v !== '' && !/^\d\d:\d\d$/.test(String(v))) return `${w.key}.time is ${v}`;
@@ -363,10 +373,10 @@ describe('Kyiv emergency status on every queue', () => {
   });
 });
 
-describe('known planner bugs found by these properties (pins, see KNOWN_BUG)', () => {
+describe('regressions of planner bugs these properties found (R14, R15, fixed)', () => {
   const kyiv = (queue: string) => SCHEDULE_SOURCES[0].days.filter((d) => d.queue === queue);
 
-  test.failing('R14: with a 500 W outlet the plan does not swap devices back and forth or repeat unplug', () => {
+  test('R14: with a 500 W outlet the plan does not swap devices back and forth or repeat unplug', () => {
     const days = kyiv('1.1');
     const now = at('05:10');
     const p = buildPlan({
@@ -383,7 +393,29 @@ describe('known planner bugs found by these properties (pins, see KNOWN_BUG)', (
     expect(new Set(p.actions.map((a) => a.id)).size).toBe(p.actions.length);
   });
 
-  test.failing('R15: a window cut by the horizon is not planned past the end of light the schedule shows', () => {
+  test('R14: a charge interrupted by a device with a higher priority is split, and the unplug names it', () => {
+    // Dnipro 1.1, light 10:30-16:00: the UPS and the laptop start at 10:30, the station (it feeds the router)
+    // takes the 500 W socket at 10:50. Merged, the laptop charge covered the pause: 590 W on paper.
+    const days = daysOf(SCHEDULE_SOURCES[1], '1.1');
+    const now = at('05:10');
+    const p = buildPlan({
+      now,
+      horizonHours: 24,
+      days,
+      powerNow: scheduledPower(days, parseIso(now)),
+      risk: 'low',
+      devices: DEVICE_SETS['station, ups, router chain with outlet limit'](now),
+      prefs: { leadMinutes: 30, outletLimitW: CHAIN_OUTLET_LIMIT_W },
+    });
+    const short = (kind: string) =>
+      p.actions
+        .filter((a) => a.kind === kind && a.at.slice(11, 16) >= '10:30' && a.at.slice(11, 16) < '16:00')
+        .map((a) => `${a.deviceId} ${a.at.slice(11, 16)}${a.durationMin ? ` ${a.durationMin}` : ''}`);
+    expect(short('charge')).toEqual(['ups 10:30 17', 'laptop 10:30 20', 'station 10:50 11', 'laptop 11:05 33']);
+    expect(short('unplug')).toEqual(['laptop 10:50', 'station 11:05']);
+  });
+
+  test('R15: a window cut by the horizon is not planned past the end of light the schedule shows', () => {
     const days = kyiv('16.1');
     const now = at('17:40');
     const p = buildPlan({
@@ -399,5 +431,24 @@ describe('known planner bugs found by these properties (pins, see KNOWN_BUG)', (
     const last = p.actions.filter((a) => a.kind === 'charge' && a.deviceId === 'pb').pop()!;
     expect(last.at.slice(0, 16)).toBe('2026-12-03T15:30');
     expect(last.durationMin).toBeLessThanOrEqual(150);
+  });
+});
+
+describe('regression of planner text gaps (R16, fixed)', () => {
+  test('R16: every key sent with a day context has its _tomorrow or _later text in both languages', () => {
+    const missing = new Set<string>();
+    for (const src of SCHEDULE_SOURCES) {
+      for (const c of cases(src, 48)) {
+        const p = planOf(c);
+        const items = [...p.actions.map((a) => [a.reasonKey, a.reasonParams] as const), ...p.warnings.map((w) => [w.key, w.params] as const)];
+        for (const [key, params] of items) {
+          if (typeof params.context !== 'string') continue;
+          for (const [lang, tree] of Object.entries(LOCALES)) {
+            if (!hasKey(tree, `${key}_${params.context}`)) missing.add(`${lang}: ${key}_${params.context}`);
+          }
+        }
+      }
+    }
+    expect([...missing].sort()).toEqual([]);
   });
 });

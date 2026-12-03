@@ -120,7 +120,7 @@ function allOff(from: number, to: number): Segment[] {
 function liftMaybe(segments: Segment[], now: number, until: number | null): Segment[] {
   const first = segments[0];
   const cut = Math.min(until ?? first.end, first.end);
-  const lifted: Segment = { start: now, end: cut, on: true, hasMaybe: true, allMaybe: false, openEnd: cut === first.end && first.openEnd };
+  const lifted: Segment = { start: now, end: cut, on: true, hasMaybe: true, allMaybe: false, openEnd: cut === first.end && first.openEnd, ...(cut === first.end && first.fullEnd !== undefined ? { fullEnd: first.fullEnd } : {}) };
   const rest: Segment[] = [];
   if (cut < first.end) rest.push({ ...first, start: cut });
   rest.push(...segments.slice(1));
@@ -156,7 +156,7 @@ export function buildPlan(input: PlannerInput): Plan {
   const emergencyStatus = todayDays.some((d) => d.status === 'emergency') && !todayDays.some((d) => d.status === 'schedule');
   // A limit of 0 or less means nothing was entered, not "no socket".
   const outletLimit = input.prefs.outletLimitW !== undefined && input.prefs.outletLimitW > 0 ? input.prefs.outletLimitW : undefined;
-  let scheduled = buildTimeline(input.days, now, horizonEnd);
+  let scheduled = buildTimeline(input.days, now, horizonEnd, 24 * HOUR_MS);
   if (input.powerNow === 'on' && scheduled.length > 0 && !scheduled[0].on) {
     const status = getPowerStatus(input.days, now);
     if (status.state === 'maybe') scheduled = liftMaybe(scheduled, now, status.until);
@@ -230,9 +230,9 @@ export function buildPlan(input: PlannerInput): Plan {
     const base = sim[i].priority <= 2 ? C.baseTargetCritical : C.baseTargetOther;
     const next = segments[si + 1];
     if (!next || next.on) return base;
-    if (next.openEnd) return 1;
+    if (next.openEnd && next.fullEnd === undefined) return 1;
     const cap = sim[i].capWh ?? 1;
-    const need = (drain[i] * (next.end - next.start)) / HOUR_MS;
+    const need = (drain[i] * ((next.fullEnd ?? next.end) - next.start)) / HOUR_MS;
     return Math.min(1, Math.max(base, C.reserve[input.risk] + need / cap));
   };
 
@@ -283,12 +283,27 @@ export function buildPlan(input: PlannerInput): Plan {
       reasonParams = {};
     }
     // A window cut by the end of the known data goes on: report the real goal and the time it takes.
+    // Only a charge that was still running when the data ended goes on; one that gave the socket away
+    // earlier stays as it was, otherwise it would overlap the charge that took its place (R14).
     let reached = rec.endEnergyWh / cap;
     let minutes = rec.minutes;
     const goal = targetLevel(i, rec.segmentIndex);
-    if (segments[rec.segmentIndex].openEnd && rec.endEnergyWh < cap * goal - 1e-6 && sim[i].chargeRateWh > 0) {
-      reached = goal;
-      minutes = ((goal * cap - rec.startEnergyWh) / sim[i].chargeRateWh) * 60;
+    const seg = segments[rec.segmentIndex];
+    const runsToEnd = seg.end - rec.end < 1000;
+    if (seg.openEnd && runsToEnd && rec.endEnergyWh < cap * goal - 1e-6 && sim[i].chargeRateWh > 0) {
+      const needMin = ((goal * cap - rec.startEnergyWh) / sim[i].chargeRateWh) * 60;
+      const availableMin = seg.fullEnd !== undefined ? (seg.fullEnd - rec.start) / MIN_MS : Number.POSITIVE_INFINITY;
+      if (needMin <= availableMin) {
+        reached = goal;
+        minutes = needMin;
+      } else {
+        minutes = availableMin;
+        reached = (rec.startEnergyWh + (sim[i].chargeRateWh * availableMin) / 60) / cap;
+        warnings.push({
+          key: 'plan.warning.partialCharge',
+          params: { device: source[i].name, level: pct(reached), ...whenParams(seg.fullEnd as number, now) },
+        });
+      }
     }
     actions.push({
       id: `charge:${sim[i].id}:${fmtIso(rec.start)}`,
@@ -302,9 +317,13 @@ export function buildPlan(input: PlannerInput): Plan {
     });
   }
 
+  const seenUnplug = new Set<string>();
   for (const u of main.unplugs) {
+    const id = `unplug:${sim[u.deviceIndex].id}:${fmtIso(u.at)}`;
+    if (seenUnplug.has(id)) continue;
+    seenUnplug.add(id);
     actions.push({
-      id: `unplug:${sim[u.deviceIndex].id}:${fmtIso(u.at)}`,
+      id,
       at: fmtIso(u.at),
       kind: 'unplug',
       deviceId: sim[u.deviceIndex].id,
