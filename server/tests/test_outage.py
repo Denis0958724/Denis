@@ -33,6 +33,7 @@ from server.outage import (
     parse_telegram_channel_html,
 )
 from server.outage.alerts import parse_alerts_payload
+from server.outage.reports import ChannelSignal
 from server.storage import Storage
 from server.tests.helpers import kyiv, make_schedule
 
@@ -537,3 +538,73 @@ def test_outage_api_end_to_end(storage: Storage) -> None:
     sample_req = OutageReportRequest(region="lviv", queue="1.1", state="off", device_id_hash=_hash(1))
     assert json.dumps(sample_req.model_dump())
     assert sqlite3.sqlite_version
+
+
+def test_aggregator_channel_confidence_threshold() -> None:
+    now = kyiv(2026, 12, 3, 12, 30)
+    borderline_em = ChannelSignal(
+        channel="SvitloKropyvnytskyiMisto",
+        post_id="1001",
+        region="kirovohrad",
+        queues=("3",),
+        signal_type="emergency_outage",
+        published_at=kyiv(2026, 12, 3, 12, 0),
+        url="https://t.me/SvitloKropyvnytskyiMisto/1001",
+        label_uk="Кіровоградобленерго",
+        label_en="Kirovohradoblenergo",
+        confidence=0.57,
+    )
+    # Borderline (<0.65) emergency must not assert state="confirmed", only risk="elevated".
+    res_low = evaluate_outage_status(region="kirovohrad", queue="3", now=now, channel_signals=[borderline_em])
+    assert res_low.state == "none"
+    assert res_low.risk == "elevated"
+    assert res_low.sources == []
+
+    # High-confidence emergency (>=0.65) asserts confirmed, and a low-confidence restoration (<0.65) must not clear it.
+    high_em = ChannelSignal(
+        channel="dtek_ua",
+        post_id="2001",
+        region="kyiv-oblast",
+        queues=(),
+        signal_type="emergency_outage",
+        published_at=kyiv(2026, 12, 3, 11, 0),
+        url="https://t.me/dtek_ua/2001",
+        label_uk="ДТЕК",
+        label_en="DTEK",
+        confidence=0.98,
+    )
+    weak_rest = ChannelSignal(
+        channel="dtek_ua",
+        post_id="2002",
+        region="kyiv-oblast",
+        queues=(),
+        signal_type="restoration",
+        published_at=kyiv(2026, 12, 3, 11, 30),
+        url="https://t.me/dtek_ua/2002",
+        label_uk="ДТЕК",
+        label_en="DTEK",
+        confidence=0.49,
+    )
+    res_still_em = evaluate_outage_status(
+        region="kyiv-oblast", queue="1.1", now=now, channel_signals=[high_em, weak_rest]
+    )
+    assert res_still_em.state == "confirmed"
+    assert res_still_em.risk == "high"
+
+    strong_rest = ChannelSignal(
+        channel="dtek_ua",
+        post_id="2003",
+        region="kyiv-oblast",
+        queues=(),
+        signal_type="restoration",
+        published_at=kyiv(2026, 12, 3, 12, 0),
+        url="https://t.me/dtek_ua/2003",
+        label_uk="ДТЕК",
+        label_en="DTEK",
+        confidence=0.94,
+    )
+    res_cleared = evaluate_outage_status(
+        region="kyiv-oblast", queue="1.1", now=now, channel_signals=[high_em, weak_rest, strong_rest]
+    )
+    assert res_cleared.state == "none"
+    assert res_cleared.risk == "low"

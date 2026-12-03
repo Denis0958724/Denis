@@ -22,6 +22,9 @@ from server.outage.reports import ChannelSignal, CrowdSummary
 
 REPORT_SUSPECT_THRESHOLD = 5
 DEFAULT_WINDOW_MINUTES = 10
+# Calibrated on D4 validation split: filters borderline Model 4 predictions (<0.65)
+# before asserting state="confirmed" or clearing an active emergency.
+MIN_CHANNEL_SIGNAL_CONFIDENCE = 0.65
 
 
 def _signal_applies_to_queue(signal: ChannelSignal, queue: str) -> bool:
@@ -41,6 +44,7 @@ def evaluate_outage_status(
     alert_observed_at: datetime | None = None,
     report_threshold: int = REPORT_SUSPECT_THRESHOLD,
     window_minutes: int = DEFAULT_WINDOW_MINUTES,
+    min_signal_confidence: float = MIN_CHANNEL_SIGNAL_CONFIDENCE,
 ) -> OutageStatusResponse:
     """Combine all available signals into a single honest OutageStatusResponse."""
     ts = now.astimezone(KYIV_TZ).replace(microsecond=0)
@@ -77,10 +81,14 @@ def evaluate_outage_status(
 
     for sig in relevant:
         if sig.signal_type == "emergency_outage":
-            latest_emergency = sig
+            if sig.confidence >= min_signal_confidence:
+                latest_emergency = sig
+            else:
+                elevated_reason = True
         elif sig.signal_type == "restoration":
-            latest_restoration_at = sig.published_at
-        elif sig.signal_type == "schedule_change":
+            if sig.confidence >= min_signal_confidence:
+                latest_restoration_at = sig.published_at
+        elif sig.signal_type == "schedule_change" and sig.confidence >= min_signal_confidence:
             has_recent_change = True
 
     if latest_emergency is not None and (
