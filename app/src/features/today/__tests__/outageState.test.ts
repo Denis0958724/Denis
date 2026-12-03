@@ -6,6 +6,7 @@ import {
   activeLocalReport,
   generatePseudonymousHash,
   isValidReportQueue,
+  LOCAL_REPORT_FUTURE_TOLERANCE_MS,
   LOCAL_REPORT_TTL_MS,
   OUTAGE_DEVICE_HASH_KEY,
   OUTAGE_LOCAL_REPORT_KEY,
@@ -137,8 +138,11 @@ describe('outageState helpers', () => {
     expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 + LOCAL_REPORT_TTL_MS)).toBeNull();
     // Different location never leaks old report.
     expect(activeLocalReport(rec, 'lviv:1.1:oblenergo-lviv', t0 + 60_000)).toBeNull();
-    // Future timestamp (clock skew backwards) does not stick.
-    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 - 1000)).toBeNull();
+    // A report made after the last minute tick of the screen clock counts at once (BUG-023).
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 - 1000)).toEqual(rec);
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 - LOCAL_REPORT_FUTURE_TOLERANCE_MS)).toEqual(rec);
+    // Further in the future (clock skew backwards) does not stick.
+    expect(activeLocalReport(rec, 'kyiv-city:19.1:dtek-kyiv', t0 - LOCAL_REPORT_FUTURE_TOLERANCE_MS - 1)).toBeNull();
   });
 
   test('parseStoredLocalReport validates JSON shape safely', () => {

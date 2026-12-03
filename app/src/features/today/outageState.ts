@@ -8,6 +8,11 @@ const QUEUE_PATTERN = /^[1-9]\d?(?:\.[12])?$/;
 export const OUTAGE_DEVICE_HASH_KEY = 'svitlo:outage_device_hash';
 export const OUTAGE_LOCAL_REPORT_KEY = 'svitlo:outage_local_report';
 export const LOCAL_REPORT_TTL_MS = 3 * 60 * 60_000;
+/**
+ * The screen clock (useMinuteNow) ticks once a minute, so a report made just now is up to a minute
+ * ahead of it. Only a report further ahead than that is treated as clock skew (BUG-023).
+ */
+export const LOCAL_REPORT_FUTURE_TOLERANCE_MS = 60_000;
 
 export interface StoredLocalReport {
   locationKey: string;
@@ -28,7 +33,7 @@ export function activeLocalReport(
   ttlMs: number = LOCAL_REPORT_TTL_MS,
 ): StoredLocalReport | null {
   if (!stored || !locationKey || stored.locationKey !== locationKey) return null;
-  if (nowMs < stored.at || nowMs - stored.at >= ttlMs) return null;
+  if (stored.at - nowMs > LOCAL_REPORT_FUTURE_TOLERANCE_MS || nowMs - stored.at >= ttlMs) return null;
   return stored;
 }
 
