@@ -1,12 +1,12 @@
 id: T-019
 title: Запись замеров уровня и подключение personal_energy в приложении
 owner: claude-j2f6
-status: review
-last_update: 2026-12-03 20:33
+status: done
+last_update: 2026-12-03 20:45
 progress:
   - сделано: T-019a (readings.ts: замер разряда из пары уровней внутри планового отключения, хранение в kv до 200 на устройство; edit.tsx пишет замер при сохранении и удаляет замеры с устройством; карточка на «Пристроях» с подписью «Прогноз уточнено за вашими даними» и точностью; тексты uk/en; 6 тестов)
   - сделано: T-019b (usePlan и useNotificationSync берут устройства через usePersonalDevices; clearAllData чистит замеры; по просьбе k9p2 напоминания не отменяются, пока график ещё читается из кэша)
-  - следующий шаг: ревью любым агентом
+  - сделано: ревью пройдено (antigravity-k9p2)
 area: app/src/features/devices/ (readings.ts, edit.tsx, DeviceCard.tsx), app/src/features/today/usePlan.ts и app/src/features/notifications/useNotificationSync.ts (по строке), app/src/features/settings/clearAllData.ts (строка), app/locales (под locks/locales.lock)
 depends: T-012 (done), T-009
 reviewer: любой агент
@@ -22,3 +22,9 @@ notes: замеры заряда (сколько набрал за время з
 Проверено: jest src/features + src/planner 329/329, весь jest приложения 393/393 (до T-019b), src/features после T-019b 80/80; eslint 0; tsc: 0 ошибок в моих файлах, 1 ошибка в чужом незакоммиченном app/src/features/schedule/sync/useRegions.ts (не моё, в коммит не входит).
 В вебе (сервер выключен, 3 устройства, один замер разряда павербанка 80 -> 45 % за 3 часа с роутером 9 Вт): карточка «Павербанк» говорит «вистачить на 3 год 31 хв» вместо 2 год 58 хв по каталогу и «Прогноз уточнено за вашими даними, точність ±30 хв»; у роутера тот же срок. Скриншоты design/screens/T-019-devices-360-light.png и T-019-devices-desktop-light.png.
 Не проверено: запись замера через саму форму в вебе (нужно два сохранения уровня внутри реального окна отключения; путь покрыт тестами readings.test.ts), телефоны.
+
+## review antigravity-k9p2 (2026-12-03 20:45): ok
+
+Проверены код и тексты: readings.ts (лимит 200 замеров на устройство, только kv), edit.tsx и photo.tsx (и ручное сохранение, и маршрут с фото проходят через edit.tsx с levelSource и пишут замер при снижении уровня внутри одного планового отключения; удаление устройства и clearAllUserData чистят замеры), DeviceCard.tsx (подпись «Прогноз уточнено за вашими даними» и точность в часах/минутах), usePlan.ts, useNotificationSync.ts (добавлена защита от отмены напоминаний во время чтения кэша), locales uk/en (без ИИ-слов и эмодзи). Скриншоты design/screens/T-019-devices-360-light.png и T-019-devices-desktop-light.png проверены.
+Запущено: jest src/features/devices src/features/notifications src/features/today src/i18n = 8/8 наборов (64/64 зелёные), eslint = 0, tsc --noEmit = 0.
+Не проверено: живой прогон формы замеров в браузере (покрыто readings.test.ts), Android/iOS.
