@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { loadImage } from './image';
 import { readCharge, recognitionAvailable, recognizeDevice } from './recognize';
+// Explicit server recognition only: the photo leaves the device solely when the user presses
+// the server recognition button in the manual input dialog (chat OBJECT claude-j2f6, 20:34).
+import { inferChargeOnServer, inferDeviceOnServer } from './serverFallback';
 import type { ChargeReading, DeviceGuess, Rect } from './types';
 
 export interface Recognizer {
@@ -14,6 +17,10 @@ export interface Recognizer {
   device(uri: string): Promise<DeviceGuess | null>;
   /** Charge from the part of the photo inside the guide frame (source pixels). */
   charge(uri: string, frame?: Rect, knownTotal?: number): Promise<ChargeReading | null>;
+  /** Device type via POST /v1/infer/device. Rethrows ServerInferError: the dialog shows the reason. */
+  deviceOnServer(uri: string): Promise<DeviceGuess | null>;
+  /** Charge via POST /v1/infer/charge. Rethrows ServerInferError: the dialog shows the reason. */
+  chargeOnServer(uri: string, frame?: Rect, knownTotal?: number): Promise<ChargeReading | null>;
 }
 
 export function useRecognizer(): Recognizer {
@@ -53,5 +60,25 @@ export function useRecognizer(): Recognizer {
     [guard],
   );
 
-  return { available, busy, device, charge };
+  // Server fallback: called only from the explicit button in the manual input dialog.
+  // Unlike the local recognition, errors are rethrown: the dialog shows why the server
+  // refused (offline, not configured, unsure) instead of a plain manual-input state.
+  const guardThrow = useCallback(async <T,>(fn: () => Promise<T>): Promise<T> => {
+    setBusy(true);
+    try {
+      return await fn();
+    } finally {
+      if (alive.current) setBusy(false);
+    }
+  }, []);
+
+  const deviceOnServer = useCallback((uri: string) => guardThrow(() => inferDeviceOnServer(uri)), [guardThrow]);
+
+  const chargeOnServer = useCallback(
+    (uri: string, frame?: Rect, knownTotal?: number) =>
+      guardThrow(() => inferChargeOnServer(uri, frame, knownTotal)),
+    [guardThrow],
+  );
+
+  return { available, busy, device, charge, deviceOnServer, chargeOnServer };
 }
