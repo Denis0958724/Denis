@@ -8,14 +8,17 @@ No mockups, no retouching, no synthetic screenshots.
 
 | # | File | What it shows | Why it is on the page |
 |---|---|---|---|
-| 1 | `demo-changed-360-dark.png` | Today screen in dark theme, 360 px, demo step "schedule changed" | The main screen: status, countdown, 24-hour strip, and the block of actions to take now |
-| 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme | The window list with the change marker (soft warning stripe, "changed at 13:40", old window struck through once) |
+| 1 | `demo-changed-360-dark.png` | Today screen in light theme, 360 px, demo step "schedule changed" | The main screen: status, countdown, 24-hour strip, and the block of actions to take now |
+| 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme | The window list with the change marker (soft warning stripe, "changed at 23:42") next to the day strip |
 | 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme | Today, tomorrow and week in one place, with source and last update time |
 | 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme | Calm banner instead of a red screen, and the plan switched to the economy mode |
-| 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device card: type silhouette, charge bar with tabular percentage, "lasts until 23:40" |
-| 6 | `T-018-recognized-360-dark.jpg` | Device added from a photo | "Recognised: power bank, 75 %" with a one-tap correction |
+| 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device card: type silhouette, charge bar with tabular percentage, "lasts 3 h 31 min without mains", plus the runtime forecast refined by the user's own data (Model 5) |
+| 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a photo | "Recognised: power bank, 75 %" with the other candidate types offered in one tap |
 | 7 | `T-018b-sheet-leds-360-dark.png` | Charge sheet for a device with an LED indicator | The LED mode of the charge form, the mode that needs the photo model |
 | 8 | `onboarding-360-light.png` | Region and queue selection, 360 px | How a person picks their region, queue and address |
+
+File names are historical and do not always match the theme in the frame: `demo-changed-360-dark.png`
+is the light theme, `schedule-360-dark.png` and `T-018-recognized-360-dark.jpg` are dark.
 
 ## Optional extras
 
@@ -24,6 +27,8 @@ No mockups, no retouching, no synthetic screenshots.
   clipped.
 - `schedule-1280-light.png` - desktop layout of the schedule screen.
 - `T-069-manual-editor-360-light.png` - offline 24-hour manual schedule editor for manual regions.
+- `T-018c-server-result-360-light.png` - the explicit "Recognize on the server" button with the
+  note that the photo is sent only for recognition and is not stored.
 - `T-073-demo-bar-360-dark.png` and `T-073-demo-bar-1280-light.png` - non-overlapping top demo bar.
 
 ## How to re-capture
@@ -44,7 +49,8 @@ Use the demo mode for the states that are hard to reproduce by hand:
 Rules for every shot:
 
 - Ukrainian by default, English for the wide-screen shots, so both languages are visible.
-- Dark theme at 360 px, light theme at 1280 px: both themes have to be visible on the page.
+- Both themes have to be visible on the page: the current set has 3 dark phone shots and 5 light
+  ones, including the desktop shot.
 - The source line and the time of the last update must be visible in the frame, because
   honesty about freshness is part of the product.
 - No personal data, no real names, no addresses of a living person.
