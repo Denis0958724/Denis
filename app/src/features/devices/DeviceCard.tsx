@@ -9,7 +9,7 @@ import type { Device, PlanForecast } from '@/domain/types';
 import type { Language } from '@/features/settings/store';
 import { formatDuration, formatPercent } from '@/i18n/format';
 import { deviceIcon, Icon } from '@/icons/Icon';
-import { fmtHm } from '@/planner';
+import { fmtHm, forecastSpreadHours } from '@/planner';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 
@@ -40,19 +40,40 @@ export function forecastText(
   return t('device.lastsHorizon');
 }
 
+/**
+ * "Forecast refined from your data", with the accuracy when the card shows how long the device lasts
+ * (section 5.5 of the main brief). Only for devices that have personal estimates from real readings.
+ */
+export function personalText(
+  t: (k: string, p?: Record<string, string | number>) => string,
+  device: Device,
+  forecast: PlanForecast | null,
+  lang: Language,
+): string | null {
+  const personal = device.personal;
+  if (!personal || personal.n === 0 || !((device.capacityWh ?? 0) > 0)) return null;
+  const hours = forecast?.autonomyH;
+  if (hours !== null && hours !== undefined && hours > 0 && hours < 72 && !forecast?.runsUntil) {
+    const spreadMin = Math.max(5, Math.round(forecastSpreadHours(hours, personal) * 60));
+    return t('device.personalRefinedSpread', { spread: formatDuration(spreadMin, lang) });
+  }
+  return t('device.personalRefined');
+}
+
 export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCardProps) {
   const { t } = useTranslation();
   const { colors, scheme } = useTheme();
   const hasBattery = (device.capacityWh ?? 0) > 0;
   const percent = formatPercent(device.level, lang);
   const line = forecastText((k, p) => t(k, p ?? {}), device, source, forecast, lang);
+  const refined = personalText((k, p) => t(k, p ?? {}), device, forecast, lang);
   const estimate = device.levelSource === 'estimate';
 
   return (
     <Pressable
       onPress={onPress}
       role="button"
-      accessibilityLabel={[deviceDisplayName(device, t), hasBattery ? percent : null, line].filter(Boolean).join(', ')}
+      accessibilityLabel={[deviceDisplayName(device, t), hasBattery ? percent : null, line, refined].filter(Boolean).join(', ')}
       accessibilityHint={t('device.editHint')}
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
         styles.card,
@@ -78,6 +99,11 @@ export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCa
       {line || estimate ? (
         <Text variant="caption" tone="text2" tabular>
           {[line, estimate ? t('device.estimated') : null].filter(Boolean).join(' · ')}
+        </Text>
+      ) : null}
+      {refined ? (
+        <Text variant="caption" tone="text2" tabular>
+          {refined}
         </Text>
       ) : null}
     </Pressable>

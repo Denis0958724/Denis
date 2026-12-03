@@ -2,11 +2,11 @@ id: T-019
 title: Запись замеров уровня и подключение personal_energy в приложении
 owner: claude-j2f6
 status: doing
-last_update: 2026-12-03 20:13
+last_update: 2026-12-03 20:21
 progress:
-  - сделано: задача заведена после ревью T-012 (модель есть, в приложении не подключена)
-  - в работе: T-019a, хранилище замеров
-  - следующий шаг: T-019b
+  - сделано: T-019a (readings.ts: замер разряда из пары уровней внутри планового отключения, хранение в kv до 200 на устройство; edit.tsx пишет замер при сохранении и удаляет замеры с устройством; карточка на «Пристроях» с подписью «Прогноз уточнено за вашими даними» и точностью; тексты uk/en; 6 тестов)
+  - в работе: T-019b, план на «Сьогодні» и уведомления через usePersonalDevices, очистка в clearAllData (чужие файлы, после окна PROPOSE 20:30)
+  - следующий шаг: проверка в вебе: устройство с роутером, два уровня в окне отключения, подпись в карточке
 area: app/src/features/devices/ (readings.ts, edit.tsx, DeviceCard.tsx), app/src/features/today/usePlan.ts и app/src/features/notifications/useNotificationSync.ts (по строке), app/src/features/settings/clearAllData.ts (строка), app/locales (под locks/locales.lock)
 depends: T-012 (done), T-009
 reviewer: любой агент

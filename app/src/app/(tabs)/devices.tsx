@@ -9,6 +9,7 @@ import { Screen } from '@/components/ui/Screen';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { DeviceCard } from '@/features/devices/DeviceCard';
+import { usePersonalDevices } from '@/features/devices/readings';
 import { useDevices } from '@/features/devices/store';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
@@ -22,9 +23,11 @@ export default function DevicesScreen() {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const lang = useSettings((s) => s.language);
-  const devices = useDevices((s) => s.devices);
+  const stored = useDevices((s) => s.devices);
   const hydrated = useDevices((s) => s.hydrated);
   const now = useMinuteNow();
+  // Cards say "forecast refined from your data" for devices with readings of their own (T-019).
+  const devices = usePersonalDevices(stored, now);
   const { days } = useSchedule();
   const plan = usePlan(days, now);
 

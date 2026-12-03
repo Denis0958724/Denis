@@ -22,7 +22,9 @@ import {
   type DeviceForm,
 } from '@/features/devices/form';
 import { canPowerOthers, catalogFor, consumes } from '@/features/devices/presets';
+import { sampleFromLevelChange, useReadings } from '@/features/devices/readings';
 import { newDeviceId, useDevices } from '@/features/devices/store';
+import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
 import { formatPercent } from '@/i18n/format';
 import { deviceIcon, Icon } from '@/icons/Icon';
@@ -47,6 +49,9 @@ export default function DeviceEditScreen() {
   const add = useDevices((s) => s.add);
   const update = useDevices((s) => s.update);
   const remove = useDevices((s) => s.remove);
+  const addReading = useReadings((s) => s.add);
+  const removeReadings = useReadings((s) => s.removeDevice);
+  const { days } = useSchedule();
   const existing = params.id ? devices.find((d) => d.id === params.id) : undefined;
 
   const [form, setForm] = useState<DeviceForm>(() => {
@@ -78,8 +83,15 @@ export default function DeviceEditScreen() {
     if (Object.keys(errors).length > 0) return;
     const id = existing?.id ?? newDeviceId();
     const device = toDevice(form, id, kindName(form.kind), new Date().toISOString(), existing);
-    if (existing) update(id, device);
-    else add(device);
+    if (existing) {
+      // A new level inside a planned outage is a measurement of how fast this device runs down (T-019).
+      const after = devices.map((d) => (d.id === id ? device : d));
+      const sample = sampleFromLevelChange(existing, device, after, days);
+      if (sample) addReading(sample);
+      update(id, device);
+    } else {
+      add(device);
+    }
     router.replace('/devices');
   };
 
@@ -243,6 +255,7 @@ export default function DeviceEditScreen() {
               label={t('device.deleteConfirmAction')}
               onPress={() => {
                 remove(existing.id);
+                removeReadings(existing.id);
                 router.replace('/devices');
               }}
               style={styles.grow}
