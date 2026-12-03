@@ -1,0 +1,34 @@
+{
+ "items": [
+  {
+   "id": "anker-powercore-10000-a1263",
+   "brand": "Anker",
+   "model": "PowerCore 10000 (A1263)",
+   "type": "powerbank",
+   "capacityWh": 36,
+   "inputW": 10,
+   "outputW": 12,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-river-2",
+   "brand": "EcoFlow",
+   "model": "RIVER 2 (EFR600)",
+   "type": "power_station",
+   "capacityWh": 256,
+   "inputW": null,
+   "outputW": 300,
+   "leds": null
+  },
+  {
+   "id": "jackery-explorer-300-plus",
+   "brand": "Jackery",
+   "model": "Explorer 300 Plus (JE-300B)",
+   "type": "power_station",
+   "capacityWh": 288,
+   "inputW": 100,
+   "outputW": 300,
+   "leds": null
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { ChargeBar } from '@/components/ui/ChargeBar';
+import { Text } from '@/components/ui/Text';
+import type { Device, PlanForecast } from '@/domain/types';
+import type { Language } from '@/features/settings/store';
+import { formatDuration, formatPercent } from '@/i18n/format';
+import { deviceIcon, Icon } from '@/icons/Icon';
+import { fmtHm } from '@/planner';
+import { useTheme } from '@/theme/ThemeProvider';
+import { radius, space } from '@/theme/tokens';
+
+export interface DeviceCardProps {
+  device: Device;
+  source: Device | null;
+  forecast: PlanForecast | null;
+  lang: Language;
+  onPress: () => void;
+}
+
+export function forecastText(
+  t: (k: string, p?: Record<string, string | number>) => string,
+  device: Device,
+  source: Device | null,
+  forecast: PlanForecast | null,
+  lang: Language,
+): string | null {
+  const hasBattery = (device.capacityWh ?? 0) > 0;
+  if (!hasBattery && !source) return t('device.noBackup');
+  if (!forecast || forecast.idle) return hasBattery ? null : t('device.poweredBy', { device: source?.name ?? '' });
+  if (forecast.runsUntil) return t('device.lastsUntil', { time: fmtHm(Date.parse(forecast.runsUntil)) });
+  if (forecast.autonomyH !== null && forecast.autonomyH !== undefined) {
+    return forecast.autonomyH >= 72
+      ? t('device.lastsLong')
+      : t('device.lastsFor', { duration: formatDuration(forecast.autonomyH * 60, lang) });
+  }
+  return t('device.lastsHorizon');
+}
+
+export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCardProps) {
+  const { t } = useTranslation();
+  const { colors, scheme } = useTheme();
+  const hasBattery = (device.capacityWh ?? 0) > 0;
+  const percent = formatPercent(device.level, lang);
+  const line = forecastText((k, p) => t(k, p ?? {}), device, source, forecast, lang);
+  const estimate = device.levelSource === 'estimate';
+
+  return (
+    <Pressable
+      onPress={onPress}
+      role="button"
+      accessibilityLabel={[device.name, hasBattery ? percent : null, line].filter(Boolean).join(', ')}
+      accessibilityHint={t('device.editHint')}
+      style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
+        styles.card,
+        {
+          backgroundColor: pressed ? colors.surface2 : colors.surface,
+          borderColor: focused ? colors.text : scheme === 'dark' ? colors.border : 'transparent',
+        },
+        scheme === 'light' ? [styles.elevated, { shadowColor: colors.text }] : null,
+      ]}
+    >
+      <View style={styles.head}>
+        <Icon name={deviceIcon[device.kind]} size={24} color={colors.text2} />
+        <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>
+          {device.name}
+        </Text>
+        {hasBattery ? (
+          <Text variant="bodyStrong" tabular>
+            {percent}
+          </Text>
+        ) : null}
+      </View>
+      {hasBattery ? <ChargeBar level={device.level} accessibilityLabel={percent} /> : null}
+      {line || estimate ? (
+        <Text variant="caption" tone="text2" tabular>
+          {[line, estimate ? t('device.estimated') : null].filter(Boolean).join(' · ')}
+        </Text>
+      ) : null}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { borderRadius: radius.card, borderWidth: 1, padding: space.md, gap: space.sm, minHeight: 48 },
+  elevated: { elevation: 1, shadowOpacity: 0.06, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  name: { flex: 1 },
+});

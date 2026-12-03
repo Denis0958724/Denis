@@ -1,0 +1,242 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Chip, ChipGroup } from '@/components/ui/Chip';
+import { Screen } from '@/components/ui/Screen';
+import { Slider } from '@/components/ui/Slider';
+import { Text } from '@/components/ui/Text';
+import { TextField } from '@/components/ui/TextField';
+import { DEVICE_KINDS, type DeviceKind, type LevelSource, type Priority } from '@/domain/types';
+import {
+  applyCatalog,
+  formForKind,
+  formFromDevice,
+  switchUnit,
+  toDevice,
+  validate,
+  type DeviceForm,
+} from '@/features/devices/form';
+import { canPowerOthers, catalogFor, consumes } from '@/features/devices/presets';
+import { newDeviceId, useDevices } from '@/features/devices/store';
+import { useSettings } from '@/features/settings/store';
+import { formatPercent } from '@/i18n/format';
+import { deviceIcon, Icon } from '@/icons/Icon';
+import { useTheme } from '@/theme/ThemeProvider';
+import { space } from '@/theme/tokens';
+
+const PRIORITIES: Priority[] = [1, 2, 3, 4];
+
+function initialForm(params: { kind?: string; level?: string; source?: string }): DeviceForm {
+  const kind = DEVICE_KINDS.includes(params.kind as DeviceKind) ? (params.kind as DeviceKind) : 'powerbank';
+  const level = params.level !== undefined ? Math.min(1, Math.max(0, parseFloat(params.level))) : undefined;
+  const levelSource: LevelSource = params.source === 'photo' ? 'photo' : 'manual';
+  return formForKind(kind, { level: Number.isFinite(level) ? level : undefined, levelSource });
+}
+
+export default function DeviceEditScreen() {
+  const { t } = useTranslation();
+  const { colors } = useTheme();
+  const lang = useSettings((s) => s.language);
+  const params = useLocalSearchParams<{ id?: string; kind?: string; level?: string; source?: string }>();
+  const devices = useDevices((s) => s.devices);
+  const add = useDevices((s) => s.add);
+  const update = useDevices((s) => s.update);
+  const remove = useDevices((s) => s.remove);
+  const existing = params.id ? devices.find((d) => d.id === params.id) : undefined;
+
+  const [form, setForm] = useState<DeviceForm>(() => {
+    if (existing) {
+      const f = formFromDevice(existing);
+      if (params.source === 'photo' && params.level !== undefined) {
+        return { ...f, level: Math.min(1, Math.max(0, parseFloat(params.level))), levelSource: 'photo' };
+      }
+      return f;
+    }
+    return initialForm(params);
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const errors = validate(form);
+  const shownErrors = submitted ? errors : {};
+  const set = (patch: Partial<DeviceForm>) => setForm((f) => ({ ...f, ...patch }));
+
+  const sources = useMemo(
+    () => devices.filter((d) => d.id !== existing?.id && canPowerOthers(d)),
+    [devices, existing?.id],
+  );
+  const suggestions = catalogFor(form.kind);
+  const kindName = (k: DeviceKind) => t(`device.kind.${k}`);
+  const back = () => (router.canGoBack() ? router.back() : router.replace('/devices'));
+
+  const save = () => {
+    setSubmitted(true);
+    if (Object.keys(errors).length > 0) return;
+    const id = existing?.id ?? newDeviceId();
+    const device = toDevice(form, id, kindName(form.kind), new Date().toISOString(), existing);
+    if (existing) update(id, device);
+    else add(device);
+    router.replace('/devices');
+  };
+
+  const changeKind = (kind: DeviceKind) => {
+    if (kind === form.kind) return;
+    setForm((f) => formForKind(kind, { name: f.name, level: f.level, levelSource: f.levelSource, poweredBy: f.poweredBy }));
+  };
+
+  return (
+    <Screen>
+      <View style={styles.header}>
+        <Button label={t('common.back')} variant="text" onPress={back} />
+      </View>
+      <Text variant="h1" role="heading">
+        {existing ? t('device.editTitle') : t('device.newTitle')}
+      </Text>
+
+      <Card>
+        <Text variant="h3">{t('device.type')}</Text>
+        <ChipGroup label={t('device.type')}>
+          {DEVICE_KINDS.map((k) => (
+            <Chip
+              key={k}
+              label={kindName(k)}
+              selected={form.kind === k}
+              onPress={() => changeKind(k)}
+              icon={<Icon name={deviceIcon[k]} size={20} color={form.kind === k ? colors.onPrimary : colors.text2} />}
+            />
+          ))}
+        </ChipGroup>
+        <TextField
+          label={t('device.name')}
+          value={form.name}
+          onChangeText={(name) => set({ name })}
+          placeholder={kindName(form.kind)}
+          maxLength={40}
+        />
+      </Card>
+
+      {form.hasBattery ? (
+        <Card>
+          <Text variant="h3">{t('device.battery')}</Text>
+          {suggestions.length > 0 ? (
+            <View style={styles.block}>
+              <Text variant="caption" tone="text2">
+                {t('device.popular')}
+              </Text>
+              <View style={styles.wrap}>
+                {suggestions.map((c) => (
+                  <Chip
+                    key={c.id}
+                    role="button"
+                    selected={form.catalogId === c.id}
+                    label={t('device.catalogItem', { name: `${c.brand} ${c.model}`, wh: c.capacityWh })}
+                    onPress={() => setForm((f) => applyCatalog(f, c))}
+                  />
+                ))}
+              </View>
+            </View>
+          ) : null}
+          <ChipGroup label={t('device.unit')}>
+            <Chip label={t('device.unitWh')} selected={form.unit === 'wh'} onPress={() => setForm((f) => switchUnit(f, 'wh'))} />
+            <Chip label={t('device.unitMah')} selected={form.unit === 'mah'} onPress={() => setForm((f) => switchUnit(f, 'mah'))} />
+          </ChipGroup>
+          <TextField
+            label={t('device.capacity')}
+            value={form.capacity}
+            onChangeText={(capacity) => set({ capacity, catalogId: undefined })}
+            keyboardType="decimal-pad"
+            suffix={form.unit === 'wh' ? t('device.unitWh') : t('device.unitMah')}
+            hint={form.unit === 'mah' ? t('device.mahHint') : t('device.typicalHint')}
+            error={shownErrors.capacity ? t(shownErrors.capacity) : null}
+          />
+          <View style={styles.block}>
+            <View style={styles.levelRow}>
+              <Text variant="caption" tone="text2">
+                {t('device.level')}
+              </Text>
+              <Text variant="h2" tabular>
+                {formatPercent(form.level, lang)}
+              </Text>
+            </View>
+            <Slider
+              value={form.level}
+              onChange={(level) => set({ level, levelSource: 'manual' })}
+              accessibilityLabel={t('device.level')}
+              valueText={formatPercent(form.level, lang)}
+            />
+          </View>
+          <TextField
+            label={t('device.chargeInput')}
+            value={form.chargeInputW}
+            onChangeText={(chargeInputW) => set({ chargeInputW })}
+            keyboardType="decimal-pad"
+            suffix={t('device.unitW')}
+            error={shownErrors.chargeInputW ? t(shownErrors.chargeInputW) : null}
+          />
+        </Card>
+      ) : null}
+
+      {consumes(form.kind) ? (
+        <Card>
+          <Text variant="h3">{t('device.usage')}</Text>
+          <TextField
+            label={t('device.draw')}
+            value={form.drawW}
+            onChangeText={(drawW) => set({ drawW })}
+            keyboardType="decimal-pad"
+            suffix={t('device.unitW')}
+            hint={t('device.typicalHint')}
+            error={shownErrors.drawW ? t(shownErrors.drawW) : null}
+          />
+          <Text variant="caption" tone="text2">
+            {t('device.poweredByLabel')}
+          </Text>
+          <ChipGroup label={t('device.poweredByLabel')}>
+            <Chip label={t('device.poweredByNone')} selected={form.poweredBy === null} onPress={() => set({ poweredBy: null })} />
+            {sources.map((s) => (
+              <Chip key={s.id} label={s.name} selected={form.poweredBy === s.id} onPress={() => set({ poweredBy: s.id })} />
+            ))}
+          </ChipGroup>
+          {sources.length === 0 ? (
+            <Text variant="caption" tone="text2">
+              {t('device.noSources')}
+            </Text>
+          ) : null}
+        </Card>
+      ) : null}
+
+      <Card>
+        <Text variant="h3">{t('device.priority')}</Text>
+        <Text variant="caption" tone="text2">
+          {t('device.priorityHint')}
+        </Text>
+        <ChipGroup label={t('device.priority')}>
+          {PRIORITIES.map((p) => (
+            <Chip key={p} label={t(`device.priorities.${p}`)} selected={form.priority === p} onPress={() => set({ priority: p })} />
+          ))}
+        </ChipGroup>
+      </Card>
+
+      <Button label={t('common.save')} onPress={save} stretch />
+      {existing ? (
+        <Button
+          label={t('device.delete')}
+          variant="text"
+          onPress={() => {
+            remove(existing.id);
+            router.replace('/devices');
+          }}
+        />
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  header: { flexDirection: 'row', marginLeft: -space.sm },
+  block: { gap: space.xs },
+  wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  levelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+});

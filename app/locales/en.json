@@ -38,6 +38,16 @@
     "notifications": "Notifications",
     "notificationsLeadHint": "Warn before an outage",
     "leadMinutesOption": "{{minutes}} min",
+    "notificationsEnable": "Enable notifications",
+    "notificationsDisable": "Turn off notifications",
+    "notificationsStatusOff": "Notifications are off. Permission is requested only when you enable them.",
+    "notificationsStatusActive": "Enabled · reminders and schedule updates",
+    "notificationsStatusLocalOnly": "Local reminders are enabled. Push delivery is not configured on the server yet; schedules refresh when you open the app.",
+    "notificationsStatusWebPending": "Server Web Push is not configured yet. Background web notifications will work once VAPID is configured.",
+    "notificationsStatusDenied": "Notification permission is blocked in your browser or device settings.",
+    "notificationsStatusUnsupported": "This browser does not support background push notifications.",
+    "notificationsWebNote": "On the web, scheduled local reminders do not fire while the page is closed — updates rely on server Web Push.",
+    "notificationsNeedLocation": "Choose your region and queue first to subscribe to updates.",
     "installApp": "Install app",
     "installAppHint": "Add to home screen for offline use.",
     "privacy": "About data",
@@ -51,6 +61,8 @@
     "privacyAddressBody": "Your query goes to the app server and grid operator only to look up your queue and is not stored in logs.",
     "privacyPushTitle": "Push notifications",
     "privacyPushBody": "To deliver schedule change alerts, a technical delivery token is sent via Expo, FCM, APNs, or your browser push service.",
+    "privacyNotificationsTitle": "Notifications on the web",
+    "privacyNotificationsBody": "On mobile, schedule reminders are scheduled locally and work offline. In a browser, local reminders cannot fire while the tab is closed, so the web version relies on server Web Push.",
     "privacyDeleteTitle": "Deleting data",
     "privacyDeleteBody": "You can clear your devices, history, cache, and settings at any time using the button below.",
     "about": "About",
@@ -296,6 +308,25 @@
     "photoButton": "Photo of schedule",
     "photoSoonTitle": "Schedule photo reading is coming soon",
     "photoSoonBody": "Soon you will be able to take a photo of an operator's schedule table here."
+  },
+  "notify": {
+    "charge": {
+      "title": "Time to charge devices",
+      "body": "Charge: {{devices}}"
+    },
+    "powerBack": {
+      "title": "Power due back",
+      "body": "Power is scheduled to return at {{time}}."
+    },
+    "beforeOff": {
+      "title": "Outage in {{minutes}} min",
+      "titleMaybe": "Possible outage in {{minutes}} min",
+      "body": "Power will be off from {{time}} to {{until}}.",
+      "bodyOpen": "Scheduled outage starts at {{time}}.",
+      "bodyMaybe": "Possible outage from {{time}} to {{until}}.",
+      "bodyMaybeOpen": "Possible outage starting at {{time}}.",
+      "check": "Check charge: {{devices}}."
+    }
   },
   "stub": {
     "inProgress": "Screen in progress"
