@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { createQueryClient, wireQueryManagers } from '@/api/queryClient';
+import { ensureDemoFromUrl } from '@/demo/store';
 import { useSettings } from '@/features/settings/store';
 import i18n from '@/i18n';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -54,6 +55,10 @@ export default function RootLayout() {
   }, [language]);
 
   const ready = (fontsLoaded || fontError !== null) && hydrated;
+
+  useEffect(() => {
+    if (hydrated) ensureDemoFromUrl();
+  }, [hydrated]);
 
   useEffect(() => {
     if (ready) SplashScreen.hide();

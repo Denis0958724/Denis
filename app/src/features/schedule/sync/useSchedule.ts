@@ -4,7 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { api } from '@/api/client';
 import type { ScheduleResponse } from '@/api/types';
 import { SCHEDULE_STALE_MS } from '@/config';
+import { DEMO_LOCATION, getDemoScheduleResponse } from '@/demo/fixtures';
+import { useDemoStore } from '@/demo/store';
 import type { ScheduleDay } from '@/domain/types';
+import { useIsOffline } from '@/features/network/useNetwork';
 import { useSettings } from '@/features/settings/store';
 import { kv } from '@/storage/kv';
 
@@ -21,6 +24,8 @@ export interface ScheduleState {
   refreshing: boolean;
   /** The last request failed; data, if any, is from the cache. */
   error: Error | null;
+  /** The device reports no connection. */
+  offline: boolean;
   fromCache: boolean;
   refresh: () => void;
 }
@@ -39,12 +44,15 @@ export function scheduleQueryKey(loc: LocationKey | null) {
 }
 
 export function useSchedule(): ScheduleState {
+  const demoActive = useDemoStore((s) => s.active);
+  const demoStep = useDemoStore((s) => s.step);
   const location = useLocation();
+  const offline = useIsOffline();
   const key = location ? cacheKey(location) : '';
   const [cache, setCache] = useState<{ key: string; value: CachedSchedule | null } | null>(null);
 
   useEffect(() => {
-    if (!location) return;
+    if (demoActive || !location) return;
     let alive = true;
     loadCachedSchedule(kv, location).then((value) => {
       if (alive) setCache({ key: cacheKey(location), value });
@@ -52,14 +60,14 @@ export function useSchedule(): ScheduleState {
     return () => {
       alive = false;
     };
-  }, [location]);
+  }, [demoActive, location]);
 
   const cacheReady = !location || cache?.key === key;
   const cached = cache?.key === key ? cache.value : null;
 
   const query = useQuery({
     queryKey: scheduleQueryKey(location),
-    enabled: location !== null,
+    enabled: !demoActive && location !== null,
     staleTime: SCHEDULE_STALE_MS,
     queryFn: async (): Promise<CachedSchedule> => {
       const loc = location as LocationKey;
@@ -69,6 +77,22 @@ export function useSchedule(): ScheduleState {
       return value;
     },
   });
+
+  if (demoActive) {
+    const response = getDemoScheduleResponse(demoStep);
+    return {
+      location: DEMO_LOCATION,
+      response,
+      days: response.days,
+      receivedAt: response.updated_at,
+      loading: false,
+      refreshing: false,
+      error: null,
+      offline: demoStep === 'offline',
+      fromCache: demoStep === 'offline',
+      refresh: () => undefined,
+    };
+  }
 
   const fresh = query.data ?? null;
   const shown = fresh ?? cached;
@@ -80,6 +104,7 @@ export function useSchedule(): ScheduleState {
     loading: location !== null && !shown && (!cacheReady || query.isPending) && !query.isError,
     refreshing: query.isFetching,
     error: query.error ?? null,
+    offline,
     fromCache: !fresh && !!cached,
     refresh: () => {
       query.refetch().catch(() => undefined);

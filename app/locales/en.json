@@ -346,6 +346,19 @@
       "check": "Check charge: {{devices}}."
     }
   },
+  "demo": {
+    "pill": "Demo",
+    "title": "Demo scenario controls",
+    "stepNormal": "1. Normal day",
+    "stepChanged": "2. Schedule change",
+    "stepEmergency": "3. Emergency",
+    "stepOffline": "4. Offline",
+    "reset": "Reset",
+    "exit": "Exit demo",
+    "pushTitle": "Schedule changed for queue 19.1",
+    "pushBody": "Outage moved to 11:00–15:00 instead of 12:00–15:30. Charging plan updated.",
+    "toggleHint": "Show or hide demo controls"
+  },
   "stub": {
     "inProgress": "Screen in progress"
   }
