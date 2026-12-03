@@ -169,7 +169,9 @@
     "reportSentOff": "Signal sent. Your plan now reflects no mains power.",
     "reportSentOn": "Signal sent. Your plan now reflects mains power available.",
     "reportRateLimited": "Too many signals recently. Your local plan was updated; try sending again in a few minutes.",
-    "reportError": "Could not reach the server, but your local plan is already updated."
+    "reportError": "Could not reach the server, but your local plan is already updated.",
+    "reportActiveAt": "Reported at {{time}}.",
+    "reportClear": "Clear report"
   },
   "plan": {
     "action": {
@@ -195,6 +197,8 @@
       "baseline": "to keep a reserve",
       "highRisk": "because the risk of a sudden outage is high",
       "unknownSchedule": "because there is no schedule and an outage can start any time",
+      "emergencyStatus": "because emergency outages are in effect",
+      "scheduleMismatch": "because the power is on against the schedule, so the schedule cannot be trusted now",
       "outletBusy": "to free the socket for {{device}}",
       "economyExtends": "so {{protected}} lasts until {{time}}",
       "economyExtends_tomorrow": "so {{protected}} lasts until {{time}} tomorrow",
