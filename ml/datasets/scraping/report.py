@@ -30,10 +30,11 @@ SOURCE_NAMES = {
     "yfcc": "Flickr по метаданным YFCC15M (CC BY 2.0, CC BY-SA 2.0)",
     "ccr": "Flickr по подписям CommonCatalog CC-BY (CC BY 2.0)",
     "mgl": "Flickr по списку Megalith-10m (CC0, PDM, NKCR, US Gov; код PD)",
+    "cc": "фото Flickr CC BY 2.0 из parquet CommonCatalog CC-BY на Hugging Face (найдены по тегам YFCC15M и по подписям)",
 }
-NEXT = """- Дождаться ключа Flickr API (NEEDS_DENIS N-12): современные фото павербанков и станций (EcoFlow, Bluetti, Jackery) в YFCC и CommonCatalog почти отсутствуют, их там нет по времени (фото до 2014 года).
-- Павербанки, станции, ИБП и аккумуляторы 12 В также добирает d7n4 из Wikimedia Commons; дубли между источниками убираются по pHash.
-- После каждой порции - пересборка манифеста, этот отчёт и STATUS в чат."""
+NEXT = """- Источники image-hunter для современных павербанков и зарядных станций исчерпаны: в CommonCatalog и YFCC фото до 2014 года, станций там 0 годных, а Megalith (2024) доступен только через Flickr CDN, который нам отказал.
+- Классы powerbank, power_station, ups и все D2 по-прежнему ниже минимума. Их добирает d7n4 из Wikimedia Commons; дубли между источниками убираются по pHash. Синтетику D2 делает ml-vision.
+- Дальше: по запросу ml-vision - добор классов, где модель ошибается, из уже найденных кандидатов (тысячи непросмотренных подписей), и проверка 10 % разметки D2 агентом d7n4."""
 
 
 def main() -> int:
@@ -111,6 +112,7 @@ def main() -> int:
         "",
         "- Openverse: robots.txt `Disallow: /v1/images/` для всех и `Disallow: /` для anthropic-ai. 2 декабря до проверки ушло 89 запросов к API, картинки не скачивались, всё полученное удалено.",
         "- Pexels и Pixabay: ClaudeBot `Disallow: /`; api.pexels.com закрыт для всех. Roboflow Universe: скачивание датасетов закрыто для всех.",
+        "- Flickr CDN (live.staticflickr.com, farmN.staticflickr.com): 3 декабря ответил нашему User-Agent `403 Forbidden by administrative rules`. Около 30-40 запросов, все 403, картинок нет; хосты записаны как закрытые, User-Agent не меняли. Flickr API: robots.txt api.flickr.com закрыт для `*`, ключ (N-12) снят. Поэтому Megalith-10m (картинки только на Flickr CDN, архив на HF - 959 tar по 1,9 ГБ без индекса) не используем.",
         "- Датасеты без явной лицензии, с NC или ND, а также собранные из магазинов (например, имена файлов с ASIN Amazon).",
         "",
         "## Что дальше",

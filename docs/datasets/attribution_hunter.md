@@ -1,6 +1,6 @@
 # Атрибуция: изображения, собранные image-hunter (T-064)
 
-Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T06:05:11+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
+Сгенерировано `ml/datasets/scraping/build_manifest.py` 2026-12-03T06:20:19+02:00. Изображения используются для обучения моделей проекта. Изменения: вырезан фрагмент с устройством (если указан bbox), уменьшено до 1024 px по длинной стороне, пересохранено в JPEG без метаданных; при обучении - кадрирование и аугментации.
 
 | Файл | Название | Автор | Лицензия | Источник |
 |---|---|---|---|---|
@@ -108,6 +108,9 @@
 | cc_2777962793.jpg | Lightpainting Tools | geishaboy500 | CC-BY-2.0 | https://www.flickr.com/photos/49503154413@N01/2777962793/ |
 | cc_3008518148.jpg | My Surefire E1L - Small and Handy | koalazymonkey | CC-BY-2.0 | https://www.flickr.com/photos/9544998@N04/3008518148/ |
 | cc_335150467.jpg | Torchlight | sonictk | CC-BY-2.0 | https://www.flickr.com/photos/22349721@N00/335150467/ |
+| cc_4238364479.jpg | My kitchen sink sprayer gazes wistfully out the window wishing it could -- just  | Paul L Dineen | CC-BY-2.0 | https://www.flickr.com/photos/21983356@N00/4238364479/ |
+| cc_6539291471.jpg | Swiss Army Flashlight | Kecko | CC-BY-2.0 | https://www.flickr.com/photos/70981241@N00/6539291471/ |
+| cc_95530175.jpg | small Maglite | ndrwfgg | CC-BY-2.0 | https://www.flickr.com/photos/69024001@N00/95530175/ |
 | cc_1199129709.jpg | A white landline telephone with a coiled cord and matching handset sits on a dar | Dirkusmaximus | CC-BY-2.0 | https://www.flickr.com/photos/9558858@N02/1199129709/ |
 | cc_13099440374.jpg | A white square wireless access point with four external antennas mounts directly | ㌍㍍ a.k.a. d.Joker | CC-BY-2.0 | https://www.flickr.com/photos/115719799@N03/13099440374/ |
 | cc_13946524644.jpg | A cluster of electronic networking devices sits haphazardly on a speckled terraz | kirby wu | CC-BY-2.0 | https://www.flickr.com/photos/14424948@N08/13946524644/ |
@@ -118,6 +121,9 @@
 | cc_2100796421.jpg | Back Of The Router | DeclanTM | CC-BY-2.0 | https://www.flickr.com/photos/36006949@N00/2100796421/ |
 | cc_237953.jpg | iBook G4 | mrbill | CC-BY-2.0 | https://www.flickr.com/photos/41894183508@N01/237953/ |
 | cc_24076634.jpg | A black and blue Linksys wireless router sits centrally on a light-colored woode | Jemimus | CC-BY-2.0 | https://www.flickr.com/photos/12967790@N00/24076634/ |
+| cc_249141792.jpg | A black wireless router sits on a textured white windowsill, angled slightly tow | JosefRousek | CC-BY-2.0 | https://www.flickr.com/photos/94781513@N00/249141792/ |
+| cc_2584020889.jpg | A white NETGEAR wireless router rests on a light-colored wooden desk, angled sli | Craig-o | CC-BY-2.0 | https://www.flickr.com/photos/68362900@N00/2584020889/ |
+| cc_2584850830.jpg | A white, oval-shaped Netgear ADSL Modem Router sits prominently on a light wood- | Craig-o | CC-BY-2.0 | https://www.flickr.com/photos/68362900@N00/2584850830/ |
 | cc_2782030448.jpg | Asus WL-500g Premium V.2 | feesta | CC-BY-2.0 | https://www.flickr.com/photos/45527691@N00/2782030448/ |
 | cc_2835160856.jpg | DD-WRT'd | Ben Mason | CC-BY-2.0 | https://www.flickr.com/photos/8477934@N03/2835160856/ |
 | cc_3409580561.jpg | 4G and 3G and Wifi Router by CradlePoint | nan palmero | CC-BY-2.0 | https://www.flickr.com/photos/97402086@N00/3409580561/ |
