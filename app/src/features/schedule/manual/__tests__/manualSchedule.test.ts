@@ -4,8 +4,12 @@ import {
   buildManualDay,
   cycleHourState,
   defaultHourStates,
+  hasOfficialScheduleConflict,
+  hasSubHourSlots,
   hourStatesToSlots,
+  isManualDay,
   mergeScheduleDays,
+  slotsEqual,
   slotsToHourStates,
 } from '../manualSchedule';
 
@@ -59,7 +63,8 @@ describe('manualSchedule pure helpers (T-069)', () => {
     expect(day.queue).toBe('3.1');
     expect(day.date).toBe('2026-12-03');
     expect(day.status).toBe('schedule');
-    expect(day.kind).toBe('forecast');
+    expect(day.kind).toBe('manual');
+    expect(isManualDay(day)).toBe(true);
     expect(day.slots).toEqual([
       { start: '00:00', end: '02:00', state: 'off' },
       { start: '02:00', end: '24:00', state: 'on' },
@@ -67,7 +72,35 @@ describe('manualSchedule pure helpers (T-069)', () => {
     expect(day.version_hash).toMatch(/^manual:2026-12-03:001{22}$/);
   });
 
-  test('mergeScheduleDays overrides matching dates and sorts ascending', () => {
+  test('isManualDay recognizes legacy saved rows by version_hash prefix', () => {
+    const loc = { region: 'kyiv-oblast', queue: '3.1', provider: null };
+    const legacy: ScheduleDay = {
+      ...buildManualDay(loc, '2026-12-03', defaultHourStates(), '2026-12-03T22:00:00+02:00'),
+      kind: 'forecast',
+    };
+    expect(isManualDay(legacy)).toBe(true);
+    expect(isManualDay({ ...legacy, kind: 'official', version_hash: 'sha256:abc' })).toBe(false);
+    expect(isManualDay(null)).toBe(false);
+  });
+
+  test('hasSubHourSlots and slotsEqual detect half-hour boundaries and slot differences', () => {
+    expect(hasSubHourSlots([{ start: '00:00', end: '24:00', state: 'on' }])).toBe(false);
+    expect(hasSubHourSlots([{ start: '00:00', end: '02:30', state: 'off' }])).toBe(true);
+    expect(
+      slotsEqual(
+        [{ start: '00:00', end: '24:00', state: 'on' }],
+        [{ start: '00:00', end: '24:00', state: 'on' }],
+      ),
+    ).toBe(true);
+    expect(
+      slotsEqual(
+        [{ start: '00:00', end: '24:00', state: 'on' }],
+        [{ start: '00:00', end: '24:00', state: 'off' }],
+      ),
+    ).toBe(false);
+  });
+
+  test('mergeScheduleDays overrides matching dates in manual regions and sorts ascending', () => {
     const loc = { region: 'kyiv-oblast', queue: '3.1', provider: null };
     const official: ScheduleDay[] = [
       {
@@ -101,8 +134,50 @@ describe('manualSchedule pure helpers (T-069)', () => {
     ];
     const merged = mergeScheduleDays(official, manual);
     expect(merged.map((d) => d.date)).toEqual(['2026-12-03', '2026-12-04', '2026-12-05']);
-    expect(merged[0].version_hash).toMatch(/^manual:/);
-    expect(merged[1].version_hash).toMatch(/^manual:/);
+    expect(merged[0].kind).toBe('manual');
+    expect(merged[1].kind).toBe('manual');
     expect(merged[2].kind).toBe('official');
+  });
+
+  test('mergeScheduleDays in auto regions lets newer official schedule or emergency supersede stale manual', () => {
+    const loc = { region: 'kyiv-city', queue: '3.1', provider: 'yasno' };
+    const manualHours = defaultHourStates();
+    manualHours[10] = 'off';
+    const olderManual = buildManualDay(loc, '2026-12-03', manualHours, '2026-12-03T09:00:00+02:00');
+    const newerOfficial: ScheduleDay = {
+      region: 'kyiv-city',
+      provider: 'yasno',
+      queue: '3.1',
+      date: '2026-12-03',
+      status: 'schedule',
+      kind: 'official',
+      slots: [
+        { start: '00:00', end: '12:00', state: 'on' },
+        { start: '12:00', end: '15:00', state: 'off' },
+        { start: '15:00', end: '24:00', state: 'on' },
+      ],
+      source_url: 'https://example.test',
+      fetched_at: '2026-12-03T10:00:00+02:00',
+      version_hash: 'sha256:fresh',
+    };
+    const mergedNewerOfficial = mergeScheduleDays([newerOfficial], [olderManual], { isAutoRegion: true });
+    expect(mergedNewerOfficial[0].kind).toBe('official');
+    expect(hasOfficialScheduleConflict([newerOfficial], mergedNewerOfficial[0])).toBe(false);
+
+    // If user intentionally overrides AFTER official fetched_at, manual applies AND conflict is flagged
+    const newerManual = buildManualDay(loc, '2026-12-03', manualHours, '2026-12-03T11:00:00+02:00');
+    const mergedNewerManual = mergeScheduleDays([newerOfficial], [newerManual], { isAutoRegion: true });
+    expect(mergedNewerManual[0].kind).toBe('manual');
+    expect(hasOfficialScheduleConflict([newerOfficial], mergedNewerManual[0])).toBe(true);
+
+    // Emergency official status always supersedes manual in auto regions
+    const emergencyOfficial: ScheduleDay = {
+      ...newerOfficial,
+      status: 'emergency',
+      slots: [],
+      fetched_at: '2026-12-03T08:00:00+02:00',
+    };
+    const mergedEmergency = mergeScheduleDays([emergencyOfficial], [newerManual], { isAutoRegion: true });
+    expect(mergedEmergency[0].status).toBe('emergency');
   });
 });

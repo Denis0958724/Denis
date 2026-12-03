@@ -6,6 +6,7 @@ import { DayStrip } from '@/components/ui/DayStrip';
 import { toSpans } from '@/components/ui/slots';
 import { Text } from '@/components/ui/Text';
 import type { ScheduleDay } from '@/domain/types';
+import { isManualDay } from '@/features/schedule/manual/manualSchedule';
 import type { Language } from '@/features/settings/store';
 import { formatDuration } from '@/i18n/format';
 import { fmtHm } from '@/planner';
@@ -51,8 +52,9 @@ export function WeekScheduleView({
       {days.map((day) => {
         const spans = day.status === 'schedule' ? toSpans(day.slots) : [];
         const summary = summarizeSpans(spans);
-        const changedTime = day.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
-  const changed = day.changed_at ? changedLabel(day.changed_at, now, lang) : null;
+        const manual = isManualDay(day);
+        const changedTime = !manual && day.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
+        const changed = !manual && day.changed_at ? changedLabel(day.changed_at, now, lang) : null;
         const prefix =
           day.date === todayIso
             ? t('schedule.segmentToday')
@@ -75,7 +77,11 @@ export function WeekScheduleView({
             <Card accentLeft={changedTime ? 'warning' : undefined}>
               <View style={styles.row}>
                 <Text variant="bodyStrong">{heading}</Text>
-                {changedTime ? (
+                {manual ? (
+                  <Text variant="caption" tone="text2" tabular>
+                    {`${t('schedule.kindManual')} · ${t('schedule.summaryOff', { duration: formatDuration(summary.offMin, lang) })}`}
+                  </Text>
+                ) : changedTime ? (
                   <Text variant="caption" tone="warning" tabular>
                     {changed ? t(changed.key, changed.params) : null}
                   </Text>

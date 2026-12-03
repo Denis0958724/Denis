@@ -19,6 +19,7 @@ export interface StatusBlockProps {
   todaySlots: ScheduleSlot[];
   locationLabel: string | null;
   lang: Language;
+  isManual?: boolean;
   onOpenSchedule: () => void;
 }
 
@@ -37,7 +38,7 @@ export function pickTimer(status: PowerStatus): Timer | null {
   return null;
 }
 
-export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel, lang, onOpenSchedule }: StatusBlockProps) {
+export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel, lang, isManual, onOpenSchedule }: StatusBlockProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const timer = pickTimer(status);
@@ -93,7 +94,9 @@ export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel
         </View>
       ) : status.state !== 'unknown' ? (
         <Text tone="text2">
-          {status.dataEndsAt ? t('today.noChangeUntil', { time: fmtHm(status.dataEndsAt) }) : t('today.noChange')}
+          {status.dataEndsAt
+            ? t(isManual ? 'today.noChangeManualUntil' : 'today.noChangeUntil', { time: fmtHm(status.dataEndsAt) })
+            : t(isManual ? 'today.noChangeManual' : 'today.noChange')}
         </Text>
       ) : null}
 

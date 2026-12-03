@@ -66,6 +66,28 @@ export function hourStatesToSlots(hours: readonly SlotState[]): ScheduleSlot[] {
   return slots;
 }
 
+/** Returns true when a ScheduleDay was created via local manual entry (including legacy saved rows). */
+export function isManualDay(day: ScheduleDay | null | undefined): boolean {
+  return Boolean(day && (day.kind === 'manual' || day.version_hash.startsWith('manual:')));
+}
+
+/** Returns true when any slot starts or ends on a non-whole hour (e.g. :30). */
+export function hasSubHourSlots(slots: readonly ScheduleSlot[] | undefined): boolean {
+  if (!slots || slots.length === 0) return false;
+  return slots.some((slot) => !slot.start.endsWith(':00') || !slot.end.endsWith(':00'));
+}
+
+/** Exact equality check on normalized schedule slots. */
+export function slotsEqual(a: readonly ScheduleSlot[], b: readonly ScheduleSlot[]): boolean {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i += 1) {
+    if (a[i].start !== b[i].start || a[i].end !== b[i].end || a[i].state !== b[i].state) {
+      return false;
+    }
+  }
+  return true;
+}
+
 /** Builds a normalized offline ScheduleDay from 24 hourly cells. */
 export function buildManualDay(
   loc: LocationKey,
@@ -84,7 +106,7 @@ export function buildManualDay(
     queue: loc.queue,
     date,
     status: 'schedule',
-    kind: 'forecast',
+    kind: 'manual',
     slots,
     source_url: '',
     fetched_at: updatedAtIso,
@@ -92,18 +114,60 @@ export function buildManualDay(
   };
 }
 
+export interface MergeScheduleOptions {
+  /** When true (auto-coverage region), newer official schedules and emergency notices supersede manual days. */
+  isAutoRegion?: boolean;
+}
+
+function officialTimestampMs(day: ScheduleDay): number {
+  const changed = day.changed_at ? Date.parse(day.changed_at) : Number.NaN;
+  const fetched = Date.parse(day.fetched_at);
+  if (Number.isFinite(changed) && Number.isFinite(fetched)) return Math.max(changed, fetched);
+  return Number.isFinite(changed) ? changed : fetched;
+}
+
 /**
  * Combines official days and locally entered manual days sorted by ISO date.
- * Manual entries take precedence for their date so user edits on manual regions (or missing days)
- * immediately drive Today, Schedule, and the charging planner.
+ * - On manual/photo regions (or when no official schedule exists), manual entries always apply.
+ * - On auto regions: official emergency status always wins, and any official schedule updated/fetched
+ *   after the manual entry automatically supersedes the stale manual day so users never stay stuck on
+ *   outdated manual data after the operator publishes or updates the schedule.
  */
 export function mergeScheduleDays(
   official: readonly ScheduleDay[],
   manual: readonly ScheduleDay[],
+  options: MergeScheduleOptions = {},
 ): ScheduleDay[] {
   if (manual.length === 0) return [...official];
   const byDate = new Map<string, ScheduleDay>();
   for (const day of official) byDate.set(day.date, day);
-  for (const day of manual) byDate.set(day.date, day);
+  for (const day of manual) {
+    const existing = byDate.get(day.date);
+    if (options.isAutoRegion && existing) {
+      if (existing.status === 'emergency') continue;
+      if (existing.status === 'schedule') {
+        const officialMs = officialTimestampMs(existing);
+        const manualMs = Date.parse(day.fetched_at);
+        if (Number.isFinite(officialMs) && Number.isFinite(manualMs) && officialMs > manualMs) {
+          continue;
+        }
+      }
+    }
+    byDate.set(day.date, day);
+  }
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
+ * Returns true when the currently active day is a manual entry AND an official schedule
+ * exists for the same date with different slots (so the UI can offer switching back to official).
+ */
+export function hasOfficialScheduleConflict(
+  official: readonly ScheduleDay[],
+  activeDay: ScheduleDay | null | undefined,
+): boolean {
+  if (!isManualDay(activeDay) || !activeDay) return false;
+  const off = official.find((d) => d.date === activeDay.date);
+  if (!off || off.status !== 'schedule') return false;
+  return !slotsEqual(off.slots, activeDay.slots);
 }

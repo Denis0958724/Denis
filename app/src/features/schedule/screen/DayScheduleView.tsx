@@ -9,6 +9,7 @@ import { DayStrip } from '@/components/ui/DayStrip';
 import { toSpans, type Span } from '@/components/ui/slots';
 import { Text } from '@/components/ui/Text';
 import type { ScheduleDay } from '@/domain/types';
+import { isManualDay } from '@/features/schedule/manual/manualSchedule';
 import type { Language } from '@/features/settings/store';
 import { formatDuration } from '@/i18n/format';
 import { fmtHm } from '@/planner';
@@ -70,9 +71,10 @@ export function DayScheduleView({
     [day, previousSlots],
   );
 
-  const changedTime = day?.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
-  const changed = day?.changed_at ? changedLabel(day.changed_at, now, lang) : null;
-  const hasChange = Boolean(changedTime || removedSpans.length > 0 || (versions && versions.length > 1));
+  const manual = isManualDay(day);
+  const changedTime = !manual && day?.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
+  const changed = !manual && day?.changed_at ? changedLabel(day.changed_at, now, lang) : null;
+  const hasChange = !manual && Boolean(changedTime || removedSpans.length > 0 || (versions && versions.length > 1));
 
   if (!day) {
     return (
@@ -134,7 +136,11 @@ export function DayScheduleView({
               {t('schedule.summaryMaybe', { duration: formatDuration(summary.maybeMin, lang) })}
             </Text>
           ) : null}
-          {day.kind === 'forecast' ? (
+          {manual ? (
+            <Text variant="caption" tone="text2">
+              {t('schedule.kindManual')}
+            </Text>
+          ) : day.kind === 'forecast' ? (
             <Text variant="caption" tone="text2">
               {t('schedule.kindForecast')}
             </Text>
@@ -201,7 +207,7 @@ export function DayScheduleView({
         </View>
       </Card>
 
-      {versions && versions.length > 1 ? (
+      {!manual && versions && versions.length > 1 ? (
         <Card tone="surface2">
           <View style={styles.headerRow}>
             <Text variant="caption" tone="text2" tabular>

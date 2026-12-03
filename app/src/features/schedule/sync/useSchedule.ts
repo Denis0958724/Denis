@@ -20,6 +20,8 @@ export interface ScheduleState {
   location: LocationKey | null;
   response: ScheduleResponse | null;
   days: ScheduleDay[];
+  /** Official days received from server/cache before merging local manual entries. */
+  officialDays: ScheduleDay[];
   /** ISO time when the shown data was received from the server. */
   receivedAt: string | null;
   /** Nothing to show yet: no cache and the first request is running. */
@@ -88,10 +90,10 @@ export function useSchedule(): ScheduleState {
   const fresh = isAutoRegion ? (query.data ?? null) : null;
   const shown = fresh ?? cached;
   const manualDays = useMemo(() => (manualByDate ? Object.values(manualByDate) : []), [manualByDate]);
-  const officialDays = shown?.response.days;
+  const officialDays = useMemo(() => shown?.response.days ?? [], [shown]);
   const mergedDays = useMemo(
-    () => mergeScheduleDays(officialDays ?? [], manualDays),
-    [officialDays, manualDays],
+    () => mergeScheduleDays(officialDays, manualDays, { isAutoRegion }),
+    [officialDays, manualDays, isAutoRegion],
   );
 
   if (demoActive) {
@@ -100,6 +102,7 @@ export function useSchedule(): ScheduleState {
       location: DEMO_LOCATION,
       response,
       days: response.days,
+      officialDays: response.days,
       receivedAt: response.updated_at,
       loading: false,
       refreshing: false,
@@ -110,15 +113,12 @@ export function useSchedule(): ScheduleState {
     };
   }
 
-  const latestManualAt = manualDays.reduce<string | null>(
-    (latest, d) => (!latest || d.fetched_at > latest ? d.fetched_at : latest),
-    null,
-  );
   return {
     location,
     response: shown?.response ?? null,
     days: mergedDays,
-    receivedAt: shown?.receivedAt ?? latestManualAt,
+    officialDays,
+    receivedAt: shown?.receivedAt ?? null,
     loading: isAutoRegion && location !== null && !shown && manualDays.length === 0 && (!cacheReady || query.isPending) && !query.isError,
     refreshing: isAutoRegion ? query.isFetching : false,
     error: isAutoRegion ? (query.error ?? null) : null,

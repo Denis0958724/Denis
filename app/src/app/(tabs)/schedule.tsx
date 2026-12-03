@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { useDemoStore } from '@/demo/store';
 import { useIsOffline } from '@/features/network/useNetwork';
+import { hasOfficialScheduleConflict, isManualDay } from '@/features/schedule/manual/manualSchedule';
 import { manualLocationKey, useManualSchedules } from '@/features/schedule/manual/store';
 import { DayScheduleView } from '@/features/schedule/screen/DayScheduleView';
 import { formatShortDate, pickDayForSegment, type ScheduleSegment } from '@/features/schedule/screen/helpers';
@@ -65,8 +66,16 @@ export default function ScheduleScreen() {
     return pickDayForSegment(days, segment, now);
   }, [days, segment, pickedWeekDate, todayIso, now]);
 
+  const activeDayIsManual = isManualDay(activeDayPick.day);
+  const activeDayConflict = hasOfficialScheduleConflict(schedule.officialDays, activeDayPick.day);
+  const allDaysManual = days.length > 0 && days.every((d) => isManualDay(d));
+  const manualFooterTime =
+    activeDayIsManual && activeDayPick.day ? fmtHm(Date.parse(activeDayPick.day.fetched_at)) : null;
+
   const historyDate =
-    region?.coverage === 'auto' && (segment !== 'week' || pickedWeekDate) ? activeDayPick.targetDate : null;
+    region?.coverage === 'auto' && !activeDayIsManual && (segment !== 'week' || pickedWeekDate)
+      ? activeDayPick.targetDate
+      : null;
   const historyQuery = useScheduleHistory(location, historyDate);
 
   if (!location) {
@@ -191,6 +200,16 @@ export default function ScheduleScreen() {
         </View>
       )}
 
+      {!demoActive && (segment !== 'week' || pickedWeekDate) && activeDayConflict ? (
+        <Banner
+          tone="warning"
+          title={t('schedule.manualDiffersTitle')}
+          body={t('schedule.manualDiffersBody')}
+          actionLabel={t('schedule.returnToOfficial')}
+          onAction={() => removeManualDay(location, activeDayPick.targetDate)}
+        />
+      ) : null}
+
       {!demoActive && (segment !== 'week' || pickedWeekDate) ? (
         <ManualScheduleCard
           key={activeDayPick.targetDate}
@@ -204,7 +223,7 @@ export default function ScheduleScreen() {
                 : formatShortDate(activeDayPick.targetDate, lang)
           }
           currentDay={activeDayPick.day}
-          hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate])}
+          hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate]) && activeDayIsManual}
           onSave={(day) => saveManualDay(location, day)}
           onRemove={() => removeManualDay(location, activeDayPick.targetDate)}
         />
@@ -212,7 +231,15 @@ export default function ScheduleScreen() {
 
       <PhotoScheduleCard />
 
-      {updated ? (
+      {(segment !== 'week' || pickedWeekDate) && manualFooterTime ? (
+        <Text variant="caption" tone="text2" tabular>
+          {t('schedule.sourceManual', { time: manualFooterTime })}
+        </Text>
+      ) : segment === 'week' && !pickedWeekDate && allDaysManual ? (
+        <Text variant="caption" tone="text2">
+          {t('schedule.sourceManualShort')}
+        </Text>
+      ) : updated ? (
         <Text variant="caption" tone="text2" tabular>
           {source ? t('today.source', { source, time: updated }) : t('today.updatedAt', { time: updated })}
         </Text>

@@ -11,6 +11,7 @@ import {
   buildManualDay,
   cycleHourState,
   defaultHourStates,
+  hasSubHourSlots,
   slotsToHourStates,
 } from '@/features/schedule/manual/manualSchedule';
 import type { LocationKey } from '@/features/schedule/sync/cache';
@@ -80,6 +81,11 @@ export function ManualScheduleCard({
       <Text variant="caption" tone="text2">
         {t('schedule.manualHint')}
       </Text>
+      {hasSubHourSlots(currentDay?.slots) ? (
+        <Text variant="caption" tone="text2">
+          {t('schedule.manualHourStepNote')}
+        </Text>
+      ) : null}
 
       <View style={styles.grid}>
         {hours.map((state, h) => {

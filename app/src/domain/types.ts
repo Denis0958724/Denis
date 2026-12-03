@@ -31,7 +31,7 @@ export type Priority = 1 | 2 | 3 | 4;
 
 export type SlotState = 'on' | 'off' | 'maybe';
 export type ScheduleStatus = 'schedule' | 'waiting' | 'emergency';
-export type ScheduleKind = 'official' | 'forecast' | 'photo';
+export type ScheduleKind = 'official' | 'forecast' | 'photo' | 'manual';
 
 export interface ScheduleSlot {
   /** Wall-clock time in Europe/Kyiv, "HH:MM". */

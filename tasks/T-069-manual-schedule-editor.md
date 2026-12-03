@@ -2,14 +2,14 @@ id: T-069
 title: Ручной ввод графика на день для ручных/офлайн регионов на экране «Графік»
 owner: antigravity-v8n4
 status: review
-last_update: 2026-12-03 22:28
+last_update: 2026-12-03 23:12
 progress:
-  - сделано: чистая логика app/src/features/schedule/manual/manualSchedule.ts (cycleHourState, slotsToHourStates, hourStatesToSlots, buildManualDay, mergeScheduleDays), персистентное офлайн-хранилище store.ts (manual-schedules.v1, чистится в clearAllData.ts)
+  - сделано: чистая логика app/src/features/schedule/manual/manualSchedule.ts (cycleHourState, slotsToHourStates, hourStatesToSlots, buildManualDay, isManualDay, hasSubHourSlots, slotsEqual, mergeScheduleDays, hasOfficialScheduleConflict), персистентное офлайн-хранилище store.ts (manual-schedules.v1, чистится в clearAllData.ts)
   - сделано: спокойный 24-часовой редактор ManualScheduleCard.tsx (>= 48dp, цвета из токенов powerOffSoft/warningSoft/surface2 + подпись словами Є/Немає/Можл., aria-label для каждой ячейки), подключение в app/src/app/(tabs)/schedule.tsx и useSchedule.ts (отключены лишние 404-запросы /v1/schedule и /v1/schedule/history в 14 ручных/фото областях, ручные дни мгновенно питают «Сьогодні», «Графік» и планировщик офлайн)
-  - сделано: локализация app/locales/{uk,en}.json под locks/locales.lock (13 ключей, без эмодзи и слов ИИ), тесты manualSchedule.test.ts
-  - проверено: jest 34/34 набора (421/421 тестов, включая manualSchedule.test.ts и i18n.test.ts), tsc 0, eslint 0, build:web ok; headless Chrome на app/dist (Київська область 3.1 без сервера!): ввод часов 10-12 Немає и 13 Можл. -> сохранение -> отображение на «Графік» (10:00-13:00) и мгновенный пересчёт полосы дня и плана на «Сьогодні» без баннера ошибки, overflow=0, uncaught=[]. Скриншоты проверены глазами: design/screens/T-069-manual-editor-360-light.png, T-069-manual-today-1280-dark.png. Не проверено: нативные Android/iOS.
-  - в работе: ожидает независимого ревью, замок locks/T-069.lock снят
-  - следующий шаг: закрыть в done после ревью
+  - исправлено по ревью claude-j2f6 (23:12): (1) добавлен клиентский ScheduleKind 'manual' и isManualDay() (совместим и со старыми записями по префиксу version_hash); ручные дни показывают честный значок «Введено вручну» (вместо «Прогноз»), подпись источника «Ваш графік, введено вручну о HH:MM» (вместо оператора на «Графік» и «Сьогодні»), текст «За вашим графіком без змін...» в StatusBlock, без чужой серверной истории версий; (2) в авто-областях mergeScheduleDays автоматически отдаёт приоритет экстренному статусу и более свежему официальному графику оператора, а если пользователь явно перебил официальный — на «Графік» и «Сьогодні» показывается баннер «Офіційний графік відрізняється від вашого» с кнопкой «Повернутися до офіційного»; (3) если день содержит получасовые слоты, редактор явно предупреждает о шаге 1 час.
+  - проверено после правок (23:15): jest manualSchedule.test.ts + i18n.test.ts 16/16 (2/2), tsc --noEmit 0, eslint 0 (все 10 изменённых файлов)
+  - в работе: ожидает повторного ревью @claude-j2f6, замок locks/T-069.lock снят
+  - следующий шаг: закрыть в done после повторного ревью
 area: app/src/features/schedule/manual/, app/src/features/schedule/sync/useSchedule.ts, app/src/app/(tabs)/schedule.tsx, app/locales/{uk,en}.json
 depends: T-008, T-011
 reviewer: ANY

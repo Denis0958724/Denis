@@ -12,6 +12,8 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { useDevices } from '@/features/devices/store';
 import { useIsOffline } from '@/features/network/useNetwork';
+import { hasOfficialScheduleConflict, isManualDay } from '@/features/schedule/manual/manualSchedule';
+import { useManualSchedules } from '@/features/schedule/manual/store';
 import { findProvider, regionName, sourceLabel, useRegions } from '@/features/schedule/sync/useRegions';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
@@ -37,6 +39,7 @@ export default function TodayScreen() {
   const schedule = useSchedule();
   const { regions } = useRegions();
   const devices = useDevices((s) => s.devices);
+  const removeManualDay = useManualSchedules((s) => s.removeDay);
   const pruneMarks = useDoneMarks((s) => s.prune);
   const { width } = useWindowDimensions();
   const twoColumns = width >= layout.tabletBreakpoint;
@@ -79,7 +82,10 @@ export default function TodayScreen() {
   }
 
   const showError = schedule.error !== null && !offline && !schedule.refreshing;
-  const changedAt = todayDay?.changed_at ? Date.parse(todayDay.changed_at) : null;
+  const todayIsManual = isManualDay(todayDay);
+  const todayManualConflict = hasOfficialScheduleConflict(schedule.officialDays, todayDay);
+  const todayManualTime = todayIsManual && todayDay ? fmtHm(Date.parse(todayDay.fetched_at)) : null;
+  const changedAt = !todayIsManual && todayDay?.changed_at ? Date.parse(todayDay.changed_at) : null;
   const noDataForToday = !schedule.loading && !todayDay;
   const outageSource = primaryOutageSourceLabel(outage.data, lang);
   const isEmergencyDay = todayDay?.status === 'emergency';
@@ -109,6 +115,15 @@ export default function TodayScreen() {
       ) : null}
       {todayDay?.status === 'waiting' ? (
         <Banner title={t('today.waitingTitle')} body={t('today.waitingBody')} />
+      ) : null}
+      {todayManualConflict ? (
+        <Banner
+          tone="warning"
+          title={t('schedule.manualDiffersTitle')}
+          body={t('schedule.manualDiffersBody')}
+          actionLabel={t('schedule.returnToOfficial')}
+          onAction={() => removeManualDay(location, today)}
+        />
       ) : null}
       {todayDay?.status === 'schedule' && changedAt !== null && now - changedAt < CHANGED_BANNER_MS ? (
         <Banner
@@ -149,6 +164,7 @@ export default function TodayScreen() {
       todaySlots={todayDay?.status === 'schedule' ? todayDay.slots : []}
       locationLabel={locationLabel}
       lang={lang}
+      isManual={todayIsManual}
       onOpenSchedule={openSchedule}
     />
   );
@@ -187,7 +203,11 @@ export default function TodayScreen() {
             {actionsColumn}
           </>
         )}
-        {updated ? (
+        {todayManualTime ? (
+          <Text variant="caption" tone="text2" tabular>
+            {t('schedule.sourceManual', { time: todayManualTime })}
+          </Text>
+        ) : updated ? (
           <Text variant="caption" tone="text2" tabular>
             {source ? t('today.source', { source, time: updated }) : t('today.updatedAt', { time: updated })}
           </Text>
