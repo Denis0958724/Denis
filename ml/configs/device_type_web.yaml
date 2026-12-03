@@ -1,0 +1,26 @@
+# Model 1 with web images of unknown license in train only (decision of Denis, SUPERVISOR 2026-12-03 21:15).
+# val/test stay open-licensed. Same recipe as device_type.yaml.
+name: device_type_web
+seed: 20261203
+classes: [powerbank, power_station, laptop, smartphone, tablet, router, ups, rechargeable_lamp, battery_12v, other]
+data:
+  manifests: [data/device_type/manifest_train_plus_web.csv]   # local, not in git: open D1 + 1060 web rows, all split=train
+  cache_side: 320          # images are pre-resized once into data/device_type/_cache320/
+  workers: 4
+model:
+  arch: mobilenet_v3_large # mobilenet_v3_small | mobilenet_v3_large | efficientnet_b0
+  dropout: 0.3
+input: {size: 224}
+train:
+  batch_size: 64
+  head_epochs: 3            # backbone frozen
+  epochs: 30                # full fine-tuning
+  lr_head: 0.003
+  lr: 0.0006
+  weight_decay: 0.02
+  label_smoothing: 0.1
+  balance_power: 0.5        # sampler weight = (1 / class_count) ** balance_power
+  amp: true
+  mixup_cutmix: 0.2         # probability of CutMix on a batch
+eval:
+  threshold_precision: 0.95 # pick the confidence threshold on val so accepted predictions reach this precision

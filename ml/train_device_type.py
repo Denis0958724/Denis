@@ -76,6 +76,8 @@ def load_rows(cfg) -> list[dict]:
         seen.add(r["file"])
         if r.get("split") == "test" and r.get("is_synthetic") == "1":
             continue  # never evaluate on synthetic images
+        if r.get("split") in ("val", "test") and r.get("license") == "unknown-web":
+            continue  # web images of unknown license are allowed for train only (Denis, 2026-12-03 21:15)
         out.append(r)
     return out
 
