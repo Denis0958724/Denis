@@ -45,9 +45,10 @@
 | `GET /regions` | список регионов: `{id, name_uk, name_en, providers[{id, name, coverage}], queues[], coverage}` где `coverage` одно из `auto`, `manual`, `photo` |
 | `GET /schedule?region=&queue=&from=YYYY-MM-DD&days=N` | `{region, provider, queue, days: ScheduleDay[], updated_at, version_hash, changes_today: int}` |
 | `GET /schedule/history?region=&queue=&date=` | версии графика на дату: `[{version_hash, fetched_at, slots}]` |
-| `GET /outage/status?region=&queue=` | `{state: none|suspected|confirmed, since, sources[], alert_active: bool, risk: low|elevated|high}` |
+| `GET /outage/status?region=&queue=` | `{state: none|suspected|confirmed, since, sources[], alert_active: bool, risk: low|elevated|high}`; `confirmed` только от официального источника (статус emergency в графике или пост официального канала), отметки пользователей дают максимум `suspected` с числом отметок за 10 минут (D-015) |
 | `POST /outage/report` | анонимная отметка `{region, queue, state: off|on, device_id_hash}` (согласие, лимиты, без IP в логах); `204` |
 | `POST /push/subscribe` | `{kind: expo|webpush, token|subscription, region, queue, lang, lead_minutes}`; `204` |
+| `GET /push/vapid-key` | `{public_key, updated_at}` для Web Push; `503 web_push_not_configured`, пока ключей нет |
 | `DELETE /push/subscribe` | отписка тем же телом без `lead_minutes` |
 | `GET /catalog/devices` | каталог устройств (тот же файл, что в приложении) |
 | `POST /infer/device`, `POST /infer/charge`, `POST /infer/schedule-image` | запасной инференс (multipart image); тот же JSON, что у моделей на устройстве (раздел 5) |
