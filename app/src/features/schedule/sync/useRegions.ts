@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { api } from '@/api/client';
 import fallback from '@/api/regions.fallback.json';
 import type { ProviderOut, RegionOut, RegionsResponse } from '@/api/types';
+import { useDemoStore } from '@/demo/store';
 import type { Language } from '@/features/settings/store';
 
 const fallbackRegions = fallback as RegionsResponse;
@@ -30,20 +31,22 @@ export function mergeRegionQueues(live: RegionOut[], bundled: RegionOut[]): Regi
   });
 }
 
-/** Regions from the server, or the bundled list when the server is unreachable. */
+/** Regions from the server, or the bundled list when the server is unreachable or demo mode is active. */
 export function useRegions(): { regions: RegionOut[]; fromFallback: boolean; loading: boolean } {
+  const demoActive = useDemoStore((s) => s.active);
   const query = useQuery({
     queryKey: ['regions'],
     queryFn: api.regions,
+    enabled: !demoActive,
     staleTime: 60 * 60_000,
   });
-  const live = query.data?.regions ?? null;
+  const live = demoActive ? null : (query.data?.regions ?? null);
   const regions = useMemo(
     () => (live ? mergeRegionQueues(live, fallbackRegions.regions) : fallbackRegions.regions),
     [live],
   );
   // The bundled list is shown until the server answers and whenever it cannot be reached.
-  return { regions, fromFallback: !live, loading: query.isFetching };
+  return { regions, fromFallback: !live, loading: demoActive ? false : query.isFetching };
 }
 
 export function regionName(region: Pick<RegionOut, 'name_uk' | 'name_en'>, lang: Language): string {

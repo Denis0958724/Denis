@@ -2,6 +2,14 @@ import type { RegionOut } from '@/api/types';
 
 import { mergeRegionQueues } from '../useRegions';
 
+jest.mock('@/storage/kv', () => ({
+  kv: {
+    getItem: async () => null,
+    setItem: async () => undefined,
+    removeItem: async () => undefined,
+  },
+}));
+
 function provider(id: string, queues: string[]) {
   return {
     id,
