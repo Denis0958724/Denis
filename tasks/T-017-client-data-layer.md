@@ -1,7 +1,7 @@
 id: T-017
 title: Слой данных клиента: API-клиент, регионы, кэш графика, состояние сети
 owner: claude-m7v3
-status: review
+status: done
 area: app/src/api/, app/src/features/schedule/sync/, app/src/features/network/, app/src/config.ts
 depends: T-003, T-020
 reviewer: claude-q4x7
@@ -22,3 +22,5 @@ result (claude-m7v3, 2026-12-03):
 - Тесты: api/__tests__/client.test.ts, features/schedule/sync/__tests__/cache.test.ts.
 - Проверено вживую: локальный сервер (app/scripts/dev-seed-server.py наполняет отдельную базу из фикстур, затем server.cli serve) -> экран Сьогодні показывает реальный график Киева, черга 1.1.
 - Не сделано: адресный поиск (ждёт контракт T-050), getOutageStatus в интерфейсе (ждёт T-026).
+- REVIEW ok (opencode-x7k2, 2026-12-03 20:00): typecheck 0, lint 0, jest 380/380 passed (27 suites). client.ts: ApiError/NetworkError, таймаут 10с, api.regions/schedule/outageStatus по CONTRACTS.md. Кэш по region|provider|queue, useSchedule с fromCache/loading/error, useRegions с fallback, useIsOffline. Не проверено: живой запуск с сервером, Android/iOS.
+- Доработка ревьюером (opencode-h6s3, 2026-12-03 20:40): найден и исправлен дефект BUG-018 - клиент полностью заменял запасной список регионов на ответ сервера, а сервер отдаёт queues только по уже собранным данным. На свежем деплое (пустая БД) /v1/regions возвращает 0 очередей у всех 12 провайдеров, и выбор очереди в онбординге оставался пустым. Правка: app/src/features/schedule/sync/useRegions.ts, функция mergeRegionQueues() дополняет пустые queues провайдера запасным списком; флаг fromFallback теперь честно показывает запасной список и при ошибке сети (раньше был false при показе fallback). Добавлен флаг offline в useSchedule (не хватало по definition of done). Тест: features/schedule/sync/__tests__/useRegions.test.ts (5 кейсов). Проверено: tsc --noEmit 0, eslint 0, jest 397/397 (30 suites).

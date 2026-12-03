@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 
 import { api } from '@/api/client';
 import fallback from '@/api/regions.fallback.json';
@@ -7,16 +8,42 @@ import type { Language } from '@/features/settings/store';
 
 const fallbackRegions = fallback as RegionsResponse;
 
+/**
+ * The server only knows the queues it has already collected. On a fresh deploy, or while a
+ * source cannot be read, `/regions` answers with an empty queue list and the queue picker
+ * would have nothing to offer. The bundled list fills that gap: live queues win, the bundled
+ * ones are used only where the server has none.
+ */
+export function mergeRegionQueues(live: RegionOut[], bundled: RegionOut[]): RegionOut[] {
+  const bundledById = new Map(bundled.map((region) => [region.id, region]));
+  return live.map((region) => {
+    const bundledRegion = bundledById.get(region.id);
+    if (!bundledRegion) return region;
+    const bundledProviders = new Map(bundledRegion.providers.map((provider) => [provider.id, provider]));
+    const providers = region.providers.map((provider) => {
+      const bundledProvider = bundledProviders.get(provider.id);
+      if (!bundledProvider || provider.queues.length > 0) return provider;
+      return { ...provider, queues: bundledProvider.queues };
+    });
+    const queues = providers[0]?.queues ?? region.queues;
+    return { ...region, providers, queues };
+  });
+}
+
 /** Regions from the server, or the bundled list when the server is unreachable. */
 export function useRegions(): { regions: RegionOut[]; fromFallback: boolean; loading: boolean } {
   const query = useQuery({
     queryKey: ['regions'],
     queryFn: api.regions,
     staleTime: 60 * 60_000,
-    placeholderData: fallbackRegions,
   });
-  const data = query.isPlaceholderData || !query.data ? fallbackRegions : query.data;
-  return { regions: data.regions, fromFallback: query.isPlaceholderData, loading: query.isFetching };
+  const live = query.data?.regions ?? null;
+  const regions = useMemo(
+    () => (live ? mergeRegionQueues(live, fallbackRegions.regions) : fallbackRegions.regions),
+    [live],
+  );
+  // The bundled list is shown until the server answers and whenever it cannot be reached.
+  return { regions, fromFallback: !live, loading: query.isFetching };
 }
 
 export function regionName(region: Pick<RegionOut, 'name_uk' | 'name_en'>, lang: Language): string {
