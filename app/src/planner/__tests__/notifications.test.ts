@@ -111,6 +111,41 @@ describe('buildNotificationSchedule', () => {
   test('sends nothing in an emergency, the screen carries the plan', () => {
     expect(schedule([station, router], evening, { powerNow: 'off', now: '2026-12-05T13:00:00+02:00' }).length).toBe(0);
   });
+
+  test('a charge reminder today does not hide "the light is back" tomorrow at the same minute (T-013 review)', () => {
+    const days = [makeDay('2026-12-05', [['14:00', '16:00', 'off']]), makeDay('2026-12-06', [['14:00', '16:00', 'off']])];
+    const plan = {
+      mode: 'normal',
+      generatedAt: '2026-12-05T13:00:00+02:00',
+      actions: [
+        {
+          id: 'charge:station:2026-12-05T16:00:00+02:00',
+          at: '2026-12-05T16:00:00+02:00',
+          kind: 'charge',
+          deviceId: 'station',
+          targetLevel: 1,
+          durationMin: 60,
+          reasonKey: 'plan.reason.baseline',
+          reasonParams: {},
+        },
+      ],
+      forecasts: [],
+      warnings: [],
+    } as unknown as Parameters<typeof buildNotificationSchedule>[0]['plan'];
+    const list = buildNotificationSchedule({ now: '2026-12-05T13:00:00+02:00', days, plan, devices: [station], prefs: { leadMinutes: 30 } });
+    const at = (kind: string) => list.filter((n) => n.kind === kind).map((n) => n.at);
+    expect(at('charge')).toEqual(['2026-12-05T16:00:00+02:00']);
+    expect(at('power_back')).toEqual(['2026-12-06T16:00:00+02:00']);
+  });
+
+  test('an outage cut by the 48-hour horizon still says when it ends if the schedule shows it (T-013 review)', () => {
+    // Now 13:00 on the 5th, the horizon ends 13:00 on the 7th; the outage on the 7th is 12:00-16:00.
+    const days = [makeDay('2026-12-05', []), makeDay('2026-12-06', []), makeDay('2026-12-07', [['12:00', '16:00', 'off']])];
+    const list = schedule([station, router], days, { now: '2026-12-05T13:00:00+02:00', horizonHours: 48 });
+    const warning = list.find((n) => n.id === 'before_off:2026-12-07T12:00:00+02:00');
+    expect(warning?.bodyKey).toBe('notify.beforeOff.body');
+    expect(warning?.params).toMatchObject({ time: '12:00', until: '16:00' });
+  });
 });
 
 describe('reconcileNotifications', () => {

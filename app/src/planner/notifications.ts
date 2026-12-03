@@ -59,13 +59,16 @@ export function buildNotificationSchedule(input: NotificationInput): PlannedNoti
   // In an emergency there is no schedule to warn about: the screen carries the plan.
   if (input.plan.mode === 'emergency') return [];
 
-  const segments = buildTimeline(input.days, now, horizonEnd);
+  // A day of lookahead, so an outage cut by the horizon still says when it ends if the schedule shows it.
+  const segments = buildTimeline(input.days, now, horizonEnd, 24 * HOUR_MS);
   const toCheck = input.devices
     .filter((d) => d.capacityWh !== null && d.priority <= 2)
     .map((d) => d.name)
     .sort();
 
-  const chargeAt = new Set<string>();
+  // Moments (ms) that already have a charge reminder. By full time, not "HH:MM": a charge today at 16:00
+  // must not hide "the light is back at 16:00" tomorrow.
+  const chargeAt = new Set<number>();
   const byTime = new Map<string, string[]>();
   for (const action of input.plan.actions) {
     if (action.kind !== 'charge') continue;
@@ -81,7 +84,7 @@ export function buildNotificationSchedule(input: NotificationInput): PlannedNoti
       if (inQuietHours(at, input.prefs.quietHours)) continue;
       const action = input.plan.actions.find((a) => a.kind === 'charge' && a.at === iso);
       const devices = [...new Set(list)].sort().join(', ');
-      chargeAt.add(fmtHm(at));
+      chargeAt.add(at);
       result.push({
         id: `charge:${iso}`,
         kind: 'charge',
@@ -95,7 +98,7 @@ export function buildNotificationSchedule(input: NotificationInput): PlannedNoti
 
   for (const seg of segments) {
     if (seg.on) {
-      if (seg.start > now + 30_000 && input.prefs.chargeReminders !== false && !chargeAt.has(fmtHm(seg.start))) {
+      if (seg.start > now + 30_000 && input.prefs.chargeReminders !== false && !chargeAt.has(seg.start)) {
         if (!inQuietHours(seg.start, input.prefs.quietHours)) {
           result.push({
             id: `power_back:${fmtIso(seg.start)}`,
@@ -113,9 +116,9 @@ export function buildNotificationSchedule(input: NotificationInput): PlannedNoti
     const at = seg.start - lead * MIN_MS;
     if (at <= now + 30_000 || seg.start >= horizonEnd) continue;
     if (inQuietHours(at, input.prefs.quietHours)) continue;
-    const open = seg.openEnd;
+    const open = seg.openEnd && seg.fullEnd === undefined;
     const base: ReasonParams = { minutes: lead, time: fmtHm(seg.start) };
-    if (!open) base.until = fmtHm(seg.end);
+    if (!open) base.until = fmtHm(seg.fullEnd ?? seg.end);
     let bodyKey = open ? 'notify.beforeOff.bodyOpen' : 'notify.beforeOff.body';
     if (seg.allMaybe) bodyKey = open ? 'notify.beforeOff.bodyMaybeOpen' : 'notify.beforeOff.bodyMaybe';
     if (toCheck.length > 0) base.devices = toCheck.join(', ');
