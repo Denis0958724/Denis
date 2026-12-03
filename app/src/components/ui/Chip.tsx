@@ -2,9 +2,10 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
-import { layout, radius, space } from '@/theme/tokens';
+import { radius, space } from '@/theme/tokens';
 
 import { Text } from './Text';
+import { COMPACT_HEIGHT, hitBandStyle } from './touchArea';
 
 export interface ChipProps {
   label: string;
@@ -25,21 +26,26 @@ export function Chip({ label, selected = false, onPress, icon, accessibilityLabe
       role={role}
       aria-checked={role === 'button' ? undefined : selected}
       accessibilityLabel={accessibilityLabel ?? label}
-      hitSlop={{ top: space.xxs, bottom: space.xxs }}
-      style={({ focused }: { pressed: boolean; focused?: boolean }) => [
-        styles.chip,
-        {
-          backgroundColor: selected ? colors.primary : colors.surface,
-          borderColor: focused ? colors.text : selected ? colors.primary : colors.border,
-        },
-      ]}
+      style={[hitBandStyle, styles.hit]}
     >
-      <View style={styles.row}>
-        {icon}
-        <Text variant="bodyStrong" tone={selected ? 'onPrimary' : 'text'} numberOfLines={1}>
-          {label}
-        </Text>
-      </View>
+      {({ focused }: { pressed: boolean; focused?: boolean }) => (
+        <View
+          style={[
+            styles.chip,
+            {
+              backgroundColor: selected ? colors.primary : colors.surface,
+              borderColor: focused ? colors.text : selected ? colors.primary : colors.border,
+            },
+          ]}
+        >
+          <View style={styles.row}>
+            {icon}
+            <Text variant="bodyStrong" tone={selected ? 'onPrimary' : 'text'} numberOfLines={1}>
+              {label}
+            </Text>
+          </View>
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -53,8 +59,10 @@ export function ChipGroup({ children, label }: { children: ReactNode; label: str
 }
 
 const styles = StyleSheet.create({
+  // Rounded like the chip, so the browser focus outline around the pressable band stays a pill.
+  hit: { borderRadius: radius.pill },
   chip: {
-    minHeight: layout.minTouchTarget - space.xs,
+    minHeight: COMPACT_HEIGHT,
     paddingHorizontal: space.md,
     borderRadius: radius.pill,
     borderWidth: 1,

@@ -1,9 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
-import { layout, radius, space } from '@/theme/tokens';
+import { radius, space } from '@/theme/tokens';
 
 import { Text } from './Text';
+import { COMPACT_HEIGHT, hitBandStyle } from './touchArea';
 
 export interface Segment<T extends string> {
   value: T;
@@ -40,18 +41,23 @@ export function SegmentedControl<T extends string>({
             aria-selected={selected}
             aria-disabled={s.disabled}
             disabled={s.disabled}
-            hitSlop={{ top: space.xxs, bottom: space.xxs }}
             onPress={() => onChange(s.value)}
-            style={({ focused }: { pressed: boolean; focused?: boolean }) => [
-              styles.segment,
-              selected ? { backgroundColor: colors.surface, borderColor: colors.border } : null,
-              focused ? { borderColor: colors.text } : null,
-              s.disabled ? styles.disabled : null,
-            ]}
+            style={[hitBandStyle, styles.hit]}
           >
-            <Text variant={selected ? 'bodyStrong' : 'body'} tone={selected ? 'text' : 'text2'} numberOfLines={1}>
-              {s.label}
-            </Text>
+            {({ focused }: { pressed: boolean; focused?: boolean }) => (
+              <View
+                style={[
+                  styles.segment,
+                  selected ? { backgroundColor: colors.surface, borderColor: colors.border } : null,
+                  focused ? { borderColor: colors.text } : null,
+                  s.disabled ? styles.disabled : null,
+                ]}
+              >
+                <Text variant={selected ? 'bodyStrong' : 'body'} tone={selected ? 'text' : 'text2'} numberOfLines={1}>
+                  {s.label}
+                </Text>
+              </View>
+            )}
           </Pressable>
         );
       })}
@@ -67,9 +73,10 @@ const styles = StyleSheet.create({
     padding: space.xxs,
     gap: space.xxs,
   },
+  // The band covers the track padding above and below, so the whole 48 px is pressable.
+  hit: { flex: 1, borderRadius: radius.sm },
   segment: {
-    flex: 1,
-    minHeight: layout.minTouchTarget - space.xs,
+    minHeight: COMPACT_HEIGHT,
     borderRadius: radius.sm,
     borderWidth: 1,
     borderColor: 'transparent',
