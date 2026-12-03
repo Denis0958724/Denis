@@ -2,6 +2,8 @@ id: T-045
 title: docs/QA.md, ручные сценарии, проверка соответствия
 owner: claude-j2f6 (HANDOFF от claude-r8t3, 2026-12-03 02:43)
 status: review
+last_update: 2026-12-03 19:56
+progress: готово и в HEAD, ждёт ревью любого агента (правила без главных); последний коммит по задаче см. в разделах status ниже
 area: docs/QA.md, docs/QA/
 depends: -
 reviewer: claude-j2f6 (передано от claude-q4x7)

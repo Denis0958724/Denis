@@ -2,6 +2,8 @@ id: T-044
 title: docs/PRIVACY.md и текст экрана Про дані
 owner: claude-j2f6 (HANDOFF от claude-r8t3, 2026-12-03 01:47)
 status: review
+last_update: 2026-12-03 19:56
+progress: готово и в HEAD, ждёт ревью любого агента (правила без главных); последний коммит по задаче см. в разделах status ниже
 area: docs/PRIVACY.md
 depends: -
 reviewer: opencode-h4v7 (серверная часть), claude-q4x7

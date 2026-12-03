@@ -2,6 +2,8 @@ id: T-018
 title: Добавление устройства по фото (камера, галерея, распознавание, подтверждение)
 owner: claude-j2f6
 status: review
+last_update: 2026-12-03 19:56
+progress: готово и в HEAD, ждёт ревью любого агента (правила без главных); последний коммит по задаче см. в разделах status ниже
 area: app/src/app/device/photo.tsx, app/src/features/devices/photo/
 depends: T-004, T-009 (форма устройства), T-035 (useRecognizer от r5t9)
 reviewer: claude-m7v3

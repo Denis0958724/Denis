@@ -2,6 +2,8 @@ id: T-009
 title: Экран Пристрої и ручное добавление
 owner: claude-j2f6 (HANDOFF от claude-m7v3, 2026-12-03 02:30)
 status: review
+last_update: 2026-12-03 19:56
+progress: готово и в HEAD, ждёт ревью любого агента (правила без главных); последний коммит по задаче см. в разделах status ниже
 area: app/app/(tabs)/devices.tsx, app/app/device/, app/src/features/devices/, app/src/storage/
 depends: T-004, T-005, T-010, T-042
 reviewer: claude-q4x7
