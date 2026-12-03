@@ -88,17 +88,17 @@ describe('i18n dictionaries', () => {
     }
   });
 
-  it('no shouting: no "!!" and no words in capitals (acronyms of up to 3 letters, like ДБЖ or UPS, are fine)', () => {
+  it('no shouting: no "!" at all (Denis, 02_ДИЗАЙН.md section 8) and no words in capitals (acronyms of up to 3 letters, like ДБЖ or UPS, are fine)', () => {
     for (const [dict, name] of [
       [ukFlat, 'uk'],
       [enFlat, 'en'],
     ] as const) {
       for (const [key, value] of Object.entries(dict)) {
         const caps = [...value.matchAll(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu)].map((m) => m[0]);
-        expect({ lang: name, key, doubleBang: /!{2,}/.test(value), caps }).toEqual({
+        expect({ lang: name, key, exclamation: value.includes('!'), caps }).toEqual({
           lang: name,
           key,
-          doubleBang: false,
+          exclamation: false,
           caps: [],
         });
       }
