@@ -34,7 +34,12 @@ import numpy as np
 import onnx
 import onnxruntime as ort
 import torch
-from onnxruntime.quantization import CalibrationDataReader, QuantFormat, QuantType, quantize_static
+from onnxruntime.quantization import (
+    CalibrationDataReader,
+    QuantFormat,
+    QuantType,
+    quantize_static,
+)
 from onnxruntime.quantization.shape_inference import quant_pre_process
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,8 +57,18 @@ MAX_BYTES = 15 * 1024 * 1024
 # single-digit false positives on cluttered multi-block panels are the main failure mode
 # (e.g. Bluetti AC50B wide crop -> '7' at 0.939) and < 10 % is a critical battery state.
 LED_AUTOSAVE_MIN_CONF = 0.90
+LED_AUTOSAVE_MIN_LIT = 1
 DISPLAY_AUTOSAVE_MIN_CONF = 0.95
 DISPLAY_AUTOSAVE_MIN_PERCENT = 10
+
+
+def is_safe_led_autosave(lit: int, total: int, conf: float) -> bool:
+    """Return True only when an LED reading is safe to save without confirmation.
+
+    `lit == 0` is never autosaved because plain dark/gray/empty frames also trigger `lit=0/4`
+    at high confidence (~0.958, found on /v1/infer/charge by claude-j2f6); synced with result.ts.
+    """
+    return lit >= LED_AUTOSAVE_MIN_LIT and total >= 2 and lit <= total and conf >= LED_AUTOSAVE_MIN_CONF
 
 
 def is_safe_display_autosave(percent: int | None, conf: float) -> bool:
@@ -566,7 +581,7 @@ def export_charge_led(ckpt_path: Path, max_drop: float) -> dict:
             "postprocess": "percent range = ((lit-1)/total, lit/total], total from device profile when known",
         },
         "metrics": {
-            "synth_val_n": int(len(yv)),
+            "synth_val_n": len(yv),
             "synth_val_lit_acc_fp32": m32["lit_acc"],
             "synth_val_lit_acc_int8": m8["lit_acc"],
             "synth_val_total_acc_visible": m8["total_acc_visible"] if prec == "int8" else m32["total_acc_visible"],

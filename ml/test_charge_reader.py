@@ -22,10 +22,14 @@ ML_DIR = ROOT / "ml"
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
-from eval_charge_reader import is_safe_display_autosave, ort_session  # noqa: E402
-from infer.runtime import ctc_greedy, led_percent, parse_percent  # noqa: E402
-from synth.display import letterbox_gray  # noqa: E402
-from synth.led import led_sample, letterbox_rgb  # noqa: E402
+from eval_charge_reader import (
+    is_safe_display_autosave,
+    is_safe_led_autosave,
+    ort_session,
+)
+from infer.runtime import ctc_greedy, led_percent, parse_percent
+from synth.display import letterbox_gray
+from synth.led import led_sample, letterbox_rgb
 
 MODELS_DIR = ML_DIR / "models"
 MANIFEST_PATH = MODELS_DIR / "manifest.json"
@@ -168,7 +172,7 @@ def test_display_autosave_guard_and_hard_negatives() -> None:
         h_g, w_g = img_g.shape[:2]
         # Tight center band over the glowing '94' display.
         crop_g = img_g[int(h_g * 0.44) : int(h_g * 0.56), int(w_g * 0.42) : int(w_g * 0.58)]
-        t_g, c_g, pct_g = run_rgb(crop_g)
+        _t_g, c_g, pct_g = run_rgb(crop_g)
         if pct_g == 94:
             assert is_safe_display_autosave(pct_g, c_g)
 
@@ -192,7 +196,7 @@ def test_charge_led_onnx_manifest_and_cpu_inference() -> None:
     correct = 0
     n = 12
     for _ in range(n):
-        img, total, lit, _ = led_sample(rng)
+        img, _total, lit, _ = led_sample(rng)
         rgb = letterbox_rgb(img, h, w)
         x = ((rgb.astype(np.float32) / 255.0 - mean) / std).transpose(2, 0, 1)[None]
         probs = sess.run(None, {in_name: x})[0][0]
@@ -203,9 +207,47 @@ def test_charge_led_onnx_manifest_and_cpu_inference() -> None:
     assert correct >= 10, f"expected >=10/{n} exact synthetic LEDs, got {correct}/{n}"
 
 
+def test_led_autosave_guard_and_blank_negatives() -> None:
+    """Regression guard against dark/blank/flat frames falsely autosaving 0 % (ALERT 2026-12-03)."""
+    assert not is_safe_led_autosave(0, 4, 0.999)
+    assert not is_safe_led_autosave(0, 5, 0.958)
+    assert not is_safe_led_autosave(3, 4, 0.899)
+    assert not is_safe_led_autosave(5, 4, 0.99)
+    assert is_safe_led_autosave(1, 4, 0.90)
+    assert is_safe_led_autosave(3, 4, 0.96)
+
+    entry = _load_entry("charge_led")
+    if entry is None:
+        return
+    sess = ort_session(MODELS_DIR / entry["file"])
+    in_name = entry["input"]["name"]
+    _, _, h, w = entry["input"]["shape"]
+    mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+    std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+
+    negatives = {
+        "blank_1x1": np.full((1, 1, 3), 128, dtype=np.uint8),
+        "flat_gray_480x240": np.full((240, 480, 3), 128, dtype=np.uint8),
+        "flat_black_480x240": np.zeros((240, 480, 3), dtype=np.uint8),
+        "flat_white_480x240": np.full((240, 480, 3), 245, dtype=np.uint8),
+    }
+    for label, img in negatives.items():
+        rgb = letterbox_rgb(img, h, w)
+        x = ((rgb.astype(np.float32) / 255.0 - mean) / std).transpose(2, 0, 1)[None]
+        probs = sess.run(None, {in_name: x})[0][0]
+        lit_probs, tot_probs = probs[:6], probs[6:]
+        pred_lit = int(np.argmax(lit_probs))
+        pred_tot = int(np.argmax(tot_probs)) + 2
+        conf = float(min(lit_probs[pred_lit], tot_probs[pred_tot - 2]))
+        assert not is_safe_led_autosave(pred_lit, pred_tot, conf), (
+            f"hard negative {label} falsely passed LED autosave: {pred_lit}/{pred_tot} @ {conf:.4f}"
+        )
+
+
 if __name__ == "__main__":
     test_led_range_and_blinking_semantics()
     test_digits_onnx_manifest_and_cpu_inference()
     test_display_autosave_guard_and_hard_negatives()
     test_charge_led_onnx_manifest_and_cpu_inference()
+    test_led_autosave_guard_and_blank_negatives()
     print("CHARGE_READER_TESTS_OK")
