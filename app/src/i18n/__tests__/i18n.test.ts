@@ -30,7 +30,8 @@ const FORBIDDEN_LATIN = [
   /\bmagic\b/i,
 ];
 
-const FORBIDDEN_CYRILLIC_WORDS = [/(?<!\p{L})(ШІ|ІІ)(?!\p{L})/iu];
+// Whole words only, Unicode-aware (in JS \b is ASCII-only, BUG-001). ШI covers a Latin I typed instead of І.
+const FORBIDDEN_CYRILLIC_WORDS = [/(?<!\p{L})(ШІ|ШI|ІІ|ИИ)(?!\p{L})/iu];
 
 const FORBIDDEN_PHRASES = [
   'штучний інтелект',
