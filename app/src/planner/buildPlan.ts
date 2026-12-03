@@ -165,19 +165,28 @@ export function buildPlan(input: PlannerInput): Plan {
 
   let mode: PlanMode;
   let segments: Segment[];
+  // Why the plan is in economy, said in the reason of every charge (the actual cause, not always "no schedule").
+  let economyReason = 'plan.reason.unknownSchedule';
   if (input.powerNow === 'off' && (schedState !== 'off' || input.outageConfirmed === true)) {
     mode = 'emergency';
     segments = allOff(now, horizonEnd);
   } else if (input.powerNow === 'unknown' && input.outageConfirmed === true && schedState !== 'off') {
     mode = 'emergency';
     segments = allOff(now, horizonEnd);
-  } else if (schedState === 'none' || emergencyStatus) {
+  } else if (emergencyStatus) {
+    // The operator suspended the schedule ("екстрені відключення"). There is a schedule, it just does not apply,
+    // and the screen already says so in its banner: no "no schedule" warning here.
+    mode = 'economy';
+    segments = allOn(now, horizonEnd);
+    economyReason = 'plan.reason.emergencyStatus';
+  } else if (schedState === 'none') {
     mode = 'economy';
     segments = allOn(now, horizonEnd);
     warnings.push({ key: 'plan.warning.noSchedule', params: {} });
   } else if (input.powerNow === 'on' && schedState === 'off') {
     mode = 'economy';
     segments = allOn(now, horizonEnd);
+    economyReason = 'plan.reason.scheduleMismatch';
     warnings.push({ key: 'plan.warning.scheduleMismatch', params: {} });
   } else if (input.risk === 'high' && schedState === 'on') {
     mode = 'economy';
@@ -267,7 +276,7 @@ export function buildPlan(input: PlannerInput): Plan {
     let reasonParams: ReasonParams;
     const dependent = firstDependent(i);
     if (mode === 'economy') {
-      reasonKey = input.risk === 'high' ? 'plan.reason.highRisk' : 'plan.reason.unknownSchedule';
+      reasonKey = input.risk === 'high' ? 'plan.reason.highRisk' : economyReason;
       reasonParams = {};
     } else if (dependent >= 0 && offStart !== null) {
       reasonKey = 'plan.reason.feedsDevice';

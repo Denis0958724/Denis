@@ -148,12 +148,14 @@ describe('Kyiv emergency at 23:27, then back to a schedule at 23:42 (a real swit
     const now = at('12:00');
     const p = plan(emergency, now, STATION_SET(now), { powerNow: 'on' });
     expect(p.mode).toBe('economy');
-    expect(warning(p, 'plan.warning.noSchedule')).toBeDefined();
+    // The schedule exists but is suspended: the reason says so, and there is no false "no schedule" warning
+    // (the screen shows the emergency banner). Found in the QA pass of the demo, T-072.
+    expect(warning(p, 'plan.warning.noSchedule')).toBeUndefined();
     for (const id of ['station', 'phone']) {
       const a = charge(p, id);
       expect(hm(a!.at)).toBe('12:00');
       expect(a!.targetLevel).toBe(1);
-      expect(a!.reasonKey).toBe('plan.reason.unknownSchedule');
+      expect(a!.reasonKey).toBe('plan.reason.emergencyStatus');
     }
   });
 

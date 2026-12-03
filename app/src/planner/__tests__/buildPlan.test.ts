@@ -253,6 +253,7 @@ describe('unplanned outages and missing schedules', () => {
     expect(plan.mode).toBe('economy');
     expect(warningKeys(plan)).toContain('plan.warning.scheduleMismatch');
     expect(hm(charges(plan, 'station')[0].at)).toBe('19:00');
+    expect(charges(plan, 'station')[0].reasonKey).toBe('plan.reason.scheduleMismatch');
   });
 
   test('a high risk of an unplanned outage turns on the charge-now mode', () => {
