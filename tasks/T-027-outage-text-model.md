@@ -1,7 +1,8 @@
 id: T-027
 title: Модель 4: классификатор сообщений об отключениях
 owner: antigravity-v8n4
-status: review
+status: done
+last_update: 2026-12-03 20:04
 area: ml/text/, ml/configs/outage_text.yaml, ml/models/outage_text.*, docs/models/outage_text.md, server/outage/channels.py
 depends: T-060
 reviewer: opencode-r5t9, opencode-h4v7
