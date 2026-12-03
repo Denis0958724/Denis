@@ -103,7 +103,7 @@ router alive and drops everything else.
 ### The models
 
 Five models, each with its own dataset card and model card in [docs/models/](docs/models/) and
-[docs/datasets/](docs/datasets/). Two are finished and measured, three are in training; the
+[docs/datasets/](docs/datasets/). Four are finished and measured, one is in training; the
 numbers below are only the ones we actually measured.
 
 **Model 4 - `outage_text` (server, ONNX).** Classifies a post from an official utility channel
@@ -174,11 +174,26 @@ Two things we keep visible: the real test set is small (18 LED photos and 3 real
 displays), and static INT8 quantization broke the LED model (0.9440 -> 0.4177), so it ships in
 FP32 at 7.27 MB, under the 15 MB limit.
 
-**Models 1 and 3 (on device, in training).** Device type from a photo (10 classes) and parsing
-of a schedule table image. Their datasets are built and documented, the training and export
-pipelines exist, and the measured metrics will be published in `docs/models/device_type.md` and
-`docs/models/schedule_image_parser.md` when the runs finish. We do not quote numbers we have
-not measured.
+**Model 1 - `device_type` (on device, ONNX).** Ten classes (power bank, power station, laptop,
+smartphone, tablet, router, UPS, rechargeable lamp, 12 V battery, other), transfer learning from
+a MobileNetV3-Large with the convolutional weights quantized to INT8 (4.4 MB, under the 15 MB
+limit). Static activation quantization was rejected because it cost 6 to 18.5 points on
+validation, far above the 1-2 point rule we set ourselves.
+
+On the held-out test split of 264 real photos the model reaches **top-1 0.746**, **top-3
+0.921**, balanced accuracy 0.744 and a calibration error of 0.105. The target of 0.90 top-1 is
+**not met**: the rare classes are simply missing from openly licensed data (11 power station
+and 22 UPS photos in training). What the app does with that is more important than the number:
+below the confidence threshold of 0.65 the screen asks the user to choose, and offers the three
+most likely types - with top-3 at 0.92, the correct type is almost always among them. The
+remaining confusions are honest ones: a black UPS box looks like a router, a phone in a hand
+looks like a power bank.
+
+**Model 3 - `schedule_image_parser` (on device, in training).** Parsing a schedule table image
+into the same format the automatic parsers produce. The dataset of 240 real tables from 6
+utilities is built and documented, the training and export pipeline exists, and the measured
+metrics will be published in `docs/models/schedule_image_parser.md` when the run finishes. We
+do not quote numbers we have not measured.
 
 ### Datasets and licensing
 
