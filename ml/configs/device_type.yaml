@@ -3,7 +3,7 @@ name: device_type
 seed: 20261203
 classes: [powerbank, power_station, laptop, smartphone, tablet, router, ups, rechargeable_lamp, battery_12v, other]
 data:
-  manifests: [ml/datasets/device_type/manifest.csv]
+  manifests: [ml/datasets/device_type/manifest.csv, ml/datasets/device_type/manifest_hunter.csv]
   cache_side: 320          # images are pre-resized once into data/device_type/_cache320/
   workers: 4
 model:

@@ -67,9 +67,13 @@ def load_rows(cfg) -> list[dict]:
             rows += list(csv.DictReader(f))
     classes = cfg["classes"]
     out = []
+    seen: set[str] = set()
     for r in rows:
         if r.get("class") not in classes or r.get("split") not in ("train", "val", "test"):
             continue
+        if r["file"] in seen:
+            continue  # the same file can be listed by two manifests (data agent merges image-hunter rows)
+        seen.add(r["file"])
         if r.get("split") == "test" and r.get("is_synthetic") == "1":
             continue  # never evaluate on synthetic images
         out.append(r)

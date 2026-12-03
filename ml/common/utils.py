@@ -15,7 +15,7 @@ import yaml
 ML_DIR = Path(__file__).resolve().parents[1]
 ROOT = ML_DIR.parent
 LOCK = ROOT / "locks" / "gpu.lock"
-AGENT_ID = "opencode-r5t9"
+AGENT_ID = os.environ.get("SVITLO_AGENT_ID", "opencode-r5t9")  # who holds locks/gpu.lock
 
 
 def seed_everything(seed: int) -> None:
