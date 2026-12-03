@@ -263,6 +263,8 @@
     "poweredBy": "powered by: {{device}}",
     "noBackup": "no backup power",
     "estimated": "charge estimated",
+    "personalRefined": "Forecast refined from your data",
+    "personalRefinedSpread": "Forecast refined from your data, accurate to ±{{spread}}",
     "forecastNote": "Forecasts use the schedule, the charging plan and consumption.",
     "photo": {
       "title": "Device photo",
