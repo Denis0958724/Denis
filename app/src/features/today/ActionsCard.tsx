@@ -14,6 +14,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radius, space } from '@/theme/tokens';
 
 import { isDone, useDoneMarks } from './doneStore';
+import { deviceDisplayName } from '@/features/devices/displayName';
 
 const MAX_ACTIONS = 3;
 const SOON_MS = 5 * 60_000;
@@ -67,7 +68,10 @@ export function ActionsCard({ plan, devices, now, lang, onAddDevice }: ActionsCa
     );
   }
 
-  const name = (id: string) => devices.find((d) => d.id === id)?.name ?? '';
+  const name = (id: string) => {
+    const d = devices.find((x) => x.id === id);
+    return d ? deviceDisplayName(d, t) : '';
+  };
   const actions = (plan?.actions ?? []).slice(0, MAX_ACTIONS);
   const warning = plan?.warnings[0];
 

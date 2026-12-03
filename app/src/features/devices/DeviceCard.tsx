@@ -1,6 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import { deviceDisplayName } from '@/features/devices/displayName';
+
 import { ChargeBar } from '@/components/ui/ChargeBar';
 import { Text } from '@/components/ui/Text';
 import type { Device, PlanForecast } from '@/domain/types';
@@ -28,7 +30,7 @@ export function forecastText(
 ): string | null {
   const hasBattery = (device.capacityWh ?? 0) > 0;
   if (!hasBattery && !source) return t('device.noBackup');
-  if (!forecast || forecast.idle) return hasBattery ? null : t('device.poweredBy', { device: source?.name ?? '' });
+  if (!forecast || forecast.idle) return hasBattery ? null : t('device.poweredBy', { device: source ? deviceDisplayName(source, t) : '' });
   if (forecast.runsUntil) return t('device.lastsUntil', { time: fmtHm(Date.parse(forecast.runsUntil)) });
   if (forecast.autonomyH !== null && forecast.autonomyH !== undefined) {
     return forecast.autonomyH >= 72
@@ -50,7 +52,7 @@ export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCa
     <Pressable
       onPress={onPress}
       role="button"
-      accessibilityLabel={[device.name, hasBattery ? percent : null, line].filter(Boolean).join(', ')}
+      accessibilityLabel={[deviceDisplayName(device, t), hasBattery ? percent : null, line].filter(Boolean).join(', ')}
       accessibilityHint={t('device.editHint')}
       style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
         styles.card,
@@ -64,7 +66,7 @@ export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCa
       <View style={styles.head}>
         <Icon name={deviceIcon[device.kind]} size={24} color={colors.text2} />
         <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>
-          {device.name}
+          {deviceDisplayName(device, t)}
         </Text>
         {hasBattery ? (
           <Text variant="bodyStrong" tabular>
