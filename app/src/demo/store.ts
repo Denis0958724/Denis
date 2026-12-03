@@ -3,13 +3,18 @@ import { create } from 'zustand';
 import type { Device } from '@/domain/types';
 import { useDevices } from '@/features/devices/store';
 import { useSettings, type Location } from '@/features/settings/store';
+import { kv } from '@/storage/kv';
 
 import { DEMO_DEVICES, DEMO_LOCATION, DEMO_NOW_MS, type DemoStep } from './fixtures';
 
-interface SavedSnapshot {
+export const DEMO_SNAPSHOT_KEY = 'svitlo:demo_snapshot.v1';
+
+export interface SavedSnapshot {
   onboarded: boolean;
   location: Location | null;
   devices: Device[];
+  notifyLeadMinutes?: number;
+  notificationsEnabled?: boolean;
 }
 
 export interface DemoState {
@@ -19,7 +24,7 @@ export interface DemoState {
   pushVisible: boolean;
   nowMs: number;
   savedSnapshot: SavedSnapshot | null;
-  activate: () => void;
+  activate: (existingSnapshot?: SavedSnapshot | null) => void;
   setStep: (step: DemoStep) => void;
   dismissPush: () => void;
   togglePanel: () => void;
@@ -42,6 +47,72 @@ export function hasDemoQueryParam(): boolean {
   return parseDemoQuery(window.location.search);
 }
 
+export function parseSavedSnapshot(raw: string | null | undefined): SavedSnapshot | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<SavedSnapshot>;
+    if (typeof parsed !== 'object' || parsed === null) return null;
+    if (typeof parsed.onboarded !== 'boolean' || !Array.isArray(parsed.devices)) return null;
+    const loc = parsed.location;
+    const validLoc =
+      loc === null ||
+      (typeof loc === 'object' && loc !== null && typeof loc.region === 'string' && typeof loc.queue === 'string');
+    if (!validLoc) return null;
+    return {
+      onboarded: parsed.onboarded,
+      location: loc ?? null,
+      devices: parsed.devices,
+      notifyLeadMinutes: typeof parsed.notifyLeadMinutes === 'number' ? parsed.notifyLeadMinutes : undefined,
+      notificationsEnabled:
+        typeof parsed.notificationsEnabled === 'boolean' ? parsed.notificationsEnabled : undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function captureCurrentSnapshot(): SavedSnapshot {
+  const settings = useSettings.getState();
+  const devices = useDevices.getState().devices;
+  return {
+    onboarded: settings.onboarded,
+    location:
+      settings.region && settings.queue
+        ? {
+            region: settings.region,
+            queue: settings.queue,
+            provider: settings.provider,
+            address: settings.address,
+            buildingId: settings.buildingId,
+          }
+        : null,
+    devices: devices.map((d) => ({ ...d })),
+    notifyLeadMinutes: settings.notifyLeadMinutes,
+    notificationsEnabled: settings.notificationsEnabled,
+  };
+}
+
+function restoreSnapshot(snapshot: SavedSnapshot): void {
+  const settings = useSettings.getState();
+  if (snapshot.location) {
+    settings.setLocation(snapshot.location);
+  } else {
+    settings.resetAllData();
+  }
+  if (snapshot.onboarded) {
+    settings.completeOnboarding();
+  } else {
+    settings.resetOnboarding();
+  }
+  if (typeof snapshot.notifyLeadMinutes === 'number') {
+    settings.setNotifyLeadMinutes(snapshot.notifyLeadMinutes);
+  }
+  if (typeof snapshot.notificationsEnabled === 'boolean') {
+    settings.setNotificationsEnabled(snapshot.notificationsEnabled);
+  }
+  useDevices.setState({ devices: snapshot.devices.map((d) => ({ ...d })) });
+}
+
 export const useDemoStore = create<DemoState>((set, get) => ({
   active: false,
   step: 'normal',
@@ -50,25 +121,14 @@ export const useDemoStore = create<DemoState>((set, get) => ({
   nowMs: DEMO_NOW_MS,
   savedSnapshot: null,
 
-  activate: () => {
+  activate: (existingSnapshot) => {
     if (get().active) return;
-    const settings = useSettings.getState();
-    const devices = useDevices.getState().devices;
-    const snapshot: SavedSnapshot = {
-      onboarded: settings.onboarded,
-      location:
-        settings.region && settings.queue
-          ? {
-              region: settings.region,
-              queue: settings.queue,
-              provider: settings.provider,
-              address: settings.address,
-              buildingId: settings.buildingId,
-            }
-          : null,
-      devices,
-    };
+    const snapshot = existingSnapshot ?? captureCurrentSnapshot();
+    if (!existingSnapshot) {
+      kv.setItem(DEMO_SNAPSHOT_KEY, JSON.stringify(snapshot)).catch(() => undefined);
+    }
 
+    const settings = useSettings.getState();
     settings.setLocation({
       region: DEMO_LOCATION.region,
       queue: DEMO_LOCATION.queue,
@@ -115,18 +175,10 @@ export const useDemoStore = create<DemoState>((set, get) => ({
 
   exit: () => {
     const snapshot = get().savedSnapshot;
-    const settings = useSettings.getState();
     if (snapshot) {
-      if (snapshot.location) {
-        settings.setLocation(snapshot.location);
-      } else {
-        settings.resetAllData();
-      }
-      if (!snapshot.onboarded) {
-        settings.resetOnboarding();
-      }
-      useDevices.setState({ devices: snapshot.devices });
+      restoreSnapshot(snapshot);
     }
+    kv.removeItem(DEMO_SNAPSHOT_KEY).catch(() => undefined);
     set({
       active: false,
       step: 'normal',
@@ -136,6 +188,40 @@ export const useDemoStore = create<DemoState>((set, get) => ({
     });
   },
 }));
+
+/**
+ * Reconciles URL ?demo=1 with the persisted snapshot in KV (BUG-022):
+ * - When ?demo=1 is active: reuses an already-persisted snapshot if present (so reloading ?demo=1
+ *   never overwrites real user data with demo fixtures), otherwise persists a snapshot first.
+ * - When ?demo=1 is NOT active: if a leftover snapshot exists (the user closed/reloaded the tab
+ *   without pressing "Exit demo"), restores the user's real settings and devices and clears the snapshot.
+ */
+export async function reconcileDemoFromUrl(isDemoUrl: boolean = hasDemoQueryParam()): Promise<boolean> {
+  const existing = parseSavedSnapshot(await kv.getItem(DEMO_SNAPSHOT_KEY).catch(() => null));
+  if (isDemoUrl) {
+    if (!useDemoStore.getState().active) {
+      const snapshot = existing ?? captureCurrentSnapshot();
+      if (!existing) {
+        await kv.setItem(DEMO_SNAPSHOT_KEY, JSON.stringify(snapshot)).catch(() => undefined);
+      }
+      useDemoStore.getState().activate(snapshot);
+    }
+    return true;
+  }
+
+  if (existing) {
+    restoreSnapshot(existing);
+    await kv.removeItem(DEMO_SNAPSHOT_KEY).catch(() => undefined);
+    useDemoStore.setState({
+      active: false,
+      step: 'normal',
+      panelOpen: false,
+      pushVisible: false,
+      savedSnapshot: null,
+    });
+  }
+  return useDemoStore.getState().active;
+}
 
 export function ensureDemoFromUrl(): boolean {
   if (hasDemoQueryParam()) {

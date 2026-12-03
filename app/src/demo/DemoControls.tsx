@@ -12,7 +12,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radius, space } from '@/theme/tokens';
 
 import { DEMO_STEPS, type DemoStep } from './fixtures';
-import { ensureDemoFromUrl, useDemoStore } from './store';
+import { useDemoStore } from './store';
 
 const STEP_LABEL_KEY: Record<DemoStep, string> = {
   normal: 'demo.stepNormal',
@@ -22,7 +22,8 @@ const STEP_LABEL_KEY: Record<DemoStep, string> = {
 };
 
 /**
- * Compact overlay shown ONLY when ?demo=1 activated demo mode.
+ * Compact top bar shown ONLY when ?demo=1 activated demo mode.
+ * Sits in normal layout flow above the tab navigator so it never overlaps screen content on 360 px.
  * Shift+D on web toggles the scenario panel cleanly while recording.
  */
 export function DemoControls() {
@@ -39,10 +40,6 @@ export function DemoControls() {
   const togglePanel = useDemoStore((s) => s.togglePanel);
   const reset = useDemoStore((s) => s.reset);
   const exit = useDemoStore((s) => s.exit);
-
-  useEffect(() => {
-    ensureDemoFromUrl();
-  }, []);
 
   useEffect(() => {
     if (!active || Platform.OS !== 'web' || typeof window === 'undefined') return;
@@ -68,20 +65,20 @@ export function DemoControls() {
   };
 
   return (
-    <View pointerEvents="box-none" style={[styles.root, { top: insets.top + space.xs }]}>
-      {pushVisible ? (
-        <View style={styles.toastWrap}>
-          <Banner
-            tone="warning"
-            title={t('demo.pushTitle')}
-            body={t('demo.pushBody')}
-            actionLabel={t('common.close')}
-            onAction={dismissPush}
-          />
-        </View>
-      ) : null}
-
-      <View style={styles.pillRow}>
+    <View
+      style={[
+        styles.barWrap,
+        {
+          paddingTop: insets.top + space.xs,
+          backgroundColor: colors.surface,
+          borderBottomColor: colors.border,
+        },
+      ]}
+    >
+      <View style={styles.barInner}>
+        <Text variant="caption" tone="text2" numberOfLines={1} style={styles.stepLabel}>
+          {`${t('demo.pill')} · ${t(STEP_LABEL_KEY[step])}`}
+        </Text>
         <Pressable
           role="button"
           accessibilityLabel={t('demo.toggleHint')}
@@ -94,14 +91,26 @@ export function DemoControls() {
             },
           ]}
         >
-          <Text variant="caption" tone="text2" tabular>
+          <Text variant="caption" tone="text" tabular>
             {t('demo.pill')}
           </Text>
         </Pressable>
       </View>
 
+      {pushVisible ? (
+        <View style={styles.toastWrap}>
+          <Banner
+            tone="warning"
+            title={t('demo.pushTitle')}
+            body={t('demo.pushBody')}
+            actionLabel={t('common.close')}
+            onAction={dismissPush}
+          />
+        </View>
+      ) : null}
+
       {panelOpen ? (
-        <Card tone="surface" style={styles.panel}>
+        <Card tone="surface2" style={styles.panel}>
           <Text variant="bodyStrong">{t('demo.title')}</Text>
           <View style={styles.stepGrid}>
             {DEMO_STEPS.map((s) => (
@@ -125,22 +134,29 @@ export function DemoControls() {
 }
 
 const styles = StyleSheet.create({
-  root: {
-    position: 'absolute',
-    right: space.md,
-    left: space.md,
+  barWrap: {
     zIndex: 50,
-    alignItems: 'flex-end',
+    borderBottomWidth: 1,
+    paddingHorizontal: space.md,
+    paddingBottom: space.xs,
     gap: space.xs,
   },
-  toastWrap: {
-    alignSelf: 'stretch',
-    maxWidth: 420,
-    marginLeft: 'auto',
-  },
-  pillRow: {
+  barInner: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: space.sm,
+    maxWidth: layout.maxWideContentWidth,
+    width: '100%',
+    alignSelf: 'center',
+  },
+  stepLabel: {
+    flex: 1,
+  },
+  toastWrap: {
+    width: '100%',
+    maxWidth: layout.maxWideContentWidth,
+    alignSelf: 'center',
   },
   pill: {
     minHeight: layout.minTouchTarget,
@@ -152,7 +168,8 @@ const styles = StyleSheet.create({
   },
   panel: {
     width: '100%',
-    maxWidth: 340,
+    maxWidth: 420,
+    alignSelf: 'flex-end',
   },
   stepGrid: {
     flexDirection: 'row',

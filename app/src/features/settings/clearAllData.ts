@@ -1,3 +1,4 @@
+import { DEMO_SNAPSHOT_KEY } from '@/demo/store';
 import { useReadings } from '@/features/devices/readings';
 import { useDevices } from '@/features/devices/store';
 import { cancelAllLocalNotifications } from '@/features/notifications/localScheduler';
@@ -28,6 +29,7 @@ export async function clearAllUserData(): Promise<void> {
   await kv.removeItem(BUILDING_RECHECK_KV_KEY).catch(() => undefined);
   await kv.removeItem(OUTAGE_DEVICE_HASH_KEY).catch(() => undefined);
   await kv.removeItem(OUTAGE_LOCAL_REPORT_KEY).catch(() => undefined);
+  await kv.removeItem(DEMO_SNAPSHOT_KEY).catch(() => undefined);
 
   if (region && queue) {
     await kv.removeItem(cacheKey({ region, queue, provider })).catch(() => undefined);

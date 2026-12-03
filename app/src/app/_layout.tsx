@@ -8,7 +8,8 @@ import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { createQueryClient, wireQueryManagers } from '@/api/queryClient';
-import { ensureDemoFromUrl } from '@/demo/store';
+import { reconcileDemoFromUrl } from '@/demo/store';
+import { useDevices } from '@/features/devices/store';
 import { useSettings } from '@/features/settings/store';
 import i18n from '@/i18n';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -47,18 +48,30 @@ export default function RootLayout() {
     [fonts.semibold]: require('../../assets/fonts/Onest_600SemiBold.ttf'),
     [fonts.bold]: require('../../assets/fonts/Onest_700Bold.ttf'),
   });
-  const hydrated = useSettings((s) => s.hydrated);
+  const settingsHydrated = useSettings((s) => s.hydrated);
+  const devicesHydrated = useDevices((s) => s.hydrated);
+  const hydrated = settingsHydrated && devicesHydrated;
   const language = useSettings((s) => s.language);
+  const [demoReady, setDemoReady] = useState(false);
 
   useEffect(() => {
     if (i18n.language !== language) i18n.changeLanguage(language).catch(() => undefined);
   }, [language]);
 
-  const ready = (fontsLoaded || fontError !== null) && hydrated;
-
   useEffect(() => {
-    if (hydrated) ensureDemoFromUrl();
+    if (!hydrated) return;
+    let alive = true;
+    reconcileDemoFromUrl()
+      .catch(() => undefined)
+      .finally(() => {
+        if (alive) setDemoReady(true);
+      });
+    return () => {
+      alive = false;
+    };
   }, [hydrated]);
+
+  const ready = (fontsLoaded || fontError !== null) && hydrated && demoReady;
 
   useEffect(() => {
     if (ready) SplashScreen.hide();

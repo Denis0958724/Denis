@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
 import { DemoControls } from '@/demo/DemoControls';
 import { useNotificationSync } from '@/features/notifications/useNotificationSync';
@@ -26,7 +27,7 @@ export default function TabsLayout() {
   const { t } = useTranslation();
 
   return (
-    <>
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
       <AppSyncBridge />
       <DemoControls />
       <Tabs
@@ -61,6 +62,10 @@ export default function TabsLayout() {
         />
       ))}
       </Tabs>
-    </>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+});

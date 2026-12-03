@@ -13,7 +13,8 @@ import {
   getDemoHistoryResponse,
   getDemoScheduleResponse,
 } from '../fixtures';
-import { parseDemoQuery, useDemoStore } from '../store';
+import { DEMO_SNAPSHOT_KEY, parseDemoQuery, reconcileDemoFromUrl, useDemoStore } from '../store';
+import { kv } from '@/storage/kv';
 
 jest.mock('@/storage/kv', () => {
   const mem = new Map<string, string>();
@@ -161,5 +162,68 @@ describe('useDemoStore lifecycle', () => {
     expect(useSettings.getState().queue).toBe('2.1');
     expect(useDevices.getState().devices).toHaveLength(1);
     expect(useDevices.getState().devices[0].id).toBe('user_1');
+  });
+
+  it('persists snapshot in kv and restores user data after reload without clicking exit (BUG-022)', async () => {
+    useSettings.getState().setLocation({ region: 'odesa', queue: '4.2' });
+    useSettings.getState().setNotifyLeadMinutes(15);
+    useSettings.getState().completeOnboarding();
+    useDevices.getState().add({
+      id: 'real_station',
+      name: 'Bluetti AC50B',
+      kind: 'power_station',
+      priority: 1,
+      capacityWh: 448,
+      level: 0.81,
+      levelAt: DEMO_NOW_ISO,
+      levelSource: 'manual',
+      chargeInputW: 500,
+    });
+
+    // 1. User opens /?demo=1
+    await reconcileDemoFromUrl(true);
+    expect(useDemoStore.getState().active).toBe(true);
+    expect(useSettings.getState().region).toBe(DEMO_LOCATION.region);
+    expect(useDevices.getState().devices.map((d) => d.id)).toEqual(DEMO_DEVICES.map((d) => d.id));
+    expect(await kv.getItem(DEMO_SNAPSHOT_KEY)).toBeTruthy();
+
+    // 2. Simulate hard reload STILL on /?demo=1 (RAM store reset, kv still has demo data + snapshot)
+    useDemoStore.setState({ active: false, savedSnapshot: null });
+    await reconcileDemoFromUrl(true);
+    expect(useDemoStore.getState().active).toBe(true);
+    // Original snapshot must NOT be overwritten by demo fixtures!
+    expect(useDemoStore.getState().savedSnapshot?.location?.region).toBe('odesa');
+    expect(useDemoStore.getState().savedSnapshot?.devices[0].id).toBe('real_station');
+
+    // 3. Simulate closing tab and reopening / WITHOUT ?demo=1 (never clicked Exit demo)
+    useDemoStore.setState({ active: false, savedSnapshot: null });
+    const stillDemo = await reconcileDemoFromUrl(false);
+    expect(stillDemo).toBe(false);
+    expect(useDemoStore.getState().active).toBe(false);
+    expect(useSettings.getState().region).toBe('odesa');
+    expect(useSettings.getState().queue).toBe('4.2');
+    expect(useSettings.getState().notifyLeadMinutes).toBe(15);
+    expect(useSettings.getState().onboarded).toBe(true);
+    expect(useDevices.getState().devices).toHaveLength(1);
+    expect(useDevices.getState().devices[0].id).toBe('real_station');
+    expect(await kv.getItem(DEMO_SNAPSHOT_KEY)).toBeNull();
+  });
+
+  it('restores un-onboarded state cleanly after reload without exit (BUG-022)', async () => {
+    expect(useSettings.getState().onboarded).toBe(false);
+    expect(useSettings.getState().region).toBeNull();
+    expect(useDevices.getState().devices).toHaveLength(0);
+
+    await reconcileDemoFromUrl(true);
+    expect(useSettings.getState().onboarded).toBe(true);
+    expect(useDevices.getState().devices.length).toBeGreaterThan(0);
+
+    // Simulate reload to / without clicking Exit demo
+    useDemoStore.setState({ active: false, savedSnapshot: null });
+    await reconcileDemoFromUrl(false);
+    expect(useSettings.getState().onboarded).toBe(false);
+    expect(useSettings.getState().region).toBeNull();
+    expect(useDevices.getState().devices).toHaveLength(0);
+    expect(await kv.getItem(DEMO_SNAPSHOT_KEY)).toBeNull();
   });
 });
