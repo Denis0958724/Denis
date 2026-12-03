@@ -191,7 +191,7 @@ def find_grids(img_rgb: np.ndarray) -> list[Grid]:
         both = cv2.dilate(cv2.bitwise_or(horiz, vert), np.ones((5, 5), np.uint8))
         n, _, stats, _ = cv2.connectedComponentsWithStats(both)
         for i in range(1, n):
-            x, y, bw, bh, area = stats[i]
+            x, y, bw, bh, _area = stats[i]
             if bw < w * 0.3 or bh < h * 0.08:
                 continue
             sub_v = vert[y:y + bh, x:x + bw]
@@ -211,14 +211,15 @@ def find_grids(img_rgb: np.ndarray) -> list[Grid]:
                 y0, y1 = rows[0], rows[-1]
                 cols_e = _extend_run(cols, lambda a, b, y0=y0, y1=y1: _share(nonbg, y0, y1, a, b),
                                      x, x + bw, 48 if len(cols) - 1 > 26 else 24)
-                target_cols = _snap_cols(len(cols_e) - 1)
+                raw_cols = len(cols_e) - 1
+                target_cols = _snap_cols(raw_cols)
                 if not target_cols:
                     continue
                 cols_e = _quantize_cols(cols_e, target_cols)
                 x0c, x1c = cols_e[0], cols_e[-1]
                 rows_e = _extend_run(rows, lambda a, b, x0c=x0c, x1c=x1c: _share(nonbg, a, b, x0c, x1c), y, y + bh, 64)
                 g = Grid(xs=cols_e, ys=rows_e, label_x0=float(x), polarity=polarity, header_y0=float(y))
-                exact = _snap_cols(len(cols_e) - 1) == len(cols_e) - 1
+                exact = raw_cols == target_cols  # the detector saw exactly the target count without the snap
                 g.score = len(cols_e) * len(rows_e) * (1.0 if exact else 0.8)
                 found.append(g)
     # deduplicate overlapping grids, keep the highest score

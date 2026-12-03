@@ -2,12 +2,24 @@
 from __future__ import annotations
 
 import unittest
+from itertools import pairwise
 
 import numpy as np
 from eval_schedule_parser import normalize_gt_cells
 from schedparse.grid import _quantize_cols, find_grids
-from schedparse.parse import _day_layout, compress, default_queue_names, to_schedule_days
-from schedparse.text import TextLine, intervals_to_slots, parse_list_layout, queue_of, times_in
+from schedparse.parse import (
+    _day_layout,
+    compress,
+    default_queue_names,
+    to_schedule_days,
+)
+from schedparse.text import (
+    TextLine,
+    intervals_to_slots,
+    parse_list_layout,
+    queue_of,
+    times_in,
+)
 
 
 class GroundTruthTests(unittest.TestCase):
@@ -86,7 +98,7 @@ class ColumnSnapTests(unittest.TestCase):
         self.assertEqual(len(snapped), 25)
         self.assertAlmostEqual(snapped[0], 0.0)
         self.assertAlmostEqual(snapped[-1], 25.0)
-        steps = {round(b - a, 6) for a, b in zip(snapped, snapped[1:], strict=False)}
+        steps = {round(b - a, 6) for a, b in pairwise(snapped)}
         self.assertEqual(steps, {round(25.0 / 24, 6)})
 
     def test_exact_run_is_returned_unchanged(self) -> None:
@@ -96,7 +108,7 @@ class ColumnSnapTests(unittest.TestCase):
     def test_one_missing_boundary_is_rebuilt_too(self) -> None:
         cols = [float(i) for i in range(23)] + [24.5]  # 23 columns with a stretched last gap
         snapped = _quantize_cols(cols, 24)
-        steps = {round(b - a, 6) for a, b in zip(snapped, snapped[1:], strict=False)}
+        steps = {round(b - a, 6) for a, b in pairwise(snapped)}
         self.assertEqual(steps, {round(24.5 / 24, 6)})
 
 

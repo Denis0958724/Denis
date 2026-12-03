@@ -43,7 +43,7 @@ def detect_lines(img_rgb: np.ndarray, min_h: int = 7) -> list[TextLine]:
     grad = cv2.morphologyEx(gray, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8))
     _, bw = cv2.threshold(grad, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
     bw = (bw > 0).astype(np.uint8)
-    n, _, stats, _ = cv2.connectedComponentsWithStats(bw)
+    _n, _, stats, _ = cv2.connectedComponentsWithStats(bw)
     H, W = gray.shape
     heights = [s[3] for s in stats[1:] if min_h <= s[3] <= H * 0.2 and s[2] <= s[3] * 3]
     if not heights:
@@ -52,7 +52,7 @@ def detect_lines(img_rgb: np.ndarray, min_h: int = 7) -> list[TextLine]:
     # glue characters of a line: horizontal closing proportional to the character height
     k = max(3, int(char_h * 0.9))
     closed = cv2.morphologyEx(bw, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_RECT, (k, 1)))
-    n, _, stats, _ = cv2.connectedComponentsWithStats(closed)
+    _n, _, stats, _ = cv2.connectedComponentsWithStats(closed)
     lines = []
     for x, y, w, h, area in stats[1:]:
         if h < min_h or h > H * 0.25 or w < h * 0.8 or w > W * 0.95:

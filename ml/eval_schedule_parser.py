@@ -44,7 +44,20 @@ def manifest_annotation_map() -> dict[str, Path]:
                 out[Path(r["file"]).name] = ROOT / af
     return out
 
-LOE_LINE = re.compile(r"Група\s+(\d+\.\d)\.\s*(.*?)</p>", re.S)
+
+def manifest_splits() -> dict[str, str]:
+    """file name -> split (train/val/test) from manifest.csv; the split is by source group (D-011)."""
+    out: dict[str, str] = {}
+    if not MANIFEST.exists():
+        return out
+    with open(MANIFEST, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            s = (r.get("split") or "").strip()
+            if s:
+                out[Path(r["file"]).name] = s
+    return out
+
+LOE_LINE = re.compile(r"Група\s+(\d+\.\d)\.\s*(.*?)</p>", re.DOTALL)
 LOE_IV = re.compile(r"з\s*(\d{1,2}):(\d{2})\s*до\s*(\d{1,2}):(\d{2})")
 
 
@@ -132,7 +145,7 @@ def make_digits_reader():
     try:
         import onnxruntime as ort
         from infer.runtime import ctc_greedy, letterbox
-    except Exception:
+    except Exception:  # noqa: BLE001 - onnxruntime or the model file may be missing; text fallback degrades
         return None
     man = json.loads((ROOT / "ml" / "models" / "manifest.json").read_text(encoding="utf-8"))
     e = next((m for m in man["models"] if m["name"] == "digits"), None)
@@ -174,7 +187,11 @@ def main() -> None:
     rng = np.random.default_rng(0)
     skip = excluded_files()
     ann_map = manifest_annotation_map()
+    splits = manifest_splits()
     per = defaultdict(
+        lambda: {"images": 0, "found": 0, "cells": 0, "cells_ok": 0, "queues": 0, "queues_ok": 0, "no_gt": 0}
+    )
+    per_split = defaultdict(
         lambda: {"images": 0, "found": 0, "cells": 0, "cells_ok": 0, "queues": 0, "queues_ok": 0, "no_gt": 0}
     )
     rows = []
@@ -189,29 +206,36 @@ def main() -> None:
             continue
         gt, method = load_gt(img_path, side, ann_map)
         p = per[prov]
+        split = splits.get(img_path.name, "unknown")
+        ps = per_split[split]
         if gt is None:
             p["no_gt"] += 1
+            ps["no_gt"] += 1
             continue
         if a.limit and p["images"] >= a.limit:
             continue
         img = cv2.cvtColor(cv2.imdecode(np.fromfile(str(img_path), np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
         img = degrade(img, a.degrade, rng)
         res = parse_image(img, text_reader=text_reader)
-        p["images"] += 1
-        p["found"] += int(bool(res.queues))
+        for t in (p, ps):
+            t["images"] += 1
+            t["found"] += int(bool(res.queues))
         for q, truth in gt.items():
             pred = res.queues.get(q)
-            p["queues"] += 1
-            p["cells"] += len(truth)
+            for t in (p, ps):
+                t["queues"] += 1
+                t["cells"] += len(truth)
             if pred is None:
                 continue
             ok = sum(x == y for x, y in zip(pred, truth, strict=True))
-            p["cells_ok"] += ok
-            p["queues_ok"] += int(ok == len(truth))
+            for t in (p, ps):
+                t["cells_ok"] += ok
+                t["queues_ok"] += int(ok == len(truth))
         rows.append(
             {
                 "file": img_path.name,
                 "provider": prov,
+                "split": split,
                 "gt": method,
                 "layout": res.layout,
                 "found": bool(res.queues),
@@ -220,7 +244,8 @@ def main() -> None:
         )
     keys = ("images", "found", "cells", "cells_ok", "queues", "queues_ok", "no_gt")
     total = {k: sum(p[k] for p in per.values()) for k in keys}
-    report = {"degrade": a.degrade, "total": total, "per_provider": dict(per)}
+    per_split_total = {k: sum(p[k] for p in per_split.values()) for k in keys}
+    report = {"degrade": a.degrade, "total": total, "per_provider": dict(per), "per_split": dict(per_split)}
     for name, p in list(per.items()) + [("ALL", total)]:
         if p["images"]:
             print(
@@ -230,6 +255,15 @@ def main() -> None:
             )
         elif p["no_gt"]:
             print(f"{name:24s} no ground truth yet: {p['no_gt']} images")
+    for name, p in sorted(per_split.items()) + [("ALL", total)]:
+        if p["images"]:
+            print(
+                f"split:{name:18s} images={p['images']:4d} found={p['found'] / p['images']:.3f} "
+                f"cell_acc={p['cells_ok'] / max(1, p['cells']):.4f} "
+                f"queue_exact={p['queues_ok'] / max(1, p['queues']):.4f}"
+            )
+    if total != per_split_total:
+        print(f"split mismatch: total {total} vs per_split {per_split_total}")
     if a.out:
         report_json = json.dumps({"report": report, "rows": rows}, indent=2, ensure_ascii=False)
         Path(a.out).write_text(report_json, encoding="utf-8")
