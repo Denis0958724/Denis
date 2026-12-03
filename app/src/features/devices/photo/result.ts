@@ -30,14 +30,20 @@ export type PhotoOutcome =
   | { status: 'failed' };
 
 /**
- * Confidence from which a charge reading is saved without asking (Denis, 02_ДИЗАЙН.md 6.3). Calibrated on val
- * in docs/models/charge_reader.md: LEDs 1 % errors at 0.90, digits 0 % at 0.80. Readings below it (but above the
- * reader's own minimum, otherwise they are null) open the "Вкажіть заряд" sheet already filled in.
+ * Confidence from which a charge reading is saved without asking (Denis, 02_ДИЗАЙН.md 6.3). The same rule as
+ * is_safe_display_autosave in ml/eval_charge_reader.py, calibrated in docs/models/charge_reader.md: LEDs from
+ * 0.90 (1 % errors on val); digits from 0.95, because at 0.80 real station panels (Bluetti) and three-line
+ * displays were read wrong. Readings below it (but above the reader's own minimum, otherwise they are null)
+ * open the "Вкажіть заряд" sheet already filled in.
  */
-export const AUTO_SAVE_CONFIDENCE: Record<ChargeReading['mode'], number> = { led: 0.9, display: 0.8, screenshot: 0.8 };
+export const AUTO_SAVE_CONFIDENCE: Record<ChargeReading['mode'], number> = { led: 0.9, display: 0.95, screenshot: 0.95 };
+
+/** A single digit on a screen (0-9 %) is too easy to misread from a bigger number: always ask. */
+export const AUTO_SAVE_MIN_DIGITS_PERCENT = 10;
 
 export function isSureCharge(reading: ChargeReading | null): boolean {
-  return reading !== null && reading.confidence >= AUTO_SAVE_CONFIDENCE[reading.mode];
+  if (reading === null || reading.confidence < AUTO_SAVE_CONFIDENCE[reading.mode]) return false;
+  return reading.mode === 'led' || reading.percent.value >= AUTO_SAVE_MIN_DIGITS_PERCENT;
 }
 
 /** Offered when the photo gave a charge but no type at all: the devices people photograph most. */

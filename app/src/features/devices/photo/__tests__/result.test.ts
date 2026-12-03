@@ -19,14 +19,24 @@ describe('isSureCharge (auto-save without asking, thresholds from docs/models/ch
     segments: { total: 4, lit: 3 },
     confidence,
   });
-  const digits = (confidence: number): ChargeReading => ({ mode: 'display', percent: { value: 81, min: 81, max: 81 }, confidence });
+  const digits = (confidence: number, value = 81): ChargeReading => ({
+    mode: 'display',
+    percent: { value, min: value, max: value },
+    confidence,
+  });
 
-  test('lights are saved from 0.90, digits from 0.80; below that the sheet opens filled in', () => {
+  test('lights are saved from 0.90, digits from 0.95; below that the sheet opens filled in', () => {
     expect(isSureCharge(led(0.9))).toBe(true);
     expect(isSureCharge(led(0.89))).toBe(false);
-    expect(isSureCharge(digits(0.8))).toBe(true);
-    expect(isSureCharge(digits(0.79))).toBe(false);
+    expect(isSureCharge(digits(0.95))).toBe(true);
+    expect(isSureCharge(digits(0.94))).toBe(false);
     expect(isSureCharge(null)).toBe(false);
+  });
+
+  test('a single digit on a screen (below 10 %) is never saved without asking', () => {
+    expect(isSureCharge(digits(0.99, 9))).toBe(false);
+    expect(isSureCharge(digits(0.99, 10))).toBe(true);
+    expect(isSureCharge({ ...digits(0.99, 7), mode: 'screenshot' })).toBe(false);
   });
 });
 
