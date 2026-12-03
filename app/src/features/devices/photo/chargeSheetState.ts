@@ -98,7 +98,9 @@ export function sheetAnswer(state: SheetState): SheetAnswer | null {
     if (!/^\d{1,3}$/.test(state.displayText)) return null;
     const value = Number(state.displayText);
     if (value > 100) return null;
-    return { charge: single(value / 100), levelSource: 'manual' };
+    // The number on a screen is exact: no rounding to 5 % (that is only for lights and the slider).
+    const level = value / 100;
+    return { charge: { level, min: level, max: level, isRange: false }, levelSource: 'manual' };
   }
   if (state.mode === 'hidden') return { charge: single(state.slider), levelSource: 'manual' };
   return null;

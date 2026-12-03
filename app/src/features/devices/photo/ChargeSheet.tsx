@@ -52,6 +52,7 @@ export function ChargeSheet({ reading, previousLevel, lang, onSave }: ChargeShee
       <Text variant="h2" role="heading">
         {t('chargeSheet.title')}
       </Text>
+      <Text tone="text2">{t('chargeSheet.question')}</Text>
       <ChipGroup label={t('chargeSheet.question')}>
         {MODES.map((m) => (
           <Chip key={m} label={t(`chargeSheet.mode.${m}`)} selected={state.mode === m} onPress={() => setState((s) => ({ ...s, mode: m }))} />
@@ -60,6 +61,7 @@ export function ChargeSheet({ reading, previousLevel, lang, onSave }: ChargeShee
 
       {state.mode === 'leds' ? (
         <View style={styles.section}>
+          <Text tone="text2">{t('chargeSheet.totalLabel')}</Text>
           <ChipGroup label={t('chargeSheet.totalLabel')}>
             {LED_TOTALS.map((n) => (
               <Chip key={n} label={String(n)} selected={state.total === n} onPress={() => setState((s) => setTotal(s, n))} />

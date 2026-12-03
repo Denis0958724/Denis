@@ -65,6 +65,7 @@ describe('"Вкажіть заряд" sheet (T-018b)', () => {
     const s = { ...initialSheet(null), mode: 'display' as const };
     expect(cleanDisplayText(' 7a5 %')).toBe('75');
     expect(sheetAnswer({ ...s, displayText: '75' })?.charge.level).toBe(0.75);
+    expect(sheetAnswer({ ...s, displayText: '42' })?.charge.level).toBe(0.42); // exact, not rounded to 5 %
     expect(sheetAnswer({ ...s, displayText: '100' })?.charge.level).toBe(1);
     expect(sheetAnswer({ ...s, displayText: '' })).toBeNull();
     expect(sheetAnswer({ ...s, displayText: '140' })).toBeNull();
