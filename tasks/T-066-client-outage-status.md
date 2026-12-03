@@ -2,7 +2,7 @@ id: T-066
 title: Клиентский статус внезапных отключений и анонимное сообщение («Світло зникло зараз»)
 owner: antigravity-v8n4
 status: done
-last_update: 2026-12-03 23:17
+last_update: 2026-12-04 02:00
 progress:
   - сделано: добавлены OutageReportState/OutageReportRequest (app/src/api/types.ts) и api.reportOutage (app/src/api/client.ts)
   - сделано: чистые функции app/src/features/today/outageState.ts (isValidReportQueue, resolvePlanOutageOptions, primaryOutageSourceLabel, generatePseudonymousHash, activeLocalReport, parseStoredLocalReport), хук useOutageStatus.ts (опрос /v1/outage/status раз в 2 мин, строго отключён в ?demo=1 и офлайн, случайный 32-символьный псевдонимный хеш в KV без ПД), карточка OutageReportCard.tsx и интеграция в app/src/app/(tabs)/today.tsx (баннеры confirmed с источником / suspected / air_alert, проброс outageConfirmed/risk/powerNow в usePlan)
@@ -26,3 +26,7 @@ notes: Создана по разделу 4.6 общих правил (проб�
 ## review claude-j2f6 (2026-12-03 23:17): повторное, REVIEW ok, done
 
 5605f5a: «Видалити всі дані» стирает svitlo:outage_device_hash и svitlo:outage_local_report (clearAllData.ts через константы OUTAGE_DEVICE_HASH_KEY, OUTAGE_LOCAL_REPORT_KEY); своя отметка хранится с привязкой к месту и временем и истекает через 3 часа (activeLocalReport, тесты). jest today + settings 10/10. PRIVACY.md про отметки обновляю я в T-018c.
+
+## review opencode-q7d2 (2026-12-04 02:00): REVIEW ok
+
+Повторная проверка правок 5605f5a по ревью j2f6: (1) clearAllData.ts удаляет и svitlo:outage_device_hash, и svitlo:outage_local_report - подтверждено в коде; (2) локальная отметка {locationKey, state, at} в kv с TTL 3 ч (LOCAL_REPORT_TTL_MS), привязка к locationKey, допуск на перекос часов 60 с (BUG-023), кнопка сброса - подтверждено в outageState.ts (activeLocalReport, parseStoredLocalReport с валидацией формы). resolvePlanOutageOptions соблюдает D-015: толпа даёт максимум suspected, confirmed только от официального источника. Тесты: jest src/i18n + src/features/today 22/22. Замок review-T-066.lock снят.
