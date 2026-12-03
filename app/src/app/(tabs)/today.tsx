@@ -17,9 +17,12 @@ import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
 import { ActionsCard } from '@/features/today/ActionsCard';
 import { useDoneMarks } from '@/features/today/doneStore';
+import { OutageReportCard } from '@/features/today/OutageReportCard';
+import { primaryOutageSourceLabel, resolvePlanOutageOptions } from '@/features/today/outageState';
 import { StatusBlock } from '@/features/today/StatusBlock';
 import { kyivMinutes, kyivToday } from '@/features/today/time';
 import { useMinuteNow } from '@/features/today/useNow';
+import { useOutageStatus } from '@/features/today/useOutageStatus';
 import { usePlan } from '@/features/today/usePlan';
 import { fmtHm, getPowerStatus } from '@/planner';
 import { layout, radius, space } from '@/theme/tokens';
@@ -43,10 +46,15 @@ export default function TodayScreen() {
   }, [pruneMarks]);
 
   const { days, location } = schedule;
+  const outage = useOutageStatus(location);
+  const planOpts = useMemo(
+    () => resolvePlanOutageOptions(outage.data, outage.localReport),
+    [outage.data, outage.localReport],
+  );
   const today = kyivToday(now);
   const todayDay = useMemo(() => days.find((d) => d.date === today) ?? null, [days, today]);
   const status = useMemo(() => getPowerStatus(days, now), [days, now]);
-  const plan = usePlan(days, now);
+  const plan = usePlan(days, now, planOpts);
 
   const { region, provider } = findProvider(regions, location?.region ?? null, location?.provider);
   const locationLabel =
@@ -73,11 +81,31 @@ export default function TodayScreen() {
   const showError = schedule.error !== null && !offline && !schedule.refreshing;
   const changedAt = todayDay?.changed_at ? Date.parse(todayDay.changed_at) : null;
   const noDataForToday = !schedule.loading && !todayDay;
+  const outageSource = primaryOutageSourceLabel(outage.data, lang);
+  const isEmergencyDay = todayDay?.status === 'emergency';
 
   const banners = (
     <>
-      {todayDay?.status === 'emergency' ? (
+      {isEmergencyDay ? (
         <Banner tone="danger" showAlertIcon title={t('today.emergencyTitle')} body={t('today.emergencyBody')} />
+      ) : null}
+      {!isEmergencyDay && outage.data?.state === 'confirmed' ? (
+        <Banner
+          tone="danger"
+          showAlertIcon
+          title={t('today.emergencyTitle')}
+          body={
+            outageSource
+              ? t('today.outageConfirmedSource', { source: outageSource })
+              : t('today.emergencyBody')
+          }
+        />
+      ) : null}
+      {!isEmergencyDay && outage.data?.state === 'suspected' ? (
+        <Banner tone="warning" title={t('today.outageSuspectedTitle')} body={t('today.outageSuspectedBody')} />
+      ) : null}
+      {!isEmergencyDay && outage.data?.alert_active && outage.data.state === 'none' ? (
+        <Banner tone="warning" title={t('today.airAlertTitle')} body={t('today.airAlertBody')} />
       ) : null}
       {todayDay?.status === 'waiting' ? (
         <Banner title={t('today.waitingTitle')} body={t('today.waitingBody')} />
@@ -126,7 +154,17 @@ export default function TodayScreen() {
   );
 
   const actionsColumn = (
-    <ActionsCard plan={plan} devices={devices} now={now} lang={lang} onAddDevice={openDevices} />
+    <>
+      <ActionsCard plan={plan} devices={devices} now={now} lang={lang} onAddDevice={openDevices} />
+      {outage.canReport ? (
+        <OutageReportCard
+          offline={offline}
+          feedback={outage.feedback}
+          localReport={outage.localReport}
+          onReport={outage.report}
+        />
+      ) : null}
+    </>
   );
 
   return (

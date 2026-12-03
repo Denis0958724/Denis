@@ -155,7 +155,21 @@
     "noLocationBody": "Then we can show your schedule and the time until the outage.",
     "chooseLocation": "Choose a queue",
     "noData": "No schedule for your queue yet",
-    "noDataBody": "You can enter the schedule by hand or take a photo of it."
+    "noDataBody": "You can enter the schedule by hand or take a photo of it.",
+    "outageConfirmedSource": "Confirmed by {{source}}. The plan has switched to economy mode.",
+    "outageSuspectedTitle": "Possible sudden outage",
+    "outageSuspectedBody": "Several people in your queue reported a power outage. No official confirmation yet.",
+    "airAlertTitle": "Air-raid alert in your region",
+    "airAlertBody": "Higher risk of an unplanned outage. The plan suggests topping up priority devices.",
+    "reportTitle": "Power does not match the schedule?",
+    "reportOff": "Power went out now",
+    "reportOn": "Power is back",
+    "reportHint": "Anonymous signal for your queue, without an address or account.",
+    "reportOfflineHint": "While offline, this updates only your local plan.",
+    "reportSentOff": "Signal sent. Your plan now reflects no mains power.",
+    "reportSentOn": "Signal sent. Your plan now reflects mains power available.",
+    "reportRateLimited": "Too many signals recently. Your local plan was updated; try sending again in a few minutes.",
+    "reportError": "Could not reach the server, but your local plan is already updated."
   },
   "plan": {
     "action": {

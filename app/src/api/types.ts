@@ -55,6 +55,15 @@ export interface OutageSourceOut {
   url: string | null;
 }
 
+export type OutageReportState = 'off' | 'on';
+
+export interface OutageReportRequest {
+  region: string;
+  queue: string;
+  state: OutageReportState;
+  device_id_hash: string;
+}
+
 export interface OutageStatusResponse {
   region: string;
   queue: string;

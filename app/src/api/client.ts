@@ -2,6 +2,7 @@ import { API_URL, REQUEST_TIMEOUT_MS } from '@/config';
 
 import type {
   ApiErrorBody,
+  OutageReportRequest,
   OutageStatusResponse,
   PushSubscribeRequest,
   PushUnsubscribeRequest,
@@ -112,6 +113,7 @@ export const api = {
     }),
   outageStatus: (q: { region: string; queue: string; provider?: string | null }) =>
     apiGet<OutageStatusResponse>('/outage/status', q),
+  reportOutage: (body: OutageReportRequest) => apiSend<void>('POST', '/outage/report', body),
   vapidKey: () => apiGet<VapidKeyResponse>('/push/vapid-key'),
   subscribePush: (body: PushSubscribeRequest) => apiSend<void>('POST', '/push/subscribe', body),
   unsubscribePush: (body: PushUnsubscribeRequest) => apiSend<void>('DELETE', '/push/subscribe', body),
