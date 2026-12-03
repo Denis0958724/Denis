@@ -1,6 +1,6 @@
 # Атрибуция данных
 
-Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 01:59 (Киев).
+Файл генерируется скриптом `ml/datasets/_tools/attribution.py` из манифестов датасетов. Обновлено: 2026-12-03 19:54 (Киев).
 
 Для обучения моделей использованы только изображения с открытыми лицензиями (CC0, CC BY, CC BY-SA, public domain), официальные публичные уведомления облэнерго (графики отключений), фото участника и синтетика, сгенерированная нашими скриптами. Изображения из Open Images V7 распространяются Google с пометкой CC BY 2.0; аннотации Open Images - CC BY 4.0. Если вы автор файла и указание неверно, напишите в issues репозитория.
 
@@ -125,28 +125,52 @@
 
 | Лицензия | Файлов |
 |---|---|
-| CC-BY-2.0 | 726 |
+| CC-BY-2.0 | 908 |
 | CC-BY-2.0-DE | 1 |
-| CC-BY-2.5 | 3 |
-| CC-BY-3.0 | 9 |
-| CC-BY-4.0 | 103 |
-| CC-BY-SA-2.0 | 25 |
-| CC-BY-SA-3.0 | 97 |
-| CC-BY-SA-3.0-DE | 4 |
-| CC-BY-SA-4.0 | 241 |
-| CC0-1.0 | 24 |
-| PD | 41 |
+| CC-BY-2.5 | 4 |
+| CC-BY-3.0 | 12 |
+| CC-BY-4.0 | 108 |
+| CC-BY-SA-2.0 | 36 |
+| CC-BY-SA-2.0-FR | 1 |
+| CC-BY-SA-2.5 | 1 |
+| CC-BY-SA-3.0 | 148 |
+| CC-BY-SA-3.0-DE | 5 |
+| CC-BY-SA-3.0-NL | 1 |
+| CC-BY-SA-4.0 | 380 |
+| CC0-1.0 | 36 |
+| PD | 54 |
 
 ### device_type: [CC-BY-2.0](https://creativecommons.org/licenses/by/2.0/)
 
 | Файл | Автор | Источник |
 |---|---|---|
+| cc_13238071073.jpg | Janitors | https://www.flickr.com/photos/65265630@N03/13238071073/ |
+| cc_144845363.jpg | eMaringolo | https://www.flickr.com/photos/82539647@N00/144845363/ |
+| cc_2233410660.jpg | artifishall | https://www.flickr.com/photos/36302257@N00/2233410660/ |
+| cc_2348664552.jpg | Arenamontanus | https://www.flickr.com/photos/87547772@N00/2348664552/ |
+| cc_2542943490.jpg | anthony040 | https://www.flickr.com/photos/24898243@N08/2542943490/ |
+| cc_277673803.jpg | James Cridland | https://www.flickr.com/photos/18378655@N00/277673803/ |
+| cc_2799743596.jpg | Marco Raaphorst | https://www.flickr.com/photos/49766127@N00/2799743596/ |
+| cc_2807628931.jpg | chrismear | https://www.flickr.com/photos/89536127@N00/2807628931/ |
+| cc_3040249233.jpg | DeclanTM | https://www.flickr.com/photos/36006949@N00/3040249233/ |
+| cc_3072525427.jpg | bfishadow | https://www.flickr.com/photos/61368956@N00/3072525427/ |
+| cc_3073364018.jpg | bfishadow | https://www.flickr.com/photos/61368956@N00/3073364018/ |
 | wm_114513060.jpg | Stephan Ridgway from Brisbane, Australia | https://commons.wikimedia.org/wiki/File:Auxiliary_Battery_%26_CTEK_charger.jpg |
 | wm_130249013.jpg | Laineema | https://commons.wikimedia.org/wiki/File:Panasonic_caos_Battery_%E8%87%AA%E5%8B%95%E8%BB%8A%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC_(14101874829).jpg |
 | wm_186908564.jpg | Shixart1985 | https://commons.wikimedia.org/wiki/File:Car_battery_placed_on_a_dirty_hood_of_a_vehicle_in_a_parking_area.jpg |
 | wm_22052951.jpg | Yamaha Watercraft Group | https://commons.wikimedia.org/wiki/File:Yuasa_WaveRunner_Battery.jpg |
 | wm_22336061.jpg | Emilian Robert Vicol | https://commons.wikimedia.org/wiki/File:VRLA_Valve-Regulated-Lead-Acid-Batteries_82645.jpg |
 | wm_34371498.jpg | Israel Defense Forces | https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_Detonator_Room_in_Secret_Hezbollah_Bunker.jpg |
+| wm_197293166.jpg | Shixart1985 | https://commons.wikimedia.org/wiki/File:A_clear_glass_of_water_sits_next_to_a_laptop.jpg |
+| wm_37144180.jpg | Aaron Patterson from Redding CA | https://commons.wikimedia.org/wiki/File:HP_Pavilion_dv2000_laptop.jpg |
+| wm_98873826.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5161488491).jpg |
+| wm_98873828.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5161476213).jpg |
+| wm_98873829.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5161472503).jpg |
+| wm_98873832.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5161463267).jpg |
+| wm_98873835.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5161460107).jpg |
+| wm_98873836.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5162060506).jpg |
+| wm_98873839.jpg | Patrick from Garbsen, Germany | https://commons.wikimedia.org/wiki/File:Thinkpad_L412_(5161443473).jpg |
+| wm_121363913.jpg | Wang Yu Ching / Office of the President, Republic of China (Taiwan) (中華民國總統府) | https://commons.wikimedia.org/wiki/File:08.02_%E7%B8%BD%E7%B5%B1%E5%87%BA%E5%B8%AD%E3%80%8C%E4%B8%AD%E8%8F%AF%E9%9B%BB%E4%BF%A1%E8%81%B7%E5%A0%B4%E4%BA%92%E5%8A%A9%E6%95%99%E4%BF%9D%E6%9C%8D%E5%8B%99%E4%B8%AD%E5%BF%83%E9%96%8B%E5%B9%95%E5%85%B8%E7%A6%AE%E3%80%8D_(52257662603).jpg |
 | wm_33399174.jpg | The Conmunity - Pop Culture Geek from Los Angeles, CA, USA | https://commons.wikimedia.org/wiki/File:CES_2012_-_Goal_Zero_(6937868869).jpg |
 | wm_33399175.jpg | The Conmunity - Pop Culture Geek from Los Angeles, CA, USA | https://commons.wikimedia.org/wiki/File:CES_2012_-_Goal_Zero_(6791752228).jpg |
 | wm_109928497.jpg | Steve Nagata | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL301-K_20120530.jpg |
@@ -164,7 +188,10 @@
 | wm_28144364.jpg | Intel Free Press | https://commons.wikimedia.org/wiki/File:Powerstick_USB_Portable_Charger.jpg |
 | wm_34113391.jpg | Vernon Chan | https://commons.wikimedia.org/wiki/File:Batterie_externe_Xiaomi_10400_mAh.jpg |
 | wm_68594583.jpg | Tony Webster from Minneapolis, Minnesota, United States | https://commons.wikimedia.org/wiki/File:Anker_Astro_E7_Battery_USB_Charging_Power_Pack_(17490679595).jpg |
+| wm_119820673.jpg | Kecko from Eastern Switzerland | https://commons.wikimedia.org/wiki/File:Bad_Ragaz_-_Former_Munitions_Dump_Buel_II_(26572222507).jpg |
+| wm_159724024.jpg | Cezary Borysiuk | https://commons.wikimedia.org/wiki/File:Flashlight_(4497211501).jpg |
 | wm_189036922.jpg | The Marmot | https://commons.wikimedia.org/wiki/File:5.11Tactical_Flashlight_(7274746602).jpg |
+| wm_32724989.jpg | Darron Birgenheier from Reno, NV, USA | https://commons.wikimedia.org/wiki/File:Fenix_P1D_LED_flashlight_(2739718566).jpg |
 | wm_129334455.jpg | Master Of Bad Composition and Framing | https://commons.wikimedia.org/wiki/File:Broadcom-fxo-wifi-router-13_23161493174_o.jpg |
 | wm_129724392.jpg | Tolbxela | https://commons.wikimedia.org/wiki/File:Kabel_Modem_Hitron_CVE-30360.jpg |
 | wm_129724393.jpg | Tolbxela | https://commons.wikimedia.org/wiki/File:Kabel_Modem_Hitron_CVE-30360_-_8563158548.jpg |
@@ -178,6 +205,23 @@
 | wm_5028428.jpg | juan angeles cruz | https://commons.wikimedia.org/wiki/File:Jcacrouter_air.JPG |
 | wm_70406956.jpg | https://homethods.com/ | https://commons.wikimedia.org/wiki/File:Google_WiFi_router.png |
 | wm_77462955.jpg | audioreservoir | https://commons.wikimedia.org/wiki/File:Thomson_SpeedTouch_510_20130812.jpg |
+| wm_112247433.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2021_-_App_EN6_3937_(51650223560).jpg |
+| wm_112247436.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2021_-_App_EN6_3945_(51650029554).jpg |
+| wm_112266279.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2021_-_Registration_DG1_8207_(51647063228).jpg |
+| wm_112266280.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2021_-_Registration_DG1_8204_(51646844956).jpg |
+| wm_112302532.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2021_-_App_EN6_6560_(51654236493).jpg |
+| wm_112302533.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2021_-_App_EN6_6543_(51654232883).jpg |
+| wm_115190255.jpg | Tamaki Sono | https://commons.wikimedia.org/wiki/File:2016-10-19_mobile_phones.jpg |
+| wm_124986235.jpg | Web Summit | https://commons.wikimedia.org/wiki/File:2022_-_App_EN6_9793_(52474720845).jpg |
+| wm_50995968.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:Acer_Liquid_Jade_Primo_(24368943802).jpg |
+| wm_50995975.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:Acer_Liquid_Jade_Primo_(24181663630).jpg |
+| wm_50995977.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:Acer_Liquid_Jade_Primo_(24477228835).jpg |
+| wm_51017153.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:ACER_Liquid_Jade_S_(16862425811).jpg |
+| wm_51017156.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:ACER_Liquid_Jade_S_(16863453405).jpg |
+| wm_51017158.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:ACER_Liquid_Jade_S_(16862298122).jpg |
+| wm_51057739.jpg | Maurizio Pesce from Milan, Italia | https://commons.wikimedia.org/wiki/File:ACER_Liquid_Z5_smartphone_(15184754796).jpg |
+| wm_57001065.jpg | cogdogblog | https://commons.wikimedia.org/wiki/File:2011-365-348_A_Tale_of_Two_Phones_(6514803505).jpg |
+| wm_105211022.jpg | Chad Cooper from Buffalo | https://commons.wikimedia.org/wiki/File:Angular_(8554878983).jpg |
 | wm_175875136.jpg | aaltonen | https://commons.wikimedia.org/wiki/File:IBM_Linux_Lab_at_UMass_Amherst_-_IMG_0693.jpg |
 | wm_42195601.jpg | MiNe | https://commons.wikimedia.org/wiki/File:APC_BR700G-TW_20140114.jpg |
 | oi_00710a1936574ff7_0.jpg | raneko | https://www.flickr.com/photos/raneko/2981134363 |
@@ -487,7 +531,6 @@
 | oi_1f40f41fc5c3f025_0.jpg | Kitmondo Marketplace | https://www.flickr.com/photos/kitmondo/15983499695 |
 | oi_1f690843cac29d68_0.jpg | Katrine Thielke | https://www.flickr.com/photos/emme-dk/135950672 |
 | oi_277c414990187a93_0.jpg | Patrick Wallace | https://www.flickr.com/photos/39996845@N07/3676912088 |
-| oi_2914a357e04fdc8f_0.jpg | Cezary Borysiuk | https://www.flickr.com/photos/cezaryborysiuk/4497211501 |
 | oi_2bf47a3721bb3736_0.jpg | James Case | https://www.flickr.com/photos/capcase/9332901176 |
 | oi_2fceae74bc5ef825_0.jpg | brian.ch | https://www.flickr.com/photos/zomgitsbrian/4138342721 |
 | oi_384bdc29b57e6b0b_0.jpg | contropa.com | https://www.flickr.com/photos/foxumon/5114477671 |
@@ -867,6 +910,148 @@
 | oi_c9d9ca0e414811d0_il.jpg | Alper Çuğun | https://www.flickr.com/photos/alper/5123375904 |
 | oi_d1d061f57a7bd9a7_il.jpg | yamamoto yousuke | https://www.flickr.com/photos/yousukezan/3692544901 |
 | oi_ee8c78541a4ecc7b_il.jpg | Pelle Sten | https://www.flickr.com/photos/pellesten/3958758733 |
+| cc_1014951114.jpg | LosAnheles | https://www.flickr.com/photos/37319092@N00/1014951114/ |
+| cc_1198901607.jpg | Ryan Frost | https://www.flickr.com/photos/10666258@N07/1198901607/ |
+| cc_2046238900.jpg | fasteddy760 | https://www.flickr.com/photos/12325836@N06/2046238900/ |
+| cc_2254069550.jpg | Draco2008 | https://www.flickr.com/photos/23448975@N04/2254069550/ |
+| cc_3148183090.jpg | SNappa2006 | https://www.flickr.com/photos/65613740@N00/3148183090/ |
+| cc_3849332031.jpg | Charles Williams | https://www.flickr.com/photos/99652207@N00/3849332031/ |
+| cc_3849340725.jpg | Charles Williams | https://www.flickr.com/photos/99652207@N00/3849340725/ |
+| cc_3850135778.jpg | Charles Williams | https://www.flickr.com/photos/99652207@N00/3850135778/ |
+| cc_423164320.jpg | david.dolphin | https://www.flickr.com/photos/33539684@N00/423164320/ |
+| cc_4775634766.jpg | Todd Huffman | https://www.flickr.com/photos/99287245@N00/4775634766/ |
+| cc_4921571165.jpg | ryochiji | https://www.flickr.com/photos/66685169@N00/4921571165/ |
+| cc_50896674.jpg | Elsie esq. | https://www.flickr.com/photos/61132483@N00/50896674/ |
+| cc_6947654888.jpg | andyarthur | https://www.flickr.com/photos/45846171@N04/6947654888/ |
+| cc_6947657704.jpg | andyarthur | https://www.flickr.com/photos/45846171@N04/6947657704/ |
+| cc_6947660202.jpg | andyarthur | https://www.flickr.com/photos/45846171@N04/6947660202/ |
+| cc_6947668682.jpg | andyarthur | https://www.flickr.com/photos/45846171@N04/6947668682/ |
+| cc_72610850.jpg | sylvar | https://www.flickr.com/photos/44124401501@N01/72610850/ |
+| cc_831416888.jpg | exfordy | https://www.flickr.com/photos/32659528@N00/831416888/ |
+| cc_8480754316.jpg | zombieite | https://www.flickr.com/photos/78593866@N00/8480754316/ |
+| cc_8611287771.jpg | MikeBlogs | https://www.flickr.com/photos/31477768@N00/8611287771/ |
+| cc_10185792214.jpg | bebal | https://www.flickr.com/photos/54881156@N00/10185792214/ |
+| cc_10227129553.jpg | Compudemano | https://www.flickr.com/photos/44797427@N08/10227129553/ |
+| cc_10259602896.jpg | uka0310 | https://www.flickr.com/photos/22867977@N03/10259602896/ |
+| cc_10259610975.jpg | uka0310 | https://www.flickr.com/photos/22867977@N03/10259610975/ |
+| cc_10534847055.jpg | Spinnn | https://www.flickr.com/photos/13871787@N00/10534847055/ |
+| cc_10702926095.jpg | avisgrid | https://www.flickr.com/photos/107779013@N02/10702926095/ |
+| cc_10705632744.jpg | Sinchen.Lin | https://www.flickr.com/photos/24539319@N07/10705632744/ |
+| cc_11625353823.jpg | othree | https://www.flickr.com/photos/12452841@N00/11625353823/ |
+| cc_11678404943.jpg | AskDaveTaylor | https://www.flickr.com/photos/37913642@N00/11678404943/ |
+| cc_11927987966.jpg | IDAPT | https://www.flickr.com/photos/62787487@N06/11927987966/ |
+| cc_11987643033.jpg | Cangul | https://www.flickr.com/photos/12802745@N00/11987643033/ |
+| cc_12073560935.jpg | David Berkowitz | https://www.flickr.com/photos/25897810@N00/12073560935/ |
+| cc_13620988794.jpg | IDAPT | https://www.flickr.com/photos/62787487@N06/13620988794/ |
+| cc_13796185565.jpg | Johan Lange | https://www.flickr.com/photos/67033974@N00/13796185565/ |
+| cc_1491906870.jpg | Malkav | https://www.flickr.com/photos/67025584@N00/1491906870/ |
+| cc_2363730019.jpg | feesta | https://www.flickr.com/photos/45527691@N00/2363730019/ |
+| cc_2448714805.jpg | robertnelson | https://www.flickr.com/photos/67122552@N00/2448714805/ |
+| cc_2675804529.jpg | Masaru Kamikura | https://www.flickr.com/photos/20119192@N00/2675804529/ |
+| cc_2792760247.jpg | miguelb | https://www.flickr.com/photos/40838054@N00/2792760247/ |
+| cc_2926487143.jpg | Glenn Batuyong | https://www.flickr.com/photos/21050065@N06/2926487143/ |
+| cc_3192359077.jpg | theogeo | https://www.flickr.com/photos/91252560@N00/3192359077/ |
+| cc_3620178459.jpg | @MSG | https://www.flickr.com/photos/7774088@N08/3620178459/ |
+| cc_3807108652.jpg | beve4 | https://www.flickr.com/photos/26958633@N02/3807108652/ |
+| cc_3904224023.jpg | whatleydude | https://www.flickr.com/photos/85318305@N00/3904224023/ |
+| cc_3959230434.jpg | dbgg1979 | https://www.flickr.com/photos/11538141@N08/3959230434/ |
+| cc_4330291602.jpg | yto | https://www.flickr.com/photos/27983255@N00/4330291602/ |
+| cc_4569344320.jpg | yoppy | https://www.flickr.com/photos/44124362019@N01/4569344320/ |
+| cc_4598831939.jpg | edkohler | https://www.flickr.com/photos/45078337@N00/4598831939/ |
+| cc_4601865200.jpg | Mingo.nl | https://www.flickr.com/photos/31353185@N00/4601865200/ |
+| cc_4636570073.jpg | GillyBerlin | https://www.flickr.com/photos/92748110@N00/4636570073/ |
+| cc_4982698327.jpg | yoppy | https://www.flickr.com/photos/44124362019@N01/4982698327/ |
+| cc_4984706677.jpg | akiraak2 | https://www.flickr.com/photos/17032975@N00/4984706677/ |
+| cc_5149847769.jpg | 246-You | https://www.flickr.com/photos/7274020@N06/5149847769/ |
+| cc_5181659840.jpg | GillyBerlin | https://www.flickr.com/photos/92748110@N00/5181659840/ |
+| cc_5359147001.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/5359147001/ |
+| cc_5359147197.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/5359147197/ |
+| cc_5360225628.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/5360225628/ |
+| cc_5518874661.jpg | dhaun | https://www.flickr.com/photos/64738120@N00/5518874661/ |
+| cc_5585790170.jpg | yoppy | https://www.flickr.com/photos/44124362019@N01/5585790170/ |
+| cc_5614791190.jpg | Incase. | https://www.flickr.com/photos/62021300@N00/5614791190/ |
+| cc_5646027862.jpg | satta | https://www.flickr.com/photos/98144869@N00/5646027862/ |
+| cc_5682074036.jpg | sam_churchill | https://www.flickr.com/photos/32703995@N06/5682074036/ |
+| cc_5957006689.jpg | shokai | https://www.flickr.com/photos/51753258@N00/5957006689/ |
+| cc_6108505975.jpg | bizmac | https://www.flickr.com/photos/8025698@N08/6108505975/ |
+| cc_6146421357.jpg | Dai44 | https://www.flickr.com/photos/70508773@N00/6146421357/ |
+| cc_6263567275.jpg | the cardinal de la ville | https://www.flickr.com/photos/97838286@N00/6263567275/ |
+| cc_6563586825.jpg | EA1AER | https://www.flickr.com/photos/66409044@N05/6563586825/ |
+| cc_6990928880.jpg | Wolf Brüning | https://www.flickr.com/photos/36844310@N04/6990928880/ |
+| cc_7118184717.jpg | fbcampDE | https://www.flickr.com/photos/77556728@N05/7118184717/ |
+| cc_7465197668.jpg | Sinchen.Lin | https://www.flickr.com/photos/24539319@N07/7465197668/ |
+| cc_7976510273.jpg | yto | https://www.flickr.com/photos/27983255@N00/7976510273/ |
+| cc_8188678291.jpg | kalleboo | https://www.flickr.com/photos/82365211@N00/8188678291/ |
+| cc_8201593240.jpg | Elsie esq. | https://www.flickr.com/photos/61132483@N00/8201593240/ |
+| cc_8234946534.jpg | mattkrause1969 | https://www.flickr.com/photos/59134591@N00/8234946534/ |
+| cc_8308186364.jpg | thetechbuzz | https://www.flickr.com/photos/40282754@N05/8308186364/ |
+| cc_8423359002.jpg | Micky.! | https://www.flickr.com/photos/25188498@N03/8423359002/ |
+| cc_8442856163.jpg | Marius B | https://www.flickr.com/photos/56261505@N00/8442856163/ |
+| cc_8530236199.jpg | Janitors | https://www.flickr.com/photos/65265630@N03/8530236199/ |
+| cc_8535729932.jpg | Cristiano Betta | https://www.flickr.com/photos/45488928@N00/8535729932/ |
+| cc_8674066633.jpg | Sinchen.Lin | https://www.flickr.com/photos/24539319@N07/8674066633/ |
+| cc_8864745386.jpg | Sinchen.Lin | https://www.flickr.com/photos/24539319@N07/8864745386/ |
+| cc_9090309509.jpg | gilipollastv | https://www.flickr.com/photos/14387977@N03/9090309509/ |
+| cc_9116799866.jpg | osseous | https://www.flickr.com/photos/10787737@N02/9116799866/ |
+| cc_9126696473.jpg | kldillman | https://www.flickr.com/photos/48326503@N04/9126696473/ |
+| cc_9247038252.jpg | kalleboo | https://www.flickr.com/photos/82365211@N00/9247038252/ |
+| cc_9314899019.jpg | Al Pavangkanan | https://www.flickr.com/photos/46612246@N00/9314899019/ |
+| cc_9941387814.jpg | AFGE | https://www.flickr.com/photos/79684288@N00/9941387814/ |
+| cc_1401115868.jpg | zieak | https://www.flickr.com/photos/78552401@N00/1401115868/ |
+| cc_2075635654.jpg | striatic | https://www.flickr.com/photos/34427466731@N01/2075635654/ |
+| cc_262197687.jpg | Anosmia | https://www.flickr.com/photos/77846644@N00/262197687/ |
+| cc_2777962793.jpg | geishaboy500 | https://www.flickr.com/photos/49503154413@N01/2777962793/ |
+| cc_3008518148.jpg | koalazymonkey | https://www.flickr.com/photos/9544998@N04/3008518148/ |
+| cc_335150467.jpg | sonictk | https://www.flickr.com/photos/22349721@N00/335150467/ |
+| cc_4238364479.jpg | Paul L Dineen | https://www.flickr.com/photos/21983356@N00/4238364479/ |
+| cc_6539291471.jpg | Kecko | https://www.flickr.com/photos/70981241@N00/6539291471/ |
+| cc_95530175.jpg | ndrwfgg | https://www.flickr.com/photos/69024001@N00/95530175/ |
+| cc_1199129709.jpg | Dirkusmaximus | https://www.flickr.com/photos/9558858@N02/1199129709/ |
+| cc_13099440374.jpg | ㌍㍍ a.k.a. d.Joker | https://www.flickr.com/photos/115719799@N03/13099440374/ |
+| cc_13946524644.jpg | kirby wu | https://www.flickr.com/photos/14424948@N08/13946524644/ |
+| cc_1448796172.jpg | schoschie | https://www.flickr.com/photos/87569910@N00/1448796172/ |
+| cc_1464606533.jpg | roland | https://www.flickr.com/photos/35034347371@N01/1464606533/ |
+| cc_163722081.jpg | googlisti | https://www.flickr.com/photos/33257058@N00/163722081/ |
+| cc_2056968850.jpg | hr.icio | https://www.flickr.com/photos/20425995@N00/2056968850/ |
+| cc_2100796421.jpg | DeclanTM | https://www.flickr.com/photos/36006949@N00/2100796421/ |
+| cc_237953.jpg | mrbill | https://www.flickr.com/photos/41894183508@N01/237953/ |
+| cc_24076634.jpg | Jemimus | https://www.flickr.com/photos/12967790@N00/24076634/ |
+| cc_249141792.jpg | JosefRousek | https://www.flickr.com/photos/94781513@N00/249141792/ |
+| cc_2584020889.jpg | Craig-o | https://www.flickr.com/photos/68362900@N00/2584020889/ |
+| cc_2584850830.jpg | Craig-o | https://www.flickr.com/photos/68362900@N00/2584850830/ |
+| cc_2782030448.jpg | feesta | https://www.flickr.com/photos/45527691@N00/2782030448/ |
+| cc_2835160856.jpg | Ben Mason | https://www.flickr.com/photos/8477934@N03/2835160856/ |
+| cc_3409580561.jpg | nan palmero | https://www.flickr.com/photos/97402086@N00/3409580561/ |
+| cc_3502785071.jpg | kainr | https://www.flickr.com/photos/23401759@N00/3502785071/ |
+| cc_3920087337.jpg | jeffisageek | https://www.flickr.com/photos/99628798@N00/3920087337/ |
+| cc_3937718731.jpg | whatleydude | https://www.flickr.com/photos/85318305@N00/3937718731/ |
+| cc_4061199414.jpg | andrewrendell | https://www.flickr.com/photos/27526427@N05/4061199414/ |
+| cc_416517158.jpg | Cristiano Betta | https://www.flickr.com/photos/45488928@N00/416517158/ |
+| cc_421395397.jpg | david.dolphin | https://www.flickr.com/photos/33539684@N00/421395397/ |
+| cc_421395410.jpg | david.dolphin | https://www.flickr.com/photos/33539684@N00/421395410/ |
+| cc_4257188606.jpg | Sean MacEntee | https://www.flickr.com/photos/18090920@N07/4257188606/ |
+| cc_4271097701.jpg | Andrew Currie | https://www.flickr.com/photos/54329815@N00/4271097701/ |
+| cc_458064928.jpg | tawalker | https://www.flickr.com/photos/30139045@N00/458064928/ |
+| cc_4932198489.jpg | Nima Badiey | https://www.flickr.com/photos/63298932@N00/4932198489/ |
+| cc_5309867377.jpg | bfishadow | https://www.flickr.com/photos/61368956@N00/5309867377/ |
+| cc_5377257505.jpg | tawalker | https://www.flickr.com/photos/30139045@N00/5377257505/ |
+| cc_5494659909.jpg | Per Olof Forsberg | https://www.flickr.com/photos/55907694@N04/5494659909/ |
+| cc_5495250916.jpg | Per Olof Forsberg | https://www.flickr.com/photos/55907694@N04/5495250916/ |
+| cc_6058332451.jpg | bandyroos | https://www.flickr.com/photos/71482150@N00/6058332451/ |
+| cc_6168483285.jpg | Keith Williamson | https://www.flickr.com/photos/34673186@N03/6168483285/ |
+| cc_6411094853.jpg | Alexander Kachkaev | https://www.flickr.com/photos/42892566@N08/6411094853/ |
+| cc_6625454.jpg | mrbill | https://www.flickr.com/photos/41894183508@N01/6625454/ |
+| cc_7078398327.jpg | openfly | https://www.flickr.com/photos/31040609@N02/7078398327/ |
+| cc_7188406792.jpg | Tilemahos Efthimiadis | https://www.flickr.com/photos/64379474@N00/7188406792/ |
+| cc_8728994145.jpg | Kai Hendry | https://www.flickr.com/photos/16105436@N00/8728994145/ |
+| cc_9711493180.jpg | Docklandsboy | https://www.flickr.com/photos/40246732@N00/9711493180/ |
+| cc_9736658840.jpg | Sean MacEntee | https://www.flickr.com/photos/18090920@N07/9736658840/ |
+| cc_2635516072.jpg | harrysachz | https://www.flickr.com/photos/86421529@N00/2635516072/ |
+| cc_3837185723.jpg | LeandroPerini | https://www.flickr.com/photos/31235649@N03/3837185723/ |
+| cc_5769658640.jpg | AFresh1 | https://www.flickr.com/photos/39976636@N03/5769658640/ |
+| cc_6101842687.jpg | Keith Williamson | https://www.flickr.com/photos/34673186@N03/6101842687/ |
+| cc_8117507036.jpg | AFresh1 | https://www.flickr.com/photos/39976636@N03/8117507036/ |
+| cc_9819070865.jpg | leeleblanc | https://www.flickr.com/photos/21369373@N00/9819070865/ |
 
 ### device_type: CC-BY-2.0-DE
 
@@ -878,6 +1063,7 @@
 
 | Файл | Автор | Источник |
 |---|---|---|
+| wm_1721788.jpg | User:Husky | https://commons.wikimedia.org/wiki/File:Benq_joybook.jpg |
 | wm_2900809.jpg | http://en.wikipedia.org/wiki/Image:1899_Eveready_flashlight.jpg y http://www.flashlightmuseum.com/flashlight_view.cfm?item_number=EV00655 | https://commons.wikimedia.org/wiki/File:1899_Eveready_flashlight.jpg |
 | wm_12393186.jpg | Lijorijo at Malayalam Wikipedia | https://commons.wikimedia.org/wiki/File:BSNL-ADSL_Modem.JPG |
 | wm_14695803.jpg | The original uploader was Danny.umd at Chinese Wikipedia. | https://commons.wikimedia.org/wiki/File:Cc25-2006-08-02-UPS.jpg |
@@ -887,7 +1073,10 @@
 | Файл | Автор | Источник |
 |---|---|---|
 | wm_6883557.jpg | Frettie | https://commons.wikimedia.org/wiki/File:Detail_of_automobile_battery_pack_in_1,2_HTP_in_%C5%A0koda_Fabia_I.jpg |
+| wm_110792069.jpg | Wikström, Johan | https://commons.wikimedia.org/wiki/File:IBM_Thinkpad_360CE_(1).jpg |
+| wm_90178711.jpg | Medessec (talk) | https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_310ED.jpg |
 | wm_72735520.jpg | KarleHorn | https://commons.wikimedia.org/wiki/File:Powerbank_acme.JPG |
+| wm_17051351.jpg | Lucasbosch | https://commons.wikimedia.org/wiki/File:LED_Lenser_T7.jpg |
 | wm_12800956.jpg | PatricioAlexanderWiki | https://commons.wikimedia.org/wiki/File:WBM760A.png |
 | wm_12800970.jpg | PatricioAlexanderWiki | https://commons.wikimedia.org/wiki/File:TM402G.png |
 | wm_17907707.jpg | Polluks | https://commons.wikimedia.org/wiki/File:B2n.jpg |
@@ -901,10 +1090,15 @@
 | Файл | Автор | Источник |
 |---|---|---|
 | wm_133576165.jpg | Naturpuur | https://commons.wikimedia.org/wiki/File:Bergbaumuseum_(ehemals_Rudolfschacht)_Bad_Bleiberg,_K%C3%A4rnten_05.jpg |
+| wm_119598140.jpg | Mehade Hasan | https://commons.wikimedia.org/wiki/File:Green_mobile_phone_of_brand_Lecom_in_India.jpg |
+| wm_161817319.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:1970s_solar_power_calculator_Omron_8202_by_Omron_Tateisi_Electronics_Japan.jpg |
+| wm_162577886.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:1970s_or_earlier_Elega_DR_243C_stereo_headphones_made_in_Japan.jpg |
+| wm_162578985.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:1970s_or_earlier_Queen_505_8_Ohm_headphones_made_in_Japan.jpg |
 | wm_197410553.jpg | P1898 | https://commons.wikimedia.org/wiki/File:BLUETTI_2026-08-12.jpg |
 | wm_151470857.jpg | Logant547 | https://commons.wikimedia.org/wiki/File:USB-C_cable_connected_to_a_powerbank.jpg |
 | wm_80409416.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_and_cable.jpg |
 | wm_80409700.jpg | Saucy | https://commons.wikimedia.org/wiki/File:Anker_power_bank_lit.jpg |
+| wm_186805087.jpg | Alexdarek | https://commons.wikimedia.org/wiki/File:ZI%C5%81_-_Battery-free_flashlight,_dynamo-powered.jpg |
 | wm_197811893.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:Circa_1960_Daimon_8028_flashlight_manufactured_by_Daimon_Werke_Berlin_Germany_view_2.jpg |
 | wm_197811894.jpg | R. Henrik Nilsson | https://commons.wikimedia.org/wiki/File:Circa_1960_Daimon_8028_flashlight_manufactured_by_Daimon_Werke_Berlin_Germany_view_1.jpg |
 | wm_53047809.jpg | FMVBIBLO | https://commons.wikimedia.org/wiki/File:Fluorescent_BF-641.JPG |
@@ -1008,6 +1202,12 @@
 
 | Файл | Автор | Источник |
 |---|---|---|
+| wm_856697.jpg | aplumb (Andrew Plumb) | https://commons.wikimedia.org/wiki/File:MacBook_Pro_17.jpg |
+| wm_127932515.jpg | Tebo Steele from Plymouth, England | https://commons.wikimedia.org/wiki/File:Control_edited_(52497748114).jpg |
+| wm_149439236.jpg | Artem M. | https://commons.wikimedia.org/wiki/File:A4tech_XL-755BK-_5_%D0%B1%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D1%85_%D0%BA%D0%BD%D0%BE%D0%BF%D0%BE%D0%BA_(8925584376).jpg |
+| wm_149439243.jpg | Artem M. | https://commons.wikimedia.org/wiki/File:A4tech_XL-755BK_(8924973085).jpg |
+| wm_23281098.jpg | oomlout | https://commons.wikimedia.org/wiki/File:A-B_Usb_Cable.jpg |
+| wm_35150305.jpg | Kennosuke Yamaguchi | https://commons.wikimedia.org/wiki/File:BRAVIA_%E3%83%AA%E3%83%A2%E3%82%B3%E3%83%B3_open_(206819747).jpg |
 | wm_128559287.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_005_(6084664520).jpg |
 | wm_128559288.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_003_(6084664446).jpg |
 | wm_128559289.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_001_(6084664362).jpg |
@@ -1027,12 +1227,29 @@
 | wm_128559317.jpg | TAKA@P.P.R.S | https://commons.wikimedia.org/wiki/File:Panasonic_QE-PL201_020_(6180203623).jpg |
 | wm_37569614.jpg | nijanthan_v | https://commons.wikimedia.org/wiki/File:Xiaomi_PowerBank.jpg |
 | wm_38637067.jpg | Guy Sie | https://commons.wikimedia.org/wiki/File:Xiaomi_Powerbank.jpg |
+| wm_159724110.jpg | Connie Posites | https://commons.wikimedia.org/wiki/File:Flashlight_(12640076775).jpg |
+| wm_159724196.jpg | Benjamin White from Lexington, Kentucky | https://commons.wikimedia.org/wiki/File:Flashlight_(51852112087).jpg |
+| wm_159724218.jpg | Joe Loong from Reston, USA | https://commons.wikimedia.org/wiki/File:DSCF5172_(2661825820).jpg |
 | wm_163671541.jpg | Mike W. from Vancouver, Canada | https://commons.wikimedia.org/wiki/File:Hand_Pressing_Flashlight_-1_(1272953239).jpg |
+| wm_26464579.jpg | redjar | https://commons.wikimedia.org/wiki/File:Maglite_Flashlight.jpg |
 | wm_131348516.jpg | Haydn Blackey from Cardiff, Wales | https://commons.wikimedia.org/wiki/File:Mesh_WiFi_System_Router_(50551414866).jpg |
 | wm_141674935.jpg | Kent Madsen | https://commons.wikimedia.org/wiki/File:YouSee_Modem,_on_a_wall.jpg |
 | wm_5028418.jpg | juan angeles cruz | https://commons.wikimedia.org/wiki/File:Jcacmodem_megacable.JPG |
 | wm_8107837.jpg | YO Pictureve | https://commons.wikimedia.org/wiki/File:Modem_telmex_infinitum.jpg |
+| wm_59825610.jpg | Devan Hsu | https://commons.wikimedia.org/wiki/File:ASUS_ZenFone_AR_rear_20170603b.jpg |
 | wm_115752357.jpg | Jon Parise | https://commons.wikimedia.org/wiki/File:RIT_CSH_-_MCP%27s_UPS_(183856016).jpg |
+
+### device_type: CC-BY-SA-2.0-FR
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_11560258.jpg | Rama | https://commons.wikimedia.org/wiki/File:HP_620LX_-_IMG_5469.jpg |
+
+### device_type: [CC-BY-SA-2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_52199824.jpg | User:Geographer | https://commons.wikimedia.org/wiki/File:Minimaglite.jpg |
 
 ### device_type: [CC-BY-SA-3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
@@ -1054,25 +1271,56 @@
 | wm_29327249.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Kymco_KTX7A-BS_20130930.jpg |
 | wm_31021861.jpg | User:Bullenwächter | https://commons.wikimedia.org/wiki/File:Puffed_up_AGM_battery.jpg |
 | wm_3247500.jpg | bela Nemeth | https://commons.wikimedia.org/wiki/File:Akumulator.jpg |
+| wm_1721789.jpg | User:Husky | https://commons.wikimedia.org/wiki/File:Benq_joybook_transparent.png |
+| wm_41473740.jpg | https://es.ifixit.com/User/524640/Sam+Lionheart | https://commons.wikimedia.org/wiki/File:Macbook_Air.jpg |
+| wm_23719903.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:2007_Sampo_JF-B721VL.jpg |
+| wm_30285124.jpg | Zamanological | https://commons.wikimedia.org/wiki/File:3_buttoned_wheel_mouse_(white).jpg |
+| wm_4791387.jpg | Gavigan | https://commons.wikimedia.org/wiki/File:MMI_RATP.JPG |
+| wm_696763.jpg | Qurren | https://commons.wikimedia.org/wiki/File:2-buttons_mouse.jpg |
+| wm_81389263.jpg | Matthew Bellemare | https://commons.wikimedia.org/wiki/File:30_105_Remote_(145396727).jpeg |
+| wm_98675637.jpg | Kattin | https://commons.wikimedia.org/wiki/File:98mouse.jpg |
 | wm_16497052.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerAstro.jpg |
 | wm_16497053.jpg | Vaky z | https://commons.wikimedia.org/wiki/File:AnkerSlimtalk.jpg |
 | wm_193204981.jpg | ItzANormalFioko | https://commons.wikimedia.org/wiki/File:Powerbank_Trust_24677-02.jpg |
 | wm_29683229.jpg | photo: Qurren (talk) Taken with Canon IXY 10S (Digital IXUS 210) | https://commons.wikimedia.org/wiki/File:Muji_Rechargeable_Battery_for_Smartphone_5000mAh_MB50-MJ.jpg |
 | wm_32451433.jpg | Ilya Plekhanov | https://commons.wikimedia.org/wiki/File:Power_bank.JPG |
+| wm_126038575.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:EMOS_E-1631-1.JPG |
+| wm_12837248.jpg | Wouter Hagens | https://commons.wikimedia.org/wiki/File:Knijpkat_lantaarn.jpg |
+| wm_1379562.jpg | The original uploader was MONSTER at Portuguese Wikipedia. | https://commons.wikimedia.org/wiki/File:Maglite4.PNG |
+| wm_1379577.jpg | Original uploader was MONSTER at pt.wikipedia | https://commons.wikimedia.org/wiki/File:Maglite2.PNG |
+| wm_1379584.jpg | Original uploader was MONSTER at pt.wikipedia | https://commons.wikimedia.org/wiki/File:Maglite1.PNG |
+| wm_15590292.jpg | Tam at German Wikipedia | https://commons.wikimedia.org/wiki/File:Verschiedene_Maglite_Lampen.jpg |
+| wm_15926060.jpg | Darekm135 | https://commons.wikimedia.org/wiki/File:Latarka_z_dynamo_-_prod._ZSRR_-_lata_80._XX_w..jpg |
 | wm_18157044.jpg | Pastorius | https://commons.wikimedia.org/wiki/File:BaterkaEmos.jpg |
+| wm_18253417.jpg | Andy Dingley | https://commons.wikimedia.org/wiki/File:Philips_WW2_dynamo_torch.jpg |
+| wm_1930153.jpg | The original uploader was Legirons at English Wikipedia. | https://commons.wikimedia.org/wiki/File:LedFlashlight.jpg |
+| wm_20526587.jpg | Zhantong Zhang | https://commons.wikimedia.org/wiki/File:A_Flashlight.jpg |
 | wm_228436.jpg | User:Jarlhelm | https://commons.wikimedia.org/wiki/File:Dynamo_flashlight.JPG |
 | wm_24507569.jpg | Lionel Allorge | https://commons.wikimedia.org/wiki/File:Keychain_dynamo_flashlight_1.jpg |
 | wm_24507575.jpg | Lionel Allorge | https://commons.wikimedia.org/wiki/File:Keychain_dynamo_flashlight_2.jpg |
 | wm_24823377.jpg | FMVBIBLO | https://commons.wikimedia.org/wiki/File:%E3%82%B3%E3%83%BC%E3%83%89%E3%83%AC%E3%82%B9%E8%9B%8D%E5%85%89%E7%81%AF_%E3%83%8A%E3%82%B7%E3%83%A7%E3%83%8A%E3%83%AB_BF-641.JPG |
 | wm_24936822.jpg | Hanabishi | https://commons.wikimedia.org/wiki/File:Halogenlight.JPG |
+| wm_2537166.jpg | Ntoshi | https://commons.wikimedia.org/wiki/File:A_key_ring-shaped_flashlight.JPG |
+| wm_2537168.jpg | Ntoshi | https://commons.wikimedia.org/wiki/File:A_lantern-shaped_flashlight.JPG |
 | wm_2537170.jpg | Ntoshi | https://commons.wikimedia.org/wiki/File:A_pen-shaped_flashlight.JPG |
 | wm_25634209.jpg | Peter Southwood | https://commons.wikimedia.org/wiki/File:Beam_angle_comparison_between_two_dive_lights_with_the_same_LED_P4177471.JPG |
+| wm_25634211.jpg | Peter Southwood | https://commons.wikimedia.org/wiki/File:Comparison_between_two_dive_lights_with_the_same_LED_P4177476.JPG |
 | wm_2650057.jpg | C'est moi-wp-es | https://commons.wikimedia.org/wiki/File:Lamp12345.jpg |
+| wm_29967187.jpg | Carnby | https://commons.wikimedia.org/wiki/File:Lampada_ricaricabile_LED.jpg |
+| wm_32848218.jpg | Johann H. Addicks - addicks@gmx.net | https://commons.wikimedia.org/wiki/File:LED-Taschenlampe_Alu_Flutlicht.jpg |
+| wm_35365571.jpg | Lucasbosch | https://commons.wikimedia.org/wiki/File:LED_LENSER_T7M_LED_flashlight.png |
+| wm_3786858.jpg | Andrey Butko | https://commons.wikimedia.org/wiki/File:Donetsk_rm_39.jpg |
 | wm_4141634.jpg | Torindkflt | https://commons.wikimedia.org/wiki/File:Handheld_Flashlight_Radio.jpg |
+| wm_43892259.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:USSR_flashlight.JPG |
+| wm_52867659.jpg | By Richard Wheeler (Zephyris) 2007. | https://commons.wikimedia.org/wiki/File:Shaking_Torch.jpg |
+| wm_5840425.jpg | Wuzur | https://commons.wikimedia.org/wiki/File:Flashlight_(Wuzur).jpg |
 | wm_62560236.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:LH-150A.JPG |
 | wm_65909702.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:LH-15A.JPG |
 | wm_67036839.jpg | Dmitry G | https://commons.wikimedia.org/wiki/File:V-002R.JPG |
 | wm_7311570.jpg | Doug Coldwell | https://commons.wikimedia.org/wiki/File:1899_flashlight.jpg |
+| wm_7544719.jpg | Torindkflt | https://commons.wikimedia.org/wiki/File:DisposableFlashlight.jpg |
+| wm_8877437.jpg | Arsharpe at English Wikibooks | https://commons.wikimedia.org/wiki/File:Goose_neck_torch.jpg |
+| wm_92942312.jpg | KMJ, Nordelch | https://commons.wikimedia.org/wiki/File:MagLiteFlashlight.jpg |
 | wm_10275390.jpg | Feureau | https://commons.wikimedia.org/wiki/File:Linksys_ADSL_Modem_AM300.jpg |
 | wm_10275400.jpg | Feureau | https://commons.wikimedia.org/wiki/File:Linksys_ADSL_Modem_AM300_ethernet,_USB,_and_phone_line_ports.jpg |
 | wm_104775005.jpg | e3uematsu | https://commons.wikimedia.org/wiki/File:NEC_ADSL_modem_WD735GV.JPG |
@@ -1118,6 +1366,26 @@
 | wm_8375353.jpg | The original uploader was Lcj at Polish Wikipedia. | https://commons.wikimedia.org/wiki/File:Modemy_voip2.png |
 | wm_8390903.jpg | The original uploader was Lcj at Polish Wikipedia. | https://commons.wikimedia.org/wiki/File:Cable_modem_Motorola_V.png |
 | wm_9914976.jpg | Soloviev at Polish Wikipedia | https://commons.wikimedia.org/wiki/File:Modem_Sagem_Fast_800-neostrada.jpg |
+| wm_119992100.jpg | LeonaardoG | https://commons.wikimedia.org/wiki/File:(2022)_-_Motorola_Moto_G31_2021_model.jpg |
+| wm_20060301.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:2011_SEMC_LT18i_TWPW_face.jpg |
+| wm_20060313.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:2011_SEMC_LT18i_TWPW_back.jpg |
+| wm_30770556.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:2013_Taipei_IT_Month_LG-D821_20131203.jpg |
+| wm_31036524.jpg | User:Laughingdemon | https://commons.wikimedia.org/wiki/File:A_concept_for_project_Ara-_Created_during_the_open_development_process_on_dScout-_Created_January_2014_2014-02-07_09-10.jpg |
+| wm_31197253.jpg | Ask27 | https://commons.wikimedia.org/wiki/File:2010_Samsung_Galaxy_Reliance_Mart.jpg |
+| wm_47695564.jpg | Nathanferdinand | https://commons.wikimedia.org/wiki/File:Asus_ZenFone_2_Deluxe_back_cover.jpg |
+| wm_93790358.jpg | Kth696586 | https://commons.wikimedia.org/wiki/File:20200903_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_a31.jpg |
+| wm_14491563.jpg | Bin im Garten | https://commons.wikimedia.org/wiki/File:CeBIT_2011_Samstag_PD_38.JPG |
+| wm_14491571.jpg | Bin im Garten | https://commons.wikimedia.org/wiki/File:CeBIT_2011_Samstag_PD_39.JPG |
+| wm_16743404.jpg | Thambar | https://commons.wikimedia.org/wiki/File:Biblet_01.jpg |
+| wm_18580746.jpg | Per Palmkvist Knudsen | https://commons.wikimedia.org/wiki/File:EReading_devices.JPG |
+| wm_21301953.jpg | Lucia-perry | https://commons.wikimedia.org/wiki/File:Baslate_7sch_android_tablet_computer.jpg |
+| wm_25387282.jpg | Kick555kk | https://commons.wikimedia.org/wiki/File:BookLive!Reader_Lideo%EF%BC%88%E3%83%AA%E3%83%87%E3%82%A3%E3%82%AA%EF%BC%89.jpg |
+| wm_26560130.jpg | Subhashish Panigrahi | https://commons.wikimedia.org/wiki/File:Askaash_Ubislate_tablet.jpeg |
+| wm_26613120.jpg | Subhashish Panigrahi | https://commons.wikimedia.org/wiki/File:Askaash_Ubislate_tablet1.jpeg |
+| wm_9089920.jpg | Museo8bits | https://commons.wikimedia.org/wiki/File:Cool-Er_01.JPG |
+| wm_9089929.jpg | Museo8bits | https://commons.wikimedia.org/wiki/File:Cool-Er_02.JPG |
+| wm_9306883.jpg | ItalicaGmbH | https://commons.wikimedia.org/wiki/File:Black_EM2.jpg |
+| wm_9559328.jpg | Sri s3 | https://commons.wikimedia.org/wiki/File:EGriverIDEO.JPG |
 | wm_30148869.jpg | LukaszKatlewa | https://commons.wikimedia.org/wiki/File:EVER_ups_eco_pro_700_cds.jpg |
 | wm_30148870.jpg | ever | https://commons.wikimedia.org/wiki/File:EVER_ups_sinline_3000.jpg |
 | wm_32081835.jpg | AnthDaniel | https://commons.wikimedia.org/wiki/File:UPSAPC.jpg |
@@ -1143,7 +1411,14 @@
 | wm_11338303.jpg | Banner Batterien | https://commons.wikimedia.org/wiki/File:1976_verschweisst.jpg |
 | wm_23785045.jpg | Benutzer:BaWü1949 | https://commons.wikimedia.org/wiki/File:Batterieisolierung.jpg |
 | wm_55727314.jpg | Giselher Nitz | https://commons.wikimedia.org/wiki/File:DryfitA300Blei-Gel-Akkumulator.jpeg |
+| wm_61512330.jpg | Wassertraeger (‏إنغو‎) 07:32, 3. Aug. 2017 (CEST) | https://commons.wikimedia.org/wiki/File:LED-Taschenlampe_mit_Zoom.jpg |
 | wm_22769058.jpg | Sphairon Access Services GmbH, Michael Sladek | https://commons.wikimedia.org/wiki/File:TL7201_white.jpg |
+
+### device_type: CC-BY-SA-3.0-NL
+
+| Файл | Автор | Источник |
+|---|---|---|
+| wm_33558956.jpg | Lars Curfs (Grashoofd) | https://commons.wikimedia.org/wiki/File:E-Reader_held_up.JPG |
 
 ### device_type: [CC-BY-SA-4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
@@ -1177,6 +1452,63 @@
 | wm_88900462.jpg | Rjluna2 | https://commons.wikimedia.org/wiki/File:Apc_rbc32_reverse.jpg |
 | wm_90832631.jpg | Cjp24 | https://commons.wikimedia.org/wiki/File:Lead-acid_automotive_battery,_55_Ah.jpg |
 | wm_93677878.jpg | Rainer Kamenz | https://commons.wikimedia.org/wiki/File:Starterbatterie_Blei-Calcium.jpg |
+| wm_105120835.jpg | Christopher Ross Hind | https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_300C.jpg |
+| wm_105120836.jpg | Christopher Ross Hind | https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_300C_(Windows_3.1_Desktop).jpg |
+| wm_123548798.jpg | Ahzziaa | https://commons.wikimedia.org/wiki/File:Back_of_the_PC.jpg |
+| wm_124020305.jpg | SARARODRIGUEZY | https://commons.wikimedia.org/wiki/File:Autonomia_de_la_educacion_virtual.jpg |
+| wm_127782019.jpg | NickW1129 | https://commons.wikimedia.org/wiki/File:IBM_ThinkPad_350C.png |
+| wm_131367453.jpg | Ryse93 | https://commons.wikimedia.org/wiki/File:ThinkPad_L390_6.jpg |
+| wm_131367454.jpg | Ryse93 | https://commons.wikimedia.org/wiki/File:ThinkPad_L390_4.jpg |
+| wm_131367461.jpg | Ryse93 | https://commons.wikimedia.org/wiki/File:ThinkPad_L390_5.jpg |
+| wm_196777743.jpg | Woofstarcat | https://commons.wikimedia.org/wiki/File:Acer_Aspire_A515-51.jpg |
+| wm_201941670.jpg | GeorgieCody0609 | https://commons.wikimedia.org/wiki/File:Acer_Nitro_5_at_Sunway_Pyramid.jpg |
+| wm_202558705.jpg | ChrisRebb | https://commons.wikimedia.org/wiki/File:Black_Dell_Latitude_5480.jpg |
+| wm_203950823.jpg | Ryo Gorny | https://commons.wikimedia.org/wiki/File:Asus_X50N.jpg |
+| wm_203950827.jpg | Ryo Gorny | https://commons.wikimedia.org/wiki/File:Asus_X50N_compared_to_a_Asus_cx1400Cn_chromebook.jpg |
+| wm_203950828.jpg | Ryo Gorny | https://commons.wikimedia.org/wiki/File:Asus_X50N_in_the_dark.jpg |
+| wm_203950829.jpg | Ryo Gorny | https://commons.wikimedia.org/wiki/File:Asus_X50N_Playing_music.jpg |
+| wm_45282375.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Lenovo_G500s_laptop-2903.jpg |
+| wm_4921603.jpg | Rico Shen | https://commons.wikimedia.org/wiki/File:Guang_Hua_Digital_Plaza_Launch_Acer_Aspire_One_WhiteBackground.jpg |
+| wm_49469303.jpg | Richardinsky | https://commons.wikimedia.org/wiki/File:Cozistyle_Stand_Sleeve.jpg |
+| wm_59673990.jpg | SimonWaldherr | https://commons.wikimedia.org/wiki/File:MacBook_Pro_Retina_001.jpg |
+| wm_59673991.jpg | SimonWaldherr | https://commons.wikimedia.org/wiki/File:MacBook_Pro_Retina_002.jpg |
+| wm_59673993.jpg | SimonWaldherr | https://commons.wikimedia.org/wiki/File:MacBook_Pro_Retina_003.jpg |
+| wm_64597494.jpg | SimonWaldherr | https://commons.wikimedia.org/wiki/File:MacBook_Pro_and_SurfaceBook.jpg |
+| wm_64635279.jpg | Denys Nyk. | https://commons.wikimedia.org/wiki/File:ASUS_Vivobook_X556UQ.jpg |
+| wm_64836585.jpg | SimonWaldherr | https://commons.wikimedia.org/wiki/File:MacBook_Pro_and_Surface_Book_2.jpg |
+| wm_69567612.jpg | Dienthoaiquangcao59 | https://commons.wikimedia.org/wiki/File:Lenovo_IdeaPad_320.jpg |
+| wm_74637653.jpg | Shakaweaaron | https://commons.wikimedia.org/wiki/File:Computer_Running_Raptor_Linux.jpg |
+| wm_79788524.jpg | JoshuaReen | https://commons.wikimedia.org/wiki/File:Asus_TP2015.png |
+| wm_90478582.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro,_model_A1278-8106.jpg |
+| wm_90478585.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro,_model_A1278-8107.jpg |
+| wm_90478586.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro,_model_A1278-8109.jpg |
+| wm_90478590.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro,_model_A1278-8111.jpg |
+| wm_90478593.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Apple_MacBook_Pro,_model_A1278-8112.jpg |
+| wm_91440441.jpg | Bellerofwn | https://commons.wikimedia.org/wiki/File:AnCom_A_7_307.jpg |
+| wm_107829691.jpg | Limulus | https://commons.wikimedia.org/wiki/File:AMBRA_mouse_(closeup).jpg |
+| wm_107829692.jpg | Limulus | https://commons.wikimedia.org/wiki/File:AMBRA_mouse.jpg |
+| wm_107829693.jpg | Limulus | https://commons.wikimedia.org/wiki/File:AMBRA_mouse_(underside).jpg |
+| wm_119568508.jpg | Texas Lane | https://commons.wikimedia.org/wiki/File:A_Roku_TV_Remote.jpg |
+| wm_130148889.jpg | Kskhh | https://commons.wikimedia.org/wiki/File:2_Nokia_dumb_phones.jpg |
+| wm_147244206.jpg | Photograph by Mike Peel (www.mikepeel.net). | https://commons.wikimedia.org/wiki/File:At_Morocco_2023_09.jpg |
+| wm_150275301.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Clean_Remote_Model_CR4-B.jpg |
+| wm_163050448.jpg | Besserwisser123 | https://commons.wikimedia.org/wiki/File:20250401_085756_tischtaschenrechener.jpg |
+| wm_4166649.jpg | Rico Shen | https://commons.wikimedia.org/wiki/File:2008Computex_Mio_Leap_K1.jpg |
+| wm_48846417.jpg | Tpdwkouaa | https://commons.wikimedia.org/wiki/File:Amazon_Basics_USB_cable.jpg |
+| wm_60621641.jpg | Morn | https://commons.wikimedia.org/wiki/File:Braun_4856_solar_card_calculator,_3.jpg |
+| wm_60621643.jpg | Morn | https://commons.wikimedia.org/wiki/File:Braun_4856_solar_card_calculator,_4.jpg |
+| wm_60621644.jpg | Morn | https://commons.wikimedia.org/wiki/File:Braun_4856_solar_card_calculator,_5.jpg |
+| wm_70224433.jpg | Singh852 | https://commons.wikimedia.org/wiki/File:BW5040_Bondwell.jpg |
+| wm_72257680.jpg | Rexrodo | https://commons.wikimedia.org/wiki/File:Control_de_Star_TV_Mexico.png |
+| wm_74644692.jpg | Iamheentity | https://commons.wikimedia.org/wiki/File:3.5_mm_jack.jpg |
+| wm_77188272.jpg | Dienthoaiquangcao61 | https://commons.wikimedia.org/wiki/File:Badai_Y68.jpg |
+| wm_77765425.jpg | Cadejacksoncampbell | https://commons.wikimedia.org/wiki/File:Circa_1950%27s_Television_Remote_Control_made_by_Motorola.jpg |
+| wm_86899623.jpg | Speedyizmir | https://commons.wikimedia.org/wiki/File:0g.jpg |
+| wm_93055084.jpg | Anton Ehrola | https://commons.wikimedia.org/wiki/File:2020-08_Handsfree_Jabra_2nd-view.jpg |
+| wm_93055132.jpg | Anton Ehrola | https://commons.wikimedia.org/wiki/File:2020-08_Jabra_Handsfree_headset.jpg |
+| wm_97887676.jpg | Wkoubnv | https://commons.wikimedia.org/wiki/File:3-in-1%E3%83%87%E3%83%BC%E3%82%BF%E9%80%9A%E4%BF%A1%26%E5%85%85%E9%9B%BB%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB_3.jpg |
+| wm_97887677.jpg | Wkoubnv | https://commons.wikimedia.org/wiki/File:3-in-1%E3%83%87%E3%83%BC%E3%82%BF%E9%80%9A%E4%BF%A1%26%E5%85%85%E9%9B%BB%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB_1.jpg |
+| wm_97887680.jpg | Wkoubnv | https://commons.wikimedia.org/wiki/File:3-in-1%E3%83%87%E3%83%BC%E3%82%BF%E9%80%9A%E4%BF%A1%26%E5%85%85%E9%9B%BB%E3%82%B1%E3%83%BC%E3%83%96%E3%83%AB_4.jpg |
 | wm_154031417.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Anker_SOLIX_C300X_Portable_Power_Station.jpg |
 | wm_156379443.jpg | Qurren | https://commons.wikimedia.org/wiki/File:Jackery_Explorer_1000_New_JE-1000D.jpg |
 | wm_162071042.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:EGO_Nexus_Power_Station.jpg |
@@ -1298,8 +1630,22 @@
 | wm_98422696.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210102.jpg |
 | wm_98424241.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:PowerbankEnergizerQE10007PQ20210102Back.jpg |
 | wm_102737333.jpg | Franz van Duns | https://commons.wikimedia.org/wiki/File:2021-03-30_Hand-crank_operated_generator_(dynamo_torch)_plus_backup.jpg |
+| wm_105725096.jpg | 79.214er | https://commons.wikimedia.org/wiki/File:Narva_Taschenlampe.jpg |
+| wm_113075829.jpg | VSchagow | https://commons.wikimedia.org/wiki/File:LED-Taschenlampe.jpg |
+| wm_113075830.jpg | VSchagow | https://commons.wikimedia.org/wiki/File:LED-Taschenlampe_mit_aufgesetzten_Diffusor.jpg |
+| wm_123406337.jpg | Alex P. Kok | https://commons.wikimedia.org/wiki/File:Knijpkat_type_7242_Philips_early_model_left.jpg |
+| wm_123406338.jpg | Alex P. Kok | https://commons.wikimedia.org/wiki/File:Knijpkat_type_7242_Philips_early_model_right.jpg |
+| wm_123406341.jpg | Alex P. Kok | https://commons.wikimedia.org/wiki/File:Knijpkat_type_7242PV_Philips_Valvo_Wehrmachteigentum_bottom.jpg |
+| wm_123406343.jpg | Alex P. Kok | https://commons.wikimedia.org/wiki/File:Knijpkat_type_7242PV_Philips_Valvo_Wehrmachteigentum_left.jpg |
+| wm_123406344.jpg | Alex P. Kok | https://commons.wikimedia.org/wiki/File:Knijpkat_type_7242PV_Philips_Valvo_Wehrmachteigentum_right.jpg |
+| wm_125250137.jpg | Lunaris2 | https://commons.wikimedia.org/wiki/File:Focus_Taschenlampe_komplett.jpg |
+| wm_125692066.jpg | VSchagow | https://commons.wikimedia.org/wiki/File:LED-Lenser_Miltec_Taschenlampe_2022.jpg |
+| wm_126042997.jpg | MyRepairs | https://commons.wikimedia.org/wiki/File:Taschenlampe10_Daimon_blau.jpg |
 | wm_126603756.jpg | Schekinov Alexey Victorovich | https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D0%B0%D1%80%D0%B8%D0%BA_SUPER_HEADLAMP._%D0%92%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD.jpg |
 | wm_126603757.jpg | Schekinov Alexey Victorovich | https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D0%B0%D1%80%D0%B8%D0%BA_SUPER_HEADLAMP._%D0%92%D1%8B%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD.jpg |
+| wm_127154804.jpg | TheGoodEndedHappily | https://commons.wikimedia.org/wiki/File:Knijpkat_Philips.jpg |
+| wm_138149122.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:CEAG_HE_5_EN-41354.jpg |
+| wm_138149126.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:CEAG_HE_5_EN-41355.jpg |
 | wm_140050306.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_-_led_diodov%C3%A1_01.jpg |
 | wm_140050307.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_-_led_diodov%C3%A1_02.jpg |
 | wm_149505443.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_02.jpg |
@@ -1307,14 +1653,56 @@
 | wm_149505445.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_01.jpg |
 | wm_149505448.jpg | Pohled 111 | https://commons.wikimedia.org/wiki/File:Baterka_na_baterie_bu%C5%99ty_04.jpg |
 | wm_150137685.jpg | Museuvalenciaetnologia | https://commons.wikimedia.org/wiki/File:66_LINTERNA.jpg |
+| wm_155070158.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Globaltronics_ET-0294_-5978.jpg |
+| wm_155070207.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Globaltronics_ET-0294_-5979.jpg |
 | wm_159705773.jpg | TaurusEmerald | https://commons.wikimedia.org/wiki/File:Eveready_Flashlight.jpg |
+| wm_181822313.jpg | -stk | https://commons.wikimedia.org/wiki/File:Bosch_HK_100_G_Handscheinwerfer_P1110342.jpg |
+| wm_181822314.jpg | -stk | https://commons.wikimedia.org/wiki/File:Bosch_HK_100_G_Handscheinwerfer_P1110340.jpg |
+| wm_181822315.jpg | -stk | https://commons.wikimedia.org/wiki/File:Bosch_HK_100_G_Handscheinwerfer_P1110341.jpg |
+| wm_181822316.jpg | -stk | https://commons.wikimedia.org/wiki/File:Bosch_HK_100_G_Handscheinwerfer_P1110343.jpg |
+| wm_181822317.jpg | -stk | https://commons.wikimedia.org/wiki/File:Bosch_HK_100_G_Handscheinwerfer_P1110345.jpg |
+| wm_181822318.jpg | -stk | https://commons.wikimedia.org/wiki/File:Bosch_HK_100_G_Handscheinwerfer_P1110346.jpg |
+| wm_181822535.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110349.jpg |
+| wm_181822536.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110348.jpg |
+| wm_181822537.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110347.jpg |
+| wm_181822538.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110350.jpg |
+| wm_181822540.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110351.jpg |
+| wm_181822541.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110353.jpg |
+| wm_181822542.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110354.jpg |
+| wm_181822543.jpg | -stk | https://commons.wikimedia.org/wiki/File:CEAG_SEB_5.4L_Handscheinwerfer_P1110356.jpg |
 | wm_182880205.jpg | ØTA71 | https://commons.wikimedia.org/wiki/File:Dynamo_flashlight_with_pedal_crank.jpg |
 | wm_182938183.jpg | Globeam Sachin Gupta | https://commons.wikimedia.org/wiki/File:510Ua%2BKYA%2BL._SL1280.jpg |
+| wm_36066696.jpg | Dpesek | https://commons.wikimedia.org/wiki/File:Led-flashlights.jpeg |
+| wm_36383581.jpg | El Grafo | https://commons.wikimedia.org/wiki/File:LED_black_light_flashlight.jpg |
+| wm_40238070.jpg | Andshel | https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B5_%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D0%BE%D0%BD%D0%B0%D1%80%D0%B8_%D0%BF%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0_1%D1%8020%D0%BA_%D0%B8_%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D1%8B%D0%B9_%D0%B7%D0%B0_1%D1%8037%D0%BA.JPG |
+| wm_40376263.jpg | Andshel | https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D0%B0%D1%80%D1%8C_%D0%96%D1%83%D1%87%D0%BE%D0%BA,_%D0%A1%D0%A1%D0%A1%D0%A0,_%D0%BA%D0%BE%D0%BD%D0%B5%D1%86_1980-%D1%85_%D0%B3%D0%B3_%D1%841.JPG |
+| wm_40376265.jpg | Andshel | https://commons.wikimedia.org/wiki/File:%D0%A4%D0%BE%D0%BD%D0%B0%D1%80%D1%8C_%D0%96%D1%83%D1%87%D0%BE%D0%BA,_%D0%A1%D0%A1%D0%A1%D0%A0,_%D0%BA%D0%BE%D0%BD%D0%B5%D1%86_1980-%D1%85_%D0%B3%D0%B3_%D1%842.JPG |
 | wm_45643132.jpg | RenseNBM | https://commons.wikimedia.org/wiki/File:Dyno_torch,_World_War_Two.JPG |
+| wm_50574682.jpg | Santeri Viinamäki | https://commons.wikimedia.org/wiki/File:Black_flashlight.jpg |
 | wm_55788272.jpg | Ksteinharter | https://commons.wikimedia.org/wiki/File:3_Flashlights_white.jpg |
+| wm_62114559.jpg | taktische-taschenlampe.net | https://commons.wikimedia.org/wiki/File:Led-taschenlampe.jpg |
 | wm_62403083.jpg | PJ | https://commons.wikimedia.org/wiki/File:0flashlight.jpg |
+| wm_62494332.jpg | Kong of Lasers | https://commons.wikimedia.org/wiki/File:Blue_flashlight.jpg |
+| wm_69523025.jpg | Brownse10 | https://commons.wikimedia.org/wiki/File:LED_Flashlights.jpg |
+| wm_76957118.jpg | Air fans | https://commons.wikimedia.org/wiki/File:Torcia_con_la_dinamo_1A.jpg |
+| wm_76957120.jpg | Air fans | https://commons.wikimedia.org/wiki/File:Torcia_con_la_dinamo_1B.jpg |
 | wm_79624806.jpg | Tomaskase1 | https://commons.wikimedia.org/wiki/File:Baterka.jpg |
+| wm_86304284.jpg | Corn cheese | https://commons.wikimedia.org/wiki/File:Black_flashlight_on_table.jpg |
+| wm_88556707.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:49, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_02.jpg |
+| wm_88556708.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:49, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_01.jpg |
+| wm_88556709.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:49, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_03.jpg |
+| wm_88556714.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:49, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_05.jpg |
+| wm_88556716.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:50, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_04.jpg |
+| wm_88556718.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:50, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_06.jpg |
+| wm_88556731.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:50, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_07.jpg |
+| wm_88556732.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:50, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_08.jpg |
+| wm_88556733.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:50, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_09.jpg |
+| wm_88556736.jpg | Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons - © CC BY-SA 4.0 International.(Want to use this image?)Original publication 📤: --Donald Trung 『徵國單』 (No Fake News 💬) (WikiProject Numismatics 💴) (Articles 📚) 17:50, 25 March 2020 (UTC) | https://commons.wikimedia.org/wiki/File:Mag-lite_MCLM200265745,_Oude_Pekela_(2020)_10.jpg |
 | wm_90186971.jpg | Francis Flinch | https://commons.wikimedia.org/wiki/File:3x_AA_to_D_battery_converter,_MY_DAY_vintage_flashlight,_Sofirn_SP36_flashlight.jpg |
+| wm_91758736.jpg | Drpaulineneveu | https://commons.wikimedia.org/wiki/File:DrPaulineNeveu_Paris2020_LampePoche.jpg |
+| wm_95601595.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Globaltronics_ET-0269-4587.jpg |
+| wm_95601603.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Globaltronics_ET-0269-4589.jpg |
+| wm_95601609.jpg | Raimond Spekking | https://commons.wikimedia.org/wiki/File:Globaltronics_ET-0269-4591.jpg |
 | wm_102331432.jpg | Project Kei | https://commons.wikimedia.org/wiki/File:Home_Gateway_and_Wi-Fi_Router.jpg |
 | wm_107911631.jpg | Ariconte | https://commons.wikimedia.org/wiki/File:ArrisCM8200.jpg |
 | wm_109464523.jpg | Minette Lontsie | https://commons.wikimedia.org/wiki/File:Internet_Box_MTN.jpg |
@@ -1375,6 +1763,32 @@
 | wm_74645976.jpg | FASTILY | https://commons.wikimedia.org/wiki/File:Arris_SB6190_8_2018-11-25.jpg |
 | wm_81632448.jpg | Pierpao | https://commons.wikimedia.org/wiki/File:Tre_router_telecom_alice_tim.jpg |
 | wm_83459840.jpg | Air fans | https://commons.wikimedia.org/wiki/File:Modem_Fastweb.jpg |
+| wm_105852384.jpg | Marki2131 | https://commons.wikimedia.org/wiki/File:((FileSamsung_Galaxy_S4_in_downloading_mode.jpgthumbSamsung_Galaxy_S4_in_downloading_mode))_%E2%80%93_kopija.jpg |
+| wm_113432748.jpg | Striker9498 | https://commons.wikimedia.org/wiki/File:20211217_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_A32.jpg |
+| wm_113432749.jpg | Striker9498 | https://commons.wikimedia.org/wiki/File:20211217_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_A32_%EB%92%B7%EB%A9%B4.jpg |
+| wm_119712394.jpg | LeonaardoG | https://commons.wikimedia.org/wiki/File:2022-06-24_Motorola_G8_Plus_2019_model.jpg |
+| wm_119913857.jpg | LeonaardoG | https://commons.wikimedia.org/wiki/File:(2022)_Motorola_Moto_G_7_Plus.jpg |
+| wm_119913858.jpg | LeonaardoG | https://commons.wikimedia.org/wiki/File:2022-06-29_-_Motorola_Moto_G7_Plus.jpg |
+| wm_135222134.jpg | D-Kuru | https://commons.wikimedia.org/wiki/File:Alcatel_One_Touch_Fire_E-back_PNr%C2%B01036.jpg |
+| wm_4185121.jpg | Rico Shen | https://commons.wikimedia.org/wiki/File:2008Computex_e21Forum_BlackBerry_8120.jpg |
+| wm_4185128.jpg | Rico Shen | https://commons.wikimedia.org/wiki/File:2008Computex_e21Forum_BlackBerry_8300.jpg |
+| wm_45013229.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Asus_ZC500TG-1A024TW_rear_with_battery_20151112.jpg |
+| wm_45013230.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Asus_ZC500TG-1A024TW_rear_without_battery_20151112.jpg |
+| wm_61735143.jpg | GT1976 | https://commons.wikimedia.org/wiki/File:2017-08-17_Stromverbrauch_Samsung_S5_mini.jpg |
+| wm_63957953.jpg | Ijaz sk | https://commons.wikimedia.org/wiki/File:Asus_zenfone_5_red.jpg |
+| wm_70302521.jpg | Cjp24 | https://commons.wikimedia.org/wiki/File:Archos_Sense_50X,_IP-68.jpg |
+| wm_79105132.jpg | wegewerk GmbH | https://commons.wikimedia.org/wiki/File:190517ww_Wahltest_mockUp_Phone.jpg |
+| wm_91307462.jpg | Acabashi | https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_and_folio_case.jpg |
+| wm_91307470.jpg | Acabashi | https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_back_face.jpg |
+| wm_91307477.jpg | Acabashi | https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_screen_in_standby_mode.jpg |
+| wm_91307488.jpg | Acabashi | https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_face_lock_screen.jpg |
+| wm_91307494.jpg | Acabashi | https://commons.wikimedia.org/wiki/File:Blackview_A60_Smartphone_Android_mobile_phone_front_face_logged_in_screen.jpg |
+| wm_96078079.jpg | Rodney Araujo | https://commons.wikimedia.org/wiki/File:20201109_Samsung_Galaxy_Trend.jpg |
+| wm_102310318.jpg | VeeSara | https://commons.wikimedia.org/wiki/File:Dispositivi_multimediali_del_MuViG.jpg |
+| wm_105437339.jpg | Vitya3009 | https://commons.wikimedia.org/wiki/File:Desnaplansh.jpg |
+| wm_40560535.jpg | Cetin.kaltar | https://commons.wikimedia.org/wiki/File:Blank_exhibition_img_5.jpg |
+| wm_77995373.jpg | Joeri poeri | https://commons.wikimedia.org/wiki/File:Bebook_Neo.png |
+| wm_85051459.jpg | Malopolskibibliograf | https://commons.wikimedia.org/wiki/File:Bibliografia_Ma%C5%82opolski_.jpg |
 | wm_105816308.jpg | Estabiliza | https://commons.wikimedia.org/wiki/File:SPSSOHO_B_LPA-2516.jpg |
 | wm_114097818.jpg | Sarathkumaran Ranganathan | https://commons.wikimedia.org/wiki/File:UPS_2.jpg |
 | wm_142456794.jpg | Solomon203 | https://commons.wikimedia.org/wiki/File:Eaton_Phoenixtec_GM1500LV_front_view_at_Coolpc_booth_20231217.jpg |
@@ -1398,6 +1812,8 @@
 | wm_12536249.jpg | w.s | https://commons.wikimedia.org/wiki/File:Eco-iqpower.jpg |
 | wm_132671854.jpg | Álvaro de la Paz Franco | https://commons.wikimedia.org/wiki/File:Bater%C3%ADa_de_marca_LTH_02.jpg |
 | wm_65075115.jpg | B137 | https://commons.wikimedia.org/wiki/File:Safety_comes_last.jpg |
+| wm_165036891.jpg | Striker9498 | https://commons.wikimedia.org/wiki/File:20250511_%EB%B8%8C%EB%A6%AC%EC%B8%A0_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4_%ED%97%A4%EB%93%9C%EC%85%8B,_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4_PC_%EC%8A%A4%ED%94%BC%EC%BB%A4.jpg |
+| wm_195797822.jpg | Striker9498 | https://commons.wikimedia.org/wiki/File:20260717_%EB%A1%9C%EC%9D%B4%EC%B2%B4_LED_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4_%EC%8A%A4%ED%94%BC%EC%BB%A4.jpg |
 | wm_45194543.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_ports.png |
 | wm_45194545.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_bottom.png |
 | wm_45194546.jpg | Alexis Jazz | https://commons.wikimedia.org/wiki/File:Quintezz_powerbank,_top.png |
@@ -1410,6 +1826,11 @@
 | wm_137079425.jpg | Gits Molding Corporation, fabricant | https://commons.wikimedia.org/wiki/File:(US)_FLASHLIGHT,_TL-122-B,_2002.1978.jpg |
 | wm_151788457.jpg | Suginami | https://commons.wikimedia.org/wiki/File:A_keychain_flashlight_made_in_China.jpg |
 | wm_163284079.jpg | Suginami | https://commons.wikimedia.org/wiki/File:A_flash_besides_wall.jpg |
+| wm_178683189.jpg | ElisaVintage | https://commons.wikimedia.org/wiki/File:Stara_latarka_PRL_vintage_metalowa_2.jpg |
+| wm_178683190.jpg | ElisaVintage | https://commons.wikimedia.org/wiki/File:Stara_latarka_PRL_vintage_metalowa_1.jpg |
+| wm_178683191.jpg | ElisaVintage | https://commons.wikimedia.org/wiki/File:Stara_latarka_PRL_vintage_metalowa.jpg |
+| wm_178683198.jpg | ElisaVintage | https://commons.wikimedia.org/wiki/File:Stara_latarka_PRL_vintage_metalowa_3.jpg |
+| wm_18201065.jpg | Chetvorno | https://commons.wikimedia.org/wiki/File:Linear_induction_flashlight.jpg |
 | wm_120887073.jpg | Syced | https://commons.wikimedia.org/wiki/File:ELECOM_WRC-300FEBK_WPS_WiFi_router.jpg |
 | wm_120887081.jpg | Syced | https://commons.wikimedia.org/wiki/File:ELECOM_WRC-300FEBK_WPS_WiFi_router_2.jpg |
 | wm_13335507.jpg | NextNet AS | https://commons.wikimedia.org/wiki/File:Banzai_4g_mobil_ruter.jpg |
@@ -1417,6 +1838,11 @@
 | wm_16153239.jpg | Tors | https://commons.wikimedia.org/wiki/File:Telekom_Teledat_431_LAN_Back.jpg |
 | wm_46055575.jpg | Ordercrazy | https://commons.wikimedia.org/wiki/File:Easybox_803_A_R%C3%BCckseite.jpg |
 | wm_46055590.jpg | Ordercrazy | https://commons.wikimedia.org/wiki/File:Easybox_803_A_Vorderseite.jpg |
+| wm_36686666.jpg | OnionBulb | https://commons.wikimedia.org/wiki/File:ASUS_Mobile_ZenFone6_back_20141109.jpg |
+| wm_67319014.jpg | Tinh tế Photo | https://commons.wikimedia.org/wiki/File:A8-21.jpg |
+| wm_12558682.jpg | Jim.henderson | https://commons.wikimedia.org/wiki/File:Entourage_Edge_B%26H_Photo_jeh.jpg |
+| wm_12682986.jpg | Jim.henderson | https://commons.wikimedia.org/wiki/File:Aluratek_Libre_eBook_Reader_Pro_jeh.jpg |
+| wm_13763424.jpg | Jim.henderson | https://commons.wikimedia.org/wiki/File:Entourage_eDGe_pinch_jeh.jpg |
 | wm_196564378.jpg | MSDN.WhiteKnight | https://commons.wikimedia.org/wiki/File:APC_Back-UPS_ES525.jpg |
 | wm_66729174.jpg | Georg Pik | https://commons.wikimedia.org/wiki/File:UPS_and_voltage_regulators,_Russia.jpg |
 
@@ -1434,11 +1860,18 @@
 | wm_80700509.jpg | Martin Brown | https://commons.wikimedia.org/wiki/File:ELECTRIC_VEHICLE_PROJECT_OFFICE_-_ELECTRIC_VEHICLE_BATTERIES_-_NARA_-_17446569.jpg |
 | wm_80700521.jpg | Martin Brown | https://commons.wikimedia.org/wiki/File:ELECTRIC_VEHICLE_PROJECT_OFFICE_-_ELECTRIC_VEHICLE_BATTERIES_-_NARA_-_17446570.jpg |
 | wm_80700530.jpg | Martin Brown | https://commons.wikimedia.org/wiki/File:ELECTRIC_VEHICLE_PROJECT_OFFICE_-_ELECTRIC_VEHICLE_BATTERIES_-_NARA_-_17446571.jpg |
+| wm_1608844.jpg | Marus | https://commons.wikimedia.org/wiki/File:Lithium-ion_battery_IBM_b.jpg |
+| wm_112573143.jpg | Photojan (original photograph) | https://commons.wikimedia.org/wiki/File:2007_09_30_de_Apple-Tastatur-crop.jpg |
+| wm_11307582.jpg | Stescha | https://commons.wikimedia.org/wiki/File:Anaglyph-handy-3D.JPG |
+| wm_2834076.jpg | Photojan | https://commons.wikimedia.org/wiki/File:2007_09_30_de_Apple-Tastatur.jpg |
 | wm_58908041.jpg | Ronggy | https://commons.wikimedia.org/wiki/File:USB_power_bank.jpg |
+| wm_10303712.jpg | kaʁstn Disk/Cat | https://commons.wikimedia.org/wiki/File:Leuchtende_Taschenlampe.jpg |
+| wm_11293829.jpg | Evan-Amos | https://commons.wikimedia.org/wiki/File:Led-flashlight.jpg |
 | wm_1246345.jpg | User:KeepOnTruckin | https://commons.wikimedia.org/wiki/File:Penlight.JPG |
 | wm_187017.jpg | Jonas Bergsten | https://commons.wikimedia.org/wiki/File:4xcolor_mini_maglite_20050614.jpg |
 | wm_187019.jpg | Jonas Bergsten | https://commons.wikimedia.org/wiki/File:Belt_holster_mini_maglite_20050614.jpg |
 | wm_2030876.jpg | Harry20 at German Wikipedia (Original text: de:Benutzer:Harry20 | https://commons.wikimedia.org/wiki/File:3_Lampen--_49_LED,_30_LED,_7_LED%2B_Kryptonbirne1.jpg |
+| wm_2802811.jpg | Torindkflt at English Wikipedia | https://commons.wikimedia.org/wiki/File:LEDFlashlight.jpg |
 | wm_10046592.jpg | www.sapido.us | https://commons.wikimedia.org/wiki/File:GR1102_06.png |
 | wm_11141318.jpg | Larocomp | https://commons.wikimedia.org/wiki/File:SBV6120E.jpg |
 | wm_11304287.jpg | Bogdan1997 at Serbian Wikipedia | https://commons.wikimedia.org/wiki/File:ADSL_modem_Huawei_MT882.jpg |
@@ -1463,6 +1896,12 @@
 | wm_7127963.jpg | Nobsy at German Wikipedia | https://commons.wikimedia.org/wiki/File:NTBBA.jpg |
 | wm_7780822.jpg | OFFset32 at Polish Wikipedia | https://commons.wikimedia.org/wiki/File:Sagemfast800.jpg |
 | wm_85147.jpg | unknown | https://commons.wikimedia.org/wiki/File:Planet_WAP-4000.JPG |
+| wm_121212642.jpg | Tiberio Feliz Murias | https://commons.wikimedia.org/wiki/File:Ebook2.jpg |
+| wm_121212645.jpg | Tiberio Feliz Murias | https://commons.wikimedia.org/wiki/File:Ebook1.jpg |
+| wm_142152497.jpg | WrS.tm.pl | https://commons.wikimedia.org/wiki/File:Amazon_Fire_HD_8_2022_screen_in_factory_settings.jpg |
+| wm_2071345.jpg | Russco at English Wikipedia | https://commons.wikimedia.org/wiki/File:Ebookman-ebm911.jpg |
+| wm_71102333.jpg | Nagy Vilmos | https://commons.wikimedia.org/wiki/File:E-k%C3%B6nyv.jpg |
+| wm_9408596.jpg | KVK2005 | https://commons.wikimedia.org/wiki/File:Azbooka_n516.jpg |
 | wm_15129971.jpg | The original uploader was Quark48 at German Wikipedia. | https://commons.wikimedia.org/wiki/File:Offline-usv.jpg |
 | wm_6387165.jpg | Zafijan | https://commons.wikimedia.org/wiki/File:UPS_Image.JPG |
 

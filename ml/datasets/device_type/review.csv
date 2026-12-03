@@ -166,6 +166,123 @@ data/device_type/processed/commons/battery_12v/wm_9557339.jpg,reject,,claude-d7n
 data/device_type/processed/commons/battery_12v/wm_9557347.jpg,reject,,claude-d7n4,"engine bay or vehicle scene, terminals, internals, diagram, label, shop shelf or old archive photo"
 data/device_type/processed/commons/battery_12v/wm_9642732.jpg,reject,,claude-d7n4,"engine bay or vehicle, chart or diagram, internals, pallets of scrap, warehouse or archive photo"
 data/device_type/processed/commons/battery_12v/wm_97105125.jpg,reject,,claude-d7n4,"engine bay or vehicle, label, tester, chart or diagram, internals, street scene, person or archive photo"
+data/device_type/processed/commons/laptop/wm_105120835.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_105120836.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_110792069.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_115019997.jpg,reject,,claude-d7n4,"diagram, person, scene, sticker close-up or unclear"
+data/device_type/processed/commons/laptop/wm_11560258.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_123548798.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_124020305.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_127782019.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_131367453.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_131367454.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_131367461.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_153866096.jpg,reject,,claude-d7n4,"diagram, person, scene, sticker close-up or unclear"
+data/device_type/processed/commons/laptop/wm_1608844.jpg,relabel,other,claude-d7n4,"laptop battery pack, not a laptop"
+data/device_type/processed/commons/laptop/wm_1721788.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_1721789.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_189977325.jpg,reject,,claude-d7n4,"diagram, person, scene, sticker close-up or unclear"
+data/device_type/processed/commons/laptop/wm_196777743.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_197293166.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_200366479.jpg,reject,,claude-d7n4,"photo collage, keyboard only"
+data/device_type/processed/commons/laptop/wm_201941670.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_202558705.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_203950823.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_203950827.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_203950828.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_203950829.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_203950830.jpg,reject,,claude-d7n4,"diagram, person, scene, sticker close-up or unclear"
+data/device_type/processed/commons/laptop/wm_37144180.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_41473740.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_45282375.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_4921603.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_49469303.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_5227212.jpg,reject,,claude-d7n4,"diagram, person, scene, sticker close-up or unclear"
+data/device_type/processed/commons/laptop/wm_59673990.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_59673991.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_59673993.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_64597494.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_64635279.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_64836585.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_69567612.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_74144023.jpg,reject,,claude-d7n4,"diagram, person, scene, sticker close-up or unclear"
+data/device_type/processed/commons/laptop/wm_74637653.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_79788524.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_856697.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_90178711.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_90460144.jpg,reject,,claude-d7n4,"photo collage, keyboard only"
+data/device_type/processed/commons/laptop/wm_90478582.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_90478585.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_90478586.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_90478590.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_90478593.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_91440441.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873826.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873828.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873829.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873832.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873835.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873836.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/laptop/wm_98873839.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_107829691.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_107829692.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_107829693.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_11178128.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_112573143.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_11307582.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_114260723.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_117559206.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_119568508.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_119598140.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_121363913.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_127932515.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_130148889.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_146824945.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_146824946.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_146824947.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_146824951.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_147244206.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_149439236.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_149439243.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_150275301.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_156914270.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_161817319.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_162577886.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_162578985.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_163050448.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_165036891.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_186636691.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_195797822.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_23281098.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_23719903.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_2834076.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_30285124.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_35150305.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_37610428.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_4166649.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_4791387.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_48846417.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_60621641.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_60621643.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_60621644.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_65617790.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_696763.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_70224433.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_72257680.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_74644692.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_76047794.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_76047803.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_76047820.jpg,reject,,claude-d7n4,"building windows, garden or room scene, old tin lids, sculpture, motorcycle dashboard, cluttered desk"
+data/device_type/processed/commons/other/wm_77188272.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_77765425.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_81389263.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_86899623.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_93055084.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_93055132.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_97887676.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_97887677.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_97887680.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/other/wm_98675637.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/power_station/wm_149394579.jpg,reject,,claude-d7n4,"cabinet or industrial unit, opened case, unrecognizable bottom view"
 data/device_type/processed/commons/power_station/wm_154031417.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/power_station/wm_156379443.jpg,keep,,claude-d7n4,
@@ -383,60 +500,198 @@ data/device_type/processed/commons/powerbank/wm_97892878.jpg,relabel,other,claud
 data/device_type/processed/commons/powerbank/wm_98422696.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/powerbank/wm_98424241.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_102737333.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_10303712.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_105560245.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_105725092.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_105725096.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_109313928.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_109433900.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
 data/device_type/processed/commons/rechargeable_lamp/wm_109630377.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_11293829.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_113075829.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_113075830.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_116439246.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_116757617.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_119820673.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_119820674.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_122322701.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_123406337.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_123406338.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_123406341.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_123406343.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_123406344.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_124340097.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_1246345.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_125250137.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_125250202.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_125250203.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_125250206.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_125692066.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_126038575.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_126042997.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_126603755.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_126603756.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_126603757.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_127154804.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_12837248.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_130456274.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_130456275.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_13648879.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_137079425.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_137781523.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_1379562.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_1379577.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_1379584.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_138149122.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_138149126.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_138149130.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_138149139.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_140050306.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_140050307.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_149505443.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_149505444.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_149505445.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_149505447.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
 data/device_type/processed/commons/rechargeable_lamp/wm_149505448.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_149505450.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_149505453.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_149505454.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_149505457.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
 data/device_type/processed/commons/rechargeable_lamp/wm_150137685.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_151442296.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_151788457.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_152816925.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_155070158.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_155070207.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_15590292.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_15702954.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_157622939.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_15926060.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_159705773.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_159724024.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_159724110.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_159724196.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_159724218.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_163284079.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_163671541.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_1692655.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_17003602.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_17051351.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_178683189.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_178683190.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_178683191.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_178683198.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_18157044.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822313.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822314.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822315.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822316.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822317.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822318.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822535.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822536.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822537.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822538.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822539.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822540.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822541.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822542.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_181822543.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_18201065.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_18253417.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_182880205.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_182938183.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_186805087.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_187017.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_187019.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_189036922.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_1930153.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_197811893.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_197811894.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_197811895.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_19783780.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
 data/device_type/processed/commons/rechargeable_lamp/wm_2030876.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_20526587.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_20669911.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
 data/device_type/processed/commons/rechargeable_lamp/wm_228436.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_24507569.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_24507575.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_24823377.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_24936822.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2537166.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2537168.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_2537170.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_25634209.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_25634211.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_26464579.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_2650057.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_2802811.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_28417038.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_2900809.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_29967187.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_32724989.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_32848218.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_35365571.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_36066696.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_36383581.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_3786855.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_3786858.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_40238070.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_40376263.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_40376265.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_4141634.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_43892259.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_45394449.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_45643132.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_45644618.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
 data/device_type/processed/commons/rechargeable_lamp/wm_46885656.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_50574682.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_5144822.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_52199824.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_52818720.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_52867659.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_53047809.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_55788272.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_5840425.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_61512330.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_62114559.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_62403083.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_62494332.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_62560236.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_65756346.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_65909702.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_66321587.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_67036839.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_69523025.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_7311570.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_7544719.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_76957118.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_76957120.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_78391373.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_79624806.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_86304284.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556707.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556708.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556709.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556714.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556716.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556718.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556731.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556732.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556733.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_88556736.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_8877437.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/rechargeable_lamp/wm_90186971.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_91758736.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_92546803.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_92942312.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_95601595.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_95601603.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_95601609.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/rechargeable_lamp/wm_95601619.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_97038849.jpg,reject,,claude-d7n4,"part close-up, bulb, packaging, model ship, wall-mounted set, person or unclear"
+data/device_type/processed/commons/rechargeable_lamp/wm_97367541.jpg,reject,,claude-d7n4,"part close-up, packaging, archive photo, unrecognizable or cluttered"
+data/device_type/processed/commons/rechargeable_lamp/wm_97456601.jpg,reject,,claude-d7n4,"person, internals, macro or label close-up, museum display, cluttered or unclear"
 data/device_type/processed/commons/rechargeable_lamp/wm_99887971.jpg,reject,,claude-d7n4,"scene, packaging, collage, grow light, pen or unclear"
 data/device_type/processed/commons/router/wm_100394261.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
 data/device_type/processed/commons/router/wm_100394289.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
@@ -638,6 +893,119 @@ data/device_type/processed/commons/router/wm_8390903.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/router/wm_85147.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/router/wm_85249841.jpg,reject,,claude-d7n4,"pole unit, PCI cards and chips, diagram, set-top box, unclear objects"
 data/device_type/processed/commons/router/wm_9914976.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_105852384.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_109480689.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_112247433.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_112247436.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_112266279.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_112266280.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_112302532.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_112302533.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_113432748.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_113432749.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_115142885.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_115190255.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_119712394.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_119913857.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_119913858.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_119992100.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_124986235.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_135222134.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_156360810.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_19969615.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_20060301.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_20060313.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_30770556.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_31036524.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_31197253.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_36686666.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_4185121.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_4185128.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_44559889.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_45013228.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_45013229.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_45013230.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_47695564.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_50995968.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_50995975.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_50995977.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_51017153.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_51017156.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_51017158.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_51057739.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_57001065.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_59825576.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_59825610.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_61735143.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_63957953.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_67319014.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_70302521.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_71377374.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_74829406.jpg,reject,,claude-d7n4,"IMEI or label close-up, person, scene, shop display, marketing collage or unclear"
+data/device_type/processed/commons/smartphone/wm_79105132.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_91307462.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_91307470.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_91307477.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_91307488.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_91307494.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_93790358.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/smartphone/wm_96078079.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_102310318.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_105211022.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_105437339.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_10577053.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_107676414.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_110296808.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_121212642.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_121212645.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_12558682.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_12682986.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_13763424.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_142152497.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_14491563.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_14491571.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_14662233.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_154070794.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_16743403.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_16743404.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_18580746.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_191036501.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_20218876.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_20476859.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_2071345.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_21301953.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_25387282.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_26560130.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_26613120.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_31814987.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_32432691.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_32433241.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_32433242.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_32904126.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_33399963.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_33558956.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_36440016.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_40076093.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_40560535.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_41160451.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_41581311.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_50346110.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_58740778.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_70351474.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_71102333.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_76791775.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_77573454.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_77751145.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_77995373.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_85051459.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_87131788.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_9014587.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_9089920.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_9089929.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_91598225.jpg,reject,,claude-d7n4,"drawing or illustration, screenshot, shop display or shelf, scene or unclear"
+data/device_type/processed/commons/tablet/wm_9306883.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_9408596.jpg,keep,,claude-d7n4,
+data/device_type/processed/commons/tablet/wm_9559328.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/ups/wm_105816308.jpg,keep,,claude-d7n4,
 data/device_type/processed/commons/ups/wm_107052317.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
 data/device_type/processed/commons/ups/wm_108588702.jpg,reject,,claude-d7n4,"industrial or data-centre unit, rack, generator, battery bank, diagram or room scene (class is home and office UPS)"
