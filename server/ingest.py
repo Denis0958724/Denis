@@ -65,6 +65,18 @@ async def poll_source(parser: SourceParser, fetcher: PoliteFetcher, storage: Sto
             not_modified = not_modified and fetched.not_modified
             fetched_at = fetched.fetched_at
             responses.append((url, fetched.content))
+        extra_urls = parser.follow_up_urls(responses)
+        if extra_urls:
+            if len(responses) + len(extra_urls) > MAX_URLS_PER_POLL:
+                raise ParseError(
+                    f"{source_id}: total poll URLs {len(responses) + len(extra_urls)} exceeds {MAX_URLS_PER_POLL}"
+                )
+            for url in extra_urls:
+                fetched = await fetcher.get(url)
+                result.http_status = fetched.status
+                not_modified = not_modified and fetched.not_modified
+                fetched_at = fetched.fetched_at
+                responses.append((url, fetched.content))
         result.not_modified = not_modified
         schedules = parser.parse_many(responses, fetched_at)
         result.schedules = len(schedules)

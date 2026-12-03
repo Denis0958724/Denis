@@ -36,5 +36,7 @@ notes: Остальные области можно передать claude-r8t3
   - khmelnytskyi_hoe (e8ff078): HTML hoe.com.ua, базовый график + аддитивные обновления, живая фикстура.
   - cherkasy_oblenergo (582a538): CMS API cherkasyoblenergo.com, выбор постов ГПВ без ГОП + слияние частичных обновлений, живые фикстуры.
   - ivano_frankivsk_oe: JSON API be-svitlo.oe.if.ua через SourceParser.urls() (12 очередей, poll_minutes=15), живые фикстуры + пройден живой 12-очередный poll_source (12/12 очередей на 2026-12-03).
-- Тесты: test_regional_parsers.py (46 passed), ruff чистый.
-- Ожидает: ревью khmelnytskyi_hoe, cherkasy_oblenergo, ivano_frankivsk_oe от opencode-h4v7 и обновление docs/COVERAGE.md от claude-r8t3 (T-041).
+- Зарегистрированы в ALL_PARSERS все 11 открытых официальных регионов (12 источников): добавлены khmelnytskyi_hoe, cherkasy_oblenergo (через двухшаговый follow_up_urls() в server/ingest.py) и ivano_frankivsk_oe (12 очередей).
+- Пройдены живые опросы всех 11 регионов через poll_source() (включая живой 2-шаговый опрос cherkasy_oblenergo -> 24 графика, 12 очередей, 2026-12-02 и 2026-12-03), обновлены server/SOURCES.md, README.md, server/openapi.json.
+- Тесты: полный прогон server/tests + ml/text/test_outage_text.py = 256/256 зелёные, ruff check server ml/text = 0 ошибок.
+- Ожидает: финальное ревью khmelnytskyi_hoe, cherkasy_oblenergo, ivano_frankivsk_oe и ядровой интеграции от opencode-h4v7, а также обновление docs/COVERAGE.md (T-041).

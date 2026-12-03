@@ -11,9 +11,12 @@ DTEK sites; see server/SOURCES.md, "Сторонние зеркала данны
 from __future__ import annotations
 
 from server.parsers import (
+    cherkasy_oblenergo,
     chernivtsi_cv,
     dnipropetrovsk_yasno,
+    ivano_frankivsk_oe,
     kharkiv_rss,
+    khmelnytskyi_hoe,
     kyiv_yasno,
     lviv_loe,
     mykolaiv_mk,
@@ -32,6 +35,9 @@ ALL_PARSERS: list[SourceParser] = [
     mykolaiv_mk.parser,
     rivne_roe.parser,
     chernivtsi_cv.parser,
+    khmelnytskyi_hoe.parser,
+    cherkasy_oblenergo.parser,
+    ivano_frankivsk_oe.parser,
 ]
 
 PARSERS_BY_ID: dict[str, SourceParser] = {parser.info.source_id: parser for parser in ALL_PARSERS}

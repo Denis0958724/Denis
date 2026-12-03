@@ -608,3 +608,24 @@ def test_aggregator_channel_confidence_threshold() -> None:
     )
     assert res_cleared.state == "none"
     assert res_cleared.risk == "low"
+
+
+def test_scheduler_registers_outage_channel_poll_job() -> None:
+    from server.push import RoutingSender
+    from server.scheduler import build_scheduler
+
+    store = OutageStore(":memory:")
+    storage = Storage(":memory:")
+    fetcher = PoliteFetcher(Settings(min_host_interval=0.0, respect_robots=False))
+    try:
+        svc = OutageService(store, alerts=StubAlertsClient())
+        sched = build_scheduler(fetcher, storage, RoutingSender({}), outage_service=svc)
+        job_ids = {job.id for job in sched.get_jobs()}
+        assert "poll:outage_channels" in job_ids
+        assert "poll:kyiv_yasno" in job_ids
+        assert "poll:cherkasy_oblenergo" in job_ids
+        assert "poll:khmelnytskyi_hoe" in job_ids
+        assert "poll:ivano_frankivsk_oe" in job_ids
+    finally:
+        storage.close()
+        store.close()

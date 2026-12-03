@@ -7,16 +7,17 @@ Every response carries `updated_at` so that the client can show how fresh its ca
 from __future__ import annotations
 
 import hashlib
+import json
 from datetime import date as date_type
 from datetime import datetime, timedelta
-from typing import Literal
+from typing import Any, Literal
 
 from fastapi import APIRouter, Query, Request, Response
 from pydantic import BaseModel, Field, model_validator
 
 from server import __version__
 from server.address import area_for
-from server.config import KYIV_TZ
+from server.config import KYIV_TZ, SERVER_DIR
 from server.models import ScheduleKind, ScheduleStatus, Slot
 from server.parsers import ALL_PARSERS, parsers_for_region
 from server.push.targets import is_allowed_webpush_endpoint, is_expo_token
@@ -442,3 +443,41 @@ def unsubscribe(request: Request, body: UnsubscribeRequest) -> Response:
     _check_rate(request)
     _storage(request).delete_subscription(body.address())
     return Response(status_code=204)
+
+
+# ---- device catalog -------------------------------------------------------
+
+DEVICE_CATALOG_PATH = SERVER_DIR / "data" / "device_catalog.json"
+
+
+class DeviceCatalogResponse(BaseModel):
+    schema_version: int = 1
+    status: str = "partial"
+    status_note: str | None = None
+    items: list[dict[str, Any]] = Field(default_factory=list)
+    updated_at: datetime
+
+
+@router.get(
+    "/catalog/devices",
+    response_model=DeviceCatalogResponse,
+    tags=["catalog"],
+    responses={503: {"model": ErrorResponse}},
+)
+def get_device_catalog() -> DeviceCatalogResponse:
+    if not DEVICE_CATALOG_PATH.is_file():
+        raise ApiError(503, "catalog_unavailable", "device catalog file is not available on this server")
+    try:
+        payload = json.loads(DEVICE_CATALOG_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ApiError(503, "catalog_unavailable", f"failed to read device catalog: {exc}") from exc
+    if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
+        raise ApiError(503, "catalog_unavailable", "device catalog file has an unexpected format")
+    mtime = datetime.fromtimestamp(DEVICE_CATALOG_PATH.stat().st_mtime, tz=KYIV_TZ).replace(microsecond=0)
+    return DeviceCatalogResponse(
+        schema_version=int(payload.get("schema_version", 1)),
+        status=str(payload.get("status", "partial")),
+        status_note=payload.get("status_note"),
+        items=payload["items"],
+        updated_at=mtime,
+    )

@@ -351,5 +351,34 @@ class CherkasyOblenergoParser(SourceParser):
             raise ParseError(f"{self.info.source_id}: no complete base schedule found")
         return schedules
 
+    def follow_up_urls(self, responses: list[tuple[str, bytes]]) -> list[str]:
+        if not responses:
+            return []
+        slugs = select_gpv_slugs(responses[0][1], max_posts=4)
+        if not slugs:
+            raise ParseError(f"{self.info.source_id}: no recent GPV posts found in posts/main list")
+        return [DETAIL_URL_TEMPLATE.format(slug=slug) for slug in slugs]
+
+    def parse_many(self, responses: list[tuple[str, bytes]], fetched_at: datetime) -> list[DaySchedule]:
+        posts: list[dict[str, Any]] = []
+        for _url, raw in responses:
+            try:
+                payload = json.loads(raw)
+            except (ValueError, UnicodeDecodeError) as exc:
+                raise ParseError(f"{self.info.source_id}: invalid JSON in response: {exc}") from exc
+            if isinstance(payload, dict) and isinstance(payload.get("data"), list):
+                # Initial posts/main list response; post bodies come from follow_up_urls().
+                continue
+            if isinstance(payload, dict) and isinstance(payload.get("data"), dict):
+                posts.append(payload["data"])
+            elif isinstance(payload, dict) and isinstance(payload.get("posts"), list):
+                for entry in payload["posts"]:
+                    if isinstance(entry, dict):
+                        posts.append(entry["data"] if isinstance(entry.get("data"), dict) else entry)
+        if not posts:
+            raise ParseError(f"{self.info.source_id}: no post detail payloads in responses")
+        bundle = json.dumps({"posts": posts}, ensure_ascii=False).encode("utf-8")
+        return self.parse(bundle, fetched_at)
+
 
 parser = CherkasyOblenergoParser()

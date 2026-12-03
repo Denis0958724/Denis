@@ -869,3 +869,45 @@ def test_rivne_multi_paragraph_cell_and_lviv_gpv_cancelled() -> None:
         and [(sl.start, sl.end, sl.state) for sl in s.slots] == [("00:00", "24:00", SlotState.on)]
         for s in lviv_res.values()
     )
+
+
+@pytest.mark.anyio
+async def test_cherkasy_two_step_poll_source(storage: Storage) -> None:
+    p = cherkasy_oblenergo.parser
+    list_raw = (FIXTURES / "cherkasy/posts_list_20261202.json").read_bytes()
+    dec3_raw = (FIXTURES / "cherkasy/post_dec3_20261202.json").read_bytes()
+    dec2_base_raw = (FIXTURES / "cherkasy/post_dec2_base_20261202.json").read_bytes()
+    dec2_upd_raw = (FIXTURES / "cherkasy/post_dec2_update_20261202.json").read_bytes()
+
+    by_slug = {
+        "hrafik-pohodynnykh-vidklyuchen-hpv-na-3-hrudnya": dec3_raw,
+        "onovleno-hrafik-pohodynnykh-vidklyuchen-hpv-na-2-hrudnya": dec2_upd_raw,
+        "hrafik-pohodynnykh-vidklyuchen-hpv-na-2-hrudnya": dec2_base_raw,
+    }
+    seen_urls: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_urls.append(str(request.url))
+        if request.url.path == "/robots.txt":
+            return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+        if request.url.path == "/api/v1/posts/main":
+            return httpx.Response(200, content=list_raw)
+        slug = request.url.path.rsplit("/", 1)[-1]
+        if slug in by_slug:
+            return httpx.Response(200, content=by_slug[slug])
+        # Any older slug not in fixtures returns an empty non-GPV article JSON.
+        return httpx.Response(200, json={"data": {"slug": slug, "title": "Новини", "content": "<p>Текст</p>"}})
+
+    fetcher = PoliteFetcher(
+        Settings(min_host_interval=0.0, respect_robots=True),
+        transport=httpx.MockTransport(handler),
+    )
+    try:
+        res = await poll_source(p, fetcher, storage)
+        assert res.ok is True
+        assert res.schedules >= 24
+        assert storage.known_queues("cherkasy", "oblenergo-cherkasy") == list(STANDARD_12_QUEUES)
+        assert any("/api/v1/posts/main" in u for u in seen_urls)
+        assert any("hrafik-pohodynnykh-vidklyuchen-hpv-na-3-hrudnya" in u for u in seen_urls)
+    finally:
+        await fetcher.aclose()

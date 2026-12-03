@@ -77,7 +77,17 @@ def test_regions_list(client: TestClient) -> None:
     assert regions["lviv"]["providers"][0]["id"] == "oblenergo-lviv"
     auto = sorted(region["id"] for region in body["regions"] if region["coverage"] == "auto")
     assert auto == [
-        "chernivtsi", "dnipropetrovsk", "kharkiv", "kyiv-city", "lviv", "mykolaiv", "rivne", "zaporizhzhia",
+        "cherkasy",
+        "chernivtsi",
+        "dnipropetrovsk",
+        "ivano-frankivsk",
+        "kharkiv",
+        "khmelnytskyi",
+        "kyiv-city",
+        "lviv",
+        "mykolaiv",
+        "rivne",
+        "zaporizhzhia",
     ]
     assert regions["crimea"]["available"] is False
 
@@ -238,12 +248,27 @@ def test_openapi_describes_the_contract(client: TestClient) -> None:
         "/v1/schedule",
         "/v1/schedule/history",
         "/v1/push/subscribe",
+        "/v1/catalog/devices",
+        "/v1/outage/status",
+        "/v1/outage/report",
     }
     day = schema["components"]["schemas"]["ScheduleDay"]["properties"]
     contract_fields = {
         "region", "provider", "queue", "date", "status", "slots", "source_url", "fetched_at", "version_hash", "kind",
     }
     assert contract_fields <= set(day)
+
+
+def test_device_catalog_endpoint(client: TestClient) -> None:
+    res = client.get("/v1/catalog/devices")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["schema_version"] == 1
+    assert isinstance(body["items"], list)
+    assert len(body["items"]) >= 1
+    assert "updated_at" in body
+    first = body["items"][0]
+    assert {"id", "brand", "model", "type", "source_url"} <= set(first)
 
 
 def test_changes_today_counts_replacements(storage: Storage) -> None:

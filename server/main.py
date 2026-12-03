@@ -87,7 +87,12 @@ def create_app(
         if settings.scheduler_enabled:
             from server.scheduler import build_scheduler
 
-            scheduler = build_scheduler(shared_fetcher, app.state.storage, sender or build_sender(settings))
+            scheduler = build_scheduler(
+                shared_fetcher,
+                app.state.storage,
+                sender or build_sender(settings),
+                outage_service=app.state.outage_service,
+            )
             scheduler.start()
             app.state.scheduler = scheduler
         try:

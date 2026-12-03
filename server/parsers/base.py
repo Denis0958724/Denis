@@ -46,6 +46,10 @@ class SourceParser(ABC):
     def urls(self) -> list[str]:
         return [self.info.url]
 
+    def follow_up_urls(self, responses: list[tuple[str, bytes]]) -> list[str]:
+        """Optional second-stage URLs derived from the initial `urls()` responses (e.g. CMS list -> details)."""
+        return []
+
     def parse_many(self, responses: list[tuple[str, bytes]], fetched_at: datetime) -> list[DaySchedule]:
         """Schedules from all answers of one poll, given as (url, body) in the order of `urls()`."""
         schedules: list[DaySchedule] = []
