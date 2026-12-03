@@ -78,12 +78,38 @@ describe('i18n dictionaries', () => {
 
   it('percent sign: non-breaking space in uk, none in en', () => {
     for (const [key, value] of Object.entries(ukFlat)) {
-      const bad = [...value.matchAll(/(\d)(\s?)%/g)].filter((m) => m[2] !== '\u00A0');
+      // After a digit or a placeholder ("{{level}} %"): the number is filled in at run time.
+      const bad = [...value.matchAll(/(\d|\}\})(\s?)%/g)].filter((m) => m[2] !== '\u00A0');
       expect({ key, bad: bad.map((m) => m[0]) }).toEqual({ key, bad: [] });
     }
     for (const [key, value] of Object.entries(enFlat)) {
       const bad = [...value.matchAll(/\d\s%/g)];
       expect({ key, bad: bad.map((m) => m[0]) }).toEqual({ key, bad: [] });
+    }
+  });
+
+  it('no shouting: no "!!" and no words in capitals (acronyms of up to 3 letters, like ДБЖ or UPS, are fine)', () => {
+    for (const [dict, name] of [
+      [ukFlat, 'uk'],
+      [enFlat, 'en'],
+    ] as const) {
+      for (const [key, value] of Object.entries(dict)) {
+        const caps = [...value.matchAll(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu)].map((m) => m[0]);
+        expect({ lang: name, key, doubleBang: /!{2,}/.test(value), caps }).toEqual({
+          lang: name,
+          key,
+          doubleBang: false,
+          caps: [],
+        });
+      }
+    }
+  });
+
+  it('one kind of apostrophe in Ukrainian words', () => {
+    // The texts use the plain apostrophe (зв'язок); mixing in ’ or ʼ looks broken next to it.
+    for (const [key, value] of Object.entries(ukFlat)) {
+      const mixed = [...value.matchAll(/\p{L}[’ʼ`]\p{L}/gu)].map((m) => m[0]);
+      expect({ key, mixed }).toEqual({ key, mixed: [] });
     }
   });
 
