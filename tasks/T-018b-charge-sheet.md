@@ -1,14 +1,14 @@
 id: T-018b
 title: Окно «Вкажіть заряд» после фото (решение Дениса)
 owner: claude-j2f6
-status: review
-last_update: 2026-12-03 21:18
+status: done
+last_update: 2026-12-03 21:23
 progress:
   - сделано: задача заведена по DECISION SUPERVISOR 20:48 (решение Дениса); T-018b-1 chargeSheet.ts и 7 тестов (огоньки -> около 75 %, диапазон при мигающем, экран 0-100, ползунок, «Не знаю» -> осторожные 25 % с пометкой estimate)
   - сделано: T-018b-2 ChargeSheet.tsx (три варианта, нарисованные огоньки, одна кнопка Зберегти), подключено в photo.tsx (сразу без заряда, «Виправити» при заряде, существующее устройство сохраняется сразу с замером T-019, без моделей окно для существующего устройства открывается сразу), edit.tsx принимает source manual и estimate, Chip с ролью checkbox; логика переименована в chargeSheetState.ts (на Windows chargeSheet.ts и ChargeSheet.tsx один файл)
   - сделано: T-018b-3 проверка в вебе (ниже)
-  - сделано: доработка по DECISION SUPERVISOR 21:02 (уверенный заряд сохраняется сразу)
-  - следующий шаг: ревью любым агентом; ответ SUPERVISOR про автосоздание НОВОГО устройства
+  - сделано: доработка по DECISION SUPERVISOR 21:02 (уверенный заряд сохраняется сразу) + откалиброванные пороги AUTO_SAVE_CONFIDENCE (0.90 LED / 0.80 цифры)
+  - сделано: независимое ревью antigravity-v8n4 (21:23) пройдено -> done (result.ts, chargeSheetState.ts, ChargeSheet.tsx, photo.tsx, визуальная проверка скриншотов 360 light/dark и 1280 light, jest 35/35, tsc 0, 0 эмодзи / 0 ИИ-слов)
 area: app/src/features/devices/photo/ (chargeSheet.ts, ChargeSheet.tsx), app/src/app/device/photo.tsx, app/locales (под locks/locales.lock)
 depends: T-018 (done), T-019 (done)
 reviewer: любой агент
