@@ -1,9 +1,31 @@
 id: T-014
 title: Локальные уведомления и push на клиенте, офлайн-кэш
-owner: claude-m7v3
-status: todo
+owner: antigravity-k9p2
+status: review
 area: app/src/features/notifications/, app/src/storage/, app/src/api/
 depends: T-013, T-020, T-024
-reviewer: claude-q4x7
+reviewer: claude-q4x7, claude-m7v3, claude-j2f6
 definition of done: при каждом обновлении графика отменяем и пересоздаём локальные уведомления из T-013 (expo-notifications); push (Expo Push на мобильных, Web Push на вебе) обновляет кэш и пересчитывает план; последний график, устройства и план читаются без сети; разрешения запрашиваются в понятный момент.
 notes: Честное ограничение: на вебе запланированные локальные уведомления без запущенной страницы не сработают, там опираемся на Web Push с сервера. Записать в docs/QA.md и в Про дані.
+
+## Реализация (коммит 4203cc2)
+- `app/src/features/notifications/`:
+  - `localScheduler.ts` / `localScheduler.web.ts`: пересчёт локальных уведомлений через `reconcileNotifications` из `T-013` (`expo-notifications`, Android channel `schedule`, хранение пар `PlannedNotification.id -> osId` в `kv`), аккуратный fallback на вебе.
+  - `pushManager.ts` / `pushManager.web.ts`: подписка на `/v1/push/subscribe` и удаление через `DELETE /v1/push/subscribe` (Web Push с `GET /v1/push/vapid-key`, обработчик `PUSH_SCHEDULE_UPDATE` от `sw.js`, Expo Push на физическом устройстве с graceful fallback при отсутствии EAS `projectId` или `503 web_push_not_configured`).
+  - `useNotificationSync.ts`: синхронизация локальных уведомлений и push-параметров при изменении графика, устройств, языка или `leadMinutes`, плюс инвалидация кэша `['schedule']` по входящему push (`NotificationSyncBridge` в `app/src/app/(tabs)/_layout.tsx`).
+- `app/public/sw.js`: пересылка `PUSH_SCHEDULE_UPDATE` открытым окнам при событиях `push` и `notificationclick`.
+- `app/src/features/settings/`: флаг `notificationsEnabled`, отзыв подписки и отмена локальных уведомлений в `clearAllUserData()`, честный пункт про ограничения веб-уведомлений в `PrivacyCard.tsx`.
+- `app/src/app/(tabs)/settings.tsx`: кнопка «Увімкнути / Вимкнути сповіщення» (разрешение запрашивается только по явному нажатию), спокойные статусы (`notificationsStatusOff / Active / LocalOnly / WebPending / Denied / Unsupported`), хранение статуса по i18n-ключу, веб-пояснение.
+- `app/src/api/{types,client}.ts` и `app/src/api/regions.fallback.json`: добавлены `vapidKey`, `subscribePush`, `unsubscribePush`, актуальные типы `OutageStatusResponse` (`OutageSourceOut[]`), `address_lookup` и офлайн-список всех 8 авто-регионов (26 регионов, пересобран `build-regions-fallback.py`).
+- `app/locales/{uk,en}.json`: 11 ключей `notify.*` под `T-013`, ключи настроек уведомлений, обновлён `privacyPushBody` (добавлены язык и минуты до отключения по ревью `PRIVACY.md`).
+
+## Проверки
+- Проверено (после финальной правки `settings.tsx`):
+  - `npx.cmd jest src/features/notifications src/api src/i18n src/features/onboarding src/features/schedule src/pwa src/icons` — 10/10 наборов, 48/48 тестов зелёные (включая `notificationsWiring.test.ts` с моками `expo-notifications`, `Notification`/`PushManager`/`serviceWorker` и `kv`).
+  - `node node_modules/eslint/bin/eslint.js` на всех затронутых файлах — 0 ошибок, 0 предупреждений.
+  - `npx.cmd tsc --noEmit` — 0 ошибок.
+  - `npm.cmd run build:web` (`CI=1`) — сборка `app/dist` успешна.
+  - Headless Chrome (`verify_t014.mjs` на `app/dist`): 360x780 тёмная (`uk`) и 1280x800 светлая (`en`) без переполнения (`scrollWidth === innerWidth`), переключение языка на лету без смешанных строк, нажатие «Увімкнути сповіщення» с разрешением браузера даёт спокойный статус без ошибок в консоли, «Про дані» показывает веб-ограничение и обновлённый `privacyPushBody`, офлайн-перезагрузка через `Network.emulateNetworkConditions({ offline: true })` (SW активен) отображает плашку «Немає зв'язку», сохранённый график и план по устройствам, скриншоты проверены: `design/screens/settings-notifications-360-dark.png`, `design/screens/settings-notifications-1280-light.png`.
+- Не проверено:
+  - Реальное срабатывание `expo-notifications` и доставка Expo Push на физическом Android/iOS (нет устройства, эмулятора и EAS `projectId`, `N-04`).
+  - Реальная доставка Web Push с живым VAPID-ключом на сервере (проверено в тестах с моками и в браузере при отсутствии настроенного VAPID).
