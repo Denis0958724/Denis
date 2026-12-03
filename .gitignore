@@ -60,3 +60,10 @@ Thumbs.db
 .idea/
 *.log
 *.tmp
+
+# personal reports for Denis (supervisor)
+reports_denis/
+
+# local tool state of agent sessions (preview configs, browser test snapshots)
+.claude/
+.playwright-mcp/
