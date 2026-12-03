@@ -61,6 +61,70 @@
       "license": "weights: own training on synthetic data (MIT, this repo); backbone ImageNet-pretrained via torchvision (BSD-3-Clause)"
     },
     {
+      "name": "device_type",
+      "version": "2026-12-03",
+      "file": "device_type.onnx",
+      "sha256": "cf99a22a9bbb227ecd51302acc6984c282844db0f2db1960e2fd2733fd0bfebd",
+      "size_bytes": 4403504,
+      "precision": "int8",
+      "arch": "mobilenet_v3_large",
+      "input": {
+        "name": "image",
+        "shape": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "dtype": "float32",
+        "layout": "NCHW",
+        "preprocess": {
+          "resize_short": 224,
+          "center_crop": 224,
+          "scale": 0.00392156862745098,
+          "mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "output": {
+        "name": "logits",
+        "classes": [
+          "powerbank",
+          "power_station",
+          "laptop",
+          "smartphone",
+          "tablet",
+          "router",
+          "ups",
+          "rechargeable_lamp",
+          "battery_12v",
+          "other"
+        ],
+        "postprocess": "softmax"
+      },
+      "threshold": 0.65,
+      "metrics": {
+        "test_top1": 0.7462,
+        "test_top3": 0.9205,
+        "test_balanced_acc": 0.7435,
+        "test_n": 264,
+        "val_top1_fp32": 0.7554,
+        "val_top1_int8": 0.7468,
+        "test_top1_fp32": 0.7576,
+        "test_top1_int8": 0.7462,
+        "onnx_vs_torch_max_abs": 8.702278137207031e-06
+      },
+      "license": "weights: own training (MIT, this repo); backbone pretrained on ImageNet via torchvision (BSD-3-Clause)"
+    },
+    {
       "name": "digits",
       "version": "2026-12-03",
       "file": "digits.onnx",
