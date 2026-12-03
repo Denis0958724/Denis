@@ -124,7 +124,9 @@ export function ChargeSheet({ reading, previousLevel, lang, onSave, server }: Ch
                   <View
                     style={[
                       styles.led,
-                      { borderColor: lit ? colors.primary : colors.border, backgroundColor: lit ? colors.primary : colors.surface2 },
+                      // An unlit light is still a target to tap: its outline uses text2 (above 3:1 on the card in
+                      // both themes), the plain border colour was about 1.4:1 and nearly invisible.
+                      { borderColor: lit ? colors.primary : colors.text2, backgroundColor: lit ? colors.primary : colors.surface2 },
                       blinking ? styles.blinking : null,
                     ]}
                   />
