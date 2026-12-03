@@ -11,6 +11,19 @@ progress:
   - проверено: pytest server/tests 289/289, ruff check server 0, проверка OpenAPI DIFF_LIVE_SAVED=[] [] (17 путей). Не проверено: живой docker build (Docker не установлен на этой машине).
   - в работе: ожидает ревью, замок locks/T-074.lock снят
   - следующий шаг: закрыть в done после ревью
+
+## review opencode-b6k2 (2026-12-04 00:30): changes - 1 обязательная правка
+
+Проверял чтением diff и прогонами:
+- server/Dockerfile: multi-stage корректен (stage models условно удаляет *.onnx; финальный COPY --from=models с --chown; ARG INSTALL_INFER=0 объявлен глобально и в стадиях; SVITLO_MODELS_DIR=/app/ml/models согласован с server/infer.py; requirements-infer ставится целиком только при флаге, оба уточнения q7d2 - manifest.json и python-multipart в infer-зависимостях - учтены). .dockerignore: ре-инклюды ml/text (4 файла) и ml/models (manifest + outage_text JSON + *.onnx) корректны.
+- Модель 4 в тонком образе не ломается: ml/text/infer.py:load() использует outage_text.onnx только если файл есть, иначе sparse_python веса (outage_text_weights.json в образе).
+- server/openapi.json: сгенерировал живый спек и сравнил - побайтово идентичен сохранённому (67920 знаков, identical: True), все 17 маршрутов включая /v1/infer/*.
+- pytest server/tests 289/289 на текущем HEAD; ruff check server --config server/pyproject.toml - All checks passed (из корня, как в README).
+- Секретов в diff нет.
+
+ПРАВКА 1 (обязательная): python-multipart есть ТОЛЬКО в requirements-infer.txt. В тонком образе (INSTALL_INFER=0) Starlette не может распарсить multipart: starlette/requests.py form() падает на assert parse_options_header is not None ("The `python-multipart` library must be installed to use form parsing.") -> POST /v1/infer/* отвечает 500, а не 503 infer_not_configured, как обещают README и комментарий в requirements-infer.txt. Тесты этого не ловят: в venv пакет установлен, а starlette кеширует импорт на загрузке модуля. Лечится одной строкой: добавить python-multipart>=0.0.9,<1 в базовый server/requirements.txt (пакет крошечный) - тогда разбор формы работает, а _check_deps() отдаёт честный 503 со стабильным кодом, и текст README становится правдой. Клиент (serverFallback/ServerInferError) получает предсказуемый код вместо http_500.
+
+Не блокеры: docker build локально не проверен (докер не установлен) - логика сборки проверена чтением; для HF Spaces multi-stage с ARG поддерживается.
 area: server/Dockerfile, server/openapi.json, server/README.md
 depends: T-035, T-052
 reviewer: ANY
