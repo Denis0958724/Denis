@@ -313,6 +313,12 @@
       "ledsCharge": "{{lit}} of {{total}} lights ≈ {{level}}",
       "savedTitle": "Recognized: {{name}}, {{charge}}",
       "savedNote": "Charge saved.",
+      "server": "Recognize on the server",
+      "serverNote": "The photo is sent to our server only to recognize it and is not stored.",
+      "serverBusy": "Sending the photo to the server",
+      "serverOffline": "Cannot reach the server. Enter it manually.",
+      "serverUnavailable": "Server recognition is not available right now. Enter it manually.",
+      "serverUnsure": "The server is not sure either. Enter it manually.",
       "updateCharge": "Update charge from a photo",
       "unavailableTitle": "Photo recognition is not available yet",
       "unavailableBody": "Enter the details manually, it takes a minute."
