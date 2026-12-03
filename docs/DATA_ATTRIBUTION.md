@@ -1788,7 +1788,7 @@
 | wm_25634211.jpg | Peter Southwood | https://commons.wikimedia.org/wiki/File:Comparison_between_two_dive_lights_with_the_same_LED_P4177476.JPG |
 | wm_2650057.jpg | C'est moi-wp-es | https://commons.wikimedia.org/wiki/File:Lamp12345.jpg |
 | wm_29967187.jpg | Carnby | https://commons.wikimedia.org/wiki/File:Lampada_ricaricabile_LED.jpg |
-| wm_32848218.jpg | Johann H. Addicks - addicks@gmx.net | https://commons.wikimedia.org/wiki/File:LED-Taschenlampe_Alu_Flutlicht.jpg |
+| wm_32848218.jpg | Johann H. Addicks | https://commons.wikimedia.org/wiki/File:LED-Taschenlampe_Alu_Flutlicht.jpg |
 | wm_35365571.jpg | Lucasbosch | https://commons.wikimedia.org/wiki/File:LED_LENSER_T7M_LED_flashlight.png |
 | wm_3786858.jpg | Andrey Butko | https://commons.wikimedia.org/wiki/File:Donetsk_rm_39.jpg |
 | wm_4141634.jpg | Torindkflt | https://commons.wikimedia.org/wiki/File:Handheld_Flashlight_Radio.jpg |
