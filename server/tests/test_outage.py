@@ -355,9 +355,10 @@ def test_crowd_reports_max_suspected_rate_limit_cap_and_retention() -> None:
         with pytest.raises(OutageStoreFull):
             store.add_report(region="kyiv-city", queue="3.1", state="off", device_id_hash=_hash(99), now=base)
 
-        # After 25 hours, retention prunes expired rows from SQLite.
-        removed = store.prune_old_reports(now=base + timedelta(hours=25))
-        assert removed == 10
+        # After 25 hours, reading crowd_summary automatically prunes expired rows even with zero new writes.
+        expired_summary = store.crowd_summary("kyiv-city", "3.1", window_minutes=10, now=base + timedelta(hours=25))
+        assert expired_summary.off_devices == 0
+        assert store.count_reports() == 0
 
         # Schema privacy check: no IP or user-agent columns exist.
         cols = {row[1] for row in store._conn.execute("PRAGMA table_info(outage_reports)").fetchall()}

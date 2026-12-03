@@ -108,10 +108,12 @@ class OutageStore:
         self._conn = sqlite3.connect(self._path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
         self._lock = threading.RLock()
+        self._last_pruned_at: datetime | None = None
         with self._lock:
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.executescript(OUTAGE_SCHEMA)
             self._conn.commit()
+        self.prune_old_reports()
 
     def close(self) -> None:
         with self._lock:
@@ -123,10 +125,12 @@ class OutageStore:
             return int(row["n"]) if row else 0
 
     def prune_old_reports(self, now: datetime | None = None) -> int:
-        cutoff = (now or _now()) - timedelta(hours=self._retention_hours)
+        ts = (now or _now()).astimezone(KYIV_TZ).replace(microsecond=0)
+        cutoff = ts - timedelta(hours=self._retention_hours)
         with self._lock:
             cur = self._conn.execute("DELETE FROM outage_reports WHERE created_at < ?", (cutoff.isoformat(),))
             self._conn.commit()
+            self._last_pruned_at = ts
             return cur.rowcount
 
     def add_report(
@@ -185,6 +189,8 @@ class OutageStore:
         now: datetime | None = None,
     ) -> CrowdSummary:
         ts = (now or _now()).astimezone(KYIV_TZ).replace(microsecond=0)
+        if self._last_pruned_at is None or abs((ts - self._last_pruned_at).total_seconds()) >= 900:
+            self.prune_old_reports(now=ts)
         since = ts - timedelta(minutes=window_minutes)
         with self._lock:
             rows = self._conn.execute(
