@@ -88,12 +88,47 @@ def bluetti_crops() -> list[tuple[str, np.ndarray]]:
     return crops
 
 
-def evaluate(onnx: Path, n: int) -> dict:
+def real_d2b(sess) -> dict:
+    """D2b test crops (display_bbox + 10 %, as eval_charge_reader.evaluate_digits_real): one-line displays, full
+    multi-line monitor screens (wrong framing) and their top-line crops; with confident errors and unsafe autosaves."""
+    import csv
+
+    groups: dict[str, tuple[list, list]] = {"single_line": ([], []), "multiline_full": ([], []), "top_line": ([], [])}
+    with (ROOT / "ml/datasets/charge_display/manifest.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row.get("split") != "test" or row.get("is_synthetic") == "1":
+                continue
+            ann = json.loads((ROOT / row["annotation_file"]).read_text(encoding="utf-8"))
+            im = np.asarray(Image.open(ROOT / row["file"]).convert("RGB"))
+            x, y, w, h = ann["display_bbox"]
+            mx, my = int(w * 0.1), int(h * 0.1)
+            crop = im[max(0, y - my):y + h + my, max(0, x - mx):x + w + mx]
+            gt = ann["text"] + ("%" if ann.get("has_percent_sign") else "")
+            if ann.get("lines") and len(ann["lines"]) > 1:
+                groups["multiline_full"][0].append(letterbox_gray(crop, 64, 192))
+                groups["multiline_full"][1].append(gt)
+                groups["top_line"][0].append(letterbox_gray(crop[:max(16, int(crop.shape[0] * 0.4)), :], 64, 192))
+                groups["top_line"][1].append(gt)
+            else:
+                groups["single_line"][0].append(letterbox_gray(crop, 64, 192))
+                groups["single_line"][1].append(gt)
+    out = {}
+    for k, (xs, ys) in groups.items():
+        if xs:
+            pred = read_gray(sess, np.stack(xs))
+            out[k] = score(pred, ys)
+            if k == "single_line":
+                out[k]["details"] = [(g, p, round(c, 3)) for (p, c), g in zip(pred, ys, strict=True)]
+    return out
+
+
+def evaluate(onnx: Path, n: int, offset: int = 2500) -> dict:
+    """offset: the station samples before it select checkpoints in train_digits_station.py; report after it."""
     sess = session(onnx)
     res = {"model": str(onnx.relative_to(ROOT)) if onnx.is_relative_to(ROOT) else str(onnx)}
     z = np.load(ROOT / "data" / "synth" / "digits_station_val_v1" / "shard_0000.npz")
-    xs, ys = z["x"][:n], [str(v) for v in z["y"][:n]]
-    res["station_val"] = score(read_gray(sess, xs), ys)
+    xs, ys = z["x"][offset:offset + n], [str(v) for v in z["y"][offset:offset + n]]
+    res["station_heldout"] = score(read_gray(sess, xs), ys)
     rng = np.random.default_rng(8301)
     imgs, labs = [], []
     for _ in range(n):
@@ -102,6 +137,7 @@ def evaluate(onnx: Path, n: int) -> dict:
         labs.append(lab)
     res["ordinary_synth"] = score(read_gray(sess, np.stack(imgs)), labs)
     res["real_bluetti_81"] = {nm: read_gray(sess, letterbox_gray(c, 64, 192)[None])[0] for nm, c in bluetti_crops()}
+    res["real_d2b_test"] = real_d2b(sess)
     return res
 
 

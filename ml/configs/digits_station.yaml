@@ -1,0 +1,24 @@
+# T-083: fine-tune the Model 2 digit reader (digits.onnx) with power-station panels.
+# Starts from the checkpoint of the shipped digits.onnx; keeps its training data and adds station panels.
+name: digits_station
+seed: 20261285
+init_from: runs/digits-20261203-001959/best.pt
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards: digits_v1            # the set the shipped model was trained on
+  shard_limit: 8               # its first 8 shards (80 000 samples, as in the original run)
+  station_shards: digits_station_v1   # python -m synth.make_station_set --name digits_station_v1 (30 000)
+  station_frac: 0.15           # share of station panels in every batch
+  display_fraction: 0.6        # ordinary synthetic validation, same as configs/digits.yaml
+  val_size: 3000
+  val_seed: 777
+  station_val: digits_station_val_v1  # 5 000: samples 0..2499 select the checkpoint, 2500..4999 are held out
+  station_val_select: 2500
+train:
+  batch_size: 256
+  steps: 6000
+  lr: 0.0003                   # low: fine-tune, avoid the over-confidence seen in T-080
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 500
