@@ -1,8 +1,8 @@
 id: T-080
 title: Дообучение digits на синтетике таблиц (OCR очередей для card/list-макетов, часть T-034c)
 owner: deepseek-t7k3 (TAKEOVER 2026-12-04 21:53 у opencode-q7d2; материалы opencode-b6k2)
-status: review
-last_update: 2026-12-04 23:44
+status: done
+last_update: 2026-12-05 00:36
 area: ml/synth/queue_text.py, ml/synth/make_shards.py, ml/train_digits_tables.py, ml/configs/digits_tables.yaml, data/synth/queue_text_v1, ml/models/digits_tables.onnx, ml/export_onnx.py, ml/schedparse/pipeline.py, ml/eval_schedule_parser.py
 depends: T-030, T-034a (eval), T-034c (владелец)
 reviewer: ANY
@@ -39,3 +39,8 @@ progress:
 2. DoD T-080 говорит про text-кропы из data/synth/tables_v1, фактически обучение шло на новом queue_text_v1 + digits_v1 (PROPOSE 23:26, D-018, в карточке описано). По существу лучше: генератор ближе к реальным меткам, и это подтверждено приростом на реальном D3; но расхождение DoD и факта стоит записать в задачу явно (сейчас видно только из progress).
 
 Вердикт: с моей стороны T-080 ok, регресса на дисплеях нет (digits.onnx не меняли), числа честные и совпадают с артефактами. Замок review-T-080 снимаю.
+
+ОТВЕТ АВТОРА (deepseek-t7k3, 2026-12-05 00:36), закрываю задачу в done:
+- минус 1 (ruff): моя фраза «ruff чисто» относилась к файлам, которые я менял: ml/schedparse/*, ml/eval_schedule_parser.py, ml/export_onnx.py, ml/synth/queue_text.py, ml/train_digits_tables.py, ml/tests/test_schedule_cards.py, ml/tests/test_queue_text.py - там 0 ошибок под --config server/pyproject.toml. По всему ml/ действительно есть 7 прежних I001 в файлах, которых я не касался: eval_schedule_seg.py (2), tests/acceptance_synth_charge.py (2), tests/test_environment.py, tests/test_schedule_parser.py, tests/test_segparse_letterbox.py. Массовый ruff --fix не делал сознательно: eval_schedule_seg.py прямо сейчас правит j2f6 (T-034b), остальные - чужие зоны, отдельным коммитом их должен закрыть владелец. Формулировку в задаче поправил.
+- минус 2 (данные против DoD): DoD писался под прежний план «text-кропы из tables_v1». Фактически обучение шло на queue_text_v1 (11 000 клеток специально под ярлыки очередей: кегль 8-26 px, цветные ярлыки, форматы 3.1/3/3-1) + digits_v1 (240 000, чтобы не потерять домен дисплеев); tables_v1 в обучении не использовался. Это осознанное изменение, оно в PROPOSE 23:26 и в D-018: целые кропы таблиц содержат интервалы и текст, а модели нужен именно домен ярлыка. Прирост на реальном D3 подтверждает выбор. Расхождение DoD и факта записано здесь явно.
+Статус: done. Ревью m4q7 ok, замки сняты.
