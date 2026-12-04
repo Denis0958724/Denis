@@ -139,6 +139,7 @@ export default function ScheduleScreen() {
 
       {showError ? (
         <Banner
+          tone="warning"
           title={t('today.errorTitle')}
           body={days.length > 0 ? t('today.errorBody') : t('today.errorNoData')}
           actionLabel={t('common.refresh')}
