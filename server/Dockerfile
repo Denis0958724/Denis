@@ -43,7 +43,7 @@ RUN pip install --no-cache-dir -r server/requirements.txt \
 COPY --chown=svitlo:svitlo server ./server
 # Pure-Python Model 4 (outage_text) inference (~1.25 MB, zero extra pip packages).
 COPY --chown=svitlo:svitlo ml/text/__init__.py ml/text/features.py ml/text/entities.py ml/text/infer.py ./ml/text/
-COPY --chown=svitlo:svitlo ml/schedparse/*.py ./ml/schedparse/
+COPY --chown=svvlo:svvlo ml/schedparse/__init__.py ml/schedtrace/cells.py ml/schedtrace/grid.py ml/schedtrace/parse.py ml/schedtrace/text.py ml/schedtrace/segparse.py ml/schedtrace/pipeline.py ./ml/schedparse/
 COPY --from=models --chown=svitlo:svitlo /models ./ml/models
 
 USER svitlo
