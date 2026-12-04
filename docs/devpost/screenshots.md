@@ -4,12 +4,16 @@ Screenshots live in `design/screens/` and are captured from the real app (web bu
 Chrome at 360 px and 1280 px) or from the deterministic demo mode `?demo=1`.
 No mockups, no retouching, no synthetic screenshots.
 
+The required set was re-captured on 2026-12-05 after the corner and notice rules of T-085
+(corners at most 3 px, in-app notices per 02_ДИЗАЙН.md 6.4а); shots #3, #5 and #8 use live
+Kyiv data from the local server, the others the demo mode or the dev-only photo states.
+
 ## Required set (8 images)
 
 | # | File | What it shows | Why it is on the page |
 |---|---|---|---|
 | 1 | `demo-changed-360-dark.png` | Today screen in light theme, 360 px, demo step "schedule changed", scrolled to the status card | The push preview about the change, then status, countdown, 24-hour strip and the first action to take now |
-| 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme | The window list with the change marker (soft warning stripe, "changed at 23:42") next to the day strip |
+| 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme, demo step "schedule changed" | The change marker ("changed at 09:50") with the previous outage windows struck through, above the day strip and the window list |
 | 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme | Today, tomorrow and week in one place, with source and last update time |
 | 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme, in English | Calm banner instead of a red screen, and a plan that charges everything now because the outage has no known end |
 | 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device card: type silhouette, charge bar with tabular percentage, "lasts 3 h 31 min without mains", plus the runtime forecast refined by the user's own data (Model 5) |
