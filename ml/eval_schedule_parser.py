@@ -23,6 +23,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+
 from common import aug
 from common.utils import ROOT
 from schedparse.text import intervals_to_slots
@@ -144,11 +145,14 @@ def make_digits_reader():
     """CRNN digits reader over a list of RGB crops, using ml/models/digits.onnx (T-033)."""
     try:
         import onnxruntime as ort
+
         from infer.runtime import ctc_greedy, letterbox
     except Exception:  # noqa: BLE001 - onnxruntime or the model file may be missing; text fallback degrades
         return None
     man = json.loads((ROOT / "ml" / "models" / "manifest.json").read_text(encoding="utf-8"))
-    e = next((m for m in man["models"] if m["name"] == "digits"), None)
+    # Table-tuned reader first (T-080), the display reader as the fallback for older manifests.
+    e = next((m for m in man["models"] if m["name"] == "digits_tables"), None)
+    e = e or next((m for m in man["models"] if m["name"] == "digits"), None)
     if e is None:
         return None
     so = ort.SessionOptions()

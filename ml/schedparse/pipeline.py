@@ -71,11 +71,20 @@ def _ctc_greedy(lp: np.ndarray) -> list[int]:
     return out
 
 
+def _digits_entry_name(models_dir) -> str:
+    """The table-tuned digit reader when the manifest has it (T-080), the display reader otherwise."""
+    try:
+        _manifest_entry(models_dir, "digits_tables")
+        return "digits_tables"
+    except RuntimeError:
+        return "digits"
+
+
 def make_digits_reader(models_dir):
-    """(crops -> [(text, conf)]) over digits.onnx, exactly like eval_schedule_parser.py."""
+    """(crops -> [(text, conf)]) over the digit reader, exactly like eval_schedule_parser.py."""
     import cv2
 
-    session, entry = _onnx_session(models_dir, "digits")
+    session, entry = _onnx_session(models_dir, _digits_entry_name(models_dir))
     _, _, h, w = (int(v) for v in entry["input"]["shape"])
     charset = entry["output"]["charset"]
     iname = entry["input"]["name"]
