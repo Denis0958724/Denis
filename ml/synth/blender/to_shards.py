@@ -80,7 +80,11 @@ def sheet(images: list[np.ndarray], captions: list[str], path: Path, cols: int =
     while len(tiles) % cols:
         tiles.append(np.full_like(tiles[0], 255))
     rows = [np.concatenate(tiles[i : i + cols], 1) for i in range(0, len(tiles), cols)]
-    cv2.imwrite(str(path), np.concatenate(rows, 0))
+    # cv2.imwrite fails silently on non-ASCII Windows paths (this repo lives under Cyrillic folders).
+    ok, buf = cv2.imencode(".jpg", np.concatenate(rows, 0))
+    if not ok:
+        raise RuntimeError(f"could not encode the review sheet {path}")
+    buf.tofile(str(path))
 
 
 def main() -> None:
