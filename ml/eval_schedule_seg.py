@@ -84,6 +84,8 @@ def main() -> None:
     ap.add_argument("--splits", default="train,val", help="comma list of manifest splits to score")
     ap.add_argument("--degrade", default="none", choices=["none", "jpeg60", "half", "photo"])
     ap.add_argument("--no-text", action="store_true")
+    ap.add_argument("--text-models", default="", help="models dir for the text reader (default ml/models)")
+    ap.add_argument("--text-prefer", default="", help="manifest entry the text reader must use (A/B eval)")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     modes = list(MODES) if a.mode == "all" else [a.mode]
@@ -92,7 +94,8 @@ def main() -> None:
     seg = make_seg(a.seg) if a.seg else None
     if seg is None:
         modes = ["baseline"]
-    text_reader = None if a.no_text else E.make_digits_reader()
+    text_reader = None if a.no_text else E.make_digits_reader(
+        models_dir=Path(a.text_models) if a.text_models else None, prefer=a.text_prefer or None)
     want = set(a.splits.split(","))
     skip = E.excluded_files()
     ann_map = E.manifest_annotation_map()

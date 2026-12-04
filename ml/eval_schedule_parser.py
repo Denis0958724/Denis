@@ -141,23 +141,28 @@ def degrade(img: np.ndarray, kind: str, rng: np.random.Generator) -> np.ndarray:
     return img
 
 
-def make_digits_reader():
-    """CRNN digits reader over a list of RGB crops, using ml/models/digits.onnx (T-033)."""
+def make_digits_reader(models_dir: Path | None = None, prefer: str | None = None):
+    """CRNN digits reader over a list of RGB crops (ml/models/digits.onnx, T-033).
+
+    models_dir/prefer let an eval point the reader at another models tree (T-080: the same eval
+    against the table-tuned digits_tables.onnx without touching the shipped manifest entry).
+    """
+    models_dir = Path(models_dir) if models_dir else ROOT / "ml" / "models"
     try:
         import onnxruntime as ort
 
         from infer.runtime import ctc_greedy, letterbox
     except Exception:  # noqa: BLE001 - onnxruntime or the model file may be missing; text fallback degrades
         return None
-    man = json.loads((ROOT / "ml" / "models" / "manifest.json").read_text(encoding="utf-8"))
+    man = json.loads((models_dir / "manifest.json").read_text(encoding="utf-8"))
     # Table-tuned reader first (T-080), the display reader as the fallback for older manifests.
-    e = next((m for m in man["models"] if m["name"] == "digits_tables"), None)
-    e = e or next((m for m in man["models"] if m["name"] == "digits"), None)
+    names = [prefer] if prefer else ["digits_tables", "digits"]
+    e = next((m for n in names for m in man["models"] if m["name"] == n), None)
     if e is None:
         return None
     so = ort.SessionOptions()
     so.intra_op_num_threads = 2
-    sess = ort.InferenceSession(str(ROOT / "ml" / "models" / e["file"]), so, providers=["CPUExecutionProvider"])
+    sess = ort.InferenceSession(str(models_dir / e["file"]), so, providers=["CPUExecutionProvider"])
     _, _, h, w = e["input"]["shape"]
     charset = e["output"]["charset"]
     iname = e["input"]["name"]
