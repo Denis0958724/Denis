@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "partial",
-  "status_note": "Заполнено 3 записи из 60 из официальных спецификаций. Остальные позиции добавляются по мере проверки; записи без источника не вносятся.",
+  "status_note": "Заполнено 47 записей из 60 из официальных спецификаций. Остальные позиции добавляются по мере проверки; записи без источника не вносятся.",
   "items": [
     {
       "id": "anker-powercore-10000-a1263",
@@ -77,11 +77,11 @@
       "input_max_w": null,
       "output_max_w": null,
       "ac_output_w": 500,
-      "ac_output_peak_w": 1000,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/river-2-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Страница серии RIVER 2: 512 Wh, AC 500 W, X-Boost 1000 W. Входная мощность и mAh на странице не названы - null."
+      "notes": "Страница серии RIVER 2: 512 Wh, AC 500 W, X-Boost 1000 W. Входная мощность и mAh на странице не названы - null. ac_output_peak_w = null: 1000 Вт на странице - режим X-Boost (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "ecoflow-river-2-pro",
@@ -93,11 +93,11 @@
       "input_max_w": null,
       "output_max_w": null,
       "ac_output_w": 800,
-      "ac_output_peak_w": 1600,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/river-2-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Страница серии RIVER 2: 768 Wh (716 Wh в карточке магазина - разница ревизии прошивки торговой страницы; взята спецификация серии), AC 800 W, X-Boost 1600 W. Входная мощность и mAh не названы - null."
+      "notes": "Страница серии RIVER 2: 768 Wh (716 Wh в карточке магазина - разница ревизии прошивки торговой страницы; взята спецификация серии), AC 800 W, X-Boost 1600 W. Входная мощность и mAh не названы - null. ac_output_peak_w = null: 1600 Вт на странице - режим X-Boost (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "jackery-explorer-240",
@@ -445,11 +445,11 @@
       "input_max_w": 580,
       "output_max_w": null,
       "ac_output_w": 700,
-      "ac_output_peak_w": 1000,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac50b",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница specs: 448 Вт·ч, AC 700 Вт (Power Lifting 1000 Вт), USB-C 2 x 65 Вт, USB-A 15 Вт, прикуриватель 120 Вт; вход AC 580 Вт макс., solar 200 Вт. LiFePO4 3000+ циклов, UPS <= 20 мс. Ёмкость в mAh на странице не названа."
+      "notes": "Официальная страница specs: 448 Вт·ч, AC 700 Вт (Power Lifting 1000 Вт), USB-C 2 x 65 Вт, USB-A 15 Вт, прикуриватель 120 Вт; вход AC 580 Вт макс., solar 200 Вт. LiFePO4 3000+ циклов, UPS <= 20 мс. Ёмкость в mAh на странице не названа. ac_output_peak_w = null: 1000 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "jackery-explorer-500",
@@ -509,11 +509,11 @@
       "input_max_w": 1440,
       "output_max_w": null,
       "ac_output_w": 1800,
-      "ac_output_peak_w": 2700,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac180",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 1152 Вт·ч, AC 1800 Вт суммарно, вход AC до 1440 Вт, солнце до 500 Вт. 2700 Вт - режим Power Lifting для нагревательных приборов, не пик инвертора. Вариант для 230 В не сверен. Ёмкость в mAh не названа."
+      "notes": "Официальная страница (US, 120 В): 1152 Вт·ч, AC 1800 Вт суммарно, вход AC до 1440 Вт, солнце до 500 Вт. 2700 Вт - режим Power Lifting для нагревательных приборов, не пик инвертора. Вариант для 230 В не сверен. Ёмкость в mAh не названа. ac_output_peak_w = null: 2700 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "bluetti-ac70",
@@ -525,11 +525,11 @@
       "input_max_w": 950,
       "output_max_w": null,
       "ac_output_w": 1000,
-      "ac_output_peak_w": 2000,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac70",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 768 Вт·ч, AC 1000 Вт суммарно, вход AC до 950 Вт (в тексте рядом упомянут Turbo 850 Вт), солнце до 500 Вт. 2000 Вт - режим Power Lifting, не пик инвертора. Вариант для 230 В не сверен."
+      "notes": "Официальная страница (US, 120 В): 768 Вт·ч, AC 1000 Вт суммарно, вход AC до 950 Вт (в тексте рядом упомянут Turbo 850 Вт), солнце до 500 Вт. 2000 Вт - режим Power Lifting, не пик инвертора. Вариант для 230 В не сверен. ac_output_peak_w = null: 2000 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "bluetti-ac60",
@@ -541,11 +541,11 @@
       "input_max_w": 600,
       "output_max_w": null,
       "ac_output_w": 600,
-      "ac_output_peak_w": 1200,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac60",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 403 Вт·ч, AC 600 Вт суммарно, вход AC до 600 Вт, солнце до 200 Вт. 1200 Вт - режим Power Lifting, не пик инвертора. Вариант для 230 В не сверен."
+      "notes": "Официальная страница (US, 120 В): 403 Вт·ч, AC 600 Вт суммарно, вход AC до 600 Вт, солнце до 200 Вт. 1200 Вт - режим Power Lifting, не пик инвертора. Вариант для 230 В не сверен. ac_output_peak_w = null: 1200 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "bluetti-eb70s",
@@ -573,11 +573,11 @@
       "input_max_w": 1300,
       "output_max_w": null,
       "ac_output_w": 1800,
-      "ac_output_peak_w": 2400,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.anker.com/eu-en/products/a1761",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница Anker EU: 1056 Вт·ч, AC 1800 Вт, вход AC 1300 Вт (HyperFlash), солнце до 600 Вт. 2400 Вт - режим SurgePad при превышении номинала, не гарантированный пик. Ёмкость в mAh не названа."
+      "notes": "Официальная страница Anker EU: 1056 Вт·ч, AC 1800 Вт, вход AC 1300 Вт (HyperFlash), солнце до 600 Вт. 2400 Вт - режим SurgePad при превышении номинала, не гарантированный пик. Ёмкость в mAh не названа. ac_output_peak_w = null: 2400 Вт на странице - режим SurgePad (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "ecoflow-delta-max-2000",
@@ -589,11 +589,11 @@
       "input_max_w": 1800,
       "output_max_w": null,
       "ac_output_w": 2400,
-      "ac_output_peak_w": 3400,
+      "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/delta-max-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница EcoFlow US, вариант DELTA Max (2000): 2016 Вт·ч, AC 2400 Вт, X-Boost до 3400 Вт, вход AC 1800 Вт (вариант DELTA Max (1600): 1602 Вт·ч и 1600 Вт входа, в каталог не внесён)."
+      "notes": "Официальная страница EcoFlow US, вариант DELTA Max (2000): 2016 Вт·ч, AC 2400 Вт, X-Boost до 3400 Вт, вход AC 1800 Вт (вариант DELTA Max (1600): 1602 Вт·ч и 1600 Вт входа, в каталог не внесён). ac_output_peak_w = null: 3400 Вт на странице - режим X-Boost (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
     },
     {
       "id": "ecoflow-delta-pro",
@@ -658,6 +658,102 @@
       "source_url": "https://www.anker.com/eu-en/products/a1383",
       "source_checked": "2026-12-04",
       "notes": "Официальная страница Anker EU: 20000 мА·ч, 87 Вт для обмена (Power to Share). Вт·ч и вход на странице не найдены."
+    },
+    {
+      "id": "ecoflow-river-3",
+      "brand": "EcoFlow",
+      "model": "EcoFlow RIVER 3",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 245,
+      "input_max_w": 305,
+      "output_max_w": null,
+      "ac_output_w": 300,
+      "ac_output_peak_w": 600,
+      "led_count": null,
+      "source_url": "https://eu.ecoflow.com/products/river-3-portable-power-station",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница EcoFlow Europe, Specs: 245 Вт·ч LiFePO4 (3000 циклов до 80 %), AC 300 Вт (Surge 600 Вт, X-Boost 600 Вт - на странице это два разных значения, в поле пика внесён Surge), вход AC 200-240 В 305 Вт (0-100 % за 60 мин), солнце 110 Вт, USB-C 100 Вт. Ёмкость в mAh не названа."
+    },
+    {
+      "id": "ecoflow-delta-3-classic",
+      "brand": "EcoFlow",
+      "model": "EcoFlow DELTA 3 Classic (1024Wh)",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 1024,
+      "input_max_w": 1400,
+      "output_max_w": null,
+      "ac_output_w": 1800,
+      "ac_output_peak_w": 3600,
+      "led_count": null,
+      "source_url": "https://eu.ecoflow.com/products/delta-3-classic-portable-power-station",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница EcoFlow Europe: 1024 Вт·ч LFP, AC 1800 Вт, Surge 3600 Вт, X-Boost до 2400 Вт (только в notes), AC вход (только заряд) 1400 Вт - колонка DELTA 3 Classic в таблице сравнения (у DELTA 3 и DELTA 3 Plus там 1500 Вт), солнце 500 Вт. Ёмкость в mAh не названа."
+    },
+    {
+      "id": "tp-link-archer-c6",
+      "brand": "TP-Link",
+      "model": "Archer C6 (AC1200)",
+      "type": "router",
+      "capacity_mah": null,
+      "capacity_wh": null,
+      "input_max_w": 12,
+      "output_max_w": null,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://www.tp-link.com/uk-ua/home-networking/wifi-router/archer-c6/",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница TP-Link Украина, раздел характеристик: «Живлення 12 В ⎓ 1 А». input_max_w = 12 В x 1 А - номинал адаптера, а не измеренное потребление роутера."
+    },
+    {
+      "id": "tp-link-archer-ax23",
+      "brand": "TP-Link",
+      "model": "Archer AX23 (AX1800)",
+      "type": "router",
+      "capacity_mah": null,
+      "capacity_wh": null,
+      "input_max_w": 12,
+      "output_max_w": null,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://www.tp-link.com/uk-ua/home-networking/wifi-router/archer-ax23/",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница TP-Link Украина, раздел характеристик: «Живлення 12 В ⎓ 1 А». input_max_w = 12 В x 1 А - номинал адаптера, а не измеренное потребление роутера."
+    },
+    {
+      "id": "tp-link-archer-ax12",
+      "brand": "TP-Link",
+      "model": "Archer AX12 (AX1500)",
+      "type": "router",
+      "capacity_mah": null,
+      "capacity_wh": null,
+      "input_max_w": 12,
+      "output_max_w": null,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://www.tp-link.com/uk-ua/home-networking/wifi-router/archer-ax12/",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница TP-Link Украина, раздел характеристик: «Живлення 12 В ⎓ 1 А». input_max_w = 12 В x 1 А - номинал адаптера, а не измеренное потребление роутера."
+    },
+    {
+      "id": "tp-link-archer-ax55",
+      "brand": "TP-Link",
+      "model": "Archer AX55 (AX3000)",
+      "type": "router",
+      "capacity_mah": null,
+      "capacity_wh": null,
+      "input_max_w": 24,
+      "output_max_w": null,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://www.tp-link.com/uk-ua/home-networking/wifi-router/archer-ax55/",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница TP-Link Украина, раздел характеристик: «Живлення 12 В ⎓ 2 А». input_max_w = 12 В x 2 А - номинал адаптера, а не измеренное потребление роутера."
     }
   ]
 }
