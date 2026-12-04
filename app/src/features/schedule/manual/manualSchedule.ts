@@ -71,6 +71,19 @@ export function isManualDay(day: ScheduleDay | null | undefined): boolean {
   return Boolean(day && (day.kind === 'manual' || day.version_hash.startsWith('manual:')));
 }
 
+/**
+ * True for any day that belongs to the user, not to the operator: hand-entered or imported from a
+ * photo (T-089). Local days never show the official "changed" marker and win over stale official data.
+ */
+export function isLocalDay(day: ScheduleDay | null | undefined): boolean {
+  return Boolean(
+    day &&
+      (isManualDay(day) ||
+        day.kind === 'photo' ||
+        day.version_hash.startsWith('photo:')),
+  );
+}
+
 /** Returns true when any slot starts or ends on a non-whole hour (e.g. :30). */
 export function hasSubHourSlots(slots: readonly ScheduleSlot[] | undefined): boolean {
   if (!slots || slots.length === 0) return false;
@@ -166,7 +179,7 @@ export function hasOfficialScheduleConflict(
   official: readonly ScheduleDay[],
   activeDay: ScheduleDay | null | undefined,
 ): boolean {
-  if (!isManualDay(activeDay) || !activeDay) return false;
+  if (!isLocalDay(activeDay) || !activeDay) return false;
   const off = official.find((d) => d.date === activeDay.date);
   if (!off || off.status !== 'schedule') return false;
   return !slotsEqual(off.slots, activeDay.slots);

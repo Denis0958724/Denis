@@ -9,7 +9,7 @@ import { DayStrip } from '@/components/ui/DayStrip';
 import { toSpans, type Span } from '@/components/ui/slots';
 import { Text } from '@/components/ui/Text';
 import type { ScheduleDay } from '@/domain/types';
-import { isManualDay } from '@/features/schedule/manual/manualSchedule';
+import { isLocalDay } from '@/features/schedule/manual/manualSchedule';
 import type { Language } from '@/features/settings/store';
 import { formatDuration } from '@/i18n/format';
 import { fmtHm } from '@/planner';
@@ -71,7 +71,8 @@ export function DayScheduleView({
     [day, previousSlots],
   );
 
-  const manual = isManualDay(day);
+  const manual = isLocalDay(day);
+  const photo = day?.kind === 'photo';
   const changedTime = !manual && day?.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
   const changed = !manual && day?.changed_at ? changedLabel(day.changed_at, now, lang) : null;
   const hasChange = !manual && Boolean(changedTime || removedSpans.length > 0 || (versions && versions.length > 1));
@@ -137,7 +138,7 @@ export function DayScheduleView({
           ) : null}
           {manual ? (
             <Text variant="caption" tone="text2">
-              {t('schedule.kindManual')}
+              {t(photo ? 'schedule.kindPhoto' : 'schedule.kindManual')}
             </Text>
           ) : day.kind === 'forecast' ? (
             <Text variant="caption" tone="text2">

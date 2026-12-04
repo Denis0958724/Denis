@@ -370,8 +370,12 @@
     "summaryMaybe": "Possible {{duration}}",
     "kindForecast": "Forecast",
     "kindManual": "Entered manually",
+    "kindPhoto": "From a photo",
     "sourceManual": "Your schedule, entered manually at {{time}}",
     "sourceManualShort": "Your schedule, entered manually",
+    "sourcePhoto": "Your schedule from a photo, recognised at {{time}}",
+    "sourcePhotoShort": "Your schedule from a photo",
+    "sourceLocalShort": "Your schedule: manual or from a photo",
     "manualDiffersTitle": "The official schedule differs from yours",
     "manualDiffersBody": "An official operator schedule is available for this day. You can switch back to it.",
     "returnToOfficial": "Switch to official",
@@ -437,5 +441,53 @@
   },
   "stub": {
     "inProgress": "Screen in progress"
+  },
+  "schedulePhoto": {
+    "consentTitle": "Schedule photo",
+    "consentBody": "The photo goes to our server only for recognition and is not stored. Nothing is sent automatically.",
+    "choose": "Choose a photo",
+    "busyTitle": "Recognising the photo",
+    "busyBody": "This can take a few seconds.",
+    "previewTitle": "Check the recognised schedule",
+    "previewBody": "Check the windows before saving. If something is off, enter the schedule manually.",
+    "confidence": "Lowest cell confidence: {{value}}",
+    "confidenceLow": "Recognised with low confidence ({{value}}). Check the windows carefully.",
+    "windowsOn": "Power on",
+    "windowsOff": "Power off",
+    "windowsMaybe": "Maybe",
+    "moreDays": "{{n}} more days in the answer",
+    "notesTitle": "What the parser reported",
+    "save": "Save as a photo day",
+    "again": "Recognise again",
+    "savedTitle": "Photo day saved",
+    "savedBody": "It is shown in the schedule as yours, with the recognition time.",
+    "retry": "Try again",
+    "noteDateFromText": "Date from the photo: {{value}}",
+    "noteDateFromFetch": "The photo shows no date, the request date is used",
+    "noteTableNotFound": "Table not found, the text was read",
+    "noteCards": "Cards: {{n}}",
+    "noteClusters": "Groups: {{n}}",
+    "error": {
+      "network": {
+        "title": "No connection to the server",
+        "body": "Check the internet and try again. You can also enter the schedule manually."
+      },
+      "model": {
+        "title": "Recognition is not available now",
+        "body": "The server has no recognition model. Enter the schedule manually."
+      },
+      "server": {
+        "title": "Could not recognise the photo",
+        "body": "The server returned an error. Try another photo or enter the schedule manually."
+      },
+      "empty": {
+        "title": "No schedule found on the photo",
+        "body": "Try to photograph the whole table or enter the schedule manually."
+      },
+      "offline": {
+        "title": "No connection",
+        "body": "Recognition needs the server. Enter the schedule manually."
+      }
+    }
   }
 }

@@ -6,7 +6,7 @@ import { DayStrip } from '@/components/ui/DayStrip';
 import { toSpans } from '@/components/ui/slots';
 import { Text } from '@/components/ui/Text';
 import type { ScheduleDay } from '@/domain/types';
-import { isManualDay } from '@/features/schedule/manual/manualSchedule';
+import { isLocalDay } from '@/features/schedule/manual/manualSchedule';
 import type { Language } from '@/features/settings/store';
 import { formatDuration } from '@/i18n/format';
 import { fmtHm } from '@/planner';
@@ -52,7 +52,8 @@ export function WeekScheduleView({
       {days.map((day) => {
         const spans = day.status === 'schedule' ? toSpans(day.slots) : [];
         const summary = summarizeSpans(spans);
-        const manual = isManualDay(day);
+        const manual = isLocalDay(day);
+        const photo = day.kind === 'photo';
         const changedTime = !manual && day.changed_at ? fmtHm(Date.parse(day.changed_at)) : null;
         const changed = !manual && day.changed_at ? changedLabel(day.changed_at, now, lang) : null;
         const prefix =
@@ -79,7 +80,7 @@ export function WeekScheduleView({
                 <Text variant="bodyStrong">{heading}</Text>
                 {manual ? (
                   <Text variant="caption" tone="text2" tabular>
-                    {`${t('schedule.kindManual')} · ${t('schedule.summaryOff', { duration: formatDuration(summary.offMin, lang) })}`}
+                    {`${t(photo ? 'schedule.kindPhoto' : 'schedule.kindManual')} · ${t('schedule.summaryOff', { duration: formatDuration(summary.offMin, lang) })}`}
                   </Text>
                 ) : changedTime ? (
                   <Text variant="caption" tone="warning" tabular>

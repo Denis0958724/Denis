@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { useDemoStore } from '@/demo/store';
 import { useIsOffline } from '@/features/network/useNetwork';
-import { hasOfficialScheduleConflict, isManualDay } from '@/features/schedule/manual/manualSchedule';
+import { hasOfficialScheduleConflict, isLocalDay, isManualDay } from '@/features/schedule/manual/manualSchedule';
 import { manualLocationKey, useManualSchedules } from '@/features/schedule/manual/store';
 import { DayScheduleView } from '@/features/schedule/screen/DayScheduleView';
 import { formatShortDate, pickDayForSegment, type ScheduleSegment } from '@/features/schedule/screen/helpers';
@@ -66,14 +66,17 @@ export default function ScheduleScreen() {
     return pickDayForSegment(days, segment, now);
   }, [days, segment, pickedWeekDate, todayIso, now]);
 
-  const activeDayIsManual = isManualDay(activeDayPick.day);
+  const activeDayIsLocal = isLocalDay(activeDayPick.day);
+  const activeDayIsPhoto = activeDayPick.day?.kind === 'photo';
   const activeDayConflict = hasOfficialScheduleConflict(schedule.officialDays, activeDayPick.day);
   const allDaysManual = days.length > 0 && days.every((d) => isManualDay(d));
-  const manualFooterTime =
-    activeDayIsManual && activeDayPick.day ? fmtHm(Date.parse(activeDayPick.day.fetched_at)) : null;
+  const allDaysLocal = days.length > 0 && days.every((d) => isLocalDay(d));
+  const allDaysPhoto = days.length > 0 && days.every((d) => d.kind === 'photo');
+  const localFooterTime =
+    activeDayIsLocal && activeDayPick.day ? fmtHm(Date.parse(activeDayPick.day.fetched_at)) : null;
 
   const historyDate =
-    region?.coverage === 'auto' && !activeDayIsManual && (segment !== 'week' || pickedWeekDate)
+    region?.coverage === 'auto' && !activeDayIsLocal && (segment !== 'week' || pickedWeekDate)
       ? activeDayPick.targetDate
       : null;
   const historyQuery = useScheduleHistory(location, historyDate);
@@ -224,21 +227,33 @@ export default function ScheduleScreen() {
                 : formatShortDate(activeDayPick.targetDate, lang)
           }
           currentDay={activeDayPick.day}
-          hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate]) && activeDayIsManual}
+          hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate]) && activeDayIsLocal}
           onSave={(day) => saveManualDay(location, day)}
           onRemove={() => removeManualDay(location, activeDayPick.targetDate)}
         />
       ) : null}
 
-      <PhotoScheduleCard />
+      {!demoActive ? (
+        <PhotoScheduleCard
+          location={location}
+          offline={offline}
+          onSaveDays={(photoDays) => photoDays.forEach((day) => saveManualDay(location, day))}
+        />
+      ) : null}
 
-      {(segment !== 'week' || pickedWeekDate) && manualFooterTime ? (
+      {(segment !== 'week' || pickedWeekDate) && localFooterTime ? (
         <Text variant="caption" tone="text2" tabular>
-          {t('schedule.sourceManual', { time: manualFooterTime })}
+          {activeDayIsPhoto
+            ? t('schedule.sourcePhoto', { time: localFooterTime })
+            : t('schedule.sourceManual', { time: localFooterTime })}
         </Text>
-      ) : segment === 'week' && !pickedWeekDate && allDaysManual ? (
+      ) : segment === 'week' && !pickedWeekDate && allDaysLocal ? (
         <Text variant="caption" tone="text2">
-          {t('schedule.sourceManualShort')}
+          {allDaysPhoto
+            ? t('schedule.sourcePhotoShort')
+            : allDaysManual
+              ? t('schedule.sourceManualShort')
+              : t('schedule.sourceLocalShort')}
         </Text>
       ) : updated ? (
         <Text variant="caption" tone="text2" tabular>

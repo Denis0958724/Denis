@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import { useDevices } from '@/features/devices/store';
 import { useIsOffline } from '@/features/network/useNetwork';
-import { hasOfficialScheduleConflict, isManualDay } from '@/features/schedule/manual/manualSchedule';
+import { hasOfficialScheduleConflict, isLocalDay, isManualDay } from '@/features/schedule/manual/manualSchedule';
 import { useManualSchedules } from '@/features/schedule/manual/store';
 import { findProvider, regionName, sourceLabel, useRegions } from '@/features/schedule/sync/useRegions';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
@@ -83,9 +83,11 @@ export default function TodayScreen() {
 
   const showError = schedule.error !== null && !offline && !schedule.refreshing;
   const todayIsManual = isManualDay(todayDay);
+  const todayIsLocal = isLocalDay(todayDay);
+  const todayIsPhoto = todayDay?.kind === 'photo';
   const todayManualConflict = hasOfficialScheduleConflict(schedule.officialDays, todayDay);
-  const todayManualTime = todayIsManual && todayDay ? fmtHm(Date.parse(todayDay.fetched_at)) : null;
-  const changedAt = !todayIsManual && todayDay?.changed_at ? Date.parse(todayDay.changed_at) : null;
+  const todayLocalTime = todayIsLocal && todayDay ? fmtHm(Date.parse(todayDay.fetched_at)) : null;
+  const changedAt = !todayIsLocal && todayDay?.changed_at ? Date.parse(todayDay.changed_at) : null;
   const noDataForToday = !schedule.loading && !todayDay;
   const outageSource = primaryOutageSourceLabel(outage.data, lang);
   const isEmergencyDay = todayDay?.status === 'emergency';
@@ -208,9 +210,11 @@ export default function TodayScreen() {
             {actionsColumn}
           </>
         )}
-        {todayManualTime ? (
+        {todayLocalTime ? (
           <Text variant="caption" tone="text2" tabular>
-            {t('schedule.sourceManual', { time: todayManualTime })}
+            {todayIsPhoto
+              ? t('schedule.sourcePhoto', { time: todayLocalTime })
+              : t('schedule.sourceManual', { time: todayLocalTime })}
           </Text>
         ) : updated ? (
           <Text variant="caption" tone="text2" tabular>
