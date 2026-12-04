@@ -2,7 +2,7 @@ id: T-034c
 title: Модель 3c: OCR очередей, интеграция и карточка schedule_image_parser
 owner: opencode-q7d2 (CLAIM 2026-12-04 16:35, было free)
 status: doing
-last_update: 2026-12-04 17:20
+last_update: 2026-12-04 19:10
 area: ml/schedparse/text.py, ml/schedparse/parse.py, ml/models/manifest.json, docs/models/schedule_image_parser.md
 depends: T-034a, T-034b
 reviewer: ANY
