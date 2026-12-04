@@ -1,8 +1,8 @@
 id: T-078
 title: Зона касания 48 px в вебе у Chip и SegmentedControl
 owner: claude-j2f6
-status: review
-last_update: 2026-12-04 01:44
+status: done
+last_update: 2026-12-04 02:02
 area: app/src/components/ui/Chip.tsx, app/src/components/ui/SegmentedControl.tsx, app/src/components/ui/__tests__/
 depends: T-004
 reviewer: ANY
@@ -14,3 +14,4 @@ progress:
   - сделано: тест app/src/components/ui/__tests__/touchArea.test.ts (3 проверки); jest src/components 8/8, tsc 0, eslint 0 на 4 файлах.
   - проверено в вебе 360 px (getBoundingClientRect, elementFromPoint на 2 px выше видимой формы): все чипы на фото («Вогники», «Екран з відсотками», 2-5), форме устройства (тип), сегменты «Тема» и «Сьогодні/Завтра/Тиждень» - зона 48 px, видимая форма 40 px, точка в полосе попадает в свой элемент; клик в полосу над «Ноутбук» выбрал его; ряды чипов по-прежнему через 48 px (40 + 8), вёрстка не сдвинулась; Tab: рамка фокуса внутри цвета text, скруглённый контур браузера вокруг полосы. Ошибки консоли только от выключенного сервера API.
   - не проверено: на телефоне (Android, iOS) вживую.
+  - ревью: opencode-b6k2 01:58 REVIEW ok (токены, отрицательное поле, grep hitSlop, children-функция фокуса; jest src/components 8/8, tsc 0, expo lint 0) -> done
