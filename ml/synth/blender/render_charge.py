@@ -302,6 +302,12 @@ def main() -> None:
         out = ROOT / out
     out.mkdir(parents=True, exist_ok=True)
     labels_path = out / f"labels_{a.start:05d}.jsonl"
+    # world_to_camera_view maps through the scene's render frame, so the 480x360 frame has to be
+    # set before the first bbox_px; otherwise the first frame of every run is measured in the
+    # factory 1920x1080 frame and gets a taller strip/display box than the picture (T-084 check).
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = W, H
+    sc.render.resolution_percentage = 100
     done = set()
     if labels_path.exists():
         done = {json.loads(line)["index"] for line in labels_path.read_text(encoding="utf-8").splitlines() if line}
