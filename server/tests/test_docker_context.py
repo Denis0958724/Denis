@@ -3,10 +3,13 @@
 A COPY source that .dockerignore excludes breaks the image build with a confusing MISSING
 error, and a glob hides which files actually ship. This test parses the COPY lines of
 server/Dockerfile, strips the flags, and checks every source path against the .dockerignore
-patterns (last matching pattern wins, like Docker itself).
+patterns with Docker's own rules (moby patternmatcher, used by BuildKit): a pattern is anchored
+at the context root, matches the path itself or any parent directory, and the last matching
+pattern decides; a leading "!" re-includes.
 """
 from __future__ import annotations
 
+import posixpath
 import re
 from pathlib import Path
 
@@ -34,24 +37,60 @@ def copy_pairs() -> list[tuple[list[str], str]]:
     return pairs
 
 
-def ignored(path: str) -> bool:
-    """Docker semantics: the last matching pattern wins; a directory exclude stops traversal."""
-    patterns = [raw.strip() for raw in DOCKERIGNORE.read_text(encoding="utf-8").splitlines()
-                if raw.strip() and not raw.startswith("#")]
-    ignored_now = False
-    for pat in patterns:
-        neg = pat.startswith("!")
-        pat = pat[1:] if neg else pat
-        # gitwildmatch-ish: tail match and per-segment wildcards are enough for this repo
-        segs = pat.strip("/").split("/")
-        target = path.strip("/")
-        if len(segs) > len(target.split("/")):
-            continue
-        tail = target.split("/")[-len(segs):]
-        if all(re.fullmatch(s.replace("**", ".*").replace("*", "[^/]*"), t)
-               for s, t in zip(segs, tail, strict=True)):
-            ignored_now = not neg
-    return ignored_now
+def _pattern_regex(pattern: str) -> re.Pattern[str]:
+    """Docker wildcards: ** spans any number of path segments; * and ? stay inside one segment."""
+    out: list[str] = []
+    i = 0
+    while i < len(pattern):
+        if pattern.startswith("**/", i):
+            out.append("(?:.*/)?")
+            i += 3
+        elif pattern.startswith("**", i):
+            out.append(".*")
+            i += 2
+        elif pattern[i] == "*":
+            out.append("[^/]*")
+            i += 1
+        elif pattern[i] == "?":
+            out.append("[^/]")
+            i += 1
+        else:
+            out.append(re.escape(pattern[i]))
+            i += 1
+    return re.compile("".join(out))
+
+
+def _clean(path: str) -> str:
+    cleaned = posixpath.normpath(path.replace("\\", "/"))
+    return "" if cleaned == "." else cleaned.lstrip("/")
+
+
+def _dockerignore_patterns() -> list[str]:
+    return [raw.strip() for raw in DOCKERIGNORE.read_text(encoding="utf-8").splitlines()
+            if raw.strip() and not raw.strip().startswith("#")]
+
+
+def ignored(path: str, patterns: list[str] | None = None) -> bool:
+    """True if Docker would leave `path` out of the build context."""
+    if patterns is None:
+        patterns = _dockerignore_patterns()
+    excluded = False
+    segments = _clean(path).split("/")
+    for pattern in patterns:
+        negated = pattern.startswith("!")
+        regex = _pattern_regex(_clean(pattern[1:] if negated else pattern))
+        if any(regex.fullmatch("/".join(segments[:k])) for k in range(1, len(segments) + 1)):
+            excluded = not negated
+    return excluded
+
+
+def test_matcher_follows_docker_rules() -> None:
+    """The checker itself: a parent-directory pattern excludes the files below it, a pattern
+    without '**' is anchored at the root, and a later '!' re-includes."""
+    assert ignored("ml/text/infer.py", ["ml/text"])
+    assert not ignored("ml/text/infer.py", ["*.py"])
+    assert not ignored("ml/text/infer.py", ["ml/text/*", "!ml/text/"])
+    assert ignored("ml/text/infer.py", ["ml/text/*"])
 
 
 @pytest.mark.parametrize("src,dst", copy_pairs(), ids=lambda v: v if isinstance(v, str) else "")

@@ -1,8 +1,10 @@
 id: T-086
 title: Тест: COPY в server/Dockerfile согласован с .dockerignore
-owner: opencode-b6k2
-status: doing
-last_update: 2026-12-04 23:24
+owner: claude-r3t7 (TAKEOVER от opencode-b6k2, 2026-12-05 00:39, повторно под этим id; opencode-r8k2 уступил в 00:38; b6k2 молчал с 23:31)
+status: review
+last_update: 2026-12-05 00:40
+progress:
+  - 2026-12-05 00:40 (claude-r3t7, повторная подпись взятия в 00:41): ignored() переписан по правилам Docker (moby patternmatcher): шаблон привязан к корню контекста, совпадает с самим путём или любым родительским каталогом, последнее совпадение побеждает, '!' возвращает. Прежняя версия сравнивала шаблон с хвостом пути и не видела ml/text/infer.py при шаблоне ml/text. Добавлен тест самого сравнения (4 проверки). Остальные тесты без изменений. pytest server/tests/test_docker_context.py 8/8, ruff по server/pyproject.toml чисто.
 area: server/tests/test_docker_context.py, server/Dockerfile, .dockerignore
 depends: T-034c
 reviewer: ANY
