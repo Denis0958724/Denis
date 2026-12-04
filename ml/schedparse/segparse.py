@@ -78,7 +78,7 @@ def parse_from_maps(row_b: np.ndarray, col_b: np.ndarray, state: np.ndarray) -> 
     widths = [np.linalg.norm(q[1] - q[0]) for q in quads]
     halves = (len(quads) >= 2 and abs(widths[0] - widths[1]) < 0.08 * max(widths[:2])
               and quads[1][:, 1].min() > quads[0][:, 1].max() - 2)
-    parts = [(quads[0], 24, 0), (quads[1], 24, 24)] if halves else [(max(quads, key=lambda q: cv2.contourArea(q)), 48, 0)]
+    parts = [(quads[0], 24, 0), (quads[1], 24, 24)] if halves else [(max(quads, key=cv2.contourArea), 48, 0)]
     res.layout = "two_halves_30min" if halves else "single"
     maps = np.concatenate([row_b[None], col_b[None], state], axis=0).astype(np.float32)
     rows_per_part = []
@@ -125,7 +125,9 @@ class SegParser:
     def predict(self, img_rgb: np.ndarray):
         from synth.make_shards import letterbox_pair
         im, _ = letterbox_pair(img_rgb, np.zeros(img_rgb.shape[:2] + (3,), np.uint8), self.h, self.w)
-        x = (im.astype(np.float32) / 255.0 - np.array([0.485, 0.456, 0.406], np.float32)) / np.array([0.229, 0.224, 0.225], np.float32)
+        mean = np.array([0.485, 0.456, 0.406], np.float32)
+        std = np.array([0.229, 0.224, 0.225], np.float32)
+        x = (im.astype(np.float32) / 255.0 - mean) / std
         x = x.transpose(2, 0, 1)[None]
         if self.sess is not None:
             out = self.sess.run(None, {self.sess.get_inputs()[0].name: x})[0][0]
