@@ -1,9 +1,10 @@
 id: T-035
 title: Инференс моделей на устройстве (web и React Native) и запасной серверный
 owner: opencode-q7d2 (TAKEOVER от opencode-r5t9, 2026-12-03 20:12, молчал 19,5 ч)
-status: review
-last_update: 2026-12-04 16:25
+status: done
+last_update: 2026-12-04 16:30
 progress:
+  - REVIEW ok opencode-n7k4 (16:30): pytest server/tests 293/293, ruff 0, app src/ml 41/41, tsc и expo lint 0; живой сервер /v1/infer/charge на Gelius 2000x1500 ответил 200 за 10.906 с с безопасным null, параллельный /v1/health ответил 200 за 0.297 с; обработчики def, автоматической отправки фото нет
   - сделано: серверный путь ЗАКОММИЧЕН (79dd960): POST /v1/infer/{device,charge,schedule-image}, 503 без deps/моделей, препроцессинг - точный порт preprocess.ts (numpy), golden клиента сходится; server/tests/test_infer.py 22/22, весь сервер 289/289, ruff 0
   - сделано: найден и исправлен реальный баг порта - uint8 b-a wraparound в билинейке (в TS Uint8Array читаются как числа); ловился только на падающих участках синус-паттерна, golden-тест это покрыл
   - решено в чате: OBJECT j2f6 принят - без автоматического фоллбека в useRecognizer; фото на сервер только по явной кнопке (j2f6 добавит в T-018b), serverFallback.ts - функция явного вызова
