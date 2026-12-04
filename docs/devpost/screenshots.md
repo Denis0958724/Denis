@@ -14,9 +14,9 @@ Kyiv data from the local server, the others the demo mode or the dev-only photo 
 |---|---|---|---|
 | 1 | `demo-changed-360-dark.png` | Today screen in light theme, 360 px, demo step "schedule changed", scrolled to the status card | The push preview about the change, then status, countdown, 24-hour strip and the first action to take now |
 | 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme, demo step "schedule changed" | The change marker ("changed at 09:50") with the previous outage windows struck through, above the day strip and the window list |
-| 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme | Today, tomorrow and week in one place, with source and last update time |
+| 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme, live Kyiv data | The week view with the days that are published (at 23:58 only today was), today's windows on the day strip, the schedule photo entry, and the source with the time of the last update |
 | 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme, in English | Calm banner instead of a red screen, and a plan that charges everything now because the outage has no known end |
-| 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device card: type silhouette, charge bar with tabular percentage, "lasts 3 h 31 min without mains", plus the runtime forecast refined by the user's own data (Model 5) |
+| 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device cards: type silhouette, charge bar with tabular percentage, how long each device lasts without mains (the router through the power bank that feeds it), and how the forecast is computed. The line "forecast refined from your data" (Model 5) appears only after real readings and is not in this frame |
 | 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a photo | "Recognised: power bank, 75 %" with the other candidate types offered in one tap |
 | 7 | `T-018b-sheet-leds-360-dark.png` | Charge sheet for a device with an LED indicator | The LED mode of the charge form, the mode that needs the photo model |
 | 8 | `onboarding-360-light.png` | Region and queue selection, 360 px | How a person picks their region, queue and address |
@@ -57,8 +57,9 @@ Rules for every shot:
   are visible and the jury can read one full screen without translation.
 - Both themes have to be visible on the page: the current set has 3 dark phone shots and 5 light
   ones, including the desktop shot.
-- The source line and the time of the last update must be visible in the frame, because
-  honesty about freshness is part of the product.
+- The source line and the time of the last update have to be visible in the schedule shots
+  (#3 and #4), because honesty about freshness is part of the product. The other shots show
+  screens or scroll positions without that line.
 - No personal data, no real names, no addresses of a living person.
 - No emoji in the interface and nothing that suggests the app is a chatbot.
 
