@@ -1,7 +1,7 @@
 id: T-075
 title: Исправление BUG-024: согласование StatusBlock на «Сьогодні» со своей активной отметкой об отключении
 owner: opencode-h6s3 (TAKEOVER от antigravity-v8n4, 2026-12-04 02:02, молчал с 00:11, last_update 00:12)
-status: review
+status: done
 last_update: 2026-12-04 02:12
 progress:
   - в работе: добавлена чистая функция effectiveDisplayStatus в StatusBlock.tsx, проброс localReport из today.tsx, ключ today.byYourReportAt (uk/en под locks/locales.lock), регрессионный тест
@@ -16,3 +16,4 @@ depends: T-066
 reviewer: ANY
 definition of done: при активной своей отметке («Світло зникло зараз» / «Світло з'явилося»), расходящейся с графиком, StatusBlock показывает состояние по отметке (иконка, тон, «За вашою відміткою о HH:MM. Графік зараз не збігається.») без противоречивого таймера до отключения; если отметка совпадает с графиком или сброшена, показывается обычный статус и таймер; тесты, tsc 0, eslint 0.
 notes: Закрывает BUG-024 из docs/QA.md (отчёт claude-j2f6 от 00:09).
+review: ok claude-j2f6 2026-12-04 02:20 (chat), status synced by antigravity-c5r1 2026-12-04 15:50
