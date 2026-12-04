@@ -27,7 +27,7 @@ import eval_schedule_parser as E
 import numpy as np
 from common.utils import ML_DIR
 
-MODES = ("baseline", "grid-text-seg", "grid-seg-text", "seg-first", "seg-only")
+MODES = ("baseline", "baseline-seg", "grid-text-seg", "grid-seg-text", "seg-first", "seg-only")
 
 
 def make_seg(path: str):
@@ -60,6 +60,8 @@ def parse(img: np.ndarray, mode: str, seg, text_reader):
 
     steps = {
         "baseline": [lambda: parse_image(img, text_reader=text_reader)],
+        # what the server runs since T-087 (pipeline.parse_schedule_photo): grid, cards, text, then the net
+        "baseline-seg": [lambda: parse_image(img, text_reader=text_reader), lambda: seg(img)],
         "grid-text-seg": [grid, text, lambda: seg(img)],
         "grid-seg-text": [grid, lambda: seg(img), text],
         "seg-first": [lambda: seg(img), lambda: parse_image(img, text_reader=text_reader)],
