@@ -96,7 +96,8 @@ def main() -> None:
     rows = load_frames(frames)
     led_sess, dig_sess = session("charge_led"), session("digits")
     led_x, led_y, dig_x, dig_y = [], [], [], []
-    per = defaultdict(lambda: {"n": 0, "ok": 0, "within1": 0, "total_ok": 0, "chars": 0, "char_edits": 0})
+    per = defaultdict(lambda: {"n": 0, "ok": 0, "within1": 0, "total_ok": 0, "vis_n": 0, "vis_ok": 0,
+                               "chars": 0, "char_edits": 0})
     led_review, dig_review = [], []
     skipped = 0
     for r in rows:
@@ -117,6 +118,9 @@ def main() -> None:
                 s["ok"] += int(lit == r["n_lit"])
                 s["within1"] += int(abs(lit - r["n_lit"]) <= 1)
                 s["total_ok"] += int(tot == r["n_segments"])
+                if r["total_visible"]:  # the total only counts where the picture shows it
+                    s["vis_n"] += 1
+                    s["vis_ok"] += int(tot == r["n_segments"])
             if len(led_review) < 36:
                 cap = f"{r['index']} gt {r['n_lit']}/{r['n_segments']} pred {lit}/{tot} {r['lighting']}"
                 led_review.append((x, cap))
@@ -151,7 +155,9 @@ def main() -> None:
         if key.startswith("led"):
             report["shipped_model"][key] = {"n": s["n"], "lit_acc": round(s["ok"] / s["n"], 4),
                                             "lit_within_1": round(s["within1"] / s["n"], 4),
-                                            "total_acc": round(s["total_ok"] / s["n"], 4)}
+                                            "total_acc": round(s["total_ok"] / s["n"], 4),
+                                            "total_visible_n": s["vis_n"],
+                                            "total_acc_visible": round(s["vis_ok"] / max(1, s["vis_n"]), 4)}
         else:
             report["shipped_model"][key] = {"n": s["n"], "exact": round(s["ok"] / s["n"], 4),
                                             "char_acc": round(1 - s["char_edits"] / max(1, s["chars"]), 4)}

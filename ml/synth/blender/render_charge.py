@@ -29,6 +29,8 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Euler, Vector
 
 ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "ml"))  # for synth.blender.labels (pure Python, shared with the tests)
+
 FONTS = ROOT / "data" / "fonts"
 W, H = 480, 360
 
@@ -264,8 +266,11 @@ def build_frame(rng: random.Random, display_fraction: float) -> tuple[dict, list
 
     bb = bbox_px(box_objects, cam)
     if label["kind"] == "led":
-        # unlit segments count as visible unless the room is dark and they are nearly black
-        label["total_visible"] = int(not (lighting != "day" and off_dim < 0.12))
+        # can the total be read from the picture: ml/synth/blender/labels.py (T-084 review)
+        from synth.blender.labels import total_visible
+
+        label["total_visible"] = total_visible(lit, n, lighting, off_dim)
+        label["off_dim"] = round(off_dim, 4)
         label["strip_bbox"] = bb
     else:
         label["display_bbox"] = bb
