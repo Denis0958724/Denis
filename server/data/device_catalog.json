@@ -130,6 +130,54 @@
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303619145883-Explorer-240-V2-Basic-Information",
       "source_checked": "2026-12-04",
       "notes": "Официальная справка Jackery: 256 Wh LiFePO4, AC 300 W (пик 600 W), AC вход макс. 550 W, USB-C 100 W. Страница US (110 V); EU-руководство даёт те же 300 W на 230 V."
+    },
+    {
+      "id": "anker-325-powercore-20k",
+      "brand": "Anker",
+      "model": "Anker 325 Power Bank (PowerCore 20K, A1268)",
+      "type": "powerbank",
+      "capacity_mah": 20000,
+      "capacity_wh": null,
+      "input_max_w": 12,
+      "output_max_w": 15,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": 4,
+      "source_url": "https://www.anker.com/eu-en/products/a1268",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница: 20 000 mAh, 4 светодиодных индикатора (сказано прямым текстом), выход 5 В / 2,4 A (12 Вт) и 5 В / 3 A (15 Вт суммарно), вход micro-USB 5 В / 2,4 A (12 Вт), USB-C вход-only. Ватт-часы не опубликованы."
+    },
+    {
+      "id": "anker-525-powercore-20k-pd",
+      "brand": "Anker",
+      "model": "Anker 525 Power Bank (PowerCore 20K PD, A1287)",
+      "type": "powerbank",
+      "capacity_mah": 20000,
+      "capacity_wh": null,
+      "input_max_w": 18,
+      "output_max_w": 20,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://www.anker.com/eu-en/products/a1287",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница: 20 000 mAh, USB-C PD выход 20 Вт, вход 18 Вт (страница рекомендует 18-Вт зарядку). Число огоньков индикатора не названо - null; Вт·ч не опубликованы."
+    },
+    {
+      "id": "anker-335-powercore-20k",
+      "brand": "Anker",
+      "model": "Anker 335 Power Bank (PowerCore 20K)",
+      "type": "powerbank",
+      "capacity_mah": 20000,
+      "capacity_wh": null,
+      "input_max_w": 18,
+      "output_max_w": 20,
+      "ac_output_w": null,
+      "ac_output_peak_w": null,
+      "led_count": null,
+      "source_url": "https://service.anker.com/article-description/Introduction-to-the-Anker-335-Power-Bank-PowerCore-20K",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная статья Anker: PIQ3.0, 20 000 mAh, выход USB-C 20 Вт / USB-A 18 Вт, вход USB-C 18 Вт. Число огоньков не названо - null; Вт·ч не опубликованы."
     }
   ]
 }
