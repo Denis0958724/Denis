@@ -188,10 +188,123 @@ def render_display(rng: np.random.Generator) -> tuple[np.ndarray, str]:
     return to_np(out), label
 
 
-def display_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
-    """Display panel placed in a device body, as framed by the user, then 'photographed'."""
+STATION_BG = [(28, 40, 105), (40, 62, 150), (22, 30, 70), (18, 18, 22), (30, 34, 40)]
+STATION_RING = [(60, 220, 230), (40, 200, 200), (80, 200, 255), (90, 230, 120), (235, 240, 255)]
+
+
+def _seg_text_width(h: float, n: int) -> float:
+    return n * h * 0.53 + (n - 1) * h * 0.53 * 0.29  # mean cell width and spacing of _draw_number_segments
+
+
+def render_station_display(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    """Clean render of a power-station panel (T-083), as on Bluetti AC50B or EcoFlow River: the charge percent
+    inside a ring gauge, INPUT/OUTPUT watts with ghost zeros on both sides, a small remaining-time line. Only the
+    percent is the label; the side numbers are distractors of 40-70 % of its height, which a reader trained on
+    single-number displays misreads (real Bluetti crop read as '7' at 0.94)."""
+    value = _rand_value(rng)
+    text = str(value)
+    W, H = 640, 260
+    bg = _pick(rng, STATION_BG)
+    on = (245, 248, 255) if rng.random() < 0.85 else _pick(rng, LED_COLORS)
+    # unlit segments: faint on the main number (stronger ghosts plus the glow turn 7, 1 and 9 into 8 at 64 px),
+    # more visible on the side watts, as on the real panels
+    mix = lambda a: tuple(int(b + (o - b) * a) for b, o in zip(bg, on, strict=True))  # noqa: E731
+    st = {"on": on, "ghost": mix(rng.uniform(0.03, 0.11))}
+    ghost = mix(rng.uniform(0.06, 0.2))
+    img = Image.new("RGB", (W, H), bg)
+    draw = ImageDraw.Draw(img)
+    reg_fonts = fontlib.list_fonts("regular")
+
+    # ring gauge around the percent
+    cx, cy = W * rng.uniform(0.44, 0.56), H * rng.uniform(0.45, 0.55)
+    r = H * rng.uniform(0.33, 0.43)
+    ring_w = max(3, int(r * rng.uniform(0.1, 0.2)))
+    ring_col = _pick(rng, STATION_RING)
+    ring_ghost = tuple(int(b + (o - b) * rng.uniform(0.1, 0.3)) for b, o in zip(bg, ring_col, strict=True))
+    full = rng.random() < 0.4
+    a0 = -90.0 if full else rng.uniform(120, 150)
+    span = 360.0 if full else rng.uniform(260, 300)
+    n_seg = _pick(rng, [10, 12, 16, 20, 0])  # 0: continuous arc
+    lit_frac = value / 100
+    box = [cx - r, cy - r, cx + r, cy + r]
+    if n_seg == 0:
+        draw.arc(box, a0, a0 + span, fill=ring_ghost, width=ring_w)
+        if lit_frac > 0:
+            draw.arc(box, a0, a0 + span * lit_frac, fill=ring_col, width=ring_w)
+    else:
+        step = span / n_seg
+        gap = step * rng.uniform(0.12, 0.3)
+        n_lit = int(round(lit_frac * n_seg))
+        for i in range(n_seg):
+            draw.arc(box, a0 + i * step, a0 + (i + 1) * step - gap,
+                     fill=ring_col if i < n_lit else ring_ghost, width=ring_w)
+
+    # the percent inside the ring
+    main_h = r * rng.uniform(0.7, 0.95)
+    n_cells = 3 if (value == 100 or rng.random() < 0.3) else len(text)
+    x0 = cx - _seg_text_width(main_h, n_cells) / 2 - main_h * 0.12
+    y0 = cy - main_h / 2 - r * rng.uniform(0.0, 0.15)
+    width = _draw_number_segments(draw, rng, x0, y0, main_h, text, n_cells, st)
+    label = text
+    if rng.random() < 0.85:
+        ph = main_h * rng.uniform(0.25, 0.45)
+        px, py = x0 + width + main_h * rng.uniform(0.03, 0.12), y0 + main_h - ph
+        if rng.random() < 0.5:
+            draw_percent_icon(draw, px, py, ph, on, thickness=main_h * rng.uniform(0.03, 0.06))
+        else:
+            _draw_text(draw, rng, px, py, ph, "%", _pick(rng, reg_fonts), on, weight=int(rng.integers(400, 800)))
+        label = text + "%"
+    if rng.random() < 0.6:  # remaining time under the number, inside the ring
+        sh = main_h * rng.uniform(0.18, 0.28)
+        s = _pick(rng, [f"C{rng.uniform(1, 99.9):.1f}H", f"{rng.uniform(1, 99.9):.1f}H",
+                        f"{int(rng.integers(0, 24))}:{int(rng.integers(0, 60)):02d}"])
+        _draw_text(draw, rng, cx - sh * 1.6, y0 + main_h + sh * 0.3, sh, s, _pick(rng, reg_fonts), on)
+
+    # INPUT / OUTPUT watts with ghost zeros at the sides
+    side_h = main_h * rng.uniform(0.4, 0.7)
+    sides = _pick(rng, ["both", "both", "both", "left", "right"])
+    for side in ("left", "right"):
+        if sides not in ("both", side):
+            continue
+        watts = 0 if rng.random() < 0.55 else int(rng.integers(1, 2400))
+        wtext = f"{watts:04d}" if rng.random() < 0.6 else str(watts)
+        margin = rng.uniform(0.3, 0.8)
+        avail = (cx - r - 6) if side == "left" else (W - 6 - cx - r)
+        h_side = side_h
+        if _seg_text_width(h_side, 4) + h_side * (margin + 0.6) > avail:  # shrink to fit outside the ring
+            h_side = avail / (_seg_text_width(1.0, 4) + margin + 0.6)
+        if h_side < main_h * 0.3:
+            continue  # no room: a number over the ring would make the label ambiguous
+        sw = _seg_text_width(h_side, 4)
+        sx = cx - r - h_side * margin - sw - h_side * 0.6 if side == "left" else cx + r + h_side * margin
+        sy = cy - h_side / 2 + rng.uniform(-0.15, 0.15) * H
+        if rng.random() < 0.8:
+            _draw_text(draw, rng, sx, sy - h_side * 0.45, h_side * 0.3, "INPUT" if side == "left" else "OUTPUT",
+                       _pick(rng, reg_fonts), on, weight=600)
+        st_side = {"on": on, "ghost": ghost if rng.random() < 0.7 else None}
+        sw_real = _draw_number_segments(draw, rng, sx, sy, h_side, wtext, 4, st_side)
+        _draw_text(draw, rng, sx + sw_real + h_side * 0.1, sy, h_side * 0.35, "W", _pick(rng, reg_fonts), on)
+        if side == "right" and rng.random() < 0.5:
+            _draw_text(draw, rng, sx + sw_real * 0.6, sy + h_side * 1.1, h_side * 0.25, "50Hz",
+                       _pick(rng, reg_fonts), on)
+
+    out = img
+    if rng.random() < 0.8:  # backlit panels glow
+        glow = img.filter(ImageFilter.GaussianBlur(radius=float(rng.uniform(2, 7))))
+        a = np.asarray(img, np.float32)
+        g = np.asarray(glow, np.float32)
+        out = Image.fromarray(np.clip(a + g * rng.uniform(0.15, 0.5), 0, 255).astype(np.uint8))
+    return to_np(out), label
+
+
+def display_sample(rng: np.random.Generator, station_p: float = 0.0) -> tuple[np.ndarray, str]:
+    """Display panel placed in a device body, as framed by the user, then 'photographed'.
+
+    station_p: share of power-station panels (render_station_display, T-083). With the default 0.0 no extra random
+    number is drawn, so every stored set (digits_v1..v3) replays byte for byte."""
     import cv2
-    panel, label = render_display(rng)
+    station = station_p > 0 and rng.random() < station_p
+    panel, label = render_station_display(rng) if station else render_display(rng)
     body = _pick(rng, BODY_COLORS)
     fill = rng.uniform(0.6, 0.97)
     aspect = rng.uniform(1.6, 3.6)
@@ -208,7 +321,9 @@ def display_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
     oy = int(rng.integers(0, ch - ph + 1))
     ox = int(rng.integers(0, cw - pw + 1))
     canvas[oy:oy + ph, ox:ox + pw] = panel
-    img = aug.photo_pipeline(canvas, rng, perspective=0.05, screen=False, border_value=tuple(int(v) for v in body))
+    # station panels are usually photographed from above at an angle (device on the floor): stronger perspective
+    img = aug.photo_pipeline(canvas, rng, perspective=0.1 if station else 0.05, screen=False,
+                             border_value=tuple(int(v) for v in body))
     return img, label
 
 
