@@ -118,6 +118,8 @@ def letterbox_pair(img: np.ndarray, masks: np.ndarray, out_h: int, out_w: int) -
     the image is fitted with the median border colour, thin boundary masks are resized by area
     so one-pixel rules survive downscaling.
     """
+    # Must stay identical to ml/synth/make_shards.py:letterbox_pair, which built the training
+    # inputs (ml/tests/test_segparse_letterbox.py checks it byte for byte).
     h, w = img.shape[:2]
     s = min(out_h / h, out_w / w)
     nh, nw = max(1, round(h * s)), max(1, round(w * s))
@@ -125,14 +127,15 @@ def letterbox_pair(img: np.ndarray, masks: np.ndarray, out_h: int, out_w: int) -
     b = cv2.resize(masks[..., :2].astype(np.float32), (nw, nh), interpolation=cv2.INTER_AREA)
     b = (b > 0.15).astype(np.uint8)
     st = cv2.resize(masks[..., 2], (nw, nh), interpolation=cv2.INTER_NEAREST)
-    top = (out_h - nh) // 2
-    left = (out_w - nw) // 2
-    im = cv2.copyMakeBorder(im, top, out_h - nh - top, left, out_w - nw - left, cv2.BORDER_REPLICATE)
-    full = np.zeros((out_h, out_w, 3), np.uint8)
-    full[top:top + nh, left:left + nw] = b
-    full[..., 2] = cv2.copyMakeBorder(st, top, out_h - nh - top, left, out_w - nw - left,
-                                      cv2.BORDER_CONSTANT, value=0)
-    return im, full
+    m = np.concatenate([b, st[..., None]], axis=2)
+    border = np.concatenate([im[0], im[-1], im[:, 0], im[:, -1]])
+    fill = tuple(int(v) for v in np.median(border, axis=0))
+    top, left = (out_h - nh) // 2, (out_w - nw) // 2
+    pad = (top, out_h - nh - top, left, out_w - nw - left)
+    im = cv2.copyMakeBorder(im, *pad, cv2.BORDER_CONSTANT, value=fill)
+    m = cv2.copyMakeBorder(m, *pad, cv2.BORDER_CONSTANT, value=(0, 0, 0))
+    return im, m
+
 
 class SegParser:
     """Runs the exported ONNX network (or a torch module) and parses its output."""
