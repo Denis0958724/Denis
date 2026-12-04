@@ -38,6 +38,25 @@ def _digits_shard(args) -> str:
     return f"ok {out.name}"
 
 
+def _queue_text_shard(args) -> str:
+    """Queue-label cell crops for the table-text OCR domain (T-080). Same npz format as digits."""
+    name, idx, n, seed, h, w = args
+    from synth.queue_text import letterbox_gray, queue_text_sample
+    out = ROOT / "data" / "synth" / name / f"shard_{idx:04d}.npz"
+    if out.exists():
+        return f"skip {out.name}"
+    rng = np.random.default_rng([seed, idx])
+    xs = np.empty((n, h, w), np.uint8)
+    ys = []
+    for i in range(n):
+        img, lab = queue_text_sample(rng)
+        xs[i] = letterbox_gray(img, h, w)
+        ys.append(lab)
+    tmp = out.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, x=xs, y=np.array(ys))
+    tmp.replace(out)
+    return f"ok {out.name}"
+
 def _led_shard(args) -> str:
     name, idx, n, seed, h, w = args
     from synth.led import led_sample, letterbox_rgb
@@ -91,7 +110,8 @@ def _tables_shard(args) -> str:
         img, _, masks = table_sample(rng, with_masks=True)
         im, m = letterbox_pair(img, masks, h, w)
         stem = d / f"{idx:04d}_{i:04d}"
-        cv2.imencode(".jpg", cv2.cvtColor(im, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tofile(str(stem) + ".jpg")
+        ok, buf = cv2.imencode(".jpg", cv2.cvtColor(im, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92])
+        buf.tofile(str(stem) + ".jpg")
         cv2.imencode(".png", m)[1].tofile(str(stem) + "_m.png")
     done.write_text("ok", encoding="utf-8")
     return f"ok {idx}"
@@ -99,7 +119,7 @@ def _tables_shard(args) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["digits", "led", "tables"])
+    ap.add_argument("kind", choices=["digits", "led", "tables", "queue_text"])
     ap.add_argument("--name", default=None)
     ap.add_argument("--shards", type=int, default=20)
     ap.add_argument("--start", type=int, default=0)
@@ -111,11 +131,15 @@ def main() -> None:
     a = ap.parse_args()
     name = a.name or f"{a.kind}_v1"
     (ROOT / "data" / "synth" / name).mkdir(parents=True, exist_ok=True)
-    meta = {"kind": a.kind, "seed": a.seed, "per_shard": a.per_shard, "shards": a.shards + a.start}
+    meta = {"kind": a.kind, "name": name, "seed": a.seed,
+            "per_shard": a.per_shard, "shards": a.shards + a.start}
     (ROOT / "data" / "synth" / name / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
     if a.kind == "digits":
         jobs = [(name, i, a.per_shard, a.seed, 0.6, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
         fn = _digits_shard
+    elif a.kind == "queue_text":
+        jobs = [(name, i, a.per_shard, a.seed, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
+        fn = _queue_text_shard
     elif a.kind == "led":
         jobs = [(name, i, a.per_shard, a.seed, a.h or 80, a.w or 240) for i in range(a.start, a.start + a.shards)]
         fn = _led_shard

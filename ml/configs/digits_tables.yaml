@@ -1,0 +1,23 @@
+# Fine-tune of the digit reader for the table-text OCR domain (T-080, part of T-034c).
+# Mixed data: device-display/line shards (digits_v1) keep the charge_reader accuracy, queue-label
+# cell shards (queue_text_v1) add the operator-table domain the baseline fails on. Validation is
+# reported per domain and the best checkpoint is chosen by the WORSE of the two, so neither
+# domain is sacrificed. Real display photos (D2b) are measured, never trained on.
+name: digits_tables
+seed: 20261204
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards_display: digits_v1      # displays and text lines (existing domain)
+  shards_queue: queue_text_v1    # queue label cells (new domain, T-080)
+  queue_fraction: 0.4            # share of queue-text samples in a training batch
+  val_size: 2000                  # per domain
+  val_seed: 4242
+train:
+  batch_size: 256
+  steps: 16000
+  lr: 0.0005                      # fine-tuning: lower than the from-scratch 0.002
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 2000
+  init_from: runs/digits-20261203-001959/best.pt  # the shipped digits checkpoint; from scratch if missing
