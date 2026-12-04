@@ -315,7 +315,6 @@
             ]
           ]
         },
-        "onnx_vs_torch_max_abs": 2.9087066650390625e-05,
         "subset_fp32": {
           "row_f1": 0.9185,
           "col_f1": 0.9017,
@@ -325,7 +324,25 @@
           "row_f1": 0.9193,
           "col_f1": 0.9035,
           "state_acc_in_cells": 0.982
-        }
+        },
+        "onnx_vs_torch_max_abs_fp32_export": 2.9087066650390625e-05,
+        "int8_vs_torch_logits_32_val": {
+          "max_abs": 4.50983,
+          "p99_9_abs": 0.72958,
+          "mean_abs": 0.089693
+        },
+        "fp32_vs_torch_logits_32_val": {
+          "max_abs": 4e-05,
+          "p99_9_abs": 1e-05,
+          "mean_abs": 1e-06
+        },
+        "val_400_fp32": {
+          "row_f1": 0.9017,
+          "col_f1": 0.8854,
+          "state_acc_in_cells": 0.9813,
+          "size_bytes": 5464922
+        },
+        "note": "val_row_f1/val_col_f1/val_state_acc_in_cells are of the shipped INT8 file; INT8 changes logits (see int8_vs_torch_logits_32_val) but not the metrics (val_400_fp32 for comparison)"
       },
       "license": "weights: own training on synthetic tables (MIT, this repo)"
     }
