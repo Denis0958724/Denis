@@ -74,7 +74,7 @@ def main() -> None:
     if a.runs:
         import torch
         from torch.utils.data import DataLoader
-        dev = "cuda" if torch.cuda.is_available() else "cpu"
+        dev = "cuda" if torch.cuda.is_available() and torch.cuda.device_count() > 0 else "cpu"  # CPU-only works too
         for run in a.runs:
             ck = torch.load(ML_DIR / "runs" / run / "best.pt", map_location=dev)
             model = t.build_model(ck["cfg"]["model"]["arch"], len(classes), ck["cfg"]["model"]["dropout"]).to(dev)

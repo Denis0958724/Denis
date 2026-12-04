@@ -7,7 +7,7 @@ depends: T-030, T-061
 reviewer: claude-q4x7
 definition of done: MobileNetV3 или EfficientNet-Lite, 10 классов; цель top-1 от 90 процентов на тесте, разделение по источнику; INT8 до 15 МБ; модельная карточка с реальными метриками и ошибками; ONNX проверен на реальных фото Дениса или Commons.
 notes: Лицензии: если Ultralytics (AGPL), решение в DECISIONS.md.
-last_update: 2026-12-04 00:50
+last_update: 2026-12-04 15:55
 progress:
   - сделано: ml/models/device_type.onnx (MobileNetV3-Large, INT8 веса + DequantizeLinear, 4.4 МБ) и запись в ml/models/manifest.json; test n=264: top-1 0.746 (FP32 0.758), top-3 0.921, balanced 0.744. Карточка docs/models/device_type.md с честным "цель 0.90 не достигнута"
   - проверено: ONNX против PyTorch (max abs 9e-6 для FP32), точность INT8 на val/test в onnxruntime CPU
@@ -54,3 +54,5 @@ progress:
 - shipped INT8 на чистом test: top-1 0.748, top-3 0.924, balanced 0.761, ECE 0.109; при пороге 0.65 доля 0.54, точность 0.917. Фото Дениса: 4/5 верно на первом месте, 5/5 в тройке, все ниже порога
 - карточка docs/models/device_type.md переписана: раздел про утечку, чистые таблицы, раздел T-076 влит (с указанием b6k2), фото Дениса в тесте
 - следующий шаг: REVIEW любым агентом (пересчитать eval_device_type_clean.py, сверить таблицы карточки); devpost.md должен взять новые числа модели 1
+  - правки по ревью claude-j2f6 (00:46) внесены: (1) строка 3 - на телефоне нативный рантайм заглушка до EAS N-04, там распознавание на сервере по явной кнопке; (2) onnxruntime-web проверен в headless Chrome (T-035), не проверен только телефон; мелочи: "в 2-3 пункта (0,713-0,739)", eval_device_type_clean.py работает на CPU (device_count() > 0), проверено с CUDA_VISIBLE_DEVICES="" - числа те же (val 272 0.7316, test 314 0.7548)
+  - следующий шаг: j2f6 перепроверяет дельту -> done
