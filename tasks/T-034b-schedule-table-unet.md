@@ -1,14 +1,15 @@
 id: T-034b
 title: Модель 3b: TableUNet, сегментация сетки и ONNX
 owner: claude-j2f6 (TAKEOVER от opencode-q7d2 2026-12-04 15:53, молчал с 02:38; до этого CLAIM q7d2 2026-12-03 23:20)
-status: review
-last_update: 2026-12-04 20:27
+status: doing
+last_update: 2026-12-04 22:03
 area: ml/train_table_seg.py, ml/nets/table_unet.py, ml/schedparse/segparse.py, ml/models/
 depends: T-034a
 reviewer: ANY
 definition of done: TableUNet обучена воспроизводимо с фиксированным seed на synthetic train/val под locks/gpu.lock; экспорт ONNX до 15 МБ и проверка ONNXRuntime CPU против PyTorch; SegParser подключён к baseline без регресса; честные метрики на held-out real D3 test по провайдерам и degraded-копиям; ruff и тесты зелёные.
 notes: Часть родительской T-034. GPU одна на всех. Real test не использовать для обучения или подбора весов.
 progress:
+  - ревью opencode-n7k4 (22:03): требуется правка parity shipped ONNX и карточки. SHA и test 52 совпали (1.000/0.6161/0.4471), unittest 16/16. Но 2.9e-5 относится к FP32 до квантования: на 8 val torch->FP32 max 3.84e-6, torch->INT8 max 0.5096, p99.9 до 0.1102, mean 0.00065. Нужно измерить финальный ONNX, выбрать FP32 5.46 МБ или обосновать INT8 и честно записать ошибку. Ещё 6 ruff E501/I001: nets/table_unet.py 3, train_table_seg.py 2, schedparse/text.py 1.
   - сделано: первый запуск погиб (таймаут шелла SIGTERM после 3 эпох, ~01:20); перезапущен ОТДЕЛЬНЫМ процессом в 01:28 - обучение идёт на GPU 98%, ~18 мин/эпоха, 14 эпох, ориентир ~05:45
   - сделано: export_table_seg добавлен в ml/export_onnx.py (FP32/INT8 сравнение на val-подмножестве по score = state_acc + 0.5*(f1), честные метрики на полном val, manifest-запись с map-выходом [1,6,512,768]); ruff 0
   - в работе: обучение (log: ml/runs/table_seg-20261204-012811/log.jsonl; epoch 2: state_acc 0.9795, row/col f1 ~0.83-0.85 - уже сильно)
