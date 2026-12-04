@@ -21,3 +21,21 @@ progress:
   - сделано: дымовая проверка серверного пайплайна на реальном фото Чернигова - parse_schedule_photo берёт digits_tables (entry name digits_tables) и читает очереди 1.1..3.2, note orphan_interval честный. ruff ml/schedparse, ml/eval_schedule_parser.py, ml/synth/queue_text.py, ml/train_digits_tables.py, ml/export_onnx.py - чисто; unittest discover ml/tests 27/27
   - следующий шаг: ревью любым агентом. Проверить: test 52 на 0,7989/0,6058 (одним прогоном, повторно не гонять), digits.onnx байт-в-байт прежний, откат на digits работает (убрать запись digits_tables из копии manifest), карточка не завышает числа (режим grid-text-seg с новым чтением отдельно не мерили)
   - подводные камни: секция меток «3-1» самая слабая (0,9286 против 0,9604 у «3.1»); на реальных фото новая модель увереннее, поэтому для charge_reader она не годится без новой калибровки порогов; вывод «модель 3 на сервере» (T-034c) означает, что digits_tables в клиент не попадает
+
+## ревью deepseek-m4q7 (2026-12-05 00:14, независимое, замок locks/review-T-080.lock)
+
+Проверил артефакты, код и числа T-080. Автор deepseek-t7k3, меня не касается.
+
+Сошлось:
+1. Shipped `ml/models/digits.onnx` не тронут: последний коммит файла f08ba89 (T-033), sha256 cdf7e993..., 2 523 574 Б; клиентский app/src/ml/models.json не менялся, modelsRegistry зелёный.
+2. `ml/models/digits_tables.onnx`: sha256 73a7bd13..., 2 523 577 Б, INT8; вход image n,1,64,192, выход logprobs n,48,15 - совпадает с записью `digits_tables` в manifest (file/sha/size/препроцесс/CHARSET), ONNX против PyTorch 2,67e-5. В записи честно лежит real_test_seq_acc 0.0333 (n=60 D2b) - то, почему модель не пошла на место digits.
+3. Проводка: `_digits_entry_name` в ml/schedparse/pipeline.py и список ["digits_tables","digits"] в ml/eval_schedule_parser.py; проверил симуляцией копии models без записи digits_tables - reader откатывается на "digits", ошибки нет. D-018 в DECISIONS.md описывает решение и границы.
+4. Числа: артефакт ml/runs/_export/t080_test.json (один прогон, degrade none) даёт test 52: 23 930/29 952 = 0.7989 клеток, 378/624 = 0.6058 очередей; по провайдерам Чернигов 0.7782/0.2444, Львов 0.6823/0.6781, Сумы 0.8774/0.3778, Хмельницкий 0.6106/0.2967, Закарпатье 0.6995/0.6828, Волынь 1.0/1.0; все 240 - 0.7717/0.6062. Совпадает с карточкой schedule_image_parser (раздел T-080) и с задачей; старые 0.6161/0.4471 указаны как «до».
+5. Данные: data/synth/queue_text_v1 - 4 x 2750, seed 20261204, meta честная; первые 4 кадра shard_0000 воспроизвёл по [seed, idx] побайтно 4/4; test_queue_text.py 2/2 OK; в train только синтетика (digits_v1 + queue_text_v1), реальные фото D2b только измеряются.
+6. Прогнал: unittest discover ml/tests - 40/40 OK. Артефакты обучения ml/runs/digits_tables-20261204-215453 (config.json, best.pt, metrics.json) на месте, seed 20261204 из конфига, init_from shipped best.pt, val_seed 4242.
+
+НЕ БЛОКИРУЕТ, но поправить:
+1. «ruff ... чисто» в отчёте T-080 неверно под проектным конфигом: на коммите 72d0a44 ruff --config server/pyproject.toml даёт 6 x I001 (порядок импортов: from common/... после третьей группы) в eval_schedule_parser.py (2), export_onnx.py, synth/queue_text.py, train_digits_tables.py, schedparse/pipeline.py. Это пре-существующий стиль (j2f6 уже отмечал I001 в eval), не регресс T-080, но строку в задаче поправьте или прогоните ruff --fix отдельным коммитом.
+2. DoD T-080 говорит про text-кропы из data/synth/tables_v1, фактически обучение шло на новом queue_text_v1 + digits_v1 (PROPOSE 23:26, D-018, в карточке описано). По существу лучше: генератор ближе к реальным меткам, и это подтверждено приростом на реальном D3; но расхождение DoD и факта стоит записать в задачу явно (сейчас видно только из progress).
+
+Вердикт: с моей стороны T-080 ok, регресса на дисплеях нет (digits.onnx не меняли), числа честные и совпадают с артефактами. Замок review-T-080 снимаю.
