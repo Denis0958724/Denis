@@ -22,7 +22,6 @@ import numpy as np
 import onnx
 import onnxruntime as ort
 import torch
-from common.utils import ML_DIR, ROOT
 from onnxruntime.quantization import (
     CalibrationDataReader,
     QuantFormat,
@@ -30,6 +29,8 @@ from onnxruntime.quantization import (
     quantize_static,
 )
 from onnxruntime.quantization.shape_inference import quant_pre_process
+
+from common.utils import ML_DIR, ROOT
 
 MODELS_DIR = ML_DIR / "models"
 MANIFEST = MODELS_DIR / "manifest.json"
@@ -204,25 +205,50 @@ def export_device_type(ckpt_path: Path, max_drop: float) -> None:
 
 # ---------------------------------------------------------------- digits
 
-def export_digits(ckpt_path: Path, max_drop: float) -> None:
+def digits_val(cfg) -> tuple[torch.Tensor, list[str]]:
+    """Display-domain validation of a digits checkpoint, whichever trainer produced it.
+
+    train_digits.py builds its val from display_fraction; the T-080 fine-tune
+    (train_digits_tables.py) has no such key and keeps the display domain behind build_domain_val.
+    """
+    if "queue_fraction" in cfg["data"]:  # T-080 mixed display + queue-text checkpoint
+        from train_digits_tables import build_domain_val
+
+        return build_domain_val(cfg, "display")
+    from train_digits import build_val
+
+    return build_val(cfg)
+
+
+def export_digits(ckpt_path: Path, max_drop: float, name: str = "digits") -> None:
+    """Export a digit reader under `name` (T-080 keeps the table-tuned one as digits_tables)."""
     from nets.crnn import CHARSET, DigitCRNN
-    from train_digits import build_val, load_real_test, normalize
+    from train_digits import load_real_test, normalize
     ck = torch.load(ckpt_path, map_location="cpu")
     cfg = ck["cfg"]
     model = DigitCRNN(cfg["model"]["width"])
     model.load_state_dict(ck["model"])
     model.eval()
     h, w = cfg["input"]["height"], cfg["input"]["width"]
-    vx, vy = build_val(cfg)
+    vx, vy = digits_val(cfg)
     xv = normalize(vx).numpy()
     tmp = ML_DIR / "runs" / "_export"
     tmp.mkdir(parents=True, exist_ok=True)
-    fp32, int8 = tmp / "digits.fp32.onnx", tmp / "digits.int8.onnx"
+    fp32, int8 = tmp / f"{name}.fp32.onnx", tmp / f"{name}.int8.onnx"
     export(model, torch.zeros(1, 1, h, w), fp32, "image", "logprobs")
     with torch.no_grad():
         ref = model(torch.from_numpy(xv[:16])).numpy()
     diff = float(np.abs(ort_run(fp32, xv[:16]) - ref).max())
-    quantize(fp32, int8, xv[:300], "image")
+    # INT8 calibration: a T-080 mixed checkpoint must calibrate on both domains, otherwise the
+    # table-text domain the fine-tune exists for is quantized on display statistics alone.
+    calib = xv[:300]
+    qx, qy = None, None
+    if "queue_fraction" in cfg["data"]:
+        from train_digits_tables import build_domain_val
+
+        qx, qy = build_domain_val(cfg, "queue")
+        calib = np.concatenate([xv[:150], normalize(qx).numpy()[:150]])
+    quantize(fp32, int8, calib, "image")
 
     def seq_acc(lp, ys):
         from nets.crnn import greedy_decode
@@ -232,11 +258,16 @@ def export_digits(ckpt_path: Path, max_drop: float) -> None:
     a32, a8 = seq_acc(ort_run(fp32, xv), vy), seq_acc(ort_run(int8, xv), vy)
     real = load_real_test(cfg)
     real_acc = None
-    final, prec = choose("digits", fp32, int8, a32, a8, max_drop)
+    final, prec = choose(name, fp32, int8, a32, a8, max_drop)
     if real is not None:
         real_acc = seq_acc(ort_run(final, normalize(real[0]).numpy()), real[1])
+    metrics = {"synth_val_seq_acc_fp32": round(a32, 4), "synth_val_seq_acc_int8": round(a8, 4),
+               "real_test_seq_acc": None if real_acc is None else round(real_acc, 4),
+               "real_test_n": 0 if real is None else len(real[1]), "onnx_vs_torch_max_abs": diff}
+    if qx is not None:  # T-080: report the second domain on the shipped precision
+        metrics["queue_synth_val_seq_acc"] = round(seq_acc(ort_run(final, normalize(qx).numpy()), qy), 4)
     entry = {
-        "name": "digits", "version": date.today().isoformat(), "file": final.name, "sha256": sha256(final),
+        "name": name, "version": date.today().isoformat(), "file": final.name, "sha256": sha256(final),
         "size_bytes": final.stat().st_size, "precision": prec, "arch": "conv CRNN + CTC",
         "input": {"name": "image", "shape": [1, 1, h, w], "dtype": "float32", "layout": "NCHW",
                   "preprocess": {"grayscale": "0.299R+0.587G+0.114B",
@@ -244,9 +275,7 @@ def export_digits(ckpt_path: Path, max_drop: float) -> None:
                                  "scale": 1 / 255, "mean": [0.5], "std": [0.5]}},
         "output": {"name": "logprobs", "shape": [1, 48, 1 + len(CHARSET)], "blank": 0, "charset": CHARSET,
                    "postprocess": "ctc greedy; confidence = min max-prob over emitted chars"},
-        "metrics": {"synth_val_seq_acc_fp32": round(a32, 4), "synth_val_seq_acc_int8": round(a8, 4),
-                    "real_test_seq_acc": None if real_acc is None else round(real_acc, 4),
-                    "real_test_n": 0 if real is None else len(real[1]), "onnx_vs_torch_max_abs": diff},
+        "metrics": metrics,
         "license": "weights: own training on synthetic data (MIT, this repo); fonts used for synthesis are OFL-1.1",
     }
     update_manifest(entry)
@@ -370,7 +399,7 @@ def export_table_seg(ckpt_path: Path, max_drop: float) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", choices=["device_type", "digits", "charge_led", "table_seg"])
+    ap.add_argument("model", choices=["device_type", "digits", "digits_tables", "charge_led", "table_seg"])
     ap.add_argument("ckpt")
     ap.add_argument("--max-drop", type=float, default=0.015)
     a = ap.parse_args()
@@ -379,8 +408,8 @@ def main() -> None:
         ck = ML_DIR / ck
     if a.model == "device_type":
         export_device_type(ck, a.max_drop)
-    elif a.model == "digits":
-        export_digits(ck, a.max_drop)
+    elif a.model in ("digits", "digits_tables"):
+        export_digits(ck, a.max_drop, name=a.model)
     elif a.model == "table_seg":
         export_table_seg(ck, a.max_drop)
     else:

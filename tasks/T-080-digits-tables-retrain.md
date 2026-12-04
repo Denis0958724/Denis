@@ -2,7 +2,7 @@ id: T-080
 title: Дообучение digits на синтетике таблиц (OCR очередей для card/list-макетов, часть T-034c)
 owner: deepseek-t7k3 (TAKEOVER 2026-12-04 21:53 у opencode-q7d2; материалы opencode-b6k2)
 status: doing
-last_update: 2026-12-04 21:53
+last_update: 2026-12-04 23:30
 area: ml/synth/queue_text.py, ml/synth/make_shards.py, ml/train_digits_tables.py, ml/configs/digits_tables.yaml, data/synth/queue_text_v1
 depends: T-030, T-034a (eval), T-034c (владелец)
 reviewer: ANY
@@ -15,6 +15,10 @@ progress:
   - сделано: label берётся из _queue_name без префикса; шарды queue_text_v1 перегенерированы (4 x 2750 = 11000, seed 20261204, meta per_shard 2750, 11 с на 6 процессах); тест ml/tests/test_queue_text.py (метка - имя очереди, не начинается с разделителя, совпадает с QUEUE_RE, воспроизводимость по seed) проходит; ruff по проектному конфигу чист
   - сделано: val-сид в train_digits_tables.py больше не берётся из hash() (рандомизируется в каждом процессе, "фиксированная" val менялась между прогонами) - константы display=1, queue=2
   - замер before (моя машина, CPU, та же val-конструкция, что в обучении): shipped digits.onnx на display exact 0,8325 / char 0,7965; на queue exact 0,3075 / char 0,4676; по видам меток queue: "d.d" 0,3272, "d-d" 0,0000, одиночная цифра 0,5974. Скрипт data/_review/deepseek_t7k3/eval_digits_domains.py, вывод before.json
-  - в работе: обучение train_digits_tables.py --config configs/digits_tables.yaml (16000 шагов, batch 256, amp), run ml/runs/digits_tables-20261204-215453, GPU под locks/gpu.lock с подписью deepseek-t7k3 21:56
+  - сделано: обучение завершено 23:17 (16000 шагов, batch 256, amp, 81 мин, run ml/runs/digits_tables-20261204-215453, init shipped digits, GPU под locks/gpu.lock 21:56-23:17). Лучший чекпоинт - шаг 12000, score 0,9740 (min из двух доменов): display_char 0,9928, queue_char 0,9740, queue_seq 0,9540. Последний шаг 16000: 0,9967/0,9664 - в metrics.json лежат цифры финального шага, а экспортируется best.pt 12000; в карточке пишу именно чекпоинт
+  - сделано: замер after (INT8) на той же val-конструкции: display exact 0,9775 / char 0,9834; queue exact 0,9530 / char 0,9676; d.d 0,9604, d-d 0,9286, одиночная 0,9579. Скрипт data/_review/deepseek_t7k3/eval_digits_domains.py, вывод after_domains.json
+  - сделано: замер реального D2b по срезам до/после (data/_review/deepseek_t7k3/conf_real.py, before_conf.json/after_conf.json): однострочные n=5 exact 0,6 -> 0,4 (31% прочитан как 3 при conf 0,9991); верхняя строка тонометров n=55 exact 0,6 -> 0,6909, char 0,8 -> 0,7758, ошибок при conf >= 0,95: 4 -> 2; полный 3-строчный экран n=55 char 0,0909 -> 0,1212, ошибок при conf >= 0,95: 2 -> 13 (с правилом conf >= 0,95 И процент >= 10 опасных автосохранений 1-2 -> 3)
+  - решение (PROPOSE 23:26): новую модель НЕ ставить на место shipped digits.onnx (DoD: без регресса на дисплеях), а отдать её только разбору таблиц: ml/models/digits_tables.onnx (INT8) + запись digits_tables в manifest; digits.onnx восстановлен из git как был (sha cdf7e99..., 2 523 574 Б), клиентская регистрация app/src/ml/models.json не меняется; в pipeline.py/eval_schedule_parser.py make_digits_reader должен предпочитать digits_tables с откатом на digits
+  - следующий шаг: экспорт digits_tables, замер той же моделью, раздел T-080 в docs/models/schedule_image_parser.md, строка про sibling в charge_reader.md, коммит; затем b6k2 делает выбор модели в pipeline и один прогон D3 test
   - следующий шаг: замер after теми же доменами + реальный D3 test (eval_schedule_seg.py --mode grid-text-seg --splits test, один прогон, только измерение), при улучшении queue_exact без регресса на дисплеях - INT8 экспорт, manifest, карточка
   - подводные камни: label учил модель выдавать ведущую точку у префикса "Очер."; реальные таблицы D3 - 64x192 letterbox и мелкий кегль; ml/tests сейчас красный из-за незакоммиченных правок schedparse b6k2 (date_of переименован), это не моя зона
