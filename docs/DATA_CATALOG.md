@@ -34,16 +34,31 @@
 
 ## Внесённые позиции
 
-| id | Источник | Что подтверждено |
+62 записей, `status: complete`. Полный список с источником и пояснением для каждой записи - сам файл `server/data/device_catalog.json`; скрипты добавления партий - `data/_review/b6k2_t042/` и `data/_review/h7w2_t042/` (не в git). Сводка по источникам:
+
+| Источник (официальный домен) | Записей | Типы |
 |---|---|---|
-| anker-powercore-10000-a1263 | anker.com (EU, страница A1263) | 10000 mAh / 36 Wh, вход 5 V/2 A, выход 5 V/2.4 A |
-| ecoflow-river-2 | manuals.ecoflow.com (мануал EFR600) | 256 Wh, AC 300 W, пик 600 W |
-| jackery-explorer-300-plus | faq.jackery.com (JE-300B) | 288 Wh, AC 300 W, пик 600 W, вход USB-C до 100 W |
+| logicpower.ua | 9 | battery_12v 4, ups 5 |
+| www.tp-link.com | 8 | router 8 |
+| www.anker.com | 7 | power_station 1, powerbank 6 |
+| www.mi.com | 7 | powerbank 7 |
+| www.bluettipower.com | 6 | power_station 6 |
+| www.ecoflow.com | 5 | power_station 5 |
+| faq.jackery.com | 4 | power_station 4 |
+| www.baseus.com | 4 | powerbank 4 |
+| eu.ecoflow.com | 4 | power_station 4 |
+| uk.ugreen.com | 3 | power_station 1, powerbank 2 |
+| helpcenter.eu.jackery.com | 2 | power_station 2 |
+| manuals.ecoflow.com | 1 | power_station 1 |
+| service.anker.com | 1 | powerbank 1 |
+| www.ugreen.com | 1 | powerbank 1 |
+
+Не взяты из-за robots.txt: eaton.com (запрещает наш User-Agent и агентов Anthropic). Страницы apc.com/se.com отдают характеристики только скриптом - статических чисел нет, поэтому ИБП APC не внесены. Ячейки таблиц, пустые в статической странице, не заполняются из сниппетов поиска: остаются null.
 
 Не внесено: Jackery Explorer 300 (в официальных страницах разные значения ёмкости 292-293.8 Wh, нужно выбрать одну спецификацию), EcoFlow RIVER 2 Max и Pro (значения есть в сравнительной таблице EcoFlow, но не сверены с мануалом), остальные модели Anker, Bluetti, Baseus, Xiaomi и других брендов из списка T-042.
 
 ## Что дальше
 
-- Добавлять по 5-10 позиций за проход, каждая со ссылкой на мануал.
+- Цель 60 записей достигнута. Новые позиции - по тем же правилам, по 5-10 за проход, со ссылкой на официальную страницу.
 - Для `personal_energy` отдельно вести список типов устройств и их типичных потребителей (роутер, ноутбук), в этот файл он не входит.
 - Перед релизом проверить, что все ссылки открываются и даты актуальны.
