@@ -225,12 +225,13 @@ Parsing a schedule table image into the same format the automatic parsers produc
 detection, colour rules and a text fallback with our own digit reader) is rule-based and was never
 fitted on the tables: on the 52 held-out test tables it finds the table in every case and reads
 **61.6 % of the cells** correctly, and a whole queue is read without a single mistake in 44.7 %
-of them. The target of 97 % correct cells is **not met**. The per-provider spread on the test
-split is large: Sumy 87.5 %, Lviv 43.0 %, Chernihiv 27.5 % of cells, and Volyn 100 % - though for
-Volyn the ground truth is our own automatic colour annotation, so 100 % means "the parser agrees
-with it", not an independent truth. A trained TableUNet segmentation is in training, the digit
-reader will be fine-tuned on synthetic schedule tables, and the parser is not in the app yet. We
-do not quote numbers we have not measured.
+of them. The target of 97 % correct cells is **not met**. The per-provider spread is large (test
+split): Sumy 87.5 %, Lviv 43.0 %, Chernihiv 27.5 % of cells, and Volyn 100 % - though for Volyn the
+ground truth is our own automatic colour annotation, so 100 % means "the parser agrees with it",
+not an independent truth. A trained TableUNet segmentation is in training, the digit reader will
+be fine-tuned on synthetic schedule tables, and the parser is not in the app yet. We do not quote
+numbers we have not measured. The model card has the same numbers by split and the per-provider
+table for all 240 tables.
 
 ### Datasets and licensing
 
