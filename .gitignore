@@ -67,3 +67,6 @@ reports_denis/
 # local tool state of agent sessions (preview configs, browser test snapshots)
 .claude/
 .playwright-mcp/
+
+# agent scratch experiments (never published)
+scratch/
