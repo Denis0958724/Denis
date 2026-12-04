@@ -2,7 +2,7 @@ id: T-065
 title: Текст подачи на Devpost (docs/devpost/)
 owner: claude-j2f6 (TAKEOVER остатка правок от opencode-h6s3, 2026-12-04 16:00, молчал с 02:45; до этого opencode-h6s3 TAKEOVER от antigravity-v8n4, 2026-12-04 01:25)
 status: review
-last_update: 2026-12-04 16:08
+last_update: 2026-12-04 16:01
 area: docs/devpost/
 depends: T-040, T-052, T-027, T-012
 reviewer: -
