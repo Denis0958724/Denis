@@ -79,7 +79,8 @@ Web Push with VAPID for schedule changes; the live Web Push path still needs VAP
 demo server, so it is not verified end to end yet. On-device ML inference runs through
 `onnxruntime-web` (WASM) in the browser. On native builds the `onnxruntime-react-native` runtime
 is still a stub, because it needs an EAS development build that we have not produced yet, so
-they fall back to manual input or an explicit "Recognize on the server" button. The server path never runs automatically: a photo leaves the
+they fall back to manual input or an explicit "Recognize on the server" button. The server path
+never runs automatically: a photo leaves the
 device only when the user taps that button, is processed in request memory, and is never
 written to disk or to logs.
 
@@ -295,7 +296,7 @@ logs, and the temporary photo is discarded when leaving the screen. The policy i
 
 ### Tests
 
-As of 2026-12-04: 289 backend tests (`pytest server/tests`, `ruff` clean) and 449 client tests
+As of 2026-12-04: 293 backend tests (`pytest server/tests`, `ruff` clean) and 449 client tests
 across 37 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
 (`tsc --noEmit` clean) and a clean ESLint run. Schedule parsers are tested against saved
 fixtures, the planner against real schedules, i18n against forbidden terms and tone rules, and
