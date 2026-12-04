@@ -8,17 +8,18 @@ No mockups, no retouching, no synthetic screenshots.
 
 | # | File | What it shows | Why it is on the page |
 |---|---|---|---|
-| 1 | `demo-changed-360-dark.png` | Today screen in light theme, 360 px, demo step "schedule changed" | The main screen: status, countdown, 24-hour strip, and the block of actions to take now |
+| 1 | `demo-changed-360-dark.png` | Today screen in light theme, 360 px, demo step "schedule changed", scrolled to the status card | The push preview about the change, then status, countdown, 24-hour strip and the first action to take now |
 | 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme | The window list with the change marker (soft warning stripe, "changed at 23:42") next to the day strip |
 | 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme | Today, tomorrow and week in one place, with source and last update time |
-| 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme | Calm banner instead of a red screen, and the plan switched to the economy mode |
+| 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme, in English | Calm banner instead of a red screen, and a plan that charges everything now because the outage has no known end |
 | 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device card: type silhouette, charge bar with tabular percentage, "lasts 3 h 31 min without mains", plus the runtime forecast refined by the user's own data (Model 5) |
 | 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a photo | "Recognised: power bank, 75 %" with the other candidate types offered in one tap |
 | 7 | `T-018b-sheet-leds-360-dark.png` | Charge sheet for a device with an LED indicator | The LED mode of the charge form, the mode that needs the photo model |
 | 8 | `onboarding-360-light.png` | Region and queue selection, 360 px | How a person picks their region, queue and address |
 
 File names are historical and do not always match the theme in the frame: `demo-changed-360-dark.png`
-is the light theme, `schedule-360-dark.png` and `T-018-recognized-360-dark.jpg` are dark.
+is the light theme, `schedule-360-dark.png` and `T-018-recognized-360-dark.jpg` are dark, and the
+optional `T-018c-server-result-360-light.png` is dark too.
 
 ## Optional extras
 
@@ -48,7 +49,8 @@ Use the demo mode for the states that are hard to reproduce by hand:
 
 Rules for every shot:
 
-- Ukrainian by default, English for the wide-screen shots, so both languages are visible.
+- Ukrainian by default; the desktop shot #4 is in English (Settings, Language), so both languages
+  are visible and the jury can read one full screen without translation.
 - Both themes have to be visible on the page: the current set has 3 dark phone shots and 5 light
   ones, including the desktop shot.
 - The source line and the time of the last update must be visible in the frame, because

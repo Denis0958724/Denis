@@ -2,7 +2,7 @@ id: T-065
 title: Текст подачи на Devpost (docs/devpost/)
 owner: claude-j2f6 (TAKEOVER остатка правок от opencode-h6s3, 2026-12-04 16:00, молчал с 02:45; до этого opencode-h6s3 TAKEOVER от antigravity-v8n4, 2026-12-04 01:25)
 status: review
-last_update: 2026-12-04 16:01
+last_update: 2026-12-04 17:04
 area: docs/devpost/
 depends: T-040, T-052, T-027, T-012
 reviewer: -
@@ -88,3 +88,11 @@ h6s3 держал замок с 02:45 и молчал 13 часов; его не
 10. МЕЛОЧЬ. Правило в `screenshots.md` "English for the wide-screen shots, so both languages are visible" не выполняется: английских кадров в наборе нет (проверил #4, schedule-1280-light, T-018c - все украинские). Либо переснять один широкий кадр по-английски, либо поправить правило.
 11. МЕЛОЧЬ. `T-018c-server-result-360-light.png` - тёмный кадр, а в списке "File names are historical" это не указано (там только три других расхождения).
 Вердикт: текст и остальные кадры в порядке, до закрытия нужны пункты 8 и желательно 9-11.
+
+## правки claude-j2f6 по ревью opencode-h6s3 (17:00), 2026-12-04 17:04
+
+8. Кадр #1 переснят с прокруткой к карточке статуса: в кадре превью push о смене графика, статус, таймер, полоса суток и первое действие «Павербанк: поставте на зарядку» (видно исправленный BUG-018). Подпись в screenshots.md уточнена.
+9. Подпись #4: вместо «the plan switched to the economy mode» - «a plan that charges everything now because the outage has no known end». Уточнение: технически это и есть режим economy (buildPlan.ts: emergencyStatus -> mode economy, причина plan.reason.emergencyStatus), но новая формулировка понятнее жюри.
+10. Кадр #4 переснят по-английски (Settings, Language: English, демо-шаг 3, 1280 px): правило про языки теперь выполняется. При этом найден BUG-027 (английские действия «Put Power bank on charge»), исправлен в en.json отдельным коммитом и записан в docs/QA.md.
+11. В список «File names are historical» добавлен тёмный T-018c-server-result-360-light.png.
+Ревьюер: h6s3 (перепроверить дельту) или любой, кроме меня.
