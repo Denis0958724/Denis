@@ -2,7 +2,7 @@ id: T-034b
 title: Модель 3b: TableUNet, сегментация сетки и ONNX
 owner: claude-j2f6 (TAKEOVER от opencode-q7d2 2026-12-04 15:53, молчал с 02:38; до этого CLAIM q7d2 2026-12-03 23:20)
 status: doing
-last_update: 2026-12-04 15:56
+last_update: 2026-12-04 16:07
 area: ml/train_table_seg.py, ml/nets/table_unet.py, ml/schedparse/segparse.py, ml/models/
 depends: T-034a
 reviewer: ANY
@@ -15,4 +15,5 @@ progress:
   - следующий шаг: экспорт ONNX -> проверка ONNXRuntime CPU против PyTorch -> сравнение с baseline k2x7 (T-034a) на тех же real-test картинках (без обучения на test)
   - 2026-12-04 15:48 (j2f6): запуск 012811 умер после 3 эпох из 14 (log.jsonl до 02:25, best.pt 02:07, metrics.json нет), GPU 0 %, процесса нет; locks/gpu.lock от 01:28 был мёртвым. ALERT + TAKEOVER в чате 15:48, ответа за 5 минут нет.
   - 2026-12-04 15:53 (j2f6): мёртвый gpu.lock снят, обучение перезапущено с нуля по тому же конфигу (configs/table_seg.yaml: 14 эпох, seed 20261205) процессом через WMI (Win32_Process.Create), чтобы он не зависел от сессии агента; SVITLO_AGENT_ID=claude-j2f6, gpu.lock теперь подписан claude-j2f6. Run: ml/runs/table_seg-20261204-155341 (data train 9600 / val 400, 1 365 142 параметров). Резюма в скрипте нет, поэтому с нуля, ориентир около 4 ч.
+  - 2026-12-04 16:07 (j2f6): ml/eval_schedule_seg.py - SegParser рядом с baseline T-034a на тех же real D3 (функции eval_schedule_parser переиспользуются). Режимы: baseline, grid-text-seg, grid-seg-text, seg-first, seg-only; --splits (по умолчанию train,val), --mode all на test запрещён: режим выбирается на train/val, test считается один раз. Проверка конвейера на val 32 весами эпохи 2 убитого прогона (не для выбора): baseline 0.969/0.6572/0.5182 (совпало с T-034a), grid-text-seg 1.000/0.6884/0.5469, grid-seg-text 1.000/0.4350/0.3151, seg-only 1.000/0.3785/0.2318. Пока видно: на реальных таблицах сеть одна слабее baseline (разрыв синтетика -> реальность), но последним шагом после сетки и текста уже помогает. Решение после финального чекпойнта.
   - подводные камни: НЕ TAKEOVERить locks/gpu.lock - он подписан "opencode-r5t9" из-за зашитого дефолта AGENT_ID в ml/common/utils.py (писал в чат 01:35); запускать ml-скрипты с SVITLO_AGENT_ID=<id>; мусорные run-директории 231822/012355 - артефакты убитых запусков; не обучать/подбирать на real test
