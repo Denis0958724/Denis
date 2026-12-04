@@ -42,14 +42,14 @@
       "type": "power_station",
       "capacity_mah": null,
       "capacity_wh": 288,
-      "input_max_w": 100,
+      "input_max_w": 200,
       "output_max_w": null,
       "ac_output_w": 300,
       "ac_output_peak_w": 600,
       "led_count": null,
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303549157787-Explorer-300-Plus-Basic-Information",
-      "source_checked": "2026-12-02",
-      "notes": "Официальная справка Jackery: 288 Wh, AC 300 W (пик 600 W), вход USB-C 12-27 V 5 A, макс. 100 W (input_max_w). Выход по портам не подтверждён, поэтому output_max_w = null. Выход USB не сверен с мануалом: не проверено."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная справка Jackery: 288 Вт·ч, AC 300 Вт (пик 600 Вт), AC вход 100-120 В, макс. 10 А, Max. Input Power 200 Вт ± 20 Вт (input_max_w, как у остальных станций - вход AC); вход USB-C 12-27 В 5 А до 100 Вт. Страница US (110 В). Выход по портам не подтверждён - output_max_w null. Исправлено по ревью q7d2: раньше в input_max_w стоял вход USB-C."
     },
     {
       "id": "ecoflow-delta-2",
@@ -63,9 +63,9 @@
       "ac_output_w": 1800,
       "ac_output_peak_w": 2700,
       "led_count": null,
-      "source_url": "https://www.ecoflow.com/products/delta-2-portable-power-station",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница specs: 1024 Wh, AC 1800 W (surge 2700 W), X-Boost 2200 W, AC charging 1200 W max, solar 11-60 V 500 W max, LFP 3000 cycles. Ёмкость в mAh и мощность USB-C выхода не сводились в одно число - null."
+      "source_url": "https://eu.ecoflow.com/products/delta-2-portable-power-station",
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница EcoFlow Europe, Specs: 1024 Вт·ч LFP, AC 4 розетки 1800 Вт (Surge 2700 Вт), X-Boost до 2400 Вт (только notes; на прежней US-странице было 2200 Вт), AC Charging 1200 Вт. Прежний адрес www.ecoflow.com/products/... отвечал 404 (ревью q7d2). Ёмкость в mAh и мощность USB-C выхода не сводились в одно число - null."
     },
     {
       "id": "ecoflow-river-2-max",
@@ -185,15 +185,15 @@
       "model": "Baseus Adaman Power Bank 65W 20000mAh (PPIMDA-E03)",
       "type": "powerbank",
       "capacity_mah": 20000,
-      "capacity_wh": null,
+      "capacity_wh": 74,
       "input_max_w": 60,
       "output_max_w": 65,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.baseus.com/products/adaman-power-bank-65w-20000mah",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница: 20 000 mAh, выход 65 Вт PD, вход PD 60 Вт, цифровой LED-дисплей (проценты, напряжение, ток) - не полоса огоньков, поэтому led_count null. Вт·ч не опубликованы."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница Baseus, Specs: «20000mAh/74Wh», выход 65 Вт PD, вход PD 60 Вт, цифровой дисплей (проценты, напряжение, ток) - не полоса огоньков, поэтому led_count null. Вт·ч внесены по ревью q7d2 (раньше ошибочно указано, что не опубликованы)."
     },
     {
       "id": "baseus-elf-65w-20000",
@@ -288,8 +288,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.mi.com/in/product/xiaomi-power-bank-5i-20000-67w/specs/",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница specs (Xiaomi India): 20 000 mAh 11,1 В = 74,374 Вт·ч, вход до 65 Вт, выход до 67 Вт, умный цифровой дисплей (не полоса огоньков)."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница specs (Xiaomi India): 20 000 mAh; элементы 11,1 В 6700 mAh (три элемента по 6700 mAh), Rated energy 74,374 Вт·ч; вход до 65 Вт, выход до 67 Вт, умный цифровой дисплей (не полоса огоньков). Формулировка уточнена по ревью q7d2."
     },
     {
       "id": "mi-power-bank-3-pro-20000-45w",
@@ -768,8 +768,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12v-12-8v-100-ah-1280wh-smart-bms-100a-s-bt-plastik/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница производителя (LogicPower, Украина), характеристики: 100 А·ч, 1280 Вт·ч, 100000 мА·ч, номинал 12 (12,8) В, полный заряд 14,6 В, ток разряда до 100 А, 7000 циклов. Ток заряда в таблице не заполнен - input_max_w null; мощность разряда в Вт страница не называет - output_max_w null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница производителя (LogicPower, Украина), характеристики: 100 А·ч, 1280 Вт·ч, 100000 мА·ч, номинал 12 (12,8) В, полный заряд 14,6 В, макс. ток заряда 50 А, разряда 100 А, пиковый 200 А (100 мс), 7000 циклов. input_max_w и output_max_w null: страница даёт токи, а не ватты, мощность зависит от напряжения в моменте (12-14,6 В) - не пересчитываем."
     },
     {
       "id": "logicpower-lp-lifepo4-12-8v-50ah-smart-bt",
@@ -784,8 +784,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12-8v-50-ah-640wh-bms-80a-50a-plastik-lcd-smart-bt/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: 640 Вт·ч, номинал 12 (12,8) В, минимальное 10,5 В, 7000 циклов, буферный заряд 13,6 В. 50 А·ч - из названия модели (ячейка ёмкости в статической странице пуста), отсюда capacity_mah 50000. Токи в таблице не заполнены - null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: 50 А·ч, 640 Вт·ч, номинал 12 (12,8) В, минимальное 10,5 В, буферный заряд 13,6 В; ток заряда номинальный 25 А, максимальный 50 А; разряда 80 А, пиковый 150 А (100 мс); 7000 циклов. Ватты не пересчитываем (токи, не мощность) - input_max_w и output_max_w null."
     },
     {
       "id": "logicpower-lp-lifepo4-12-8v-9ah",
@@ -800,8 +800,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12-8v-9-ah-115-2wh/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: LiFePO4, номинал 12 (12,8) В, 9000 мА·ч, 7000 циклов; 115,2 Вт·ч - из названия модели. Типичная замена свинцового аккумулятора 12 В 9 А·ч в ИБП для роутера. Токи в таблице не заполнены - null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: LiFePO4, 9 А·ч (9000 мА·ч), номинал 12 (12,8) В, макс. ток заряда и разряда по 5 А, 7000 циклов; 115,2 Вт·ч - из названия модели. Типичная замена свинцового аккумулятора 12 В 9 А·ч в ИБП для роутера. Ватты не пересчитываем - null."
     },
     {
       "id": "logicpower-lpm-agm-12v-9ah",
@@ -816,15 +816,15 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatory-svincovo-kislotnye-agm/akkumulyator-agm-lpm-12v-9-ah/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: AGM свинцово-кислотный, 12 В 9 А·ч (из названия модели, ячейка ёмкости пуста; capacity_mah 9000 - перевод единиц), максимальный ток заряда 2,6 А, 400 циклов. Вт·ч страница не называет - null (12 x 9 не считаем: у свинцовых доступная ёмкость зависит от тока разряда)."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: AGM свинцово-кислотный, 12 В 9 А·ч (capacity_mah 9000 - перевод единиц), макс. ток заряда 2,6 А, пусковой ток 135 А, 400 циклов. Вт·ч не считаем: у свинцовых доступная ёмкость зависит от тока разряда, поэтому capacity_wh null."
     },
     {
       "id": "logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-850va-510vt",
       "brand": "LogicPower",
       "model": "LP 850VA (510W)",
       "type": "ups",
-      "capacity_mah": null,
+      "capacity_mah": 9000,
       "capacity_wh": null,
       "input_max_w": null,
       "output_max_w": null,
@@ -832,15 +832,15 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/ibp-lineyno-interaktivnye/istochnik-bespereboynogo-pitaniya-ibp-lp-850va-510vt/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: 850 ВА / 510 Вт, линейно-интерактивный, переключение 2-6 мс, от АКБ аппроксимированная синусоида. Ёмкость встроенной АКБ в статической странице не заполнена - capacity null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: 850 ВА / 510 Вт, линейно-интерактивный, переключение 2-6 мс, от АКБ аппроксимированная синусоида, встроенная АКБ 1 шт. 12 В 9 А·ч (capacity_mah 9000), индикация LED. Вт·ч не считаем: у свинцовых доступная ёмкость зависит от тока разряда, поэтому capacity_wh null."
     },
     {
       "id": "logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-850va-6ps-595vt",
       "brand": "LogicPower",
       "model": "LP 850VA-6PS (595W)",
       "type": "ups",
-      "capacity_mah": null,
+      "capacity_mah": 8000,
       "capacity_wh": null,
       "input_max_w": null,
       "output_max_w": null,
@@ -848,15 +848,15 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/ibp-lineyno-interaktivnye/istochnik-bespereboynogo-pitaniya-ibp-lp-850va-6ps-595vt/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: 850 ВА / 595 Вт, линейно-интерактивный, переключение 2-6 мс, от АКБ аппроксимированная синусоида. Ёмкость встроенной АКБ в статической странице не заполнена - capacity null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: 850 ВА / 595 Вт, линейно-интерактивный, переключение 2-6 мс, от АКБ аппроксимированная синусоида, встроенная АКБ 1 шт. 12 В 8 А·ч (capacity_mah 8000), индикация LED. Вт·ч не считаем: у свинцовых доступная ёмкость зависит от тока разряда, поэтому capacity_wh null."
     },
     {
       "id": "logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-ul850va-8ps-480vt",
       "brand": "LogicPower",
       "model": "LP-UL850VA-8PS (480W)",
       "type": "ups",
-      "capacity_mah": null,
+      "capacity_mah": 8000,
       "capacity_wh": null,
       "input_max_w": null,
       "output_max_w": null,
@@ -864,8 +864,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/ibp-lineyno-interaktivnye/istochnik-bespereboynogo-pitaniya-ibp-lp-ul850va-8ps-480vt/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: 850 ВА / 480 Вт, линейно-интерактивный, переключение 2-6 мс, USB, от АКБ аппроксимированная синусоида. Ёмкость встроенной АКБ в статической странице не заполнена - capacity null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: 850 ВА / 480 Вт, линейно-интерактивный, переключение 2-6 мс, USB, от АКБ аппроксимированная синусоида, встроенная АКБ 1 шт. 12 В 8 А·ч (capacity_mah 8000), индикация LCD. Вт·ч не считаем: у свинцовых доступная ёмкость зависит от тока разряда, поэтому capacity_wh null."
     },
     {
       "id": "logicpower-ibp-s-pravilnoy-sinusoidoy-12v-lpm-psw-1500va-1050vt",
@@ -880,8 +880,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/ibp-s-pravilnoy-sinusoidoy/ibp-s-pravilnoy-sinusoidoy-12v-lpm-psw-1500va-1050vt/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: 1500 ВА / 1050 Вт, правильная синусоида, переключение 4-6 мс, ток заряда от сети 10/20 А. Встроенной батареи нет: внешний АКБ 12 В (по названию модели), поэтому capacity null - ёмкость задаёт подключённый аккумулятор."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: 1500 ВА / 1050 Вт, правильная синусоида, переключение 4-6 мс, ток заряда от сети 10/20 А, индикация LCD. Встроенной батареи нет: внешний АКБ 12 В на клеммах, поэтому capacity null - ёмкость задаёт подключённый аккумулятор."
     },
     {
       "id": "logicpower-ibp-s-pravilnoy-sinusoidoy-12v-lpe-b-psw-1500va-1000vt-1-35a",
@@ -896,8 +896,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://logicpower.ua/ibp-s-pravilnoy-sinusoidoy/ibp-s-pravilnoy-sinusoidoy-12v-lpe-b-psw-1500va-1000vt-1-35a/specifications",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница LogicPower: 1500 ВА / 1000 Вт, правильная синусоида, ток заряда от сети 1-35 А. Внешний АКБ 12 В (по названию модели), capacity null. Время переключения в таблице не заполнено."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница LogicPower: 1500 ВА / 1000 Вт, правильная синусоида, переключение 10 мс, ток заряда от сети 1-35 А, индикация LCD. Внешний АКБ 12 В на клеммах, capacity null. Исправлено: раньше ошибочно указано, что время переключения не заполнено."
     },
     {
       "id": "ecoflow-delta-3-plus",
