@@ -327,8 +327,7 @@ class Recognizer:
             from schedparse.parse import to_contract
             from schedparse.pipeline import parse_schedule_photo
             res = parse_schedule_photo(rgb, models_dir())
-            out = to_contract(res, region="photo", provider="photo",
-                             date=res.date or _now_iso()[:10], fetched_at=_now_iso())
+            out = to_contract(res, date=res.date or _now_iso()[:10], fetched_at=_now_iso())
             if res.date is None:
                 out["notes"].append("date_from_fetch")  # the picture carried no date
             return out

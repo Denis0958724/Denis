@@ -149,15 +149,17 @@ class TestScheduleSeg:
         body = res.json()
         assert set(body) == {"result", "updated_at"}
         out = body["result"]
-        assert set(out) == {"days", "cell_confidence_min", "notes"}
+        assert set(out) == {"days", "region", "provider", "date", "cell_confidence_min", "notes"}
         assert out["cell_confidence_min"] == 0.9
+        assert out["region"] is None  # a photo does not know the region - the client fills it
+        assert out["provider"] is None
         assert "date_from_fetch" in out["notes"]  # the stub carried no date
         assert len(out["days"]) == 1
         day = out["days"][0]
         assert day["kind"] == "photo"
         assert day["queue"] == "1.1"
         assert day["slots"] == [{"start": "00:00", "end": "24:00", "state": "on"}]
-        assert day["version_hash"].startswith("sha256:")
+        assert "region" not in day
 
     def test_answers_503_when_the_parser_deps_are_missing(self, monkeypatch: pytest.MonkeyPatch,
                                                           storage: Storage) -> None:

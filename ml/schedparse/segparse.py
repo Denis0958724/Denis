@@ -111,6 +111,29 @@ def parse_from_maps(row_b: np.ndarray, col_b: np.ndarray, state: np.ndarray) -> 
     return res
 
 
+def letterbox_pair(img: np.ndarray, masks: np.ndarray, out_h: int, out_w: int) -> tuple[np.ndarray, np.ndarray]:
+    """Letterbox an image and its masks (the schedparse-local copy of the former synth helper).
+
+    Lives here so the server (/v1/infer/schedule-image) needs only ml/schedparse, not ml/synth:
+    the image is fitted with the median border colour, thin boundary masks are resized by area
+    so one-pixel rules survive downscaling.
+    """
+    h, w = img.shape[:2]
+    s = min(out_h / h, out_w / w)
+    nh, nw = max(1, round(h * s)), max(1, round(w * s))
+    im = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
+    b = cv2.resize(masks[..., :2].astype(np.float32), (nw, nh), interpolation=cv2.INTER_AREA)
+    b = (b > 0.15).astype(np.uint8)
+    st = cv2.resize(masks[..., 2], (nw, nh), interpolation=cv2.INTER_NEAREST)
+    top = (out_h - nh) // 2
+    left = (out_w - nw) // 2
+    im = cv2.copyMakeBorder(im, top, out_h - nh - top, left, out_w - nw - left, cv2.BORDER_REPLICATE)
+    full = np.zeros((out_h, out_w, 3), np.uint8)
+    full[top:top + nh, left:left + nw] = b
+    full[..., 2] = cv2.copyMakeBorder(st, top, out_h - nh - top, left, out_w - nw - left,
+                                      cv2.BORDER_CONSTANT, value=0)
+    return im, full
+
 class SegParser:
     """Runs the exported ONNX network (or a torch module) and parses its output."""
 
@@ -123,7 +146,6 @@ class SegParser:
             self.sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
 
     def predict(self, img_rgb: np.ndarray):
-        from synth.make_shards import letterbox_pair
         im, _ = letterbox_pair(img_rgb, np.zeros(img_rgb.shape[:2] + (3,), np.uint8), self.h, self.w)
         mean = np.array([0.485, 0.456, 0.406], np.float32)
         std = np.array([0.229, 0.224, 0.225], np.float32)

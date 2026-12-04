@@ -217,16 +217,24 @@ class LightLineGridTests(unittest.TestCase):
         res.notes.append("clusters=2")
         out = to_contract(res, "volyn", "volyn-oblenergo", "2026-12-05",
                           "2026-12-05T13:00:00+02:00", "https://example.test/t.png")
-        self.assertEqual(set(out), {"days", "cell_confidence_min", "notes"})
+        self.assertEqual(set(out), {"days", "region", "provider", "date", "cell_confidence_min", "notes"})
         self.assertEqual(out["cell_confidence_min"], 0.9)
+        self.assertEqual(out["region"], "volyn")
         self.assertEqual(out["notes"], ["clusters=2"])
         self.assertEqual(len(out["days"]), 1)
         day = out["days"][0]
         self.assertEqual(day["kind"], "photo")
         self.assertEqual(day["date"], "2026-12-05")
         self.assertEqual(day["queue"], "1.1")
-        self.assertTrue(day["version_hash"].startswith("sha256:"))
+        self.assertEqual(day["region"], "volyn")
         self.assertEqual(day["slots"], [{"start": "00:00", "end": "24:00", "state": "on"}])
+
+        # no region/provider known (a bare photo): they stay None, nothing is invented
+        out2 = to_contract(res)
+        self.assertIsNone(out2["region"])
+        self.assertIsNone(out2["provider"])
+        self.assertNotIn("region", out2["days"][0])
+        self.assertNotIn("provider", out2["days"][0])
 
 if __name__ == "__main__":
     unittest.main()

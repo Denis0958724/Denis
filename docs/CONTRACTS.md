@@ -131,7 +131,7 @@ interface Plan {
 
 - `device_type`: вход NCHW float32 `[1,3,224,224]`, нормализация ImageNet; выход логиты по классам в порядке `powerbank, power_station, laptop, smartphone, tablet, router, ups, rechargeable_lamp, battery_12v, other`. Клиент применяет softmax; уверенность ниже порога из manifest значит "оберіть тип" и три лучших.
 - `charge_reader`: результат `{mode: led|display|screenshot, percent: {value, min, max}, segments?: {total, lit}, confidence, box?: [x,y,w,h]}`; при `confidence` ниже порога возвращается `null` и клиент просит ввести вручную.
-- `schedule_image_parser`: результат `{days: ScheduleDay[], cell_confidence_min, notes[]}` в том же формате, что раздел 1, с `kind: "photo"`.
+- `schedule_image_parser`: отдаёт `{days, region, provider, date, cell_confidence_min, notes}`: days - записи вида ScheduleDay (`kind: "photo") без региона и провайдера, если вызывающий их не знает - клиент подставляет свои из раздела 1; `date` - ISO или null (год не выдумывается); cell_confidence_min - минимальная уверенность по слотам.
 - `outage_text` (работает на сервере): `{type: new_schedule|schedule_change|emergency_outage|restoration|offtopic, entities: {region, places[], queues[], start, end}, confidence}`.
 - `personal_energy` (в клиенте, чистый TS): вход история замеров устройства, выход `PersonalEstimates {capacityScale, chargeRateScale, drawW, sigma, n}`; персональные данные не уходят с устройства.
 

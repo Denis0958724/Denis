@@ -179,14 +179,27 @@ def to_schedule_days(res: ParseResult, region: str, provider: str, date: str, fe
                      "version_hash": "sha256:" + hashlib.sha256(canon.encode()).hexdigest(), "kind": "photo"})
     return days
 
-def to_contract(res: ParseResult, region: str, provider: str, date: str, fetched_at: str,
-                source_url: str = "") -> dict:
+def to_contract(res: ParseResult, region: str | None = None, provider: str | None = None,
+                date: str | None = None, fetched_at: str = "", source_url: str = "") -> dict:
     """The CONTRACTS section 5 output of schedule_image_parser.
 
-    {days: ScheduleDay[] (kind "photo"), cell_confidence_min, notes[]}: the same day records
-    to_schedule_days builds, plus the minimum per-slot confidence and the parser notes, so
-    callers get one shape instead of reassembling it.
+    {days (kind "photo"), cell_confidence_min, notes} plus region/provider/date as separate
+    nullable fields: a photo does not know them, so the server never invents "photo" values -
+    the client fills region/provider from its own selection (CONTRACTS 1) when it saves the day.
     """
-    days = to_schedule_days(res, region, provider, date, fetched_at, source_url)
-    return {"days": days, "cell_confidence_min": round(res.cell_confidence_min, 3),
-            "notes": list(res.notes)}
+    day_date = date or res.date
+    days = []
+    for q, states in res.queues.items():
+        slots = compress(states)
+        day = {"queue": q, "date": day_date, "status": "schedule", "slots": slots, "kind": "photo"}
+        if region is not None:
+            day["region"] = region
+        if provider is not None:
+            day["provider"] = provider
+        if fetched_at:
+            day["fetched_at"] = fetched_at
+        if source_url:
+            day["source_url"] = source_url
+        days.append(day)
+    return {"days": days, "region": region, "provider": provider, "date": day_date,
+            "cell_confidence_min": round(res.cell_confidence_min, 3), "notes": list(res.notes)}
