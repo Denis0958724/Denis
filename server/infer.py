@@ -11,6 +11,9 @@ from server/requirements-infer.txt. Pillow only decodes the upload; every resize
 normalisation are a numpy port of app/src/ml/preprocess.ts (area averaging with partial
 box weights when shrinking, bilinear when enlarging, rounding like JavaScript Math.round),
 so both paths feed the models identical tensors. Output shapes and thresholds: CONTRACTS 5.
+
+The endpoints are plain `def`: FastAPI runs them in its threadpool, so a slow upload or
+inference never blocks the event loop and the other endpoints (review of T-035).
 """
 
 from __future__ import annotations
@@ -88,27 +91,34 @@ def _round_half_up_scalar(x: float) -> int:
     return math.floor(x + 0.5)
 
 
-def _area_axis_weights(np: Any, n_out: int, n_in: int, scale: float) -> Any:
-    """A (n_out, n_in) weight matrix of the client's area branch: input pixel j contributes
-    by its overlap with the output box, normalised by the covered length (preprocess.ts)."""
-    weights = np.zeros((n_out, n_in), np.float64)
-    for j in range(n_out):
-        lo, hi = j * scale, (j + 1) * scale
-        idx = np.arange(max(0, int(math.floor(lo))), min(n_in, int(math.ceil(hi))))
-        w = np.clip(np.minimum(idx + 1, hi) - np.maximum(idx, lo), 0, None)
-        weights[j, idx] = w / w.sum()
-    return weights
+def _area_axis(np: Any, src: Any, n_out: int, axis: int) -> Any:
+    """The client's area branch along one axis: output j averages input [j*s, (j+1)*s) with
+    partial weights at both ends, normalised by the covered length (preprocess.ts).
+
+    Computed with prefix sums, O(n_in + n_out) per line. The previous dense weight matrix
+    (n_out x n_in) took about 150 s to cap a 2000x1500 upload at 1600 (review of T-035).
+    """
+    x = np.moveaxis(src, axis, 0).astype(np.float64)
+    n_in = x.shape[0]
+    scale = n_in / n_out
+    csum = np.concatenate([np.zeros((1, *x.shape[1:])), np.cumsum(x, axis=0)])  # csum[k] = sum x[:k]
+
+    def integral(t: Any) -> Any:  # sum of x over [0, t) for real t in [0, n_in]
+        k = np.floor(t).astype(np.int64)
+        frac = (t - k).reshape((-1,) + (1,) * (x.ndim - 1))
+        return csum[k] + frac * x[np.minimum(k, n_in - 1)]
+
+    j = np.arange(n_out)
+    lo = j * scale
+    hi = np.minimum((j + 1) * scale, n_in)
+    out = (integral(hi) - integral(lo)) / (hi - lo).reshape((-1,) + (1,) * (x.ndim - 1))
+    return np.moveaxis(out, 0, axis)
 
 
-def _area_resize(np: Any, src: Any, dw: int, dh: int, sx: float, sy: float) -> Any:
-    """Separable box filter: out = Wy @ src @ Wx.T. Equals the client's accumulating loop
-    up to float summation order (at most 1/255 on a rounding boundary)."""
-    sh, sw, ch = src.shape
-    wy = _area_axis_weights(np, dh, sh, sy)
-    wx = _area_axis_weights(np, dw, sw, sx)
-    flat = src.reshape(sh, sw * ch).astype(np.float64)
-    tmp = (wy @ flat).reshape(dh, sw, ch).transpose(0, 2, 1)  # (dh, ch, sw)
-    return (tmp @ wx.T).transpose(0, 2, 1)  # (dh, dw, ch)
+def _area_resize(np: Any, src: Any, dw: int, dh: int) -> Any:
+    """Separable box filter: rows, then columns. Equals the client's accumulating loop up to
+    float summation order (at most 1/255 on a rounding boundary)."""
+    return _area_axis(np, _area_axis(np, src, dh, 0), dw, 1)
 
 
 def _bilinear_resize(np: Any, src: Any, dw: int, dh: int, sx: float, sy: float) -> Any:
@@ -140,7 +150,7 @@ def _resize_client(np: Any, src: Any, dw: int, dh: int) -> Any:
         src = src[:, :, None]
     sh, sw = src.shape[:2]
     sx, sy = sw / dw, sh / dh
-    out = _area_resize(np, src, dw, dh, sx, sy) if sx >= 1 and sy >= 1 else _bilinear_resize(np, src, dw, dh, sx, sy)
+    out = _area_resize(np, src, dw, dh) if sx >= 1 and sy >= 1 else _bilinear_resize(np, src, dw, dh, sx, sy)
     out = _round_half_up(out, np).astype(np.uint8)
     return out[:, :, 0] if single else out
 
@@ -182,7 +192,11 @@ class Recognizer:
     # ---- preprocessing (a port of app/src/ml/preprocess.ts) ----
 
     def _decoded(self, image: Any, np: Any) -> Any:
-        """Upload -> RGB uint8 array, longest side capped at MAX_SIDE with the client resize."""
+        """Upload -> RGB uint8 array, longest side capped at MAX_SIDE with the client resize.
+
+        Real clients shrink photos before sending, so the cap only guards against oversized
+        uploads; with the prefix-sum area resize it takes well under a second.
+        """
         if image.mode != "RGB":
             image = image.convert("RGB")
         rgb = np.asarray(image, dtype=np.uint8)
@@ -190,11 +204,8 @@ class Recognizer:
         side = max(h, w)
         if side > MAX_SIDE:
             s = MAX_SIDE / side
-            rgb = self._rgb_resize(np, rgb, max(1, _round_half_up_scalar(w * s)), max(1, _round_half_up_scalar(h * s)))
+            rgb = _resize_client(np, rgb, max(1, _round_half_up_scalar(w * s)), max(1, _round_half_up_scalar(h * s)))
         return rgb
-
-    def _rgb_resize(self, np: Any, rgb: Any, dw: int, dh: int) -> Any:
-        return _resize_client(np, rgb, dw, dh)
 
     def _to_gray(self, np: Any, rgb: Any) -> Any:
         """ITU-R BT.601 luma (preprocess.ts toGray), rounded like Math.round."""
@@ -358,9 +369,13 @@ def _led_percent(lit: int, total: int) -> dict[str, int]:
     return {"value": min(100, _round_half_up_scalar((lo + hi) / 2 / 5) * 5), "min": lo, "max": hi}
 
 
-async def _upload_image(file: UploadFile, pil: Any) -> Any:
-    """Untrusted upload -> PIL image. Size and format are checked before decoding."""
-    data = await file.read()
+def _upload_image(file: UploadFile, pil: Any) -> Any:
+    """Untrusted upload -> PIL image. Size and format are checked before decoding.
+
+    Synchronous on purpose: the endpoints run in FastAPI's threadpool, and reading at most
+    MAX_BYTES + 1 bytes is enough to reject an oversized upload without buffering all of it.
+    """
+    data = file.file.read(MAX_BYTES + 1)
     if not data or len(data) > MAX_BYTES:
         raise ApiError(400, "image_size", "the image is empty or larger than 12 MB")
     try:
@@ -372,10 +387,10 @@ async def _upload_image(file: UploadFile, pil: Any) -> Any:
 
 
 @router.post("/device")
-async def infer_device(file: UploadFile = File(...)) -> dict[str, Any]:
+def infer_device(file: UploadFile = File(...)) -> dict[str, Any]:
     """Device type from a photo of the whole device (CONTRACTS 5, device_type)."""
     _np, pil = _check_deps()
-    image = await _upload_image(file, pil)
+    image = _upload_image(file, pil)
     try:
         result = get_recognizer().device(image)
     except ApiError:
@@ -386,7 +401,7 @@ async def infer_device(file: UploadFile = File(...)) -> dict[str, Any]:
 
 
 @router.post("/charge")
-async def infer_charge(
+def infer_charge(
     file: UploadFile = File(...),
     known_total: int | None = Form(default=None),
 ) -> dict[str, Any]:
@@ -394,7 +409,7 @@ async def infer_charge(
     _np, pil = _check_deps()
     if known_total is not None and not 1 <= known_total <= 10:
         raise ApiError(422, "invalid_request", "known_total must be between 1 and 10")
-    image = await _upload_image(file, pil)
+    image = _upload_image(file, pil)
     try:
         result = get_recognizer().charge(image, known_total)
     except ApiError:
@@ -405,14 +420,14 @@ async def infer_charge(
 
 
 @router.post("/schedule-image")
-async def infer_schedule_image(file: UploadFile = File(...)) -> dict[str, Any]:
+def infer_schedule_image(file: UploadFile = File(...)) -> dict[str, Any]:
     """Schedule table photo -> days with kind photo (CONTRACTS 5, schedule_image_parser).
 
     The model is trained in T-034. Until it is exported this endpoint answers
     503 model_missing and the photo regions stay on manual queue selection.
     """
     _np, pil = _check_deps()
-    image = await _upload_image(file, pil)  # decoded here, so 400 answers come before 503 model_missing
+    image = _upload_image(file, pil)  # decoded here, so 400 answers come before 503 model_missing
     try:
         result = get_recognizer().schedule_image(image)
     except ApiError:

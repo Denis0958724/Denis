@@ -327,3 +327,60 @@ class TestPreprocessingMatchesTheClient:
         # pixel 200/255 normalised with the ImageNet constants; every pixel is equal here
         expected = (200 / 255 - 0.485) / 0.229
         assert x[0, 0, 0, 0] == pytest.approx(expected, abs=1e-4)
+
+
+class TestOversizedUploadDoesNotBlock:
+    """Review of T-035 (opencode-b6k2): a 2000x1500 upload kept the event loop busy for minutes."""
+
+    def test_endpoints_run_in_the_threadpool(self) -> None:
+        import inspect
+
+        from server import infer
+
+        for handler in (infer.infer_device, infer.infer_charge, infer.infer_schedule_image):
+            assert not inspect.iscoroutinefunction(handler), handler.__name__
+
+    @pytest.mark.parametrize("infer_client", ["display"], indirect=True)
+    def test_oversized_upload_is_capped_quickly(self, infer_client: TestClient) -> None:
+        import time
+
+        from PIL import Image
+
+        rng = np.random.default_rng(0)
+        buf = io.BytesIO()
+        Image.fromarray(rng.integers(0, 255, (2000, 1500, 3), dtype=np.uint8)).save(buf, "JPEG", quality=70)
+        assert len(buf.getvalue()) < 12 * 1024 * 1024
+        started = time.perf_counter()
+        res = post_image(infer_client, "/v1/infer/charge", buf.getvalue(), name="big.jpg")
+        elapsed = time.perf_counter() - started
+        assert res.status_code == 200
+        assert elapsed < 20, f"/v1/infer/charge took {elapsed:.1f} s on a 2000x1500 upload"
+
+    def test_area_resize_equals_the_dense_client_weights(self) -> None:
+        """The prefix-sum area resize gives the client's partial-weight average (preprocess.ts)."""
+        from server.infer import _area_resize
+
+        def dense(n_out: int, n_in: int) -> np.ndarray:  # the client's weights, written out
+            scale = n_in / n_out
+            w = np.zeros((n_out, n_in))
+            for j in range(n_out):
+                lo, hi = j * scale, (j + 1) * scale
+                for i in range(math.floor(lo), min(n_in, math.ceil(hi))):
+                    w[j, i] = max(0.0, min(i + 1, hi) - max(i, lo))
+                w[j] /= w[j].sum()
+            return w
+
+        rng = np.random.default_rng(1)
+        for sh, sw, dh, dw in [(90, 150, 38, 64), (37, 41, 37, 13), (200, 7, 3, 7), (1000, 3, 999, 1)]:
+            src = rng.integers(0, 255, (sh, sw, 3), dtype=np.uint8)
+            expected = np.einsum("yi,ixc,wx->ywc", dense(dh, sh), src.astype(float), dense(dw, sw))
+            assert np.abs(_area_resize(np, src, dw, dh) - expected).max() < 1e-9
+
+    def test_cap_keeps_aspect_and_rounds_like_the_client(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        from PIL import Image
+
+        from server import infer
+
+        monkeypatch.setattr(infer, "MAX_SIDE", 64)
+        src = np.random.default_rng(2).integers(0, 255, (90, 150, 3), dtype=np.uint8)
+        assert Recognizer()._decoded(Image.fromarray(src), np).shape == (38, 64, 3)  # 38.4 -> 38
