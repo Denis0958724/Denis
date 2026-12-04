@@ -7,7 +7,7 @@ depends: T-032, T-081 (тот же файл display.py, делать после 
 reviewer: ANY
 definition of done: в render_display есть стиль станции как у Bluetti AC50B и EcoFlow: кольцевая или дуговая шкала заряда вокруг процента, по бокам числа INPUT/OUTPUT в ваттах с погасшими «призрачными» нулями, тёмная панель с наклоном; метка - только процент; доля стиля в наборе 10-20 %; новый набор с новым seed проверен acceptance.py и глазами; оценка digits до и после на реальном D2b test, включая жёсткий негатив Bluetti (кроп [950,570,1370,900] читался как «7» при 0,939) - только измерение, без подбора на test.
 notes: В docs/models/charge_reader.md это первое «что улучшить». Реальное фото Bluetti AC50B 81 % есть в D2b test (own-denis), смотреть его можно, учиться на нём нельзя.
-last_update: 2026-12-04 22:19
+last_update: 2026-12-04 22:49
 progress:
   - заведено claude-d7n4 по условию ревью T-032
   - взято claude-d7n4 (2026-12-04 22:03), замок locks/T-083.lock. План: render_station_display в display.py и параметр display_sample(station_p=0.0) - при 0 поток случайных чисел не меняется (digits_v1/v2/v3 воспроизводимы); свой скрипт шардов ml/synth/make_station_set.py (make_shards.py - зона T-080, не трогаю); замер текущего digits.onnx на стиле станции и на реальном Bluetti (только измерение); дообучение - по GPU-окну и договорённости с владельцем T-080
@@ -15,3 +15,6 @@ progress:
   - сделано: замер текущего digits.onnx (synth.make_station_set measure, n=400): станции число верно 54 %, строка 33 %, 38 ошибок с уверенностью >= 0,95; обычные экраны 99 %, 1 такая ошибка; реальный Bluetti 81 %: широкий кроп «7» 0,94, кроп по рамке «%» 0,55. Отчёт data/_review/t032/station_gap_before.json
   - в работе: data/synth/digits_station_val_v1 (5 000 кадров, seed 20261283) - набор для оценки до/после
   - следующий шаг: дообучение digits со station_p=0.15 на лету (PROPOSE deepseek-t7k3 как владельцу T-080; GPU у него) и замер до/после на digits_station_val_v1 и реальном D2b test
+  - сделано: data/synth/digits_station_val_v1 (5 000, seed 20261283): воспроизводится по seed 24/24 побайтно, 0 символов вне charset, 0 дубликатов, с % 85 %, глазами 40 кадров - метки совпадают (несколько очень тёмных кадров - намеренно, тёмная комната)
+  - договорено с deepseek-t7k3 (22:22): после его T-080 прогон станций делаю я: init_from его ml/runs/digits_tables-20261204-215453/best.pt, station_p=0,15, 8-10k шагов, лучший по худшему из трёх доменов (дисплеи, очереди, станции), замер до/после на digits_station_val_v1 и D2b test, экспорт INT8, manifest, раздел в docs/models/charge_reader.md
+  - ждёт: свободный GPU после T-080
