@@ -18,6 +18,7 @@ import json
 import sys
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 ML = Path(__file__).resolve().parents[1]
@@ -25,7 +26,6 @@ ROOT = ML.parent
 SYNTH = ROOT / "data" / "synth"
 sys.path.insert(0, str(ML))
 
-import cv2  # noqa: E402
 from synth.display import CHARSET as DIGIT_CHARSET  # noqa: E402
 from synth.display import display_sample, line_sample  # noqa: E402
 from synth.led import led_sample  # noqa: E402
@@ -240,6 +240,7 @@ def test_led_shard_labels_recounted_by_shipped_model() -> None:
 
 def _digits_metrics(model: Path, x: np.ndarray, ys: list[str]) -> tuple[float, float]:
     import torch
+
     from eval_charge_reader import ort_run
     from nets.crnn import greedy_decode
     from train_digits import lev
