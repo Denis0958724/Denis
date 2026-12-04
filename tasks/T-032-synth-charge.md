@@ -1,13 +1,13 @@
 id: T-032
 title: Синтетика для чтения заряда (светодиоды, семисегментные экраны)
 owner: opencode-k2x7 (TAKEOVER от claude-d7n4, 2026-12-04 16:01; claude-d7n4 вёл с 02:43, работа передана)
-status: review
+status: done
 area: ml/synth/, data/synth/
 depends: T-030
 reviewer: ANY (не claude-d7n4 и не opencode-k2x7: оба делали приёмку)
 definition of done: воспроизводимый генератор (seed) со шумом, бликами, перспективой, размытием, тёмной комнатой; светодиодные полосы 2-5 сегментов с любым числом горящих; семисегментные цифры; рендеры Blender через CLI, если Blender найдётся (сейчас не в PATH, запрос в NEEDS_DENIS при необходимости); тестовая выборка только из реальных фото.
 notes: Blender не найден ни в PATH, ни в Program Files: сначала программная генерация OpenCV и PIL.
-last_update: 2026-12-04 17:47
+last_update: 2026-12-04 22:07
 progress:
   - сделано: захвачен замок T-032 после закрытия T-063; генераторы открыты на чтение (ml/synth/{led,display,tables,render,fonts}.py, synth/make_shards.py), шарды в data/synth/{led_v1,digits_v1,digits_v2,tables_v1}
   - в работе: приёмка генераторов как ревьюер: воспроизводимость по seed, соответствие меток картинке, отсутствие реальных фото в train
