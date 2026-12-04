@@ -243,11 +243,15 @@ def export_digits(ckpt_path: Path, max_drop: float, name: str = "digits") -> Non
     # table-text domain the fine-tune exists for is quantized on display statistics alone.
     calib = xv[:300]
     qx, qy = None, None
+    cx, cy = None, None
     if "queue_fraction" in cfg["data"]:
         from train_digits_tables import build_domain_val
 
         qx, qy = build_domain_val(cfg, "queue")
         calib = np.concatenate([xv[:150], normalize(qx).numpy()[:150]])
+        if "card_fraction" in cfg["data"] and cfg["data"].get("shards_cards"):
+            cx, cy = build_domain_val(cfg, "cards")
+            calib = np.concatenate([xv[:100], normalize(qx).numpy()[:100], normalize(cx).numpy()[:100]])
     quantize(fp32, int8, calib, "image")
 
     def seq_acc(lp, ys):
@@ -266,6 +270,8 @@ def export_digits(ckpt_path: Path, max_drop: float, name: str = "digits") -> Non
                "real_test_n": 0 if real is None else len(real[1]), "onnx_vs_torch_max_abs": diff}
     if qx is not None:  # T-080: report the second domain on the shipped precision
         metrics["queue_synth_val_seq_acc"] = round(seq_acc(ort_run(final, normalize(qx).numpy()), qy), 4)
+    if cx is not None:  # T-088: the Chernihiv card-line domain
+        metrics["cards_synth_val_seq_acc"] = round(seq_acc(ort_run(final, normalize(cx).numpy()), cy), 4)
     entry = {
         "name": name, "version": date.today().isoformat(), "file": final.name, "sha256": sha256(final),
         "size_bytes": final.stat().st_size, "precision": prec, "arch": "conv CRNN + CTC",
@@ -399,7 +405,10 @@ def export_table_seg(ckpt_path: Path, max_drop: float) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", choices=["device_type", "digits", "digits_tables", "charge_led", "table_seg"])
+    ap.add_argument(
+        "model",
+        choices=["device_type", "digits", "digits_tables", "digits_tables_v2", "charge_led", "table_seg"],
+    )
     ap.add_argument("ckpt")
     ap.add_argument("--max-drop", type=float, default=0.015)
     a = ap.parse_args()
@@ -408,7 +417,7 @@ def main() -> None:
         ck = ML_DIR / ck
     if a.model == "device_type":
         export_device_type(ck, a.max_drop)
-    elif a.model in ("digits", "digits_tables"):
+    elif a.model in ("digits", "digits_tables", "digits_tables_v2"):
         export_digits(ck, a.max_drop, name=a.model)
     elif a.model == "table_seg":
         export_table_seg(ck, a.max_drop)

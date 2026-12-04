@@ -187,10 +187,10 @@
     },
     {
       "name": "digits_tables",
-      "version": "2026-12-04",
+      "version": "2026-12-05",
       "file": "digits_tables.onnx",
-      "sha256": "73a7bd13546bbfc8b62f61571e7a9896b8060f0e55a59e106f9a337d1c6eeb2c",
-      "size_bytes": 2523577,
+      "sha256": "b6c539f51e9a0e08b2b95e52352d0be6c77628286b9193ae5c63a5306f2e67d2",
+      "size_bytes": 2523578,
       "precision": "int8",
       "arch": "conv CRNN + CTC",
       "input": {
@@ -227,12 +227,13 @@
         "postprocess": "ctc greedy; confidence = min max-prob over emitted chars"
       },
       "metrics": {
-        "synth_val_seq_acc_fp32": 0.978,
-        "synth_val_seq_acc_int8": 0.9775,
+        "synth_val_seq_acc_fp32": 0.981,
+        "synth_val_seq_acc_int8": 0.9785,
         "real_test_seq_acc": 0.0333,
         "real_test_n": 60,
-        "onnx_vs_torch_max_abs": 2.6702880859375e-05,
-        "queue_synth_val_seq_acc": 0.953
+        "onnx_vs_torch_max_abs": 2.86102294921875e-05,
+        "queue_synth_val_seq_acc": 0.955,
+        "cards_synth_val_seq_acc": 0.9895
       },
       "license": "weights: own training on synthetic data (MIT, this repo); fonts used for synthesis are OFL-1.1"
     },
