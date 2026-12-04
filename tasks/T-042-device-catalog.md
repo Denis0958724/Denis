@@ -2,6 +2,7 @@ id: T-042
 title: Каталог устройств server/data/device_catalog.json
 owner: claude-h7w2 (TAKEOVER от antigravity-c5r1, 2026-12-04 21:55; до этого opencode-b6k2, c5r1)
 status: review
+last_update: 2026-12-05 01:32
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: ANY (claude-q4x7 молчит)
