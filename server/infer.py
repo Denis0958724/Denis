@@ -309,9 +309,35 @@ class Recognizer:
         }
 
     def schedule_image(self, image: Any) -> dict[str, Any] | None:
-        """Schedule table photo -> days. The model is trained in T-034; until then 503."""
-        self._entry("schedule_image_parser")  # 503 model_missing until the model is exported
-        raise ApiError(503, "not_implemented", "schedule_image_parser endpoint is not wired yet (T-034)")
+        """Schedule table photo -> the CONTRACTS 5 output via the on-server parser (T-034c).
+
+        The parser (ml/schedparse/pipeline.py) runs the combination chosen on train/val of D3:
+        grid parser, then the digit reader for card/list layouts, then the TableUNet. The models
+        come from the same manifest the app reads; without them the endpoint answers 503.
+        """
+        self._entry("table_seg")  # 503 model_missing until the segmentation model is exported
+        self._entry("digits")
+        np, _pil = _check_deps()
+        rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+        try:
+            import sys
+            ml_dir = Path(__file__).resolve().parents[1] / "ml"
+            if str(ml_dir) not in sys.path:
+                sys.path.insert(0, str(ml_dir))
+            from schedparse.parse import to_contract
+            from schedparse.pipeline import parse_schedule_photo
+            res = parse_schedule_photo(rgb, models_dir())
+            out = to_contract(res, region="photo", provider="photo",
+                             date=res.date or _now_iso()[:10], fetched_at=_now_iso())
+            if res.date is None:
+                out["notes"].append("date_from_fetch")  # the picture carried no date
+            return out
+        except ImportError as e:  # the server runs without the ML dependencies by default
+            raise ApiError(503, "infer_not_configured", f"schedule parser deps missing: {e}") from e
+        except ApiError:
+            raise
+        except Exception as e:
+            raise ApiError(503, "infer_failed", f"schedule parsing failed: {e}") from e
 
 
 _recognizer: Recognizer | None = None

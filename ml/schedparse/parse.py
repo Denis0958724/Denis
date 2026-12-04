@@ -72,9 +72,10 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
     never turns into a confident slot, and an unread value is never substituted.
     """
     from schedparse.text import (
-        date_of,
+        date_parts,
         detect_lines,
         intervals_to_slots,
+        iso_date,
         parse_list_layout,
         read_lines,
     )
@@ -88,10 +89,14 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
     lines = read_lines(img_rgb, lines, text_reader)
     for t in lines:
         if t.conf >= 0.7:
-            d = date_of(t.text)
-            if d is not None and res.date is None:
-                res.date = d
-                res.notes.append(f"date_from_text={d}")
+            parts = date_parts(t.text)
+            if parts is not None and res.date is None:
+                day, month, year = parts
+                iso = iso_date(day, month, year)
+                res.date = iso if iso is not None else None
+                res.notes.append(f"date_from_text={t.text.strip()}")
+                if iso is None:
+                    res.notes.append("date_year_missing")
     per_queue, conf_by_iv, notes = parse_list_layout(lines)
     res.notes.extend(notes)
     for q, ivs in per_queue.items():
@@ -173,3 +178,15 @@ def to_schedule_days(res: ParseResult, region: str, provider: str, date: str, fe
                      "slots": slots, "source_url": source_url, "fetched_at": fetched_at,
                      "version_hash": "sha256:" + hashlib.sha256(canon.encode()).hexdigest(), "kind": "photo"})
     return days
+
+def to_contract(res: ParseResult, region: str, provider: str, date: str, fetched_at: str,
+                source_url: str = "") -> dict:
+    """The CONTRACTS section 5 output of schedule_image_parser.
+
+    {days: ScheduleDay[] (kind "photo"), cell_confidence_min, notes[]}: the same day records
+    to_schedule_days builds, plus the minimum per-slot confidence and the parser notes, so
+    callers get one shape instead of reassembling it.
+    """
+    days = to_schedule_days(res, region, provider, date, fetched_at, source_url)
+    return {"days": days, "cell_confidence_min": round(res.cell_confidence_min, 3),
+            "notes": list(res.notes)}

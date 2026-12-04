@@ -9,16 +9,19 @@ import numpy as np
 from eval_schedule_parser import normalize_gt_cells
 from schedparse.grid import _quantize_cols, find_grids
 from schedparse.parse import (
+    ParseResult,
     _day_layout,
     compress,
     default_queue_names,
     parse_text_image,
+    to_contract,
     to_schedule_days,
 )
 from schedparse.text import (
     TextLine,
-    date_of,
+    date_parts,
     intervals_to_slots,
+    iso_date,
     parse_list_layout,
     queue_of,
     times_in,
@@ -112,12 +115,17 @@ class TextFallbackTests(unittest.TestCase):
         self.assertEqual(notes, ["orphan_interval 540-780"])
 
     def test_dates_are_read_only_when_unambiguous(self) -> None:
-        self.assertEqual(date_of("05.12"), "05.12")
-        self.assertEqual(date_of("5.12.2026"), "5.12.2026")
-        self.assertIsNone(date_of("1.1"))  # a queue label, not a date
-        self.assertIsNone(date_of("13.13"))  # month 13 does not exist
-        self.assertIsNone(date_of("0.12"))  # day 0 does not exist
-        self.assertIsNone(date_of("графік"))  # letters are not in the charset anyway
+        self.assertEqual(date_parts("05.12"), (5, 12, None))
+        self.assertEqual(date_parts("5.12.2026"), (5, 12, 2026))
+        self.assertEqual(date_parts("05.12.26"), (5, 12, 2026))  # two-digit year is this century
+        self.assertIsNone(date_parts("1.1"))  # a queue label, not a date
+        self.assertIsNone(date_parts("13.13"))  # month 13 does not exist
+        self.assertIsNone(date_parts("0.12"))  # day 0 does not exist
+        self.assertIsNone(date_parts("графік"))  # letters are not in the charset anyway
+        # no year printed -> None, and no year is invented
+        self.assertIsNone(iso_date(5, 12, None))
+        self.assertEqual(iso_date(5, 12, 2026), "2026-12-05")
+        self.assertEqual(iso_date(5, 12, None, 2026), "2026-12-05")  # caller supplies the year
 
     def test_parse_text_image_takes_date_and_honest_confidence(self) -> None:
         img = np.zeros((60, 400, 3), np.uint8)
@@ -134,8 +142,11 @@ class TextFallbackTests(unittest.TestCase):
         with unittest.mock.patch("schedparse.text.detect_lines", return_value=lines):
             res = parse_text_image(img, reader)
         self.assertEqual(res.layout, "text_list")
-        self.assertEqual(res.date, "05.12")
+        # "05.12" has no year: the date stays unresolved, the raw read is kept in notes,
+        # no year is invented
+        self.assertIsNone(res.date)
         self.assertIn("date_from_text=05.12", res.notes)
+        self.assertIn("date_year_missing", res.notes)
         self.assertEqual(res.queues["1.1"], intervals_to_slots([(900, 1080), (1080, 1260)]))
         # the confidence of each slot is the confidence of the line it was read from
         self.assertEqual(res.confidence["1.1"][30], 0.6)   # 15:00-15:30 came from the 0.6 line
@@ -198,6 +209,24 @@ class LightLineGridTests(unittest.TestCase):
         self.assertTrue(parts)
         self.assertIn(layout, ("single_hourly", "single_30min"))
 
+    def test_contract_shape_matches_contracts_section_5(self) -> None:
+        """CONTRACTS 5: schedule_image_parser answers {days (kind photo), cell_confidence_min, notes}."""
+        res = ParseResult()
+        res.queues["1.1"] = ["on"] * 48
+        res.confidence["1.1"] = [0.9] * 48
+        res.notes.append("clusters=2")
+        out = to_contract(res, "volyn", "volyn-oblenergo", "2026-12-05",
+                          "2026-12-05T13:00:00+02:00", "https://example.test/t.png")
+        self.assertEqual(set(out), {"days", "cell_confidence_min", "notes"})
+        self.assertEqual(out["cell_confidence_min"], 0.9)
+        self.assertEqual(out["notes"], ["clusters=2"])
+        self.assertEqual(len(out["days"]), 1)
+        day = out["days"][0]
+        self.assertEqual(day["kind"], "photo")
+        self.assertEqual(day["date"], "2026-12-05")
+        self.assertEqual(day["queue"], "1.1")
+        self.assertTrue(day["version_hash"].startswith("sha256:"))
+        self.assertEqual(day["slots"], [{"start": "00:00", "end": "24:00", "state": "on"}])
 
 if __name__ == "__main__":
     unittest.main()

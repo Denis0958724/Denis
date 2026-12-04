@@ -5,6 +5,7 @@
 # on-device models or manual input. Kept out of requirements.txt so the base
 # install (and the Docker image) stay lean - see chat PROPOSE 2026-12-03 20:40.
 numpy>=1.26,<3
+opencv-python-headless>=4.8,<5
 pillow>=10.3,<12
 onnxruntime>=1.19,<2
 # python-multipart is in requirements.txt (the base image needs it to answer 503 instead of 500 on multipart bodies)

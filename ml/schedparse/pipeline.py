@@ -1,0 +1,116 @@
+"""One-call schedule photo parsing for the server fallback (T-034c).
+
+`parse_schedule_photo(img_rgb, models_dir)` builds the models it needs from
+ml/models/manifest.json on first use (the digit reader for card/list layouts and the TableUNet
+for grid layouts), runs the combination chosen on train/val of D3 (`grid-text-seg`: grid
+parser, text reader, network) and returns a ParseResult. Everything is lazy so the server can
+import this module without the ML dependencies installed: it raises the same 503 reasons the
+/v1/infer endpoints use when the models or onnxruntime are missing.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+
+from schedparse.parse import ParseResult
+
+
+def _manifest_entry(models_dir, name: str) -> dict[str, Any]:
+    import json
+
+    path = models_dir / "manifest.json"
+    if not path.is_file():
+        raise RuntimeError(f"manifest.json not found in {models_dir}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entry = next((m for m in data.get("models", []) if m.get("name") == name), None)
+    if entry is None or not (models_dir / entry.get("file", "")).is_file():
+        raise RuntimeError(f"model {name!r} is not in {models_dir}")
+    return entry
+
+
+def _onnx_session(models_dir, name: str):
+    import onnxruntime as ort
+
+    entry = _manifest_entry(models_dir, name)
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 2
+    return ort.InferenceSession(str(models_dir / entry["file"]), so,
+                                providers=["CPUExecutionProvider"]), entry
+
+
+def _ctc_greedy(lp: np.ndarray) -> list[int]:
+    idx = lp.argmax(-1)
+    out: list[int] = []
+    prev = 0
+    for i in idx:
+        if i != 0 and int(i) != prev:
+            out.append(int(i))
+        prev = int(i)
+    return out
+
+
+def make_digits_reader(models_dir):
+    """(crops -> [(text, conf)]) over digits.onnx, exactly like eval_schedule_parser.py."""
+    import cv2
+
+    session, entry = _onnx_session(models_dir, "digits")
+    _, _, h, w = (int(v) for v in entry["input"]["shape"])
+    charset = entry["output"]["charset"]
+    iname = entry["input"]["name"]
+
+    def letterbox(g: np.ndarray) -> np.ndarray:
+        hh, ww = g.shape
+        s = min(h / hh, w / ww)
+        nh, nw = max(1, round(hh * s)), max(1, round(ww * s))
+        r = cv2.resize(g, (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
+        border = np.concatenate([r[0], r[-1], r[:, 0], r[:, -1]])
+        fill = int(np.median(border))
+        top = (h - nh) // 2
+        left = (w - nw) // 2
+        return cv2.copyMakeBorder(r, top, h - nh - top, left, w - nw - left,
+                                  cv2.BORDER_CONSTANT, value=fill)
+
+    def reader(crops: list[np.ndarray]) -> list[tuple[str, float]]:
+        if not crops:
+            return []
+        xs = []
+        for c in crops:
+            g = letterbox(cv2.cvtColor(c, cv2.COLOR_RGB2GRAY))
+            xs.append(((g.astype(np.float32) / 255.0 - 0.5) / 0.5)[None, None])
+        x = np.concatenate(xs, 0)
+        logprobs = session.run(None, {iname: x})[0]
+        out = []
+        for lp in logprobs:
+            idx = _ctc_greedy(lp)
+            prob = np.exp(lp)
+            best = [float(prob[t, i]) for t, i in enumerate(idx) if i != 0]
+            text = "".join(charset[i - 1] for i in idx if i - 1 < len(charset))
+            conf = min(best) if best else 0.0
+            out.append((text, conf))
+        return out
+
+    return reader
+
+
+def make_seg_parser(models_dir):
+    """SegParser over the exported TableUNet (ml/schedparse/segparse.py)."""
+    from schedparse.segparse import SegParser
+
+    entry = _manifest_entry(models_dir, "table_seg")
+    return SegParser(onnx_path=models_dir / entry["file"])
+
+
+def parse_schedule_photo(img_rgb: np.ndarray, models_dir) -> ParseResult:
+    """grid parser -> text reader -> network, exactly the mode chosen on train/val of D3."""
+    from schedparse.parse import parse_image, parse_text_image
+
+    text_reader = make_digits_reader(models_dir)
+    seg = make_seg_parser(models_dir)
+    res = parse_image(img_rgb, text_reader=None)
+    if res.queues:
+        return res
+    res = parse_text_image(img_rgb, text_reader)
+    if res.queues:
+        return res
+    return seg(img_rgb)

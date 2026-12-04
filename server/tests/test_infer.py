@@ -1,4 +1,4 @@
-﻿"""Tests for the fallback inference endpoints /v1/infer/* (server/infer.py, T-035).
+"""Tests for the fallback inference endpoints /v1/infer/* (server/infer.py, T-035).
 
 The stub models in fixtures/infer/ are constant-output graphs (make_fixtures.py): they carry
 no real weights but exercise the whole path - upload limits, decoding, preprocessing,
@@ -118,6 +118,68 @@ class TestChargeDisplay:
         res = post_image(infer_client, "/v1/infer/schedule-image", png_bytes())
         assert res.status_code == 503
         assert res.json()["error"]["code"] == "model_missing"
+
+
+class TestScheduleSeg:
+    """The wired schedule parser (T-034c): the answer shape is CONTRACTS 5."""
+
+    def test_returns_days_confidence_and_notes(self, monkeypatch: pytest.MonkeyPatch, storage: Storage) -> None:
+        cv2 = pytest.importorskip("cv2", reason="server/requirements-infer.txt")
+        del cv2
+        pytest.importorskip("onnxruntime", reason="server/requirements-infer.txt")
+        monkeypatch.setenv("SVITLO_MODELS_DIR", str(FIXTURES / "seg"))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ml"))
+        import schedparse.pipeline as pipeline
+        from schedparse.parse import ParseResult
+
+        def fake_parse(img_rgb, models_dir):
+            res = ParseResult()
+            res.queues["1.1"] = ["on"] * 48
+            res.confidence["1.1"] = [0.9] * 48
+            res.notes.append("clusters=2")
+            return res
+
+        monkeypatch.setattr(pipeline, "parse_schedule_photo", fake_parse)
+        reset_recognizer()
+        app = create_app(Settings(scheduler_enabled=False), storage=storage)
+        with TestClient(app) as client:
+            res = post_image(client, "/v1/infer/schedule-image", png_bytes())
+        reset_recognizer()
+        assert res.status_code == 200
+        body = res.json()
+        assert set(body) == {"result", "updated_at"}
+        out = body["result"]
+        assert set(out) == {"days", "cell_confidence_min", "notes"}
+        assert out["cell_confidence_min"] == 0.9
+        assert "date_from_fetch" in out["notes"]  # the stub carried no date
+        assert len(out["days"]) == 1
+        day = out["days"][0]
+        assert day["kind"] == "photo"
+        assert day["queue"] == "1.1"
+        assert day["slots"] == [{"start": "00:00", "end": "24:00", "state": "on"}]
+        assert day["version_hash"].startswith("sha256:")
+
+    def test_answers_503_when_the_parser_deps_are_missing(self, monkeypatch: pytest.MonkeyPatch,
+                                                          storage: Storage) -> None:
+        monkeypatch.setenv("SVITLO_MODELS_DIR", str(FIXTURES / "seg"))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ml"))
+        import builtins
+
+        real_import = builtins.__import__
+
+        def blocked(name, *args, **kwargs):
+            if name.startswith("schedparse"):
+                raise ImportError("schedparse blocked for the test")
+            return real_import(name, *args, **kwargs)
+
+        monkeypatch.setattr(builtins, "__import__", blocked)
+        reset_recognizer()
+        app = create_app(Settings(scheduler_enabled=False), storage=storage)
+        with TestClient(app) as client:
+            res = post_image(client, "/v1/infer/schedule-image", png_bytes())
+        reset_recognizer()
+        assert res.status_code == 503
+        assert res.json()["error"]["code"] == "infer_not_configured"
 
 
 @pytest.mark.parametrize("infer_client", ["led"], indirect=True)

@@ -115,11 +115,13 @@ def queue_of(text: str) -> str | None:
     return f"{int(m.group(1))}.{m.group(2)}"
 
 
-def date_of(text: str) -> str | None:
-    """A date line ("05.12", "5.12.2026") as read, or None. Unread or ambiguous text stays None.
+def date_parts(text: str) -> tuple[int, int, int | None] | None:
+    """A date line as (day, month, year or None). Unread or impossible dates stay None.
 
     A queue label ("1.1") is never a date here: its second component is one digit, a date's
     month is two. Day 0 and month 13+ do not exist, so they are rejected, not guessed.
+    A date printed without a year keeps year=None: the caller decides what the year is,
+    a missing year is never invented.
     """
     m = DATE_RE.match(text.strip())
     if not m:
@@ -127,10 +129,27 @@ def date_of(text: str) -> str | None:
     day, month = int(m.group(1)), int(m.group(2))
     if not 1 <= day <= 31 or not 1 <= month <= 12:
         return None
-    return text.strip()
+    if not m.group(3):
+        return day, month, None
+    year = int(m.group(3))
+    if len(m.group(3)) == 2:
+        year += 2000
+    if not 2020 <= year <= 2100:
+        return None
+    return day, month, year
 
 
-def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, int]]], dict[tuple[int, int], float], list[str]]:
+def iso_date(day: int, month: int, year: int | None, default_year: int | None = None) -> str | None:
+    """ISO date for parsed parts; None when the year is unknown and no context supplies it."""
+    y = year or default_year
+    if y is None:
+        return None
+    return f"{y:04d}-{month:02d}-{day:02d}"
+
+
+def parse_list_layout(
+    lines: list[TextLine],
+) -> tuple[dict[str, list[tuple[int, int]]], dict[tuple[int, int], float], list[str]]:
     """Queue labels and outage intervals laid out as rows or cards.
 
     Returns (queue -> [(start, end)], (start, end) -> OCR confidence of the line it was read
