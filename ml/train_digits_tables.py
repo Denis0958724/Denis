@@ -19,6 +19,7 @@ import time
 import numpy as np
 import torch
 import torch.nn.functional as F
+
 from common.utils import ROOT, JsonLog, gpu_lock, load_config, run_dir, seed_everything
 from nets.crnn import DigitCRNN, encode, greedy_decode
 from synth.display import display_sample, letterbox_gray, line_sample
@@ -29,6 +30,9 @@ from synth.queue_text import queue_text_sample
 def normalize(x_uint8: torch.Tensor) -> torch.Tensor:
     """uint8 [N,H,W] -> float [N,1,H,W] in -1..1 (the app does the same)."""
     return x_uint8.float().div(255.0).sub(0.5).div(0.5).unsqueeze(1)
+
+
+DOMAIN_SEED = {"display": 1, "queue": 2}  # stable per-domain seed, never Python's hash()
 
 
 def load_shards(dirname: str) -> tuple[torch.Tensor, list[str]]:
@@ -46,8 +50,13 @@ def load_shards(dirname: str) -> tuple[torch.Tensor, list[str]]:
 
 
 def build_domain_val(cfg, domain: str) -> tuple[torch.Tensor, list[str]]:
-    """Fixed validation set of one domain, generated with its own seed (never trained on)."""
-    rng = np.random.default_rng([cfg["data"]["val_seed"], hash(domain) % 10000])
+    """Fixed validation set of one domain, generated with its own seed (never trained on).
+
+    The domain seed is a constant, not Python's hash(): hash() is randomized per process, so the
+    "fixed" validation set would change between runs and the run could not be reproduced from the
+    config alone.
+    """
+    rng = np.random.default_rng([cfg["data"]["val_seed"], DOMAIN_SEED[domain]])
     h, w = cfg["input"]["height"], cfg["input"]["width"]
     xs, ys = [], []
     for _ in range(cfg["data"]["val_size"]):

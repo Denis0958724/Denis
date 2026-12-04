@@ -18,9 +18,9 @@ import argparse
 from pathlib import Path
 
 import numpy as np
-from common import aug
 from PIL import Image, ImageDraw
 
+from common import aug
 from synth import fonts as fontlib
 from synth.render import font, to_np
 
@@ -77,9 +77,16 @@ def _label_cell(rng: np.random.Generator) -> tuple[tuple[int, int, int], tuple[i
 
 
 def queue_text_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
-    """One queue-label cell crop and its digit label."""
-    text = _pick(rng, PREFIXES) + _queue_name(rng)
-    label = "".join(c for c in text if c in CHARSET)
+    r"""One queue-label cell crop and its digit label.
+
+    The label holds the queue name only: prefixes ("Очер. ", "Queue ", "Черга ") are printed in
+    the image as distractors, so their dots and spaces never leak into the target. A target like
+    ".4.2" would teach the model to emit a leading separator on prefixed cells, and the text
+    parser rejects that ("^(\d{1,2})[.\-/](\d)$" in schedparse/text.py).
+    """
+    name = _queue_name(rng)
+    text = _pick(rng, PREFIXES) + name
+    label = "".join(c for c in name if c in CHARSET)
     h = int(rng.integers(8, 26))  # small: label cells inside a whole table are 10-20 px tall
     weight = int(rng.choice([500, 600, 700]))
     fp = _pick(rng, fontlib.list_fonts("regular"))
