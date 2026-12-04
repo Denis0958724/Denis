@@ -223,25 +223,28 @@ power bank.
 
 **Model 3 - `schedule_image_parser` (runs on the server, measured, not in the app yet).**
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
-240 real tables from 6 utilities is built and annotated. The classical baseline (OpenCV grid
-detection, colour rules and a text fallback with our own digit reader) is rule-based and was never
-fitted on the test tables: on the 52 held-out test tables it finds the table in every case and reads
-**61.6 % of the cells** correctly, and a whole queue is read without a single mistake in 44.7 %
-of them. The target of 97 % correct cells is **not met**. The per-provider spread is large (test
-split): Sumy 87.5 %, Lviv 43.0 %, Chernihiv 27.5 % of cells, and Volyn 100 % - though for Volyn the
-ground truth is our own automatic colour annotation, so 100 % means "the parser agrees with it",
-not an independent truth.
+240 real tables from 6 utilities is built and annotated. The classical part (OpenCV grid detection,
+colour rules and a text fallback) was never fitted on the test tables. The text fallback reads queue
+names and hours with a digit reader fine-tuned on synthetic table fonts (`digits_tables.onnx`, a
+separate file, so the reader of device displays and its calibrated thresholds stay as they were).
+On the 52 held-out test tables the pipeline finds the table in every case and reads **79.9 % of the
+cells** correctly, and a whole queue is read without a single mistake in 60.6 % of them; before the
+table-tuned reader it was 61.6 % and 44.7 %. The target of 97 % correct cells is **not met**. The
+per-provider spread is large (test split): Sumy 87.5 %, Chernihiv 76.9 %, Lviv 62.9 % of cells, and
+Volyn 100 % - though for Volyn the ground truth is our own automatic colour annotation, so 100 %
+means "the parser agrees with it", not an independent truth.
 
-The learned part is a small segmentation network (TableUNet, 1.37 M parameters, `table_seg.onnx`,
-INT8, 1.43 MB) trained only on synthetic tables. On 400 synthetic validation tables it finds row
-boundaries with F1 0.90 and column boundaries with F1 0.89 and reads 98 % of the cell states. On
-real photos it is strong on grid tables (Khmelnytskyi 81 % of cells against 62 % for the classical
-parser on the train split) and fails on card layouts it never saw. We chose how to combine it with
-the classical parser on the train and validation tables only: grid first, then the text reader,
-then the network when neither finds a table. That raises cell accuracy from 63.8 % to 69.1 % on
-train and validation, but on the 52 held-out test tables the result is exactly the baseline's
-61.6 %, because the classical parser finds every test table and the network never runs. We report
-that as it is: no gain on the held-out test. The model card has every number by split and provider.
+The second learned part is a small segmentation network (TableUNet, 1.37 M parameters,
+`table_seg.onnx`, INT8, 1.43 MB) trained only on synthetic tables. On 400 synthetic validation tables
+it finds row boundaries with F1 0.90 and column boundaries with F1 0.89 and reads 98 % of the cell
+states. On real photos it is strong on grid tables (Khmelnytskyi 81 % of cells against 62 % for the
+classical parser on the train split) and fails on card layouts it never saw. We chose how to combine
+it with the classical parser on the train and validation tables only: grid first, then the text
+reader, then the network when neither finds a table. That raises cell accuracy from 76.4 % to 81.7 %
+on train and validation, but on the 52 held-out test tables the result is exactly the same 79.9 %,
+because the classical parser finds every test table and the network never runs. We report that as
+it is: no gain from the network on the held-out test. The model card has every number by split and
+provider.
 
 ### Datasets and licensing
 
@@ -335,9 +338,10 @@ the models against held-out test splits that are never used for tuning.
 - **Nobody can read the schedules from one screenshot.** The queue headers are text in
   different layouts, the hours are columns with different widths, and some utilities publish
   a table where the cell meaning is only in the fill color. We detect the grid geometrically
-  and classify cells, and the measured baseline still reads 61.6 % of the cells correctly on
-  the held-out tables against our 97 % target; the trained segmenter helps only on grid tables
-  the classical detector misses, and the held-out test has none of those.
+  and classify cells, and the measured pipeline still reads 79.9 % of the cells correctly on
+  the held-out tables against our 97 % target (61.6 % before a digit reader tuned on table
+  fonts); the trained segmenter helps only on grid tables the classical detector misses, and
+  the held-out test has none of those.
 
 ## Accomplishments that we are proud of
 
