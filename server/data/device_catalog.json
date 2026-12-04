@@ -418,6 +418,38 @@
       "source_url": "https://uk.ugreen.com/products/ugreen-145w-25000mah-power-bank-for-laptop-3-ports-power-bank",
       "source_checked": "2026-12-04",
       "notes": "Официальная таблица сравнения UGREEN UK: 12 000 mAh (44,4 Вт·ч), суммарно 100 Вт. Разбивка портов и вход на странице не названы - null."
+    },
+    {
+      "id": "bluetti-eb3a",
+      "brand": "BLUETTI",
+      "model": "BLUETTI EB3A",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 268.8,
+      "input_max_w": 430,
+      "output_max_w": null,
+      "ac_output_w": 600,
+      "ac_output_peak_w": 1200,
+      "led_count": null,
+      "source_url": "https://www.bluettipower.com/products/bluetti-eb3a-portable-power-station",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница specs: 268,8 Вт·ч (12 А·ч, 22,2 В), AC 600 Вт (пик 1200 Вт), USB-C 100 Вт, USB-A 2 x 5 В/3 A, DC 12 В/10 A; вход: AC 268 Вт (стандарт) / 350 Вт (turbo), solar 200 Вт, суммарно до 430 Вт. LiFePO4 2500+ циклов. mAh 12000 = 268,8 Вт·ч / 22,4 В, на странице не назван - убран."
+    },
+    {
+      "id": "bluetti-ac50b",
+      "brand": "BLUETTI",
+      "model": "BLUETTI AC50B",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 448,
+      "input_max_w": 580,
+      "output_max_w": null,
+      "ac_output_w": 700,
+      "ac_output_peak_w": 1000,
+      "led_count": null,
+      "source_url": "https://www.bluettipower.com/products/ac50b",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная страница specs: 448 Вт·ч, AC 700 Вт (Power Lifting 1000 Вт), USB-C 2 x 65 Вт, USB-A 15 Вт, прикуриватель 120 Вт; вход AC 580 Вт макс., solar 200 Вт. LiFePO4 3000+ циклов, UPS <= 20 мс. Ёмкость в mAh на странице не названа."
     }
   ]
 }
