@@ -177,7 +177,8 @@
     "reportRateLimited": "Too many signals recently. Your local plan was updated; try sending again in a few minutes.",
     "reportError": "Could not reach the server, but your local plan is already updated.",
     "reportActiveAt": "Reported at {{time}}.",
-    "reportClear": "Clear report"
+    "reportClear": "Clear report",
+    "byYourReportAt": "Based on your report at {{time}}. Power does not match the schedule."
   },
   "plan": {
     "action": {

@@ -14,6 +14,7 @@ import {
   primaryOutageSourceLabel,
   resolvePlanOutageOptions,
 } from '../outageState';
+import { effectiveDisplayStatus } from '../StatusBlock';
 
 jest.mock('@/storage/kv', () => ({
   kv: {
@@ -158,5 +159,55 @@ describe('outageState helpers', () => {
     await clearAllUserData();
     expect(kv.removeItem).toHaveBeenCalledWith(OUTAGE_DEVICE_HASH_KEY);
     expect(kv.removeItem).toHaveBeenCalledWith(OUTAGE_LOCAL_REPORT_KEY);
+  });
+
+  test('effectiveDisplayStatus reflects disagreeing user report and hides contradictory timer (BUG-024)', () => {
+    const tStart = Date.parse('2026-12-04T00:00:00+02:00');
+    const tOff = Date.parse('2026-12-04T06:00:00+02:00');
+    const tEnd = Date.parse('2026-12-05T00:00:00+02:00');
+    const schedOn = {
+      state: 'on' as const,
+      since: tStart,
+      until: tOff,
+      next: { state: 'off' as const, at: tOff },
+      nextNotOn: { state: 'off' as const, at: tOff },
+      nextOn: null,
+      dataEndsAt: tEnd,
+    };
+    const tReport = Date.parse('2026-12-04T00:04:00+02:00');
+
+    // No report -> normal schedule status and countdown timer.
+    const noReport = effectiveDisplayStatus(schedOn, null);
+    expect(noReport.state).toBe('on');
+    expect(noReport.overriddenByReportAt).toBeNull();
+    expect(noReport.timer?.labelKey).toBe('today.untilOff');
+
+    // Matching report ('on' when schedule says 'on') -> keeps normal countdown timer.
+    const sameReport = effectiveDisplayStatus(schedOn, { state: 'on', at: tReport });
+    expect(sameReport.state).toBe('on');
+    expect(sameReport.overriddenByReportAt).toBeNull();
+    expect(sameReport.timer?.labelKey).toBe('today.untilOff');
+
+    // Disagreeing report ('off' when schedule says 'on') -> shows 'off' with user report time and no countdown.
+    const offOverride = effectiveDisplayStatus(schedOn, { state: 'off', at: tReport });
+    expect(offOverride.state).toBe('off');
+    expect(offOverride.overriddenByReportAt).toBe(tReport);
+    expect(offOverride.timer).toBeNull();
+
+    // Disagreeing report ('on' when schedule says 'off') -> shows 'on' with user report time and no countdown.
+    const tOn = Date.parse('2026-12-04T10:00:00+02:00');
+    const schedOff = {
+      state: 'off' as const,
+      since: tOff,
+      until: tOn,
+      next: { state: 'on' as const, at: tOn },
+      nextNotOn: null,
+      nextOn: tOn,
+      dataEndsAt: tEnd,
+    };
+    const onOverride = effectiveDisplayStatus(schedOff, { state: 'on', at: tReport });
+    expect(onOverride.state).toBe('on');
+    expect(onOverride.overriddenByReportAt).toBe(tReport);
+    expect(onOverride.timer).toBeNull();
   });
 });

@@ -165,6 +165,11 @@ export default function TodayScreen() {
       locationLabel={locationLabel}
       lang={lang}
       isManual={todayIsManual}
+      localReport={
+        outage.localReport && outage.localReportAt
+          ? { state: outage.localReport, at: outage.localReportAt }
+          : null
+      }
       onOpenSchedule={openSchedule}
     />
   );

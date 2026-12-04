@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
+import type { OutageReportState } from '@/api/types';
 import { Card } from '@/components/ui/Card';
 import { DayStrip } from '@/components/ui/DayStrip';
 import { Text } from '@/components/ui/Text';
@@ -12,6 +13,11 @@ import { fmtHm, type PowerStatus } from '@/planner';
 import { useTheme } from '@/theme/ThemeProvider';
 import { space } from '@/theme/tokens';
 
+export interface LocalReportStatus {
+  state: OutageReportState;
+  at: number;
+}
+
 export interface StatusBlockProps {
   status: PowerStatus;
   now: number;
@@ -20,6 +26,8 @@ export interface StatusBlockProps {
   locationLabel: string | null;
   lang: Language;
   isManual?: boolean;
+  /** Active user outage report ("Power went out now" / "Power is back"), used when it disagrees with the schedule. */
+  localReport?: LocalReportStatus | null;
   onOpenSchedule: () => void;
 }
 
@@ -38,20 +46,60 @@ export function pickTimer(status: PowerStatus): Timer | null {
   return null;
 }
 
-export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel, lang, isManual, onOpenSchedule }: StatusBlockProps) {
+export interface EffectiveDisplayStatus {
+  state: PowerStatus['state'];
+  timer: Timer | null;
+  overriddenByReportAt: number | null;
+}
+
+/**
+ * Resolves what the main Today status card should show (BUG-024):
+ * when the user has an active local report that disagrees with the schedule,
+ * reflect the user's reported power state and hide the contradictory schedule countdown.
+ */
+export function effectiveDisplayStatus(
+  status: PowerStatus,
+  localReport?: LocalReportStatus | null,
+): EffectiveDisplayStatus {
+  if (localReport && localReport.state !== status.state) {
+    return {
+      state: localReport.state,
+      timer: null,
+      overriddenByReportAt: localReport.at,
+    };
+  }
+  return {
+    state: status.state,
+    timer: pickTimer(status),
+    overriddenByReportAt: null,
+  };
+}
+
+export function StatusBlock({
+  status,
+  now,
+  nowMinutes,
+  todaySlots,
+  locationLabel,
+  lang,
+  isManual,
+  localReport,
+  onOpenSchedule,
+}: StatusBlockProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const timer = pickTimer(status);
+  const display = effectiveDisplayStatus(status, localReport);
+  const timer = display.timer;
 
   const title =
-    status.state === 'on'
+    display.state === 'on'
       ? t('power.on')
-      : status.state === 'off'
+      : display.state === 'off'
         ? t('power.off')
-        : status.state === 'maybe'
+        : display.state === 'maybe'
           ? t('today.statusMaybe')
           : t('today.statusUnknown');
-  const tone = status.state === 'on' ? 'powerOnSoft' : status.state === 'unknown' ? 'surface' : 'powerOffSoft';
+  const tone = display.state === 'on' ? 'powerOnSoft' : display.state === 'unknown' ? 'surface' : 'powerOffSoft';
 
   const minutesLeft = timer ? Math.max(0, Math.round((timer.at - now) / 60_000)) : 0;
   const timerLabel = timer ? t(timer.labelKey) : '';
@@ -59,7 +107,7 @@ export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel
   return (
     <Card size="block" tone={tone}>
       <View style={styles.head} role="heading" aria-live="polite">
-        <Icon name={status.state === 'on' ? 'power-on' : 'power-off'} size={32} color={colors.text} />
+        <Icon name={display.state === 'on' ? 'power-on' : 'power-off'} size={32} color={colors.text} />
         <View style={styles.headText}>
           <Text variant="h1">{title}</Text>
           {locationLabel ? (
@@ -70,7 +118,11 @@ export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel
         </View>
       </View>
 
-      {timer ? (
+      {display.overriddenByReportAt !== null ? (
+        <Text tone="text2" tabular>
+          {t('today.byYourReportAt', { time: fmtHm(display.overriddenByReportAt) })}
+        </Text>
+      ) : timer ? (
         <View
           style={styles.timer}
           accessible
@@ -92,7 +144,7 @@ export function StatusBlock({ status, now, nowMinutes, todaySlots, locationLabel
             </Text>
           </View>
         </View>
-      ) : status.state !== 'unknown' ? (
+      ) : display.state !== 'unknown' ? (
         <Text tone="text2">
           {status.dataEndsAt
             ? t(isManual ? 'today.noChangeManualUntil' : 'today.noChangeUntil', { time: fmtHm(status.dataEndsAt) })
