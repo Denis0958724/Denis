@@ -368,9 +368,8 @@ def test_generators_never_read_real_photos() -> None:
     ml/synth must not contain image-decoding calls at all.
     """
     for py in sorted((ML / "synth").glob("*.py")):
-        if py.name in ("fonts.py", "acceptance.py", "make_station_set.py"):  # fonts: ttf only;
-            # acceptance: the checker, not a generator; make_station_set: its `measure` command reads the
-            # real Bluetti D2b photo for evaluation only (T-083), its `gen` uses the procedural display_sample
+        if py.name in ("fonts.py", "acceptance.py"):  # fonts: ttf only; acceptance: the checker, not a generator
+            # (the T-083 measurement on the real Bluetti photo lives in ml/eval_station_digits.py, outside ml/synth)
             continue
         text = py.read_text(encoding="utf-8")
         for pat in ("imread", "Image.open", "np.load", "fromfile", "imageio"):
