@@ -123,11 +123,15 @@ class TestChargeDisplay:
 class TestScheduleSeg:
     """The wired schedule parser (T-034c): the answer shape is CONTRACTS 5."""
 
-    def test_returns_days_confidence_and_notes(self, monkeypatch: pytest.MonkeyPatch, storage: Storage) -> None:
+    @pytest.mark.parametrize("models_fixture", ["seg", "seg_tables"])
+    def test_returns_days_confidence_and_notes(self, monkeypatch: pytest.MonkeyPatch, storage: Storage,
+                                               models_fixture: str) -> None:
         cv2 = pytest.importorskip("cv2", reason="server/requirements-infer.txt")
         del cv2
         pytest.importorskip("onnxruntime", reason="server/requirements-infer.txt")
-        monkeypatch.setenv("SVITLO_MODELS_DIR", str(FIXTURES / "seg"))
+        # "seg" ships the display reader only, "seg_tables" the table-tuned one (T-080): the
+        # schedule endpoint accepts either, because that is what the parser falls back to.
+        monkeypatch.setenv("SVITLO_MODELS_DIR", str(FIXTURES / models_fixture))
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ml"))
         import schedparse.pipeline as pipeline
         from schedparse.parse import ParseResult

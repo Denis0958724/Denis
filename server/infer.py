@@ -316,7 +316,10 @@ class Recognizer:
         come from the same manifest the app reads; without them the endpoint answers 503.
         """
         self._entry("table_seg")  # 503 model_missing until the segmentation model is exported
-        self._entry("digits")
+        try:
+            self._entry("digits_tables")  # the table-tuned reader (T-080), the parser's first choice
+        except ApiError:
+            self._entry("digits")  # the display reader is the fallback for older manifests
         np, _pil = _check_deps()
         rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
         try:
