@@ -119,9 +119,10 @@ light) survive.
 
 ### The models
 
-Five models, each with its own dataset card and model card in [docs/models/](docs/models/) and
-[docs/datasets/](docs/datasets/). All five are measured; the fifth (schedule photos) is not in the
-app yet and is below its target. The numbers below are only the ones we actually measured.
+Five models, each with its own model card in [docs/models/](docs/models/); the data the other four
+learn from is described in [docs/datasets/](docs/datasets/) and in the README files under
+`ml/datasets/` (`personal_energy` learns only from the user's own readings). All five are measured; Model 3 (schedule photos) is not in the app yet and
+is below its target. The numbers below are only the ones we actually measured.
 
 **Model 4 - `outage_text` (server, ONNX).** Classifies a post from an official utility channel
 into five types (`new_schedule`, `schedule_change`, `emergency_outage`, `restoration`,
@@ -220,7 +221,7 @@ likely types. With top-3 at 0.92 the right type is almost always one tap away. T
 confusions are honest ones: a black UPS box looks like a router, a phone in a hand looks like a
 power bank.
 
-**Model 3 - `schedule_image_parser` (on device, measured, not in the app yet).**
+**Model 3 - `schedule_image_parser` (runs on the server, measured, not in the app yet).**
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
 240 real tables from 6 utilities is built and annotated. The classical baseline (OpenCV grid
 detection, colour rules and a text fallback with our own digit reader) is rule-based and was never
