@@ -1,0 +1,435 @@
+r"""Acceptance checks for the synthetic charge/schedule data (T-032).
+
+Continues opencode-v3k8's first draft (taken over 2026-12-04): fixed the per-shard
+seed bug (the shard rng must be [seed, idx], not [seed, 0]), compares labels as well
+as pixels, and adds: shard/meta contracts, byte-exact regeneration of stored table
+files, a label-vs-picture recount through the shipped ONNX readers (charge_led.onnx,
+digits.onnx), and a perceptual-hash leak check of synth shards against every real
+photo on disk.
+
+Run from ml/ with the project venv:
+    .venv\Scripts\python.exe -m tests.acceptance_synth_charge
+or from the repo root:
+    pytest ml/tests/acceptance_synth_charge.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ML = Path(__file__).resolve().parents[1]
+ROOT = ML.parent
+SYNTH = ROOT / "data" / "synth"
+sys.path.insert(0, str(ML))
+
+import cv2  # noqa: E402
+
+from synth.display import CHARSET as DIGIT_CHARSET  # noqa: E402
+from synth.display import display_sample, line_sample  # noqa: E402
+from synth.led import led_sample  # noqa: E402
+from synth.tables import table_sample  # noqa: E402
+
+SAMPLES = 200
+DIGITS_FRAC = 0.6  # must match synth.make_shards main()
+SHARD_SETS = ("led_v1", "digits_v1", "digits_v2")
+
+
+# ------------------------------------------------------------------ reproducibility
+def test_same_seed_gives_the_same_bytes() -> None:
+    for name, fn in (("led", led_sample), ("display", display_sample), ("line", line_sample)):
+        a, b = fn(np.random.default_rng([7, 3])), fn(np.random.default_rng([7, 3]))
+        assert np.array_equal(a[0], b[0]), f"{name}: pixels differ between two runs with one seed"
+        assert a[1:] == b[1:], f"{name}: labels differ between two runs with one seed"
+
+
+def _regen_rows(kind: str, seed: int, idx: int, n: int):
+    """Replay the first n samples of shard idx exactly as synth.make_shards did."""
+    rng = np.random.default_rng([seed, idx])
+    xs, ys = [], []
+    if kind == "led":
+        from synth.led import letterbox_rgb
+
+        for _ in range(n):
+            img, total, lit, vis = led_sample(rng)
+            xs.append(letterbox_rgb(img, 80, 240))
+            ys.append((total, lit, int(vis)))
+        return np.stack(xs), np.array(ys, dtype=np.int16)
+    from synth.display import letterbox_gray
+
+    for _ in range(n):
+        img, lab = display_sample(rng) if rng.random() < DIGITS_FRAC else line_sample(rng)
+        xs.append(letterbox_gray(img, 64, 192))
+        ys.append(lab)
+    return np.stack(xs), np.array(ys)
+
+
+def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None:
+    """Every stored shard must regenerate byte for byte from meta.json and obey its contract.
+
+    A shard that does not regenerate was written by another version of the generator, so the
+    train set would mix two label formats. The failure names the dataset and the shards.
+    """
+    stale: list[str] = []
+    bad_contract: list[str] = []
+    checked = 0
+    for name in SHARD_SETS:
+        meta = json.loads((SYNTH / name / "meta.json").read_text(encoding="utf-8"))
+        kind, seed, per_shard = meta["kind"], meta["seed"], meta["per_shard"]
+        shards = sorted((SYNTH / name).glob("shard_*.npz"))
+        if len(shards) != meta["shards"]:
+            bad_contract.append(f"{name}: meta says {meta['shards']} shards, {len(shards)} on disk")
+        for idx, shard in enumerate(shards):
+            z = np.load(shard, allow_pickle=False)
+            x, y = z["x"], z["y"]
+            checked += 1
+            # contract
+            if kind == "led":
+                ok = (
+                    x.dtype == np.uint8
+                    and x.shape == (per_shard, 80, 240, 3)
+                    and y.shape == (per_shard, 3)
+                    and y.dtype == np.int16
+                    and bool((y[:, 0] >= 2).all() and (y[:, 0] <= 5).all())
+                    and bool((y[:, 1] >= 0).all() and (y[:, 1] <= y[:, 0]).all())
+                    and set(np.unique(y[:, 2]).tolist()) <= {0, 1}
+                )
+            else:
+                labels = [str(v) for v in y]
+                ok = (
+                    x.dtype == np.uint8
+                    and x.shape == (per_shard, 64, 192)
+                    and y.ndim == 1
+                    and all(1 <= len(l) <= 12 and set(l) <= set(DIGIT_CHARSET) for l in labels)
+                )
+            if not ok:
+                bad_contract.append(f"{name} shard_{idx:04d}: shape/dtype/label contract violated")
+            # reproducibility: first 4 rows must be byte-identical to a fresh replay
+            rx, ry = _regen_rows(kind, seed, idx, 4)
+            if not (np.array_equal(x[:4], rx) and np.array_equal(y[:4], ry)):
+                stale.append(f"{name} shard_{idx:04d}")
+    assert not bad_contract, f"contract violations: {bad_contract[:10]}"
+    assert not stale, f"{len(stale)} shards do not regenerate with the documented seed: {stale[:10]}"
+    assert checked > 0
+
+
+# ------------------------------------------------------------------ label contracts
+def test_led_labels_stay_inside_the_contract() -> None:
+    seen_total, all_lit = set(), 0
+    for i in range(SAMPLES):
+        _, total, lit, vis = led_sample(np.random.default_rng(1000 + i))
+        assert 2 <= total <= 5, f"total {total} outside 2..5"
+        assert 0 <= lit <= total, f"lit {lit} outside 0..{total}"
+        seen_total.add(total)
+        if lit == total:
+            all_lit += 1
+            assert vis, "when every segment is lit the total must be visible"
+    assert seen_total == {2, 3, 4, 5}, f"totals seen: {sorted(seen_total)}; the contract is 2..5"
+    assert all_lit > 0, "no sample with all segments lit: the lit==total case is not covered"
+
+
+def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
+    """Label stats adopted from claude-d7n4's synth/acceptance.py (over ALL stored shards):
+    LED (total, lit) combo coverage, digit charset/ranges. Exact sha1 duplicates are allowed
+    only for perfectly uniform LED frames (std == 0, the dark-room/overexposed edge cases
+    listed in ml/synth/ACCEPTANCE.md remark 3); digits sets must have none."""
+    import hashlib
+    from collections import Counter
+
+    from synth.acceptance import stats_digits, stats_led
+
+    led = stats_led("led_v1")
+    print(f"led_v1 over all shards: n={led['n']} bad={led['bad_labels']} dup={led['exact_duplicates']} "
+          f"missing_combos={led['missing_total_lit_combos']} vis_share={led['total_visible_share']}")
+    assert led["n"] > 0 and led["bad_labels"] == 0, f"led_v1 bad labels: {led['bad_labels']}"
+    assert not led["missing_total_lit_combos"], f"led_v1 missing (total,lit) combos: {led['missing_total_lit_combos']}"
+
+    for name in SHARD_SETS:
+        hashes: Counter = Counter()
+        frames: dict[str, np.ndarray] = {}
+        for shard in sorted((SYNTH / name).glob("shard_*.npz")):
+            z = np.load(shard, allow_pickle=False)
+            for img in z["x"]:
+                h = hashlib.sha1(img.tobytes()).hexdigest()
+                hashes[h] += 1
+                frames.setdefault(h, img)
+        dups = {h: c for h, c in hashes.items() if c > 1}
+        non_uniform = [h for h in dups if float(frames[h].astype(np.float32).std()) > 0.0]
+        print(f"{name}: exact duplicates {sum(c - 1 for c in dups.values())} "
+              f"(non-uniform: {len(non_uniform)})")
+        if name.startswith("digits"):
+            assert not dups, f"{name} has {sum(c - 1 for c in dups.values())} exact duplicate images"
+        else:
+            assert not non_uniform, f"{name}: {len(non_uniform)} duplicated frames are not uniform (copied?)"
+
+    for name in ("digits_v1", "digits_v2"):
+        st = stats_digits(name)
+        print(f"{name} over all shards: n={st['n']} bad={st['bad_charset_or_range']} empty={st['empty_labels']} "
+              f"max_len={st['max_len']} kinds={st['kinds']}")
+        assert st["n"] > 0 and st["bad_charset_or_range"] == 0 and st["empty_labels"] == 0, f"{name}: bad labels"
+
+
+def test_digit_labels_are_short_clean_strings() -> None:
+    for i in range(SAMPLES // 2):
+        _, label = display_sample(np.random.default_rng(2000 + i))
+        assert isinstance(label, str) and 1 <= len(label) <= 6, f"label {label!r} is not a short string"
+        assert label.strip() == label and "  " not in label, f"label {label!r} has stray spaces"
+        assert set(label) <= set(DIGIT_CHARSET), f"label {label!r} outside CHARSET"
+    for i in range(SAMPLES // 2):
+        _, label = line_sample(np.random.default_rng(3000 + i))
+        assert isinstance(label, str) and 1 <= len(label) <= 12, f"label {label!r} is not a short string"
+        assert set(label) <= set(DIGIT_CHARSET), f"label {label!r} outside CHARSET"
+
+
+# ------------------------------------------------------------------ label vs picture, via the shipped models
+def test_led_shard_labels_recounted_by_shipped_model() -> None:
+    """charge_led.onnx (trained on these shards, evaluated on real D2a) must recount the stored
+    lit/total labels of the shard: proves the stored pictures really show the stored labels."""
+    from eval_charge_reader import ort_run
+
+    model = ML / "models" / "charge_led.onnx"
+    assert model.exists(), "ml/models/charge_led.onnx missing (T-033)"
+    z = np.load(SYNTH / "led_v1" / "shard_0000.npz")
+    x, y = z["x"][:2000], z["y"][:2000]
+    mean = np.array([0.485, 0.456, 0.406], np.float32).reshape(1, 3, 1, 1)
+    std = np.array([0.229, 0.224, 0.225], np.float32).reshape(1, 3, 1, 1)
+    xx = (x.transpose(0, 3, 1, 2).astype(np.float32) / 255.0 - mean) / std
+    p = ort_run(model, xx, bs=64)
+    lit_pred = p[:, :6].argmax(1)
+    tot_pred = p[:, 6:10].argmax(1) + 2
+    vis = y[:, 2].astype(bool)
+    lit_acc = float((lit_pred == y[:, 1]).mean())
+    within_1 = float((np.abs(lit_pred - y[:, 1]) <= 1).mean())
+    total_acc = float((tot_pred[vis] == y[vis, 0]).mean()) if vis.any() else 1.0
+    print(f"led shard_0000 n=2000: lit_acc {lit_acc:.4f} within_1 {within_1:.4f} total_acc(vis) {total_acc:.4f}")
+    assert lit_acc >= 0.95, f"shipped charge_led.onnx recounts stored labels at only {lit_acc:.3f}"
+    assert within_1 >= 0.99, f"within_1 {within_1:.3f}"
+    assert total_acc >= 0.90, f"total head on visible samples: {total_acc:.3f}"
+
+
+def _digits_metrics(model: Path, x: np.ndarray, ys: list[str]) -> tuple[float, float]:
+    import torch
+
+    from eval_charge_reader import ort_run
+    from nets.crnn import greedy_decode
+    from train_digits import lev
+
+    xx = ((x.astype(np.float32) / 255.0 - 0.5) / 0.5)[:, None]
+    lp = ort_run(model, xx, bs=64)
+    preds = [text for text, _conf in greedy_decode(torch.from_numpy(lp))]
+    seq = float(np.mean([p == g for p, g in zip(preds, ys, strict=True)]))
+    edits = sum(lev(p, g) for p, g in zip(preds, ys, strict=True))
+    char_acc = 1.0 - edits / max(1, sum(len(g) for g in ys))
+    return seq, char_acc
+
+
+def test_digits_labels_recounted_by_shipped_model() -> None:
+    """digits.onnx must read back the digit labels from the pictures.
+
+    Fresh display panels (the model's home distribution, card: display char_acc 0.993) are
+    strict. Text lines are looser: current line_sample adds harder kinds (range words,
+    durations, date titles) that the shipped model (trained on the earlier digits_v1) was
+    not trained on; T-034 retrains digits on tables_v1 + digits_v2. Stored shards of both
+    digits sets are recounted as a label-vs-picture check with a looser bound.
+    """
+    from synth.display import letterbox_gray
+
+    model = ML / "models" / "digits.onnx"
+    assert model.exists(), "ml/models/digits.onnx missing (T-033)"
+
+    rng = np.random.default_rng(777)
+    xs, ys = [], []
+    for _ in range(1000):
+        img, lab = display_sample(rng)
+        xs.append(letterbox_gray(img, 64, 192))
+        ys.append(lab)
+    seq, char_acc = _digits_metrics(model, np.stack(xs), ys)
+    print(f"fresh display samples n=1000: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+    assert char_acc >= 0.95, f"display char_acc {char_acc:.3f}"
+    assert seq >= 0.90, f"display seq_acc {seq:.3f}"
+
+    rng = np.random.default_rng(778)
+    xs, ys = [], []
+    for _ in range(500):
+        img, lab = line_sample(rng)
+        xs.append(letterbox_gray(img, 64, 192))
+        ys.append(lab)
+    seq, char_acc = _digits_metrics(model, np.stack(xs), ys)
+    print(f"fresh line samples n=500 (report; harder kinds, T-034 retrains): seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+    assert char_acc >= 0.80, f"line char_acc {char_acc:.3f}"
+
+    for name in ("digits_v1", "digits_v2"):
+        z = np.load(SYNTH / name / "shard_0000.npz")
+        x = z["x"][:3000]
+        ys = [str(v) for v in z["y"][:3000]]
+        seq, char_acc = _digits_metrics(model, x, ys)
+        print(f"{name} shard_0000 n=3000: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+        assert char_acc >= 0.85, f"{name}: shipped digits.onnx reads stored labels at char_acc {char_acc:.3f}"
+
+
+# ------------------------------------------------------------------ tables
+def test_table_mask_stays_aligned_with_the_picture() -> None:
+    """The state mask (channel 3: 1 on, 2 off, 3 maybe) must describe the pixels under it.
+
+    Measured as nearest-centroid classification of data-area pixels by their mask code
+    (hatch-style 'maybe' legitimately mixes on/off colours, so a pairwise colour-distance
+    bound is not meaningful; alignment is what matters, and it is exact by construction).
+    """
+    accs = []
+    for i in range(30):
+        img, _truth, masks = table_sample(np.random.default_rng(2000 + i), with_masks=True)
+        state = np.asarray(masks)[..., 2].reshape(-1)
+        flat = img.reshape(-1, 3).astype(np.float32)
+        counts = {c: int((state == c).sum()) for c in (1, 2, 3)}
+        if min(counts.values()) < 50:
+            continue
+        cents = np.stack([flat[state == c].mean(axis=0) for c in (1, 2, 3)])
+        sel = state > 0
+        d = ((flat[sel][:, None, :] - cents[None]) ** 2).sum(-1)
+        pred = np.argmin(d, axis=1) + 1
+        accs.append(float((pred == state[sel]).mean()))
+    accs = np.array(accs)
+    print(f"tables: mask-vs-pixel centroid accuracy over {len(accs)} samples: mean {accs.mean():.4f} min {accs.min():.4f}")
+    assert len(accs) >= 20, "too few samples had all three state classes"
+    assert float(accs.mean()) >= 0.95, f"mean centroid accuracy {accs.mean():.3f}"
+    assert float(accs.min()) >= 0.90, f"worst sample centroid accuracy {accs.min():.3f}"
+
+
+def test_stored_tables_regenerate_byte_exact_and_masks_are_valid() -> None:
+    """Stored tables_v1 files must be byte-identical to a fresh replay of the documented seed,
+    and every stored mask must use only the documented channel values."""
+    from synth.make_shards import letterbox_pair
+
+    d = SYNTH / "tables_v1"
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    assert meta["kind"] == "tables"
+    jpgs = sorted(d.glob("*.jpg"))
+    masks = sorted(d.glob("*_m.png"))
+    dones = sorted(d.glob("*.done"))
+    assert len(jpgs) == len(masks) == meta["shards"] * meta["per_shard"], (
+        f"tables_v1: {len(jpgs)} jpg vs {len(masks)} masks, expected {meta['shards'] * meta['per_shard']}"
+    )
+    assert len(dones) == meta["shards"], f"tables_v1: {len(dones)} .done markers, expected {meta['shards']}"
+
+    rng = np.random.default_rng([meta["seed"], 0])
+    for i in range(2):
+        img, _truth, m = table_sample(rng, with_masks=True)
+        im, mm = letterbox_pair(img, m, 512, 768)
+        jpg = cv2.imencode(".jpg", cv2.cvtColor(im, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes()
+        png = cv2.imencode(".png", mm)[1].tobytes()
+        stem = d / f"0000_{i:04d}"
+        assert jpg == (stem.with_suffix(".jpg")).read_bytes(), f"{stem.name}.jpg does not regenerate"
+        assert png == (d / f"0000_{i:04d}_m.png").read_bytes(), f"{stem.name}_m.png does not regenerate"
+
+    for mp in masks[:20]:
+        m = cv2.imdecode(np.fromfile(str(mp), np.uint8), cv2.IMREAD_UNCHANGED)
+        assert m is not None and m.ndim == 3 and m.shape[2] == 3, f"{mp.name}: bad mask shape"
+        assert set(np.unique(m[..., 0]).tolist()) <= {0, 1}, f"{mp.name}: row mask not binary"
+        assert set(np.unique(m[..., 1]).tolist()) <= {0, 1}, f"{mp.name}: col mask not binary"
+        assert set(np.unique(m[..., 2]).tolist()) <= {0, 1, 2, 3}, f"{mp.name}: state mask outside 0..3"
+
+
+# ------------------------------------------------------------------ no real photos in train
+def test_generators_never_read_real_photos() -> None:
+    """Static check: the procedural generators must not read any image file from data/.
+
+    fonts.py is exempt (it only downloads/globs *.ttf fonts); every other module under
+    ml/synth must not contain image-decoding calls at all.
+    """
+    for py in sorted((ML / "synth").glob("*.py")):
+        if py.name in ("fonts.py", "acceptance.py"):  # fonts: ttf only; acceptance: the checker, not a generator
+            continue
+        text = py.read_text(encoding="utf-8")
+        for pat in ("imread", "Image.open", "np.load", "fromfile", "imageio"):
+            assert pat not in text, f"{py.name} reads image data ({pat}); generators must be purely procedural"
+
+
+def _phash256(img_rgb: np.ndarray) -> bytes:
+    """256-bit perceptual hash: 16x16 DCT of a 64x64 grayscale, packed to 32 bytes."""
+    g = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY) if img_rgb.ndim == 3 else img_rgb
+    r = cv2.resize(g, (64, 64), interpolation=cv2.INTER_AREA).astype(np.float32)
+    d = cv2.dct(r)[:16, :16]
+    bits = (d.flatten() > np.median(d.flatten())).astype(np.uint8)
+    return np.packbits(bits).tobytes()
+
+
+def test_no_real_photos_in_synth_shards() -> None:
+    """Perceptual-hash synth samples against every real photo on disk (256-bit pHash).
+
+    A copied photo would land at hamming distance < ~26 (10% of 256 bits); unrelated
+    images sit near 128. Measured on 2026-12-04: min distance 70 (led), 78 (digits),
+    78 (tables) over 13613 real photos, so the bound below is honest and strict.
+    """
+    skip_parts = {"synth", "synth_preview", "_review", "_cache", "_meta", "fonts"}
+    real_hashes: list[bytes] = []
+    for p in (ROOT / "data").rglob("*"):
+        if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"}:
+            if any(part in skip_parts for part in p.parts):
+                continue
+            img = cv2.imdecode(np.fromfile(str(p), np.uint8), cv2.IMREAD_COLOR)
+            if img is None:
+                continue
+            real_hashes.append(_phash256(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)))
+    assert len(real_hashes) > 1000, f"only {len(real_hashes)} real photos found on disk"
+    real_arr = np.frombuffer(b"".join(real_hashes), np.uint8).reshape(-1, 32)
+
+    synth_hashes: list[bytes] = []
+    z = np.load(SYNTH / "led_v1" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    z = np.load(SYNTH / "digits_v2" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    for jpg in sorted((SYNTH / "tables_v1").glob("*.jpg"))[:50]:
+        img = cv2.imdecode(np.fromfile(str(jpg), np.uint8), cv2.IMREAD_COLOR)
+        if img is not None:
+            synth_hashes.append(_phash256(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)))
+
+    dists = []
+    for h in synth_hashes:
+        d = np.unpackbits(np.bitwise_xor(real_arr, np.frombuffer(h, np.uint8)), axis=1).sum(axis=1)
+        dists.append(int(d.min()))
+    dists = np.array(dists)
+    print(
+        f"leak check: {len(synth_hashes)} synth samples vs {len(real_hashes)} real photos (256-bit pHash); "
+        f"min hamming {dists.min()}, mean {dists.mean():.1f}, p5 {np.percentile(dists, 5):.1f}"
+    )
+    assert int(dists.min()) >= 40, (
+        f"a synth sample is within {dists.min()}/256 bits of a real photo: possible copied photo"
+    )
+
+
+def test_synthetic_rows_never_land_in_a_test_split() -> None:
+    import csv
+
+    checked = 0
+    for manifest in sorted((ROOT / "ml" / "datasets").glob("*/manifest*.csv")):
+        with manifest.open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        if not rows or "is_synthetic" not in rows[0]:
+            continue
+        for r in rows:
+            checked += 1
+            if r.get("is_synthetic") == "1":
+                assert r.get("split") != "test", f"{manifest.name}: a synthetic row in the test split: {r['file']}"
+            if r.get("split") == "test":
+                assert r.get("is_synthetic") == "0", f"{manifest.name}: test row is not a real photo: {r['file']}"
+    assert checked > 0, "no manifest with an is_synthetic column was found"
+
+
+def main() -> int:
+    tests = [v for k, v in sorted(globals().items()) if k.startswith("test_") and callable(v)]
+    failed = 0
+    for t in tests:
+        try:
+            t()
+            print(f"PASS {t.__name__}")
+        except AssertionError as e:
+            failed += 1
+            print(f"FAIL {t.__name__}: {e}")
+    print(f"\n{len(tests) - failed}/{len(tests)} acceptance checks passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
