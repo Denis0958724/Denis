@@ -1,0 +1,24 @@
+# T-088: third training domain - interval lines of Chernihiv card grids (white bold on salmon).
+# Start from the T-080 model (it already reads queue labels and keeps displays), add the card-line
+# domain the Chernihiv photos need. Best checkpoint is chosen by the WORST of the three domains, so
+# the queue and display domains cannot silently regress. Real photos are measured, never trained.
+name: digits_tables_v2
+seed: 20261207
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards_display: digits_v1        # displays and text lines (charge_reader domain)
+  shards_queue: queue_text_v1      # queue label cells (T-080 domain)
+  shards_cards: chernihiv_lines_v1 # Chernihiv card interval lines (T-088 domain)
+  queue_fraction: 0.3
+  card_fraction: 0.3               # rest 0.4 goes to the display domain
+  val_size: 2000                   # per domain
+  val_seed: 4242
+train:
+  batch_size: 256
+  steps: 8000
+  lr: 0.0003                       # second fine-tune: lower than the T-080 5e-4
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 1000
+  init_from: runs/digits_tables-20261204-215453/best.pt

@@ -22,6 +22,8 @@ import torch.nn.functional as F
 
 from common.utils import ROOT, JsonLog, gpu_lock, load_config, run_dir, seed_everything
 from nets.crnn import DigitCRNN, encode, greedy_decode
+from synth.chernihiv_cards import card_line_sample
+from synth.chernihiv_cards import letterbox_gray as letterbox_gray_card
 from synth.display import display_sample, letterbox_gray, line_sample
 from synth.queue_text import letterbox_gray as letterbox_gray_qt
 from synth.queue_text import queue_text_sample
@@ -32,7 +34,7 @@ def normalize(x_uint8: torch.Tensor) -> torch.Tensor:
     return x_uint8.float().div(255.0).sub(0.5).div(0.5).unsqueeze(1)
 
 
-DOMAIN_SEED = {"display": 1, "queue": 2}  # stable per-domain seed, never Python's hash()
+DOMAIN_SEED = {"display": 1, "queue": 2, "cards": 3}  # stable per-domain seed, never Python's hash()
 
 
 def load_shards(dirname: str) -> tuple[torch.Tensor, list[str]]:
@@ -63,6 +65,9 @@ def build_domain_val(cfg, domain: str) -> tuple[torch.Tensor, list[str]]:
         if domain == "queue":
             img, lab = queue_text_sample(rng)
             xs.append(letterbox_gray_qt(img, h, w))
+        elif domain == "cards":
+            img, lab = card_line_sample(rng)
+            xs.append(letterbox_gray_card(img, h, w))
         else:
             img, lab = display_sample(rng) if rng.random() < 0.6 else line_sample(rng)
             xs.append(letterbox_gray(img, h, w))
@@ -157,11 +162,19 @@ def main() -> None:
     queue_x, queue_y = load_shards(cfg["data"]["shards_queue"])
     disp_t = [torch.tensor(encode(s), dtype=torch.long) for s in disp_y]
     queue_t = [torch.tensor(encode(s), dtype=torch.long) for s in queue_y]
-    log(event="train_data", display=len(disp_y), queue=len(queue_y))
+    card_name = cfg["data"].get("shards_cards")
+    card_x, card_y, card_t = None, None, []
+    if card_name:
+        card_x, card_y = load_shards(card_name)
+        card_t = [torch.tensor(encode(s), dtype=torch.long) for s in card_y]
+    log(event="train_data", display=len(disp_y), queue=len(queue_y),
+        cards=0 if card_y is None else len(card_y))
     val_disp = build_domain_val(cfg, "display")
     val_queue = build_domain_val(cfg, "queue")
+    val_cards = build_domain_val(cfg, "cards") if card_y is not None else None
     real = load_real_test(cfg)
     log(event="val_ready", display=len(val_disp[1]), queue=len(val_queue[1]),
+        cards=0 if val_cards is None else len(val_cards[1]),
         real_test=0 if real is None else len(real[1]))
 
     init_from = ROOT / "ml" / cfg["train"].get("init_from", "")
@@ -183,12 +196,20 @@ def main() -> None:
         ctc = torch.nn.CTCLoss(blank=0, zero_infinity=True)
         scaler = torch.amp.GradScaler(enabled=cfg["train"]["amp"])
         qf = cfg["data"]["queue_fraction"]
+        cf = cfg["data"].get("card_fraction", 0.0) if card_y is not None else 0.0
         best, t0 = -1.0, time.time()
         for step in range(1, steps + 1):
-            n_queue = int(torch.rand((), generator=cpu_gen).item() < qf) * bs
-            n_disp = bs - n_queue
+            r = float(torch.rand((), generator=cpu_gen).item())
+            if cf and r < cf:
+                n_cards, n_queue = bs, 0
+            elif r < cf + qf:
+                n_cards, n_queue = 0, bs
+            else:
+                n_cards, n_queue = 0, 0
+            n_disp = bs - n_queue - n_cards
             idx_d = torch.randint(0, len(disp_y), (n_disp,), generator=cpu_gen) if n_disp else None
             idx_q = torch.randint(0, len(queue_y), (n_queue,), generator=cpu_gen) if n_queue else None
+            idx_c = torch.randint(0, len(card_y), (n_cards,), generator=cpu_gen) if n_cards else None
             parts_x, parts_t = [], []
             if n_disp:
                 parts_x.append(disp_x[idx_d])
@@ -196,6 +217,9 @@ def main() -> None:
             if n_queue:
                 parts_x.append(queue_x[idx_q])
                 parts_t += [queue_t[i] for i in idx_q.tolist()]
+            if n_cards:
+                parts_x.append(card_x[idx_c])
+                parts_t += [card_t[i] for i in idx_c.tolist()]
             x = normalize(torch.cat(parts_x).to(device, non_blocking=True))
             x = gpu_augment(x, gen)
             lens = torch.tensor([len(t) for t in parts_t], dtype=torch.long)
@@ -215,9 +239,13 @@ def main() -> None:
             if step % cfg["train"]["eval_every"] == 0 or step == steps:
                 m_disp = evaluate(model, val_disp[0], val_disp[1], device)
                 m_queue = evaluate(model, val_queue[0], val_queue[1], device)
-                score = min(m_disp["char_acc"], m_queue["char_acc"])  # neither domain may suffer
+                m_cards = evaluate(model, val_cards[0], val_cards[1], device) if val_cards else None
+                scores = [m_disp["char_acc"], m_queue["char_acc"]] + ([m_cards["char_acc"]] if m_cards else [])
+                score = min(scores)  # no domain may suffer
                 log(step=step, loss=round(float(loss.item()), 4), display_char=m_disp["char_acc"],
                     queue_char=m_queue["char_acc"], queue_seq=m_queue["seq_acc"],
+                    cards_char=None if m_cards is None else m_cards["char_acc"],
+                    cards_seq=None if m_cards is None else m_cards["seq_acc"],
                     score=round(score, 4), minutes=round((time.time() - t0) / 60, 1))
                 if score > best:
                     best = score
@@ -225,6 +253,7 @@ def main() -> None:
         final = evaluate(model, val_disp[0], val_disp[1], device)
         final_q = evaluate(model, val_queue[0], val_queue[1], device)
         res = {"init": init_note, "val_display": final, "val_queue": final_q,
+               "val_cards": None if val_cards is None else evaluate(model, val_cards[0], val_cards[1], device),
                "best_score": round(best, 4),
                "real_test": None if real is None else evaluate(model, real[0], real[1], device)}
         (out / "metrics.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")

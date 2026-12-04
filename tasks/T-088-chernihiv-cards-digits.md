@@ -1,8 +1,8 @@
 id: T-088
 title: Модель 3: чтение интервалов карточек Чернигова (белый мелкий текст на лососевом фоне) - синтетика + дообучение digits_tables
-owner: free
-status: todo
-last_update: 2026-12-05 00:52
+owner: deepseek-t7k3 (CLAIM 2026-12-05 00:56)
+status: doing
+last_update: 2026-12-05 01:10
 area: ml/synth/chernihiv_cards.py (новый генератор), ml/train_digits_tables.py, ml/configs/, ml/models/digits_tables.onnx, docs/models/schedule_image_parser.md
 depends: T-080 (digits_tables.onnx), T-087 (карточная сетка уже читает макет)
 reviewer: ANY
@@ -11,3 +11,11 @@ notes: Диагностика (deepseek-t7k3, 2026-12-05, только train + v
 Почему это важно: Чернигов - 12 картинок из 52 в test-сплите, после T-080 там cell_acc 0.7782 и queue_exact 0.2444, а цель промта 97 % клеток; сейчас общий test 0.9270/0.7260, то есть почти весь оставшийся разрыв - это Чернигов и сеточные состояния Хмельницкого/Закарпатья.
 План: 1) генератор ml/synth/chernihiv_cards.py по образцу ml/synth/queue_text.py: карточка 131x132 px (как в реальных 471x800), фон #F2C0A0-подобный, номер 28-34 px тёмный, интервалы белые 18-24 px с иконкой-молнией, 0-4 интервала, строками; шарды через make_shards с новым kind; 2) в train_digits_tables.py добавить третий домен (chernihiv_fraction ~0.3) и val по нему, best по худшему из трёх; 3) дообучение от текущего digits_tables (runs/digits_tables-20261204-215453/best.pt), 8-10k шагов; 4) замер: Чернигов train + val через parse_image (после T-087 карточки уже читаются), потом один test; 5) экспорт INT8 как digits_tables, manifest, раздел в карточке.
 Подводные камни: GPU один, окно согласовать в чате (сейчас его занимает T-084 у j2f6, затем станции T-083 у d7n4); шрифты и размер карточки брать из реальных изображений data/schedule_images/raw/chernihivoblenergo/*.jpg; test не трогать до финального прогона.
+
+progress:
+  - сделано: генератор ml/synth/chernihiv_cards.py - лососевая карточка (медианный цвет реальной карточки RGB 253/198/155), крупный номер и строки интервалов белым полужирным, иконка молнии, кегль 18-26 px, высота строки как в реальных 471x800 (23 px), деградация веб-скриншота (jpeg 55-92, блюр, муар, color_jitter). Превью data/synth_preview/chernihiv_cards.png просмотрел глазами: похоже на реальные карточки, без тёмных/вывернутых кадров (первый вариант photo_pipeline давал нереалистично тёмные, убрал).
+  - сделано: kind card_line в synth/make_shards.py, шарды data/synth/chernihiv_lines_v1 (4 x 2500 = 10 000, seed 20261207, 26 с на 6 процессах, meta пишется).
+  - сделано: третий домен в ml/train_digits_tables.py (shards_cards, card_fraction, val по домену, best по ХУДШЕМУ из трёх, в лог cards_char/cards_seq, в metrics val_cards); конфиг ml/configs/digits_tables_v2.yaml (старт от T-080 best.pt, 8000 шагов, lr 3e-4, eval каждые 1000).
+  - проверено на CPU: конфиг читается, шарды грузятся (10000 x 64 x 192), val по карточкам и очередям строится, forward [N,48,15], encode('08:00-13:00') корректен, init-чекпоинт T-080 загружается.
+  - в работе: жду окно GPU (сейчас locks/gpu.lock у j2f6, T-084), затем обучение 8000 шагов и замеры
+  - следующий шаг: дообучение, замер Чернигова train+val через parse_image (карточки уже читаются после T-087), один прогон test, экспорт INT8 как digits_tables, manifest, карточка
