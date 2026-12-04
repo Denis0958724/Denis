@@ -121,12 +121,32 @@ def moire(img: np.ndarray, rng: np.random.Generator, max_strength: float = 0.12)
 
 def photo_pipeline(img: np.ndarray, rng: np.random.Generator, *, perspective: float = 0.06,
                    screen: bool = False, border_value=(0, 0, 0), max_rot: float = 4.0,
-                   allow_low_light: bool = True) -> np.ndarray:
-    """A random chain that turns a clean render into something that looks like a phone photo."""
+                   allow_low_light: bool = True,
+                   aux: np.ndarray | None = None) -> np.ndarray | tuple[np.ndarray, np.ndarray]:
+    """A random chain that turns a clean render into something that looks like a phone photo.
+
+    `aux` is an optional uint8 mask stack (H, W, C) used by the LED generator to know where the
+    indicator segments ended up: every geometric step is applied to it with nearest-neighbour
+    interpolation, photometric steps (light, colour, blur, noise, JPEG) leave it untouched.
+    With `aux` set the function returns (img, aux) instead of img; the random stream and the
+    image are exactly the same as without it.
+    """
+    h, w = img.shape[:2]
     if rng.random() < 0.7:
-        img, _ = rand_perspective(img, rng, perspective, border_value)
+        img, m = rand_perspective(img, rng, perspective, border_value)
+        if aux is not None:
+            aux = cv2.warpPerspective(aux, m, (w, h), flags=cv2.INTER_NEAREST,
+                                      borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     if rng.random() < 0.5 and max_rot > 0:
-        img = rand_rotate(img, rng, max_rot, border_value)
+        if aux is None:
+            img = rand_rotate(img, rng, max_rot, border_value)
+        else:  # same random draw as rand_rotate, but the mask follows the pixels
+            ang = rng.uniform(-max_rot, max_rot)
+            m = cv2.getRotationMatrix2D((w / 2, h / 2), ang, 1.0)
+            img = cv2.warpAffine(img, m, (w, h), flags=cv2.INTER_LINEAR,
+                                 borderMode=cv2.BORDER_CONSTANT, borderValue=border_value)
+            aux = cv2.warpAffine(aux, m, (w, h), flags=cv2.INTER_NEAREST,
+                                 borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     if screen and rng.random() < 0.5:
         img = moire(img, rng)
     if rng.random() < 0.3:
@@ -143,4 +163,4 @@ def photo_pipeline(img: np.ndarray, rng: np.random.Generator, *, perspective: fl
     img = add_noise(img, rng)
     if rng.random() < 0.8:
         img = jpeg(img, rng)
-    return img
+    return img if aux is None else (img, aux)

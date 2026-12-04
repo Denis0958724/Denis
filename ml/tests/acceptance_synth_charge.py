@@ -26,7 +26,6 @@ SYNTH = ROOT / "data" / "synth"
 sys.path.insert(0, str(ML))
 
 import cv2  # noqa: E402
-
 from synth.display import CHARSET as DIGIT_CHARSET  # noqa: E402
 from synth.display import display_sample, line_sample  # noqa: E402
 from synth.led import led_sample  # noqa: E402
@@ -34,7 +33,7 @@ from synth.tables import table_sample  # noqa: E402
 
 SAMPLES = 200
 DIGITS_FRAC = 0.6  # must match synth.make_shards main()
-SHARD_SETS = ("led_v1", "digits_v1", "digits_v2")
+SHARD_SETS = ("led_v1", "digits_v1", "digits_v2", "led_v2")
 
 
 # ------------------------------------------------------------------ reproducibility
@@ -45,7 +44,8 @@ def test_same_seed_gives_the_same_bytes() -> None:
         assert a[1:] == b[1:], f"{name}: labels differ between two runs with one seed"
 
 
-def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = False):
+def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = False,
+                honest_led: bool = False):
     """Replay the first n samples of shard idx exactly as synth.make_shards did."""
     rng = np.random.default_rng([seed, idx])
     xs, ys = [], []
@@ -53,7 +53,7 @@ def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = Fal
         from synth.led import letterbox_rgb
 
         for _ in range(n):
-            img, total, lit, vis = led_sample(rng)
+            img, total, lit, vis = led_sample(rng, honest=honest_led)
             xs.append(letterbox_rgb(img, 80, 240))
             ys.append((total, lit, int(vis)))
         return np.stack(xs), np.array(ys, dtype=np.int16)
@@ -103,12 +103,13 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
                     x.dtype == np.uint8
                     and x.shape == (per_shard, 64, 192)
                     and y.ndim == 1
-                    and all(1 <= len(l) <= 12 and set(l) <= set(DIGIT_CHARSET) for l in labels)
+                    and all(1 <= len(lbl) <= 12 and set(lbl) <= set(DIGIT_CHARSET) for lbl in labels)
                 )
             if not ok:
                 bad_contract.append(f"{name} shard_{idx:04d}: shape/dtype/label contract violated")
             # reproducibility: first 4 rows must be byte-identical to a fresh replay
-            rx, ry = _regen_rows(kind, seed, idx, 4, legacy_fonts=name in ("digits_v1", "digits_v2"))
+            rx, ry = _regen_rows(kind, seed, idx, 4, legacy_fonts=name in ("digits_v1", "digits_v2"),
+                                 honest_led=bool(meta.get("honest_led")))
             if not (np.array_equal(x[:4], rx) and np.array_equal(y[:4], ry)):
                 stale.append(f"{name} shard_{idx:04d}")
     assert not bad_contract, f"contract violations: {bad_contract[:10]}"
@@ -131,6 +132,26 @@ def test_led_labels_stay_inside_the_contract() -> None:
     assert all_lit > 0, "no sample with all segments lit: the lit==total case is not covered"
 
 
+def test_honest_led_labels_match_the_finished_picture() -> None:
+    """T-082: labels describe what the finished crop shows.
+
+    A flat frame (black, white, solid noise: p99 - p1 below the threshold) carries no information
+    and gets lit=0, total_visible=0; when every segment is lit the count itself shows the total.
+    """
+    flat = 0
+    for i in range(1000):
+        img, total, lit, vis = led_sample(np.random.default_rng(5000 + i), honest=True)
+        assert 2 <= total <= 5 and 0 <= lit <= total, f"label outside the contract: {total}/{lit}"
+        if lit == total:
+            assert vis, "when every segment is lit the total must be visible"
+        lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32)
+        lo, hi = np.percentile(lab[..., 0], [1, 99])
+        if hi - lo < 8.0:
+            flat += 1
+            assert lit == 0 and not vis, f"flat frame labelled lit={lit} vis={vis}"
+    print(f"honest led n=1000: flat frames {flat}")
+
+
 def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
     """Label stats adopted from claude-d7n4's synth/acceptance.py (over ALL stored shards):
     LED (total, lit) combo coverage, digit charset/ranges. Exact sha1 duplicates are allowed
@@ -146,6 +167,13 @@ def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
           f"missing_combos={led['missing_total_lit_combos']} vis_share={led['total_visible_share']}")
     assert led["n"] > 0 and led["bad_labels"] == 0, f"led_v1 bad labels: {led['bad_labels']}"
     assert not led["missing_total_lit_combos"], f"led_v1 missing (total,lit) combos: {led['missing_total_lit_combos']}"
+
+    led2 = stats_led("led_v2")
+    print(f"led_v2 over all shards: n={led2['n']} bad={led2['bad_labels']} dup={led2['exact_duplicates']} "
+          f"missing_combos={led2['missing_total_lit_combos']} vis_share={led2['total_visible_share']}")
+    assert led2["n"] > 0 and led2["bad_labels"] == 0, f"led_v2 bad labels: {led2['bad_labels']}"
+    assert not led2["missing_total_lit_combos"], (
+        f"led_v2 missing (total,lit) combos: {led2['missing_total_lit_combos']}")
 
     for name in SHARD_SETS:
         hashes: Counter = Counter()
@@ -212,7 +240,6 @@ def test_led_shard_labels_recounted_by_shipped_model() -> None:
 
 def _digits_metrics(model: Path, x: np.ndarray, ys: list[str]) -> tuple[float, float]:
     import torch
-
     from eval_charge_reader import ort_run
     from nets.crnn import greedy_decode
     from train_digits import lev
@@ -292,7 +319,8 @@ def test_table_mask_stays_aligned_with_the_picture() -> None:
         pred = np.argmin(d, axis=1) + 1
         accs.append(float((pred == state[sel]).mean()))
     accs = np.array(accs)
-    print(f"tables: mask-vs-pixel centroid accuracy over {len(accs)} samples: mean {accs.mean():.4f} min {accs.min():.4f}")
+    print(f"tables: mask-vs-pixel centroid accuracy over {len(accs)} samples: "
+          f"mean {accs.mean():.4f} min {accs.min():.4f}")
     assert len(accs) >= 20, "too few samples had all three state classes"
     assert float(accs.mean()) >= 0.95, f"mean centroid accuracy {accs.mean():.3f}"
     assert float(accs.min()) >= 0.90, f"worst sample centroid accuracy {accs.min():.3f}"
@@ -340,7 +368,9 @@ def test_generators_never_read_real_photos() -> None:
     ml/synth must not contain image-decoding calls at all.
     """
     for py in sorted((ML / "synth").glob("*.py")):
-        if py.name in ("fonts.py", "acceptance.py"):  # fonts: ttf only; acceptance: the checker, not a generator
+        if py.name in ("fonts.py", "acceptance.py", "make_station_set.py"):  # fonts: ttf only;
+            # acceptance: the checker, not a generator; make_station_set: its `measure` command reads the
+            # real Bluetti D2b photo for evaluation only (T-083), its `gen` uses the procedural display_sample
             continue
         text = py.read_text(encoding="utf-8")
         for pat in ("imread", "Image.open", "np.load", "fromfile", "imageio"):

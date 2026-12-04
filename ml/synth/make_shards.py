@@ -5,6 +5,8 @@ Output: data/synth/<name>/shard_XXXX.npz with arrays `x` (N, H, W) uint8 and `y`
 
 Usage (from ml/):
   ../ml/.venv/Scripts/python.exe -m synth.make_shards digits --shards 20 --per-shard 10000
+  ../ml/.venv/Scripts/python.exe -m synth.make_shards led --name led_v2 --shards 10 \
+      --per-shard 6000 --seed 20261204 --honest-led
 """
 from __future__ import annotations
 
@@ -58,7 +60,7 @@ def _queue_text_shard(args) -> str:
     return f"ok {out.name}"
 
 def _led_shard(args) -> str:
-    name, idx, n, seed, h, w = args
+    name, idx, n, seed, h, w, honest = args
     from synth.led import led_sample, letterbox_rgb
     out = ROOT / "data" / "synth" / name / f"shard_{idx:04d}.npz"
     if out.exists():
@@ -67,7 +69,7 @@ def _led_shard(args) -> str:
     xs = np.empty((n, h, w, 3), np.uint8)
     meta = np.empty((n, 3), np.int16)  # total, lit, total_visible
     for i in range(n):
-        img, total, lit, vis = led_sample(rng)
+        img, total, lit, vis = led_sample(rng, honest=honest)
         xs[i] = letterbox_rgb(img, h, w)
         meta[i] = (total, lit, int(vis))
     tmp = out.with_suffix(".tmp.npz")
@@ -128,11 +130,15 @@ def main() -> None:
     ap.add_argument("--procs", type=int, default=8)
     ap.add_argument("--h", type=int, default=None)
     ap.add_argument("--w", type=int, default=None)
+    ap.add_argument("--honest-led", action="store_true",
+                    help="LED sets only: label lit/total_visible on the finished photo (T-082, led_v2)")
     a = ap.parse_args()
     name = a.name or f"{a.kind}_v1"
     (ROOT / "data" / "synth" / name).mkdir(parents=True, exist_ok=True)
     meta = {"kind": a.kind, "name": name, "seed": a.seed,
             "per_shard": a.per_shard, "shards": a.shards + a.start}
+    if a.kind == "led":
+        meta["honest_led"] = a.honest_led
     (ROOT / "data" / "synth" / name / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
     if a.kind == "digits":
         jobs = [(name, i, a.per_shard, a.seed, 0.6, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
@@ -141,7 +147,8 @@ def main() -> None:
         jobs = [(name, i, a.per_shard, a.seed, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
         fn = _queue_text_shard
     elif a.kind == "led":
-        jobs = [(name, i, a.per_shard, a.seed, a.h or 80, a.w or 240) for i in range(a.start, a.start + a.shards)]
+        jobs = [(name, i, a.per_shard, a.seed, a.h or 80, a.w or 240, a.honest_led)
+                for i in range(a.start, a.start + a.shards)]
         fn = _led_shard
     else:
         jobs = [(name, i, a.per_shard, a.seed, a.h or 512, a.w or 768) for i in range(a.start, a.start + a.shards)]

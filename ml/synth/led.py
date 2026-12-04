@@ -7,6 +7,11 @@
   plastic, then only the lit count can be learned and the app takes the total from the device
   profile or the catalog).
 
+`led_sample(rng, honest=True)` (T-082) keeps the same pictures but decides the labels on the
+finished photo: unlit positions that disappear in a dark room are not labelled visible, segments
+that a blown-out frame does not show are not labelled lit, and flat frames get 0/0. The generator
+creates LED v2 with this mode; led_v1 stayed on the legacy labels and is still reproducible.
+
 The crop imitates the in-app guide frame: wider than tall, the strip roughly centred, rotated up
 to about 20 degrees, sometimes vertical. Run `python -m synth.led --preview 48` from ml/.
 """
@@ -17,7 +22,6 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-
 from common import aug
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +32,62 @@ LED_RGB = {
 }
 BODY = [(22, 22, 24), (40, 40, 44), (232, 232, 230), (205, 207, 210), (130, 132, 136),
         (30, 45, 80), (200, 60, 50), (240, 140, 40), (70, 90, 70), (180, 160, 130), (90, 60, 120)]
+
+# Honest visibility rules (T-082), colour distance in the CIE Lab space of the finished crop.
+MIN_LIT_DIST = 6.0         # a lit segment must differ from the case by at least this much
+MIN_UNLIT_DIST = 6.0       # an unlit position must differ from the case by at least this much
+MIN_SPREAD = 8.0           # L p99 - p1 below this is a flat frame (black, white, solid noise)
+BODY_BLOWN_OUT = 245.0     # a case this bright has lost every unlit position
+
+
+def _to_lab(img: np.ndarray) -> np.ndarray:
+    return cv2.cvtColor(img, cv2.COLOR_RGB2LAB).astype(np.float32)
+
+
+def _body_lab(lab: np.ndarray, *masks: np.ndarray | None) -> np.ndarray:
+    """Median Lab colour of the case: everything outside the (dilated) segment masks."""
+    take = np.zeros(lab.shape[:2], bool)
+    for m in masks:
+        if m is not None and m.any():
+            take |= cv2.dilate(m, np.ones((3, 3), np.uint8)) > 0
+    rest = lab[~take]
+    return np.median(rest, axis=0) if rest.size else np.median(lab.reshape(-1, 3), axis=0)
+
+
+def _mask_lab(lab: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    vals = lab[mask > 0]
+    return np.median(vals, axis=0) if vals.size else np.full(3, np.nan, np.float32)
+
+
+def _colour_dist(a: np.ndarray, b: np.ndarray) -> float:
+    if np.isnan(a).any() or np.isnan(b).any():
+        return 0.0
+    return float(np.linalg.norm(a - b))
+
+
+def honest_labels(img: np.ndarray, total: int, lit: int, lit_mask: np.ndarray,
+                  unlit_mask: np.ndarray) -> tuple[int, bool]:
+    """(lit, total_visible) as the finished picture actually shows them (T-082).
+
+    A segment the frame does not show is not labelled lit; unlit positions that disappear in the
+    dark are not labelled visible; flat frames get 0/0 so the total head never learns from a
+    picture that carries no information.
+    """
+    lab = _to_lab(img)
+    luma = lab[..., 0]
+    lo, hi = np.percentile(luma, [1, 99])
+    body = _body_lab(lab, lit_mask, unlit_mask)
+    if hi - lo < MIN_SPREAD or body[0] >= BODY_BLOWN_OUT:
+        return 0, False
+    if lit > 0 and _colour_dist(_mask_lab(lab, lit_mask), body) < MIN_LIT_DIST:
+        return 0, False
+    if lit == total:  # every position is lit, so the count itself shows the total
+        return total, True
+    if unlit_mask is None or not unlit_mask.any():
+        return lit, False
+    vis = _colour_dist(_mask_lab(lab, unlit_mask), body) >= MIN_UNLIT_DIST
+    return lit, bool(vis)
+
 
 
 def _pick(rng, seq):
@@ -64,7 +124,7 @@ def _distractors(rng, img, base):
                 cv2.rectangle(img, (x + k * 9, y), (x + k * 9 + 6, y + 10), light if base.mean() < 128 else dark, -1)
 
 
-def render_strip(rng: np.random.Generator):
+def render_strip(rng: np.random.Generator, honest: bool = False):
     total = int(rng.integers(2, 6)) if rng.random() < 0.35 else int(_pick(rng, [3, 4, 4, 4, 5]))
     lit = int(rng.integers(0, total + 1))
     H = int(rng.integers(80, 130))
@@ -76,6 +136,8 @@ def render_strip(rng: np.random.Generator):
         dim = rng.uniform(0.08, 0.4)
         img *= dim
         base = base * dim
+    lit_mask = np.zeros((H, W), np.uint8) if honest else None
+    unlit_mask = np.zeros((H, W), np.uint8) if honest else None
 
     layout = _pick(rng, ["dots", "dots", "dots", "bars", "bars", "pipe", "ring"])
     color_mode = _pick(rng, ["blue", "blue", "white", "white", "green", "multi", "cyan", "amber", "red"])
@@ -105,18 +167,28 @@ def render_strip(rng: np.random.Generator):
             thick = max(2, int(size * 0.45))
             if on:
                 cv2.polylines(emit, [pts], False, col, thick, cv2.LINE_AA)
+                if honest:
+                    cv2.polylines(lit_mask, [pts], False, 255, thick, cv2.LINE_AA)
             elif unlit_mode != "hidden":
                 cv2.polylines(img, [pts], False, tuple(float(v) for v in base * 0.6 + 20), thick, cv2.LINE_AA)
+                if honest:
+                    cv2.polylines(unlit_mask, [pts], False, 255, thick, cv2.LINE_AA)
             continue
         px = cx - strip_len / 2 + step * (i + 0.5)
         if layout == "dots":
             r = max(2, int(size / 2))
             if on:
                 cv2.circle(emit, (int(px), int(cy)), r, col, -1, cv2.LINE_AA)
+                if honest:
+                    cv2.circle(lit_mask, (int(px), int(cy)), r, 255, -1, cv2.LINE_AA)
             elif unlit_mode == "faint":
                 cv2.circle(img, (int(px), int(cy)), r, tuple(float(v) for v in base * 0.7 + 25), -1, cv2.LINE_AA)
+                if honest:
+                    cv2.circle(unlit_mask, (int(px), int(cy)), r, 255, -1, cv2.LINE_AA)
             elif unlit_mode == "hole":
                 cv2.circle(img, (int(px), int(cy)), r, tuple(float(v) for v in base * 0.45), -1, cv2.LINE_AA)
+                if honest:
+                    cv2.circle(unlit_mask, (int(px), int(cy)), r, 255, -1, cv2.LINE_AA)
         else:
             bw = step * (rng.uniform(0.55, 0.85) if layout == "bars" else 0.92)
             bh = size * (rng.uniform(0.4, 1.0) if layout == "bars" else 0.5)
@@ -124,8 +196,12 @@ def render_strip(rng: np.random.Generator):
             p2 = (int(px + bw / 2), int(cy + bh / 2))
             if on:
                 cv2.rectangle(emit, p1, p2, col, -1, cv2.LINE_AA)
+                if honest:
+                    cv2.rectangle(lit_mask, p1, p2, 255, -1, cv2.LINE_AA)
             elif unlit_mode != "hidden":
                 cv2.rectangle(img, p1, p2, tuple(float(v) for v in base * 0.65 + 25), -1, cv2.LINE_AA)
+                if honest:
+                    cv2.rectangle(unlit_mask, p1, p2, 255, -1, cv2.LINE_AA)
     # camera response to bright LEDs: the emitter covers the case (alpha blend), the core tends
     # to clip toward white when exposure is high, and light spreads into a bloom around it
     mask = cv2.GaussianBlur((emit.max(axis=2) > 0).astype(np.float32), (0, 0), 0.7)[..., None]
@@ -138,22 +214,55 @@ def render_strip(rng: np.random.Generator):
     bloom = cv2.GaussianBlur(emit, (0, 0), size * rng.uniform(0.3, 1.0) + 1) * bloom_gain
     img = np.clip(img + bloom, 0, 255).astype(np.uint8)
 
+    if honest:  # the label must describe the picture after the dimming and the bloom
+        lab = _to_lab(img)
+        body = _body_lab(lab, lit_mask, unlit_mask)
+        if lit == total:
+            total_visible = True
+        elif unlit_mask is None or not unlit_mask.any():
+            total_visible = False
+        else:
+            total_visible = _colour_dist(_mask_lab(lab, unlit_mask), body) >= MIN_UNLIT_DIST
+
     if rng.random() < 0.1:  # vertical strip (phone rotated or a column of LEDs)
-        img = cv2.rotate(img, cv2.ROTATE_90_CLOCKWISE if rng.random() < 0.5 else cv2.ROTATE_90_COUNTERCLOCKWISE)
+        rot = cv2.ROTATE_90_CLOCKWISE if rng.random() < 0.5 else cv2.ROTATE_90_COUNTERCLOCKWISE
+        img = cv2.rotate(img, rot)
         pad = (img.shape[0] * 3 - img.shape[1]) // 2
         bv = tuple(int(v) for v in np.clip(base, 0, 255))
         img = cv2.copyMakeBorder(img, 0, 0, pad, pad, cv2.BORDER_CONSTANT, value=bv)
+        if honest:
+            lit_mask = cv2.copyMakeBorder(cv2.rotate(lit_mask, rot), 0, 0, pad, pad,
+                                          cv2.BORDER_CONSTANT, value=0)
+            unlit_mask = cv2.copyMakeBorder(cv2.rotate(unlit_mask, rot), 0, 0, pad, pad,
+                                            cv2.BORDER_CONSTANT, value=0)
+    if honest:
+        return img, total, lit, bool(total_visible), base, lit_mask, unlit_mask
     return img, total, lit, bool(total_visible), base
 
 
-def led_sample(rng: np.random.Generator):
-    img, total, lit, vis, base = render_strip(rng)
+def led_sample(rng: np.random.Generator, honest: bool = False):
+    """One LED crop. `honest=True` (T-082) relabels lit/total_visible on the finished photo."""
+    if honest:
+        img, total, lit, vis, base, lit_mask, unlit_mask = render_strip(rng, honest=True)
+        masks = np.stack([lit_mask, unlit_mask], axis=2)
+    else:
+        img, total, lit, vis, base = render_strip(rng)
+        masks = None
     bv = tuple(int(v) for v in np.clip(base, 0, 255))
     if rng.random() < 0.8:
         h, w = img.shape[:2]
         m = cv2.getRotationMatrix2D((w / 2, h / 2), rng.uniform(-20, 20), rng.uniform(0.85, 1.1))
         img = cv2.warpAffine(img, m, (w, h), borderMode=cv2.BORDER_REFLECT)
-    img = aug.photo_pipeline(img, rng, perspective=0.06, screen=False, border_value=bv, allow_low_light=False)
+        if masks is not None:
+            masks = cv2.warpAffine(masks, m, (w, h), flags=cv2.INTER_NEAREST,
+                                   borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    if honest:
+        img, masks = aug.photo_pipeline(img, rng, perspective=0.06, screen=False, border_value=bv,
+                                        allow_low_light=False, aux=masks)
+        lit, vis = honest_labels(img, total, lit, masks[..., 0], masks[..., 1])
+    else:
+        img = aug.photo_pipeline(img, rng, perspective=0.06, screen=False, border_value=bv,
+                                 allow_low_light=False)
     return img, total, lit, vis
 
 
