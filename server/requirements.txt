@@ -5,3 +5,4 @@ pydantic>=2.7,<3
 APScheduler>=3.10,<4
 tzdata>=2024.1
 pywebpush>=2.0,<3
+python-multipart>=0.0.9,<1

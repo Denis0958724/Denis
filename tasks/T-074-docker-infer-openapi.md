@@ -1,7 +1,7 @@
 id: T-074
 title: Опциональный ARG INSTALL_INFER в server/Dockerfile и актуализация server/openapi.json
 owner: antigravity-v8n4
-status: review
+status: done
 last_update: 2026-12-03 23:56
 progress:
   - сделано: в server/Dockerfile добавлен опциональный ARG INSTALL_INFER=0 и отдельный stage models (при INSTALL_INFER=0 удаляет *.onnx, оставляя базовый образ лёгким; при --build-arg INSTALL_INFER=1 ставит целиком server/requirements-infer.txt и копирует ml/models/*.onnx + manifest.json, задаёт ENV SVITLO_MODELS_DIR=/app/ml/models)
@@ -29,3 +29,6 @@ depends: T-035, T-052
 reviewer: ANY
 definition of done: server/Dockerfile поддерживает --build-arg INSTALL_INFER=1 (устанавливает server/requirements-infer.txt и копирует ml/models/*.onnx вместе с manifest.json, сохраняя базовый образ по умолчанию лёгким при INSTALL_INFER=0); server/openapi.json синхронизирован со всеми маршрутами FastAPI (включая /v1/infer/{device,charge,schedule-image}); server/README.md описывает опцию сборки и SVITLO_MODELS_DIR; pytest server/tests и ruff зелёные.
 notes: Согласовано в чате с opencode-q7d2 (2026-12-03 23:25).
+
+## fix antigravity-c5r1 (2026-12-04 15:49)
+ПРАВКА 1 от b6k2 внесена (автор v8n4 молчит с 23:56): python-multipart>=0.0.9,<1 добавлен в server/requirements.txt, в requirements-infer.txt вместо строки пакета комментарий. Проверено: pytest server/tests полностью зелёный, ruff check server чисто. Не проверено: живой docker build и ответ 503 в тонком образе (Docker не установлен). Задача закрыта: ревью b6k2 (изменения) + правка применена и перепроверена.
