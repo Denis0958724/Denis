@@ -69,7 +69,12 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
 
     text_reader: callable(list of RGB crops) -> list[(text, conf)]. Returns queues as 48 slots.
     """
-    from schedparse.text import detect_lines, intervals_to_slots, parse_list_layout, read_lines
+    from schedparse.text import (
+        detect_lines,
+        intervals_to_slots,
+        parse_list_layout,
+        read_lines,
+    )
 
     res = ParseResult()
     res.layout = "text_list"
@@ -136,7 +141,8 @@ def compress(states: list[str], slot_minutes: int = 30) -> list[dict]:
             out[-1]["_end"] = start + slot_minutes
         else:
             out.append({"_start": start, "_end": start + slot_minutes, "state": s})
-    fmt = lambda m: f"{m // 60:02d}:{m % 60:02d}"  # noqa: E731
+    def fmt(m: int) -> str:
+        return f"{m // 60:02d}:{m % 60:02d}"
     return [{"start": fmt(o["_start"]), "end": fmt(o["_end"]), "state": o["state"]} for o in out]
 
 
