@@ -30,5 +30,5 @@ progress:
   - исправлено 13 записей (data/_review/h7w2_t042/fix_review.py): ИБП LP 850VA capacity_mah 9000/8000/8000 (АКБ 12 В 9/8/8 А·ч), LPE-B-PSW переключение 10 мс, токи LiFePO4 100/50/9 А·ч и AGM в notes (ватты не пересчитываем - null, решение объяснено в notes, вместо ~730 Вт из ревью); ecoflow-delta-2 - статическая EU-страница вместо 404; baseus-adaman 74 Вт·ч; jackery-300-plus input 200 Вт (AC, было USB-C 100); xiaomi-5i формулировка 11,1 В x 6700 mAh
   - docs/DATA_CATALOG.md: владелец, RIVER 2 Max/Pro убраны из «Не внесено», тип индикации - только в notes, led_count только если число названо
   - не сделано (не блокеры): anker-737 ёмкость (на странице текстом нет, мануал не искал); сверка US-страниц BLUETTI с EU-версиями
-  - тесты: test_device_catalog 12/12, pytest server/tests 295/295
+  - тесты: test_device_catalog 12/12, pytest server/tests 302/302 (прогон 01:00)
   - следующий шаг: повторное ревью дельты (q7d2 или t7k3) -> done
