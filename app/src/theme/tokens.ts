@@ -79,12 +79,21 @@ export const space = {
   huge: 56,
 } as const;
 
+/**
+ * Corners: at most 3 px everywhere (Denis, 02_ДИЗАЙН.md section 4, T-085).
+ * sm - small elements: chips, fields, indicators, bars, checkboxes.
+ * card, block - cards, buttons, banners and toasts, modals, large blocks.
+ * round - only for what is round by meaning: charge lights, the slider knob. Nothing else.
+ */
 export const radius = {
-  sm: 8,
-  card: 14,
-  block: 20,
-  pill: 999,
+  sm: 2,
+  card: 3,
+  block: 3,
+  round: 999,
 } as const;
+
+/** Largest corner allowed outside `radius.round` (checked by src/theme/__tests__/radius.test.ts). */
+export const MAX_RADIUS = 3;
 
 export const fonts = {
   regular: 'Onest-Regular',

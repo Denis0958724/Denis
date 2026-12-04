@@ -282,7 +282,6 @@ export default function SettingsScreen() {
         {confirmClear ? (
           <Banner
             tone="danger"
-            showAlertIcon
             title={t('settings.clearDataConfirmTitle')}
             body={t('settings.clearDataConfirmBody')}
           >

@@ -204,6 +204,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'transparent',
   },
-  led: { width: 28, height: 12, borderRadius: radius.pill, borderWidth: 2 },
+  led: { width: 28, height: 12, borderRadius: radius.round, borderWidth: 2 },
   blinking: { opacity: 0.45 },
 });

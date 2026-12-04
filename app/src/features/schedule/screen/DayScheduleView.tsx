@@ -91,7 +91,6 @@ export function DayScheduleView({
       <View style={styles.stack}>
         <Banner
           tone="danger"
-          showAlertIcon
           title={t('today.emergencyTitle')}
           body={t('today.emergencyBody')}
           actionLabel={t('common.refresh')}

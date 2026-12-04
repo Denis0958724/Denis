@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import Svg, { Path } from 'react-native-svg';
 
-import { Icon } from '@/icons/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, space } from '@/theme/tokens';
+import { layout, radius, space } from '@/theme/tokens';
 
 import { Button } from './Button';
 import { Text } from './Text';
@@ -16,26 +17,54 @@ export interface BannerProps {
   body?: string;
   actionLabel?: string;
   onAction?: () => void;
-  /** Emergency outage gets the single alert sign allowed by the guide. */
-  showAlertIcon?: boolean;
+  /** Shows the thin close cross at the top right. */
+  onDismiss?: () => void;
   children?: ReactNode;
 }
 
-export function Banner({ tone = 'neutral', title, body, actionLabel, onAction, showAlertIcon, children }: BannerProps) {
+/** Hex colour with an alpha byte (RN supports #RRGGBBAA on web and native). */
+function withAlpha(hex: string, alpha: number): string {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+  return `${hex}${Math.round(alpha * 255).toString(16).padStart(2, '0')}`;
+}
+
+/**
+ * The in-app notice of 02_ДИЗАЙН.md 6.4а (Denis's reference «Графік для черги 19.1 змінено»):
+ * surface background, 1 px warm amber frame (danger for an emergency), soft shadow, 3 px corners,
+ * bold title, one or two lines of text-2, a thin cross on the right, no icon on the left.
+ */
+export function Banner({ tone = 'neutral', title, body, actionLabel, onAction, onDismiss, children }: BannerProps) {
+  const { t } = useTranslation();
   const { colors } = useTheme();
-  const bg = tone === 'danger' ? colors.dangerSoft : tone === 'warning' ? colors.warningSoft : colors.surface2;
+  const frame =
+    tone === 'danger' ? withAlpha(colors.danger, 0.6) : tone === 'warning' ? withAlpha(colors.warning, 0.4) : colors.border;
   return (
     <View
       role={tone === 'neutral' ? 'status' : 'alert'}
       aria-live={tone === 'neutral' ? 'polite' : 'assertive'}
-      style={[styles.root, { backgroundColor: bg }]}
+      style={[styles.root, { backgroundColor: colors.surface, borderColor: frame }]}
     >
       <View style={styles.row}>
-        {showAlertIcon ? <Icon name="alert" size={24} color={colors.danger} /> : null}
         <View style={styles.texts}>
           <Text variant="bodyStrong">{title}</Text>
-          {body ? <Text variant="caption" tone="text2">{body}</Text> : null}
+          {body ? (
+            <Text variant="caption" tone="text2" tabular>
+              {body}
+            </Text>
+          ) : null}
         </View>
+        {onDismiss ? (
+          <Pressable
+            role="button"
+            accessibilityLabel={t('common.close')}
+            onPress={onDismiss}
+            style={styles.close}
+          >
+            <Svg width={14} height={14} viewBox="0 0 14 14" aria-hidden>
+              <Path d="M2 2l10 10M12 2L2 12" stroke={colors.text3} strokeWidth={1.25} strokeLinecap="round" />
+            </Svg>
+          </Pressable>
+        ) : null}
       </View>
       {children}
       {actionLabel && onAction ? (
@@ -58,14 +87,33 @@ export function OfflineBanner({ text }: { text: string }) {
 }
 
 const styles = StyleSheet.create({
-  root: { borderRadius: radius.card, padding: space.md, gap: space.sm },
+  root: {
+    borderRadius: radius.card,
+    borderWidth: 1,
+    padding: space.md,
+    gap: space.sm,
+    // The soft shadow of the reference. boxShadow works on web and on native (RN 0.76+); the old
+    // shadow* props are ignored by react-native-web.
+    boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.08)',
+  },
   row: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   texts: { flex: 1, gap: space.xxs },
+  // A real 48 px target (hitSlop does not work on the web, T-078), pulled into the corner so the
+  // thin cross sits where the reference has it.
+  close: {
+    width: layout.minTouchTarget,
+    height: layout.minTouchTarget,
+    marginTop: -space.sm,
+    marginRight: -space.sm,
+    marginBottom: -space.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   action: { alignSelf: 'flex-start' },
   offline: {
     paddingVertical: space.xs,
     paddingHorizontal: space.md,
     borderWidth: 1,
-    borderRadius: radius.sm,
+    borderRadius: radius.card,
   },
 });

@@ -146,6 +146,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  warning: { borderRadius: radius.sm, paddingVertical: space.xs, paddingHorizontal: space.sm },
+  warning: { borderRadius: radius.card, paddingVertical: space.xs, paddingHorizontal: space.sm },
   box: { width: 24, height: 24, borderRadius: radius.sm, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });

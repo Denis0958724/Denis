@@ -249,7 +249,6 @@ export default function DeviceEditScreen() {
       {existing && confirmDelete ? (
         <Banner
           tone="danger"
-          showAlertIcon
           title={t('device.deleteConfirmTitle', { name: existing.name })}
           body={t('device.deleteConfirmBody')}
         >

@@ -70,7 +70,7 @@ export default function DevUi() {
         <Text variant="h3">{t('tabs.schedule')}</Text>
         <DayStrip slots={sample} showLabels={false} height={20} />
       </Card>
-      <Banner tone="danger" showAlertIcon title={t('power.off')} body={t('dayStrip.offWindow', { start: '16:00', end: '20:00' })} />
+      <Banner tone="danger" title={t('power.off')} body={t('dayStrip.offWindow', { start: '16:00', end: '20:00' })} />
       <Banner tone="warning" title={t('tabs.schedule')} body={t('dayStrip.maybeWindow', { start: '12:00', end: '14:00' })} actionLabel={t('common.refresh')} onAction={() => undefined} />
       <View style={styles.row}>
         <Button label={t('common.save')} onPress={() => undefined} />

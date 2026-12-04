@@ -31,7 +31,7 @@ export function ChargeBar({ level, range, height = 8, accessibilityLabel }: Char
       aria-valuemax={100}
       aria-valuenow={Math.round(clamped * 100)}
       accessibilityLabel={accessibilityLabel}
-      style={{ height, borderRadius: radius.pill, backgroundColor: colors.surface2, overflow: 'hidden' }}
+      style={{ height, borderRadius: radius.sm, backgroundColor: colors.surface2, overflow: 'hidden' }}
     >
       {range ? (
         <View
@@ -45,7 +45,7 @@ export function ChargeBar({ level, range, height = 8, accessibilityLabel }: Char
           }}
         />
       ) : null}
-      <View style={{ width: `${(range ? range.min : clamped) * 100}%`, height: '100%', backgroundColor: fill, borderRadius: radius.pill }} />
+      <View style={{ width: `${(range ? range.min : clamped) * 100}%`, height: '100%', backgroundColor: fill, borderRadius: radius.sm }} />
     </View>
   );
 }

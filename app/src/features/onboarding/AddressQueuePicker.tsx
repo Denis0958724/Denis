@@ -436,7 +436,7 @@ const styles = StyleSheet.create({
     minWidth: 64,
     paddingHorizontal: space.md,
     borderWidth: 1,
-    borderRadius: radius.pill,
+    borderRadius: radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },

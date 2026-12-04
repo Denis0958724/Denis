@@ -59,12 +59,12 @@ export function ChipGroup({ children, label }: { children: ReactNode; label: str
 }
 
 const styles = StyleSheet.create({
-  // Rounded like the chip, so the browser focus outline around the pressable band stays a pill.
-  hit: { borderRadius: radius.pill },
+  // Same corners as the chip, so the browser focus outline around the pressable band follows the chip.
+  hit: { borderRadius: radius.sm },
   chip: {
     minHeight: COMPACT_HEIGHT,
     paddingHorizontal: space.md,
-    borderRadius: radius.pill,
+    borderRadius: radius.sm,
     borderWidth: 1,
     justifyContent: 'center',
   },

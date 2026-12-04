@@ -14,6 +14,9 @@ import { layout, radius, space } from '@/theme/tokens';
 import { DEMO_STEPS, type DemoStep } from './fixtures';
 import { useDemoStore } from './store';
 
+/** How long the schedule-change notice stays on screen (6-8 s by the guide). */
+const TOAST_MS = 7000;
+
 const STEP_LABEL_KEY: Record<DemoStep, string> = {
   normal: 'demo.stepNormal',
   changed: 'demo.stepChanged',
@@ -51,6 +54,13 @@ export function DemoControls() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [active, togglePanel]);
+
+  // 02_ДИЗАЙН.md 6.4а: the notice disappears by itself after 6-8 seconds or by the cross.
+  useEffect(() => {
+    if (!pushVisible) return;
+    const timer = setTimeout(dismissPush, TOAST_MS);
+    return () => clearTimeout(timer);
+  }, [pushVisible, dismissPush]);
 
   if (!active) return null;
 
@@ -103,8 +113,7 @@ export function DemoControls() {
             tone="warning"
             title={t('demo.pushTitle')}
             body={t('demo.pushBody')}
-            actionLabel={t('common.close')}
-            onAction={dismissPush}
+            onDismiss={dismissPush}
           />
         </View>
       ) : null}
@@ -161,7 +170,7 @@ const styles = StyleSheet.create({
   pill: {
     minHeight: layout.minTouchTarget,
     paddingHorizontal: space.md,
-    borderRadius: radius.pill,
+    borderRadius: radius.card,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',

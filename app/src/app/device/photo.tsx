@@ -437,5 +437,5 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', marginLeft: -space.sm },
   start: { alignSelf: 'flex-start' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, alignItems: 'center' },
-  thumb: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.sm },
+  thumb: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.card },
 });

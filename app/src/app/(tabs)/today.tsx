@@ -93,12 +93,11 @@ export default function TodayScreen() {
   const banners = (
     <>
       {isEmergencyDay ? (
-        <Banner tone="danger" showAlertIcon title={t('today.emergencyTitle')} body={t('today.emergencyBody')} />
+        <Banner tone="danger" title={t('today.emergencyTitle')} body={t('today.emergencyBody')} />
       ) : null}
       {!isEmergencyDay && outage.data?.state === 'confirmed' ? (
         <Banner
           tone="danger"
-          showAlertIcon
           title={t('today.emergencyTitle')}
           body={
             outageSource

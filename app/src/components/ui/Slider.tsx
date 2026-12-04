@@ -116,14 +116,14 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessi
 
 const styles = StyleSheet.create({
   root: { height: layout.minTouchTarget, justifyContent: 'center' },
-  track: { height: 8, borderRadius: radius.pill, borderWidth: 1, overflow: 'hidden' },
+  track: { height: 8, borderRadius: radius.sm, borderWidth: 1, overflow: 'hidden' },
   fill: { height: '100%' },
   thumb: {
     position: 'absolute',
     top: (layout.minTouchTarget - THUMB) / 2,
     width: THUMB,
     height: THUMB,
-    borderRadius: radius.pill,
+    borderRadius: radius.round,
     borderWidth: 2,
   },
 });

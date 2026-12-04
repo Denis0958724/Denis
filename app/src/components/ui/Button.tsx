@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     minHeight: layout.minTouchTarget,
     paddingHorizontal: space.lg,
     paddingVertical: space.sm,
-    borderRadius: radius.sm,
+    borderRadius: radius.card,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
