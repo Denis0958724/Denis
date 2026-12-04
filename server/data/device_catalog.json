@@ -450,6 +450,54 @@
       "source_url": "https://www.bluettipower.com/products/ac50b",
       "source_checked": "2026-12-04",
       "notes": "Официальная страница specs: 448 Вт·ч, AC 700 Вт (Power Lifting 1000 Вт), USB-C 2 x 65 Вт, USB-A 15 Вт, прикуриватель 120 Вт; вход AC 580 Вт макс., solar 200 Вт. LiFePO4 3000+ циклов, UPS <= 20 мс. Ёмкость в mAh на странице не названа."
+    },
+    {
+      "id": "jackery-explorer-500",
+      "brand": "Jackery",
+      "model": "Jackery Explorer 500 (EU/UK)",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 518.4,
+      "input_max_w": 90,
+      "output_max_w": null,
+      "ac_output_w": 500,
+      "ac_output_peak_w": 1000,
+      "led_count": null,
+      "source_url": "https://helpcenter.eu.jackery.com/hc/en-gb/articles/52682931554075-Explorer-500-Basic-Information",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная справка Jackery Europe: 518,4 Вт·ч, AC 230 В 500 Вт (пик 1000 Вт), AC вход мин. 90 Вт (220-240 В). Ёмкость в mAh на странице не названа."
+    },
+    {
+      "id": "jackery-explorer-1000",
+      "brand": "Jackery",
+      "model": "Jackery Explorer 1000",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 1002,
+      "input_max_w": 180,
+      "output_max_w": null,
+      "ac_output_w": 1000,
+      "ac_output_peak_w": 2000,
+      "led_count": null,
+      "source_url": "https://faq.jackery.com/hc/en-us/articles/52303515769499-Explorer-1000-Basic-Information",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная справка Jackery: 1002 Вт·ч (литий-ион NCM), AC 1000 Вт (пик 2000 Вт), AC вход макс. 180 Вт (US 110 В; UK-модель AC 230 В 1000 Вт). Ёмкость в mAh не названа."
+    },
+    {
+      "id": "jackery-explorer-1000-v2",
+      "brand": "Jackery",
+      "model": "Jackery Explorer 1000 V2 (JE-1000D)",
+      "type": "power_station",
+      "capacity_mah": null,
+      "capacity_wh": 1070,
+      "input_max_w": 1000,
+      "output_max_w": null,
+      "ac_output_w": 1500,
+      "ac_output_peak_w": 3000,
+      "led_count": null,
+      "source_url": "https://faq.jackery.com/hc/en-us/articles/52303615153051-Explorer-1000-V2-Basic-Information",
+      "source_checked": "2026-12-04",
+      "notes": "Официальная справка Jackery: 1070 Вт·ч LiFePO4, AC 1500 Вт (пик 3000 Вт), AC вход макс. 1000 Вт (зарядка 1,7 ч), USB-C 100 + 30 Вт. Ёмкость в mAh не названа."
     }
   ]
 }
