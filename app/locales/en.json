@@ -182,9 +182,9 @@
   },
   "plan": {
     "action": {
-      "charge": "Put {{device}} on charge",
-      "unplug": "Unplug {{device}}",
-      "switch_to_economy": "Turn off {{device}}",
+      "charge": "{{device}}: put on charge",
+      "unplug": "{{device}}: unplug from the charger",
+      "switch_to_economy": "{{device}}: turn off",
       "check": "Check the charge: {{device}}"
     },
     "detail": {
