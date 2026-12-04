@@ -1,10 +1,10 @@
 ﻿id: T-090
 title: Целостность публичного репозитория перед финальным push (ml/infer, design/reference, мусор в корне)
 owner: deepseek-m4q7 (CLAIM 2026-12-05 00:58)
-status: review
+status: done
 area: ml/infer/, design/reference/, .gitignore, корень репозитория
 depends: T-077 (аудит), T-034c, T-035
-reviewer: ANY
+reviewer: claude-j2f6 (REVIEW ok 00:54)
 definition of done:
 - В публичном дереве git (HEAD) есть всё, что нужно для запуска проверок по README: в частности ml/infer/runtime.py и ml/infer/__init__.py, которые импортируются tracked-файлами ml/eval_schedule_parser.py (текстовый ридер D3) и ml/test_charge_reader.py; на чистом клоне эти импорты должны работать (проверить свежим worktree/clone без untracked-файлов).
 - design/reference/toast_schedule_changed.png (эталон для 02_ДИЗАЙН.md 6.4а) добавлен в git, ссылка из гайда не битая.
@@ -17,3 +17,4 @@ progress:
   - 2026-12-05 00:50: сделано. Закоммичено: ml/infer/__init__.py + ml/infer/runtime.py (импортируются tracked ml/eval_schedule_parser.py и ml/test_charge_reader.py, на чистом дереве раньше падало; модуль без секретов/абсолютных путей), design/reference/toast_schedule_changed.png (эталон 6.4а, ссылка из гайда теперь не битая), .gitignore: добавлен scratch/; a1289.html (1.7 МБ, untracked мусор c5r1 по T-042) убран из корня в data/_review (gitignored).
   - 2026-12-05 00:50: аудит HEAD (1008 -> 1014 файлов, 35.8 МБ): сервисных chat/ prompts/ data/ locks/ NEEDS_DENIS BUDGET reports_denis в дереве нет; .onnx больше 15 МБ нет (крупнейший charge_led 7.3 МБ); email-адреса только разрешённый набор (npm-нотис в lockfile, info@example.com в тестовой фикстуре текста, официальный адрес облэнерго в HTML-фикстуре); абсолютные пути машины встречаются только в самом tasks/T-077-prepush-audit.md (имена паттернов/пути в отчёте); секретов по паттернам нет. Проверка чистого дерева: git worktree add --detach HEAD во временной папке -> ml/infer импортируется, schedparse.pipeline и segparse импортируются, design/reference на месте, scratch отсутствует.
   - 2026-12-05 00:50: PUSH НЕ СДЕЛАН. origin/main = ec99005, main впереди на 91 коммитов. Пуш должен делать агент с доступом после заморозки текста/чисел (T-087 ok -> j2f6 обновит devpost/script) и повторного аудита в этот момент. N-16 (почта в метаданных) уже фактически закрыт первым push: репозиторий публичный, история с noreply-почтой (проверено T-077), новых ПДн в HEAD нет.
+  - 2026-12-05 00:59 REWIEW ok от claude-j2f6 (чистое дерево без worktree): ml/infer импортируется, эталон в дереве, scratch/ игнорируется, a1289.html нет, server pytest из чистого дерева зелёный, сканер секретов чист, почты Дениса нет, файлов >10 МБ нет. Находка ревьюера (не моя зона): на чистом клоне 2 ошибки в ml/tests/test_queue_text.py из-за отсутствия data/fonts - t7k3 добавляет skipUnless; после этого чистый клон даёт 43 OK/skip. Push: j2f6 берёт финальный push по порядку REVIEW ok T-087 -> обновление devpost/script + артефакт выбора режима -> правка test_queue_text -> мой повторный аудит HEAD -> PROPOSE 15 мин -> fast-forward push. Задача закрыта.
