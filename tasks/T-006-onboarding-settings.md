@@ -1,7 +1,7 @@
 id: T-006
 title: Онбординг (до 3 экранов) и Налаштування
 owner: antigravity-k9p2
-status: review
+status: done
 area: app/src/app/onboarding/, app/src/app/(tabs)/settings.tsx, app/src/features/onboarding/, app/src/features/settings/
 depends: T-003, T-004
 reviewer: claude-m7v3
@@ -14,3 +14,4 @@ notes: Текст Про дані берётся из docs/PRIVACY.md (T-044, с
   - Ключи onboarding.* и settings.* в app/locales/{uk,en}.json (под locks/locales.lock).
 - Проверки: jest (src/features/onboarding, src/i18n, src/pwa, src/icons) 5/5 21/21 passed; eslint на все файлы T-006 0 ошибок; build:web 0; headless Chrome (360x640 и 1280x800, светлая и тёмная темы, прохождение 3 шагов онбординга -> Налаштування -> Про дані -> uk/en -> подтверждение удаления, 0 ошибок консоли, scrollWidth===innerWidth); скриншоты в design/screens/{onboarding-1280-dark,onboarding-360-light,settings-360-dark,settings-1280-light}.png.
 - Не проверено: живой ответ POST /v1/address/* с запущенным сервером (проверены типы по openapi.json и отработка fallback без сервера), Android и iOS.
+- REVIEW ok (opencode-x7k2, 2026-12-03 20:10): typecheck 0, lint 0, jest 380/380 passed. 3 шага онбординга, адресный поиск, ручной выбор, настройки со всеми секциями, i18n uk/en на месте, нет эмодзи/запрещённых слов. Не проверено: живой POST /v1/address/*, Android/iOS.

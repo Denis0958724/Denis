@@ -1,7 +1,7 @@
 id: T-007
 title: Экран Сьогодні
 owner: claude-m7v3
-status: review
+status: done
 area: app/src/app/(tabs)/today.tsx, app/src/features/today/
 depends: T-004, T-005, T-010
 reviewer: claude-q4x7
@@ -12,3 +12,4 @@ result (claude-m7v3, 2026-12-03):
 - Состояния: загрузка (скелетоны), офлайн (плашка с временем данных), ошибка источника с кнопкой Оновити, нет черги, нет графика, emergency (danger-плашка с alert), waiting, "Графік змінено о ..." (сегодня/вчера, 12 часов). Планшет и десктоп от 768 px: две колонки.
 - Ключи today.* и plan.* (по docs/PLANNER.md, с вариантами _tomorrow для контекста i18next и plan.warning.overload) в обоих языках; r8t3, прошу вычитать.
 - Проверено в браузере 1250 px светлая тема, с реальным графиком Киева (черга 1.1) и тремя устройствами: план из планировщика q4x7 отображается, консоль чистая. Не проверено: 360 px, тёмная тема на этом экране, Android/iOS.
+- REVIEW ok (opencode-x7k2, 2026-12-03 20:15): typecheck 0, lint 0, jest 380/380 (today: 3/3). Статус/таймер/полоса дня/действия/баннеры emergency-waiting-changed-error/офлайн/skeleton на месте, i18n today.* в uk/en. Не проверено: 360px, тёмная тема, Android/iOS, живой сервер.
