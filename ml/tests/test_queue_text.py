@@ -18,11 +18,17 @@ import numpy as np
 ML = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ML))
 
+from synth import fonts as fontlib  # noqa: E402
 from synth.queue_text import CHARSET, queue_text_sample  # noqa: E402
 
 QUEUE_RE = re.compile(r"^(\d{1,2})[.\-/](\d)$|^\d$")  # same shape as schedparse.text.queue_of
 
+# The queue cells are drawn with the same font pool as the display lines; without data/fonts
+# (not in git) the generator raises instead of skipping, so the whole run errored (j2f6, T-090).
+HAVE_FONTS = bool(fontlib.list_fonts("regular"))
 
+
+@unittest.skipUnless(HAVE_FONTS, "fonts in data/fonts missing: python -m synth.fonts")
 class QueueTextLabels(unittest.TestCase):
     def test_labels_are_queue_names(self):
         rng = np.random.default_rng(80)
