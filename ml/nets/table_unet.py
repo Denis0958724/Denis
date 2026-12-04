@@ -29,11 +29,11 @@ class TableUNet(nn.Module):
             cin = c
         self.pool = nn.MaxPool2d(2)
         # wide context at the bottom: dilated convolutions see a large part of the table at once
-        self.ctx = nn.Sequential(
-            nn.Conv2d(ch[-1], ch[-1], 3, padding=2, dilation=2, bias=False), nn.BatchNorm2d(ch[-1]), nn.ReLU(inplace=True),
-            nn.Conv2d(ch[-1], ch[-1], 3, padding=4, dilation=4, bias=False), nn.BatchNorm2d(ch[-1]), nn.ReLU(inplace=True),
-            nn.Conv2d(ch[-1], ch[-1], 3, padding=8, dilation=8, bias=False), nn.BatchNorm2d(ch[-1]), nn.ReLU(inplace=True),
-        )
+        def dilated(c: int, d: int) -> list[nn.Module]:
+            return [nn.Conv2d(c, c, 3, padding=d, dilation=d, bias=False), nn.BatchNorm2d(c), nn.ReLU(inplace=True)]
+
+        # Same nine layers in the same order as before, so trained checkpoints load unchanged.
+        self.ctx = nn.Sequential(*dilated(ch[-1], 2), *dilated(ch[-1], 4), *dilated(ch[-1], 8))
         self.up = nn.Upsample(scale_factor=2, mode="nearest")
         self.dec = nn.ModuleList()
         for i in range(len(ch) - 1, 0, -1):

@@ -17,10 +17,9 @@ import cv2
 import numpy as np
 import torch
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, Dataset
-
 from common.utils import ROOT, JsonLog, gpu_lock, load_config, run_dir, seed_everything
 from nets.table_unet import TableUNet
+from torch.utils.data import DataLoader, Dataset
 
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
 STD = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
@@ -127,7 +126,9 @@ def main() -> None:
         log(event="model", params=sum(p.numel() for p in model.parameters()))
         epochs = cfg["train"]["epochs"]
         opt = torch.optim.AdamW(model.parameters(), lr=cfg["train"]["lr"], weight_decay=cfg["train"]["weight_decay"])
-        sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=cfg["train"]["lr"], total_steps=epochs * len(dl_tr), pct_start=0.1)
+        sched = torch.optim.lr_scheduler.OneCycleLR(
+            opt, max_lr=cfg["train"]["lr"], total_steps=epochs * len(dl_tr), pct_start=0.1
+        )
         scaler = torch.amp.GradScaler()
         g = torch.Generator(device=device).manual_seed(cfg["seed"])
         best, t0 = -1.0, time.time()
