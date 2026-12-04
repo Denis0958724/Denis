@@ -132,14 +132,15 @@ def make_seg_parser(models_dir):
 
 
 def parse_schedule_photo(img_rgb: np.ndarray, models_dir) -> ParseResult:
-    """grid parser -> text reader -> network, exactly the mode chosen on train/val of D3."""
-    from schedparse.parse import parse_image, parse_text_image
+    """grid parser -> card grid -> text reader -> network, the mode chosen on train/val of D3.
+
+    The card grid sits between the grid and the text reader: a card layout is more specific than
+    loose text lines, and `parse_image` tries it only when no classic grid was found (T-087).
+    """
+    from schedparse.parse import parse_image
 
     text_reader, seg = _models_for(models_dir)
-    res = parse_image(img_rgb, text_reader=None)
-    if res.queues:
-        return res
-    res = parse_text_image(img_rgb, text_reader)
+    res = parse_image(img_rgb, text_reader=text_reader)
     if res.queues:
         return res
     return seg(img_rgb)

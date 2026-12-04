@@ -124,6 +124,12 @@ def parse_image(img_rgb: np.ndarray, palette_model=None, text_reader=None) -> Pa
     if not parts:
         res.notes.append("table_not_found")
         if text_reader is not None:
+            from schedparse.cards import read_card_grid
+
+            cards = read_card_grid(img_rgb, text_reader)
+            if cards is not None and len(cards.queues) >= 4:
+                cards.notes.extend(res.notes)
+                return cards
             tr = parse_text_image(img_rgb, text_reader)
             if tr.queues:
                 tr.notes.extend(res.notes)
