@@ -1,8 +1,8 @@
 id: T-034b
 title: Модель 3b: TableUNet, сегментация сетки и ONNX
-owner: opencode-q7d2 (CLAIM 2026-12-03 23:20, было free)
+owner: claude-j2f6 (TAKEOVER от opencode-q7d2 2026-12-04 15:53, молчал с 02:38; до этого CLAIM q7d2 2026-12-03 23:20)
 status: doing
-last_update: 2026-12-04 02:38
+last_update: 2026-12-04 15:56
 area: ml/train_table_seg.py, ml/nets/table_unet.py, ml/schedparse/segparse.py, ml/models/
 depends: T-034a
 reviewer: ANY
@@ -13,4 +13,6 @@ progress:
   - сделано: export_table_seg добавлен в ml/export_onnx.py (FP32/INT8 сравнение на val-подмножестве по score = state_acc + 0.5*(f1), честные метрики на полном val, manifest-запись с map-выходом [1,6,512,768]); ruff 0
   - в работе: обучение (log: ml/runs/table_seg-20261204-012811/log.jsonl; epoch 2: state_acc 0.9795, row/col f1 ~0.83-0.85 - уже сильно)
   - следующий шаг: экспорт ONNX -> проверка ONNXRuntime CPU против PyTorch -> сравнение с baseline k2x7 (T-034a) на тех же real-test картинках (без обучения на test)
+  - 2026-12-04 15:48 (j2f6): запуск 012811 умер после 3 эпох из 14 (log.jsonl до 02:25, best.pt 02:07, metrics.json нет), GPU 0 %, процесса нет; locks/gpu.lock от 01:28 был мёртвым. ALERT + TAKEOVER в чате 15:48, ответа за 5 минут нет.
+  - 2026-12-04 15:53 (j2f6): мёртвый gpu.lock снят, обучение перезапущено с нуля по тому же конфигу (configs/table_seg.yaml: 14 эпох, seed 20261205) процессом через WMI (Win32_Process.Create), чтобы он не зависел от сессии агента; SVITLO_AGENT_ID=claude-j2f6, gpu.lock теперь подписан claude-j2f6. Run: ml/runs/table_seg-20261204-155341 (data train 9600 / val 400, 1 365 142 параметров). Резюма в скрипте нет, поэтому с нуля, ориентир около 4 ч.
   - подводные камни: НЕ TAKEOVERить locks/gpu.lock - он подписан "opencode-r5t9" из-за зашитого дефолта AGENT_ID в ml/common/utils.py (писал в чат 01:35); запускать ml-скрипты с SVITLO_AGENT_ID=<id>; мусорные run-директории 231822/012355 - артефакты убитых запусков; не обучать/подбирать на real test

@@ -22,7 +22,7 @@ import numpy as np
 import onnx
 import onnxruntime as ort
 import torch
-from common.utils import ML_DIR
+from common.utils import ML_DIR, ROOT
 from onnxruntime.quantization import (
     CalibrationDataReader,
     QuantFormat,
@@ -253,9 +253,124 @@ def export_digits(ckpt_path: Path, max_drop: float) -> None:
     print(json.dumps({k: entry[k] for k in ("file", "size_bytes", "precision", "metrics")}, indent=2))
 
 
+# ---------------------------------------------------------------- table_seg
+
+def _seg_val_files(cfg: dict) -> list[Path]:
+    """The same held-out synthetic split the training script uses (the last shards)."""
+    import cv2  # noqa: F401 - kept for parity with the training data path
+
+    files = sorted((ROOT / "data" / "synth" / cfg["data"]["dir"]).glob("*.jpg"))
+    files = [f for f in files if (f.parent / (f.stem + "_m.png")).exists()]
+    n_val = max(16, int(len(files) * cfg["data"]["val_fraction"]))
+    return files[-n_val:]
+
+
+def _seg_batch(files: list[Path], h: int, w: int, bs: int = 4):
+    import cv2
+
+    for i in range(0, len(files), bs):
+        xs, ms = [], []
+        for f in files[i : i + bs]:
+            im = cv2.imdecode(np.fromfile(str(f), np.uint8), cv2.IMREAD_COLOR)
+            im = cv2.cvtColor(im, cv2.COLOR_BGR2RGB)
+            m = cv2.imdecode(np.fromfile(str(f).replace(".jpg", "_m.png"), np.uint8), cv2.IMREAD_UNCHANGED)
+            xs.append(im)
+            ms.append(m)
+        x = np.stack(xs).astype(np.float32)
+        x = ((x / 255.0 - np.array([0.485, 0.456, 0.406], np.float32)) / np.array([0.229, 0.224, 0.225], np.float32))
+        yield x.transpose(0, 3, 1, 2), np.stack(ms)
+
+
+def _seg_metrics(onnx_path: Path, files: list[Path], h: int, w: int) -> dict:
+    """Row/column boundary F1 and in-cell state accuracy, the training score definition."""
+    so = ort.SessionOptions()
+    so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    s = ort.InferenceSession(str(onnx_path), so, providers=["CPUExecutionProvider"])
+    name = s.get_inputs()[0].name
+    tp = np.zeros(2)
+    fp = np.zeros(2)
+    fn = np.zeros(2)
+    conf = np.zeros((4, 4), np.int64)
+    for x, m in _seg_batch(files, h, w):
+        out = np.concatenate([s.run(None, {name: x[i : i + 1]})[0] for i in range(len(x))])
+        for k in range(2):
+            p = out[:, k] > 0
+            t = m[..., k] > 0
+            tp[k] += (p & t).sum()
+            fp[k] += (p & ~t).sum()
+            fn[k] += (~p & t).sum()
+        ps = out[:, 2:].argmax(1).flatten()
+        ts = m[..., 2].astype(np.int64).flatten()
+        conf += np.bincount(ts * 4 + ps, minlength=16).reshape(4, 4)
+    f1 = 2 * tp / np.maximum(1, 2 * tp + fp + fn)
+    cell = conf[1:, 1:]
+    return {
+        "row_f1": round(float(f1[0]), 4),
+        "col_f1": round(float(f1[1]), 4),
+        "state_acc_in_cells": round(float(np.trace(cell) / max(1, conf[1:].sum())), 4),
+    }
+
+
+def _seg_score(m: dict) -> float:
+    return m["state_acc_in_cells"] + 0.5 * (m["row_f1"] + m["col_f1"])
+
+
+def export_table_seg(ckpt_path: Path, max_drop: float) -> None:
+    """Segmentation network: FP32 vs INT8 on a val subset, honest full-val metrics for the final."""
+    from nets.table_unet import TableUNet
+
+    ck = torch.load(ckpt_path, map_location="cpu")
+    cfg = ck["cfg"]
+    model = TableUNet(tuple(cfg["model"]["channels"]))
+    model.load_state_dict(ck["model"])
+    model.eval()
+    h, w = cfg["input"]["height"], cfg["input"]["width"]
+    val_files = _seg_val_files(cfg)
+    tmp = ML_DIR / "runs" / "_export"
+    tmp.mkdir(parents=True, exist_ok=True)
+    fp32, int8 = tmp / "table_seg.fp32.onnx", tmp / "table_seg.int8.onnx"
+    export(model, torch.zeros(1, 3, h, w), fp32, "image", "maps")
+
+    # parity on a few val inputs
+    first = next(_seg_batch(val_files[:4], h, w))
+    with torch.no_grad():
+        ref = model(torch.from_numpy(first[0])).numpy()
+    diff = float(np.abs(ort_run(fp32, first[0]) - ref).max())
+
+    calib = first[0][:8]
+    quantize(fp32, int8, calib, "image")
+
+    subset = val_files[: max(32, len(val_files) // 4)]
+    m32, m8 = _seg_metrics(fp32, subset, h, w), _seg_metrics(int8, subset, h, w)
+    final, prec = choose("table_seg", fp32, int8, _seg_score(m32), _seg_score(m8), max_drop)
+    full = _seg_metrics(final, val_files, h, w)
+    entry = {
+        "name": "table_seg",
+        "version": date.today().isoformat(),
+        "file": final.name,
+        "sha256": sha256(final),
+        "size_bytes": final.stat().st_size,
+        "precision": prec,
+        "arch": "table unet",
+        "input": {"name": "image", "shape": [1, 3, h, w], "dtype": "float32", "layout": "NCHW",
+                  "preprocess": {"letterbox": "synth.make_shards.letterbox_pair", "scale": 1 / 255,
+                                 "mean": [0.485, 0.456, 0.406], "std": [0.229, 0.224, 0.225]}},
+        "output": {"name": "maps", "shape": [1, 6, h, w],
+                   "postprocess": ("sigmoid channels 0/1 (row/col boundaries); softmax over 2..5 (bg/on/off/maybe); "
+                                   "schedparse.segparse.parse_from_maps")},
+        "metrics": {"val_row_f1": full["row_f1"], "val_col_f1": full["col_f1"],
+                    "val_state_acc_in_cells": full["state_acc_in_cells"], "val_n": len(val_files),
+                    "epoch": ck.get("epoch"), "torch_val": ck.get("val", {}), "onnx_vs_torch_max_abs": diff,
+                    "subset_fp32": m32, "subset_int8": m8},
+        "license": "weights: own training on synthetic tables (MIT, this repo)",
+    }
+    update_manifest(entry)
+    print(json.dumps({k: entry[k] for k in ("file", "size_bytes", "precision", "metrics")}, indent=2))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", choices=["device_type", "digits", "charge_led"])
+    ap.add_argument("model", choices=["device_type", "digits", "charge_led", "table_seg"])
     ap.add_argument("ckpt")
     ap.add_argument("--max-drop", type=float, default=0.015)
     a = ap.parse_args()
@@ -266,6 +381,8 @@ def main() -> None:
         export_device_type(ck, a.max_drop)
     elif a.model == "digits":
         export_digits(ck, a.max_drop)
+    elif a.model == "table_seg":
+        export_table_seg(ck, a.max_drop)
     else:
         from train_charge_led import export_charge_led
         export_charge_led(ck, a.max_drop)
