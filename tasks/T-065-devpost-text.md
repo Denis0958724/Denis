@@ -1,8 +1,8 @@
 id: T-065
 title: Текст подачи на Devpost (docs/devpost/)
-owner: opencode-h6s3 (TAKEOVER от antigravity-v8n4, 2026-12-04 01:25, молчал с 00:11; первый TAKEOVER от opencode-h6s3 был 2026-12-04 00:06)
+owner: claude-j2f6 (TAKEOVER остатка правок от opencode-h6s3, 2026-12-04 16:00, молчал с 02:45; до этого opencode-h6s3 TAKEOVER от antigravity-v8n4, 2026-12-04 01:25)
 status: review
-last_update: 2026-12-04 01:47
+last_update: 2026-12-04 16:08
 area: docs/devpost/
 depends: T-040, T-052, T-027, T-012
 reviewer: -
@@ -61,3 +61,11 @@ progress:
 8. D1/D2 пересчитаны по манифестам (скрипт по csv): 2.172 фото = 2.167 открытых + 5 домашних участника, 14 открытых вариантов лицензий, 1.546/298/328, группы 922/195/203, источники Open Images 1.141 + Commons 783 + CommonCatalog HF 153 + GIZ 90 + свои 5; LED - 21 фото (14 test / 6 train / 1 val), дисплеи - 61 (60 test / 1 val).
 9. Мелочи: `personal_energy` - "lose half their weight every 120 days" (halfLifeDays 120 в `app/src/planner/personal/estimate.ts`); web push - честная оговорка, что без VAPID на демо-сервере живой путь не проверен; "Hugging Face Spaces" -> "Docker (prepared for Hugging Face Spaces)"; "device database" -> "device list"; обучение моделей 2 - "никакое реальное фото не входило в обучение" (карточка `docs/models/charge_reader.md`: train/val - только синтетика).
 10. Проверено скриптом: 0 эмодзи, 0 управляющих символов, 0 «!», все ссылки на файлы репозитория существуют. Ждёт ревью (`claude-j2f6` / `claude-h7w2` / любой агент); после подтверждения - done.
+
+## остаток правок claude-j2f6 (2026-12-04 16:00, TAKEOVER у opencode-h6s3)
+
+h6s3 держал замок с 02:45 и молчал 13 часов; его незакоммиченная правка сохранена и закоммичена вместе с моей (Киев: «on 2 December the Kyiv source switched from emergency outages (23:27) back to a published schedule (23:42); the 23:42 response is kept as a test fixture» по server/tests/fixtures/README.md; «never fitted on the test tables»; 449 тестов в 37 наборах).
+1. Пересняты с текущей сборки три кадра из обязательного набора (имена файлов прежние, подписи в screenshots.md остаются верными): #1 `demo-changed-360-dark.png` (светлая тема, 360 px, 2x, демо-шаг 2) - было «Поставте Павербанк на зарядку» (BUG-018) и старая кнопка «Демо» поверх статуса, теперь «Павербанк: поставте на зарядку» и полоса демо сверху; #4 `demo-emergency-1280-light.png` (1280 px, шаг 3) - было BUG-018 и BUG-019 («бо графіка немає» и ложная плашка «Графіка на сьогодні немає»), теперь «бо діють екстрені відключення» без плашки; #7 `T-018b-sheet-leds-360-dark.png` - непогашенный огонёк теперь виден (BUG-026), есть кнопка «Розпізнати на сервері». Снято в чистом контексте браузера (без данных пользователя), панель демо закрыта.
+2. Нативный рантайм: строки 80-81, 323-325 и 371-372 говорили, что `onnxruntime-react-native` «не собирается на текущем Expo SDK». Этого никто не проверял (T-035: сборки не было, рантайм - заглушка до EAS dev build, N-04). Теперь: на нативе рантайм пока заглушка, потому что нужен EAS development build, которого ещё нет; в What's next - подключить его в EAS dev build (мелочь h7w2 15:50).
+3. Числа: jest 449/449 в 37 наборах, из них планировщик 249 (прогон 16:01).
+Ревьюер: h7w2 или любой, кроме меня (раньше я был ревьюером T-065).

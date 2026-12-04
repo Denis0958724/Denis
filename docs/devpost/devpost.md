@@ -14,8 +14,9 @@ Everything below is written from the state of the repository.
 ## Inspiration
 
 Ukraine runs rolling hourly blackout schedules. The schedule for a given queue is published in
-advance and then rewritten during the same day: in our saved responses one Kyiv queue moves from
-an emergency notice at 23:27 to a published schedule at 23:42. A person with a power station, a
+advance and then rewritten during the same day: on 2 December the Kyiv source switched from
+emergency outages (23:27) back to a published schedule (23:42); the 23:42 response is kept as a
+test fixture. A person with a power station, a
 power bank, a router and a laptop has to answer three questions every morning: what can I charge
 right now, how long will each device last without mains power, and what do I do when the schedule
 changes while I am asleep.
@@ -76,9 +77,9 @@ charge history, manual days and preferences stay on the device). Notifications a
 expo-notifications (local on mobile, scheduled from the cached schedule) plus Expo Push and
 Web Push with VAPID for schedule changes; the live Web Push path still needs VAPID keys on the
 demo server, so it is not verified end to end yet. On-device ML inference runs through
-`onnxruntime-web` (WASM) in the browser; because `onnxruntime-react-native` does not yet build
-out of the box on current Expo SDK, native builds fall back to manual input or an explicit
-"Recognize on the server" button. The server path never runs automatically: a photo leaves the
+`onnxruntime-web` (WASM) in the browser. On native builds the `onnxruntime-react-native` runtime
+is still a stub, because it needs an EAS development build that we have not produced yet, so
+they fall back to manual input or an explicit "Recognize on the server" button. The server path never runs automatically: a photo leaves the
 device only when the user taps that button, is processed in request memory, and is never
 written to disk or to logs.
 
@@ -223,7 +224,7 @@ power bank.
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
 240 real tables from 6 utilities is built and annotated. The classical baseline (OpenCV grid
 detection, colour rules and a text fallback with our own digit reader) is rule-based and was never
-fitted on the tables: on the 52 held-out test tables it finds the table in every case and reads
+fitted on the test tables: on the 52 held-out test tables it finds the table in every case and reads
 **61.6 % of the cells** correctly, and a whole queue is read without a single mistake in 44.7 %
 of them. The target of 97 % correct cells is **not met**. The per-provider spread is large (test
 split): Sumy 87.5 %, Lviv 43.0 %, Chernihiv 27.5 % of cells, and Volyn 100 % - though for Volyn the
@@ -294,8 +295,8 @@ logs, and the temporary photo is discarded when leaving the screen. The policy i
 
 ### Tests
 
-As of 2026-12-04: 289 backend tests (`pytest server/tests`, `ruff` clean) and 446 client tests
-across 36 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
+As of 2026-12-04: 289 backend tests (`pytest server/tests`, `ruff` clean) and 449 client tests
+across 37 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
 (`tsc --noEmit` clean) and a clean ESLint run. Schedule parsers are tested against saved
 fixtures, the planner against real schedules, i18n against forbidden terms and tone rules, and
 the models against held-out test splits that are never used for tuning.
@@ -319,9 +320,9 @@ the models against held-out test splits that are never used for tuning.
   failure modes: counting lit LED segments, reading digits on a seven-segment display, and
   reading a battery percentage from a screenshot. For the display mode we generate synthetic
   seven-segment renders and train a small CRNN, because there are almost no real examples.
-- **A native ONNX runtime on Expo is not ready.** `onnxruntime-react-native` does not build out
-  of the box on the current Expo SDK, so the browser runtime and the server-side fallback
-  carry the first release, and the native build follows.
+- **A native ONNX runtime on Expo is not ready.** `onnxruntime-react-native` is a native module,
+  so it only runs in an EAS development build, which we have not produced yet. The browser
+  runtime and the server-side fallback carry the first release, and the native build follows.
 - **Nobody can read the schedules from one screenshot.** The queue headers are text in
   different layouts, the hours are columns with different widths, and some utilities publish
   a table where the cell meaning is only in the fill color. We detect the grid geometrically
@@ -367,8 +368,7 @@ the models against held-out test splits that are never used for tuning.
   digit reader on synthetic schedule tables and put the parser into the app.
 - Collect more real photos of the rare classes (charging stations and UPS units) under open
   licenses, because that is what holds `device_type` below the 0.90 top-1 target.
-- Connect `onnxruntime-react-native` to the native mobile builds once Expo SDK compatibility
-  lands.
+- Connect `onnxruntime-react-native` to the native mobile builds in an EAS development build.
 - Parse the remaining image-only regions and extend automatic coverage, region by region,
   keeping the coverage table honest.
 - Add a family mode: one shared set of devices for an apartment.
