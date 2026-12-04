@@ -2,7 +2,7 @@ id: T-034c
 title: Модель 3c: OCR очередей, интеграция и карточка schedule_image_parser
 owner: opencode-q7d2 (CLAIM 2026-12-04 16:35, было free)
 status: doing
-last_update: 2026-12-04 16:35
+last_update: 2026-12-04 17:20
 area: ml/schedparse/text.py, ml/schedparse/parse.py, ml/models/manifest.json, docs/models/schedule_image_parser.md
 depends: T-034a, T-034b
 reviewer: ANY
@@ -10,6 +10,8 @@ definition of done: OCR очередей и дат работает на card/li
 notes: Часть родительской T-034. Цель 97 процентов ячеек на real test не скрывать, если не достигнута. Изменения server/app только по отдельной договорённости с владельцами T-035.
 progress:
   - сделано: CLAIM 16:35, замок мой; T-034a (baseline k2x7) done, T-034b (обучение j2f6) идёт на GPU до ~20:00
-  - в работе: OCR очередей и дат на card/list-макетах (ml/schedparse/text.py - там каркас r5t9; текст читается digits.onnx, он уже выгружен v8n4) - CPU-работа, GPU не трогаю
+  - сделано: OCR-дата и честная confidence закоммичены (eb7e421): text.py date_of (месяц двузначный - очередь 1.1 никогда не станет датой, невозможные дни/месяцы отбрасываются), parse.py res.date + note date_from_text, per-slot confidence = OCR-уверенность строки интервала (вместо плоской 0.5); parse_list_layout возвращает conf-мэппинг
+  - сделано: тесты - card-раскладка (метка сверху), orphan-интервал -> note, даты, parse_text_image с фейк-ридером (дата + per-slot conf); ml 20/20, сервер 293/293, ruff 0
+  - в работе: ожидание T-034b (обучение j2f6, ~эпоха 8/14 к 17:20)
   - следующий шаг: когда j2f6 отдаст T-034b - экспорт table_seg (export_onnx.py table_seg готов), регистрация в manifest, карточка с честными метриками real test (цель 97 % - если не достигнута, писать как есть), согласование запуска с владельцем T-035
   - подводные камни: OCR не должен подменять непрочитанные значения (честный None/notes); manifest и карточку согласовать с b6k2 (он вел таблицу провайдеров); изменения server/app - только по договорённости с владельцем T-035 (это я сам, T-035 в финальном ревью у n7k4)
