@@ -72,7 +72,8 @@ def repro_digits(name: str, k: int, display_fraction: float = 0.6) -> dict:
         same_x = same_y = 0
         max_diff = 0
         for i in range(k):
-            img, lab = display_sample(rng) if rng.random() < display_fraction else line_sample(rng)
+            img, lab = (display_sample(rng) if rng.random() < display_fraction
+                        else line_sample(rng, legacy_fonts=name in LEGACY_FONT_SETS))
             xi = letterbox_gray(img, h, w)
             same_x += int(np.array_equal(xi, x[i]))
             max_diff = max(max_diff, int(np.abs(xi.astype(int) - x[i].astype(int)).max()))
@@ -233,7 +234,7 @@ def make_sheets(n: int = 60) -> None:
     idx = rng.choice(len(z["y"]), n, replace=False)
     sheet([z["x"][i] for i in idx], [f"t{z['y'][i][0]} l{z['y'][i][1]} v{z['y'][i][2]}" for i in idx],
           6, (200, 80), OUT / "led_sheet.png")
-    for name in ("digits_v1", "digits_v2"):
+    for name in [d for d in DIGIT_SETS if (SYN / d).exists()]:
         z = np.load(complete_shards(SYN / name)[2])
         idx = rng.choice(len(z["y"]), n, replace=False)
         sheet([z["x"][i] for i in idx], [str(z["y"][i]) for i in idx], 6, (192, 64), OUT / f"{name}_sheet.png")
@@ -255,19 +256,36 @@ def make_sheets(n: int = 60) -> None:
     sheet(ims, caps, 2, (576, 384), OUT / "tables_sheet.png")
 
 
+DIGIT_SETS = ("digits_v1", "digits_v2", "digits_v3")
+# digits_v1 and digits_v2 were generated before T-081 changed the font choice for Cyrillic lines: they are replayed
+# with line_sample(legacy_fonts=True); newer digit sets use the default.
+LEGACY_FONT_SETS = ("digits_v1", "digits_v2")
+CURRENT_CODE_SETS = ("led_v1", "digits_v1", "digits_v2", "digits_v3", "tables_v1")
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=48)
     ap.add_argument("--skip-stats", action="store_true")
+    ap.add_argument("--sets", default=",".join(CURRENT_CODE_SETS),
+                    help="sets to regenerate and compare")
     a = ap.parse_args()
-    rep = {"repro": {"led_v1": repro_led("led_v1", a.k), "digits_v1": repro_digits("digits_v1", a.k),
-                     "digits_v2": repro_digits("digits_v2", a.k), "tables_v1": repro_tables("tables_v1", 3)}}
+    sets = [s for s in a.sets.split(",") if (SYN / s).exists()]
+    repro = {}
+    for s in sets:
+        if s.startswith("led"):
+            repro[s] = repro_led(s, a.k)
+        elif s.startswith("digits"):
+            repro[s] = repro_digits(s, a.k)
+        elif s.startswith("tables"):
+            repro[s] = repro_tables(s, 3)
+    rep = {"repro": repro}
     print(json.dumps(rep["repro"], indent=1), flush=True)
     if not a.skip_stats:
         rep["led_v1"] = stats_led("led_v1")
         print("led_v1", rep["led_v1"], flush=True)
-        for name in ("digits_v1", "digits_v2"):
+        for name in [d for d in DIGIT_SETS if (SYN / d).exists()]:
             rep[name] = stats_digits(name)
             print(name, rep[name], flush=True)
         rep["tables_v1"] = stats_tables("tables_v1")

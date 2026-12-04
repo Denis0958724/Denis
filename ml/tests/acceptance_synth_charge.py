@@ -45,7 +45,7 @@ def test_same_seed_gives_the_same_bytes() -> None:
         assert a[1:] == b[1:], f"{name}: labels differ between two runs with one seed"
 
 
-def _regen_rows(kind: str, seed: int, idx: int, n: int):
+def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = False):
     """Replay the first n samples of shard idx exactly as synth.make_shards did."""
     rng = np.random.default_rng([seed, idx])
     xs, ys = [], []
@@ -60,7 +60,8 @@ def _regen_rows(kind: str, seed: int, idx: int, n: int):
     from synth.display import letterbox_gray
 
     for _ in range(n):
-        img, lab = display_sample(rng) if rng.random() < DIGITS_FRAC else line_sample(rng)
+        # digits_v1/v2 predate T-081 (font choice for Cyrillic lines): replay them with the legacy font list
+        img, lab = display_sample(rng) if rng.random() < DIGITS_FRAC else line_sample(rng, legacy_fonts=legacy_fonts)
         xs.append(letterbox_gray(img, 64, 192))
         ys.append(lab)
     return np.stack(xs), np.array(ys)
@@ -107,7 +108,7 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
             if not ok:
                 bad_contract.append(f"{name} shard_{idx:04d}: shape/dtype/label contract violated")
             # reproducibility: first 4 rows must be byte-identical to a fresh replay
-            rx, ry = _regen_rows(kind, seed, idx, 4)
+            rx, ry = _regen_rows(kind, seed, idx, 4, legacy_fonts=name in ("digits_v1", "digits_v2"))
             if not (np.array_equal(x[:4], rx) and np.array_equal(y[:4], ry)):
                 stale.append(f"{name} shard_{idx:04d}")
     assert not bad_contract, f"contract violations: {bad_contract[:10]}"

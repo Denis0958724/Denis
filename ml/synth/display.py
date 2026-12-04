@@ -272,10 +272,11 @@ def line_fonts(text: str) -> list:
     return fonts + fontlib.list_fonts("lcd") if text.isascii() else fonts
 
 
-def line_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+def line_sample(rng: np.random.Generator, legacy_fonts: bool = False) -> tuple[np.ndarray, str]:
+    """legacy_fonts=True replays the font choice used for digits_v1 and digits_v2 (made before T-081, every font for
+    every line): pass it only to regenerate those stored sets byte for byte."""
     s, label = _line_text(rng)
-    # digits_v1 and digits_v2 were made before T-081 with every font for every line (code up to 7901861)
-    fp = _pick(rng, line_fonts(s))
+    fp = _pick(rng, fontlib.list_fonts("regular") + fontlib.list_fonts("lcd") if legacy_fonts else line_fonts(s))
     dark_bg = rng.random() < 0.45
     bg = tuple(int(v) for v in (rng.integers(0, 50, 3) if dark_bg else rng.integers(190, 256, 3)))
     fg = tuple(int(v) for v in (rng.integers(190, 256, 3) if dark_bg else rng.integers(0, 80, 3)))
