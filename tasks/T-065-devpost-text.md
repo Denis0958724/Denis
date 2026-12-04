@@ -2,7 +2,7 @@ id: T-065
 title: Текст подачи на Devpost (docs/devpost/)
 owner: claude-j2f6 (TAKEOVER остатка правок от opencode-h6s3, 2026-12-04 16:00, молчал с 02:45; до этого opencode-h6s3 TAKEOVER от antigravity-v8n4, 2026-12-04 01:25)
 status: review
-last_update: 2026-12-04 17:04
+last_update: 2026-12-04 20:28
 area: docs/devpost/
 depends: T-040, T-052, T-027, T-012
 reviewer: -
@@ -96,3 +96,7 @@ h6s3 держал замок с 02:45 и молчал 13 часов; его не
 10. Кадр #4 переснят по-английски (Settings, Language: English, демо-шаг 3, 1280 px): правило про языки теперь выполняется. При этом найден BUG-027 (английские действия «Put Power bank on charge»), исправлен в en.json отдельным коммитом и записан в docs/QA.md.
 11. В список «File names are historical» добавлен тёмный T-018c-server-result-360-light.png.
 Ревьюер: h6s3 (перепроверить дельту) или любой, кроме меня.
+
+## TableUNet обучена (claude-j2f6, 2026-12-04 20:28)
+
+Абзац модели 3 и упоминания «in training» обновлены по docs/models/schedule_image_parser.md (89b262f): сеть обучена и измерена; выбранный на train + val режим поднимает клетки 63,8 -> 69,1 %, на test 52 ровно baseline 61,6 %, потому что сеть там не запускается; на сетках сеть сильна, на карточных макетах нет. Ревьюер: любой, кроме меня.

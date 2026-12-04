@@ -120,9 +120,8 @@ light) survive.
 ### The models
 
 Five models, each with its own dataset card and model card in [docs/models/](docs/models/) and
-[docs/datasets/](docs/datasets/). Four are finished and measured; the fifth has a measured
-classical baseline while its learned model is still in training. The numbers below are only the
-ones we actually measured.
+[docs/datasets/](docs/datasets/). All five are measured; the fifth (schedule photos) is not in the
+app yet and is below its target. The numbers below are only the ones we actually measured.
 
 **Model 4 - `outage_text` (server, ONNX).** Classifies a post from an official utility channel
 into five types (`new_schedule`, `schedule_change`, `emergency_outage`, `restoration`,
@@ -221,7 +220,7 @@ likely types. With top-3 at 0.92 the right type is almost always one tap away. T
 confusions are honest ones: a black UPS box looks like a router, a phone in a hand looks like a
 power bank.
 
-**Model 3 - `schedule_image_parser` (on device, baseline measured, learned model in training).**
+**Model 3 - `schedule_image_parser` (on device, measured, not in the app yet).**
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
 240 real tables from 6 utilities is built and annotated. The classical baseline (OpenCV grid
 detection, colour rules and a text fallback with our own digit reader) is rule-based and was never
@@ -230,10 +229,18 @@ fitted on the test tables: on the 52 held-out test tables it finds the table in 
 of them. The target of 97 % correct cells is **not met**. The per-provider spread is large (test
 split): Sumy 87.5 %, Lviv 43.0 %, Chernihiv 27.5 % of cells, and Volyn 100 % - though for Volyn the
 ground truth is our own automatic colour annotation, so 100 % means "the parser agrees with it",
-not an independent truth. A trained TableUNet segmentation is in training, the digit reader will
-be fine-tuned on synthetic schedule tables, and the parser is not in the app yet. We do not quote
-numbers we have not measured. The model card has the same numbers by split and the per-provider
-table for all 240 tables.
+not an independent truth.
+
+The learned part is a small segmentation network (TableUNet, 1.37 M parameters, `table_seg.onnx`,
+INT8, 1.43 MB) trained only on synthetic tables. On 400 synthetic validation tables it finds row
+boundaries with F1 0.90 and column boundaries with F1 0.89 and reads 98 % of the cell states. On
+real photos it is strong on grid tables (Khmelnytskyi 81 % of cells against 62 % for the classical
+parser on the train split) and fails on card layouts it never saw. We chose how to combine it with
+the classical parser on the train and validation tables only: grid first, then the text reader,
+then the network when neither finds a table. That raises cell accuracy from 63.8 % to 69.1 % on
+train and validation, but on the 52 held-out test tables the result is exactly the baseline's
+61.6 %, because the classical parser finds every test table and the network never runs. We report
+that as it is: no gain on the held-out test. The model card has every number by split and provider.
 
 ### Datasets and licensing
 
@@ -328,7 +335,8 @@ the models against held-out test splits that are never used for tuning.
   different layouts, the hours are columns with different widths, and some utilities publish
   a table where the cell meaning is only in the fill color. We detect the grid geometrically
   and classify cells, and the measured baseline still reads 61.6 % of the cells correctly on
-  the held-out tables against our 97 % target; the trained segmenter is still in training.
+  the held-out tables against our 97 % target; the trained segmenter helps only on grid tables
+  the classical detector misses, and the held-out test has none of those.
 
 ## Accomplishments that we are proud of
 
@@ -365,8 +373,9 @@ the models against held-out test splits that are never used for tuning.
 
 ## What's next
 
-- Finish Model 3 (`schedule_image_parser`): train the TableUNet segmentation, fine-tune the
-  digit reader on synthetic schedule tables and put the parser into the app.
+- Finish Model 3 (`schedule_image_parser`): route grid tables to the network and card layouts to
+  the text reader, fine-tune the digit reader on synthetic schedule tables, and put the parser
+  into the app.
 - Collect more real photos of the rare classes (charging stations and UPS units) under open
   licenses, because that is what holds `device_type` below the 0.90 top-1 target.
 - Connect `onnxruntime-react-native` to the native mobile builds in an EAS development build.
