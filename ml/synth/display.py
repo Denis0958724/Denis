@@ -264,9 +264,18 @@ def _line_text(rng: np.random.Generator) -> tuple[str, str]:
     return s, label
 
 
+def line_fonts(text: str) -> list:
+    """Fonts allowed for a text line. The 'lcd' fonts (ShareTechMono, VT323) have no Cyrillic: a Cyrillic word
+    drawn with them becomes .notdef boxes that look like '0' but are not in the label (T-081). They are used for
+    ASCII-only lines; every 'regular' font covers Cyrillic (checked in ml/tests/test_synth_fonts.py)."""
+    fonts = fontlib.list_fonts("regular")
+    return fonts + fontlib.list_fonts("lcd") if text.isascii() else fonts
+
+
 def line_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
     s, label = _line_text(rng)
-    fp = _pick(rng, fontlib.list_fonts("regular") + fontlib.list_fonts("lcd"))
+    # digits_v1 and digits_v2 were made before T-081 with every font for every line (code up to 7901861)
+    fp = _pick(rng, line_fonts(s))
     dark_bg = rng.random() < 0.45
     bg = tuple(int(v) for v in (rng.integers(0, 50, 3) if dark_bg else rng.integers(190, 256, 3)))
     fg = tuple(int(v) for v in (rng.integers(190, 256, 3) if dark_bg else rng.integers(0, 80, 3)))
