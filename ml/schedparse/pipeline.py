@@ -71,6 +71,29 @@ def _ctc_greedy(lp: np.ndarray) -> list[int]:
     return out
 
 
+def _decode_ctc(lp: np.ndarray, charset: str) -> tuple[str, float]:
+    """Best-path CTC decode with an honest confidence: the minimum per-character probability.
+
+    The bug this replaces (found in the T-087 review): the decoder collapsed the symbols first and
+    then indexed the probability matrix with those collapsed positions, so the confidence came from
+    the wrong timesteps and was ~0 even for a clean read, and `cell_confidence_min` of a card parse
+    was 0. Here the loop walks the real timesteps, collapses repeats as it goes, and keeps the max
+    probability of each emitted character.
+    """
+    idx = lp.argmax(-1)
+    pmax = np.exp(lp.max(-1))
+    chars: list[str] = []
+    confs: list[float] = []
+    prev = 0
+    for t, i in enumerate(idx):
+        i = int(i)
+        if i != 0 and i != prev and i - 1 < len(charset):
+            chars.append(charset[i - 1])
+            confs.append(float(pmax[t]))
+        prev = i
+    return "".join(chars), (min(confs) if confs else 0.0)
+
+
 def _digits_entry_name(models_dir) -> str:
     """The table-tuned digit reader when the manifest has it (T-080), the display reader otherwise."""
     try:
@@ -112,12 +135,7 @@ def make_digits_reader(models_dir):
         logprobs = session.run(None, {iname: x})[0]
         out = []
         for lp in logprobs:
-            idx = _ctc_greedy(lp)
-            prob = np.exp(lp)
-            best = [float(prob[t, i]) for t, i in enumerate(idx) if i != 0]
-            text = "".join(charset[i - 1] for i in idx if i - 1 < len(charset))
-            conf = min(best) if best else 0.0
-            out.append((text, conf))
+            out.append(_decode_ctc(lp, charset))
         return out
 
     return reader
