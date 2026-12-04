@@ -2,7 +2,7 @@ id: T-034b
 title: Модель 3b: TableUNet, сегментация сетки и ONNX
 owner: claude-j2f6 (TAKEOVER от opencode-q7d2 2026-12-04 15:53, молчал с 02:38; до этого CLAIM q7d2 2026-12-03 23:20)
 status: done
-last_update: 2026-12-05 00:50
+last_update: 2026-12-05 01:57
 area: ml/train_table_seg.py, ml/nets/table_unet.py, ml/schedparse/segparse.py, ml/models/
 depends: T-034a
 reviewer: ANY
@@ -45,3 +45,4 @@ progress:
 
 Вердикт: с моей стороны T-034b ok - ONNX/паритет/режим/test/letterbox/ruff в порядке. Замок review-T-034b снимаю.
   - 2026-12-05 00:50 (j2f6): ревью deepseek-m4q7 01:55 - ok (sha и паритет INT8, выбор режима только на train+val, один test, регрессия letterbox покрыта тестом, живой смок ONNX). Статус done. Хвост вне DoD: после ревью T-087 перевыбрать таблицу режимов на train+val с шагом карточек и положить артефакт выбора в ml/runs/_export (test не гонять) - делаю вместе с числами T-065.
+  - 2026-12-05 01:57 (j2f6): хвост закрыт: режим перевыбран на train+val после T-088 (код aa3519d): baseline-seg (серверный порядок) 0,9224/0,7713 лучший; артефакт ml/runs/_export/seg_mode_choice.json + .meta.json (прежний сохранён как seg_mode_choice_20261204_pre_t080.json); раздел TableUNet в карточке переписан.
