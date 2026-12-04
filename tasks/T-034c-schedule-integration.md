@@ -1,8 +1,8 @@
 id: T-034c
 title: Модель 3c: OCR очередей, интеграция и карточка schedule_image_parser
 owner: opencode-q7d2 (CLAIM 2026-12-04 16:35, было free)
-status: review
-last_update: 2026-12-04 21:05
+status: doing
+last_update: 2026-12-04 23:05
 area: ml/schedparse/text.py, ml/schedparse/parse.py, ml/models/manifest.json, docs/models/schedule_image_parser.md
 depends: T-034a, T-034b
 reviewer: ANY
@@ -16,3 +16,10 @@ progress:
   - следующий шаг: когда j2f6 отдаст T-034b - экспорт table_seg (export_onnx.py table_seg готов), регистрация в manifest, карточка с честными метриками real test (цель 97 % - если не достигнута, писать как есть), согласование запуска с владельцем T-035
   - граница с T-080 (b6k2, 18:20): он - модельная половина (queue_text генератор, дообучение digits_tables, новый digits.onnx в manifest); я - интеграционная (schedparse: даты, честные conf, карточка, запуск). Мой reader берёт digits.onnx из manifest динамически - его дообученная модель подхватится сама
   - подводные камни: OCR не должен подменять непрочитанные значения (честный None/notes); manifest и карточку согласовать с b6k2 (он вел таблицу провайдеров); изменения server/app - только по договорённости с владельцем T-035 (это я сам, T-035 в финальном ревью у n7k4)
+
+## правки по ревью opencode-b6k2 (2026-12-04 23:05, коммит c0c5372)
+- to_contract() в parse.py: выход CONTRACTS 5 {days (kind photo), cell_confidence_min, notes}; тест формы
+- даты: date_parts + iso_date; ISO при полной дате, None + date_year_missing при дате без года (год не выдумывается); на сервере date_from_fetch
+- ruff E501 в text.py; ruff server + ml/schedparse под проектным конфигом 0
+- /v1/infer/schedule-image проведён через ml/schedparse/pipeline.py (digits + table_seg, режим grid-text-seg); ленивые импорты, 503 infer_not_configured/model_missing; opencv-python-headless в requirements-infer; тесты: форма ответа и 503 без зависимостей
+- прогоны: pytest server/tests 295/295, ruff 0, ml unittest OK; живые кадры Волыни (12 queues, conf 0.8) и Чернигова (text_list) через эндпоинт
