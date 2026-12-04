@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import unittest
+import unittest.mock
 from itertools import pairwise
 
 import numpy as np
@@ -11,10 +12,12 @@ from schedparse.parse import (
     _day_layout,
     compress,
     default_queue_names,
+    parse_text_image,
     to_schedule_days,
 )
 from schedparse.text import (
     TextLine,
+    date_of,
     intervals_to_slots,
     parse_list_layout,
     queue_of,
@@ -83,12 +86,68 @@ class TextFallbackTests(unittest.TestCase):
 
     def test_interval_is_assigned_to_queue_label_on_the_left(self) -> None:
         lines = [
-            TextLine(x=0, y=0, w=30, h=10, text="1.1"),
-            TextLine(x=50, y=0, w=150, h=10, text="02:0018:30"),
+            TextLine(x=0, y=0, w=30, h=10, text="1.1", conf=0.9),
+            TextLine(x=50, y=0, w=150, h=10, text="02:0018:30", conf=0.8),
         ]
-        queues, notes = parse_list_layout(lines)
+        queues, conf, notes = parse_list_layout(lines)
         self.assertEqual(queues, {"1.1": [(120, 1110)]})
+        self.assertEqual(conf, {(120, 1110): 0.8})
         self.assertEqual(notes, [])
+
+    def test_interval_is_assigned_to_the_card_label_above_it(self) -> None:
+        # Card layout: "2.1" is a heading, the interval line sits under it, slightly off-centre.
+        lines = [
+            TextLine(x=100, y=0, w=30, h=10, text="2.1", conf=0.9),
+            TextLine(x=140, y=20, w=150, h=10, text="09:0013:00", conf=0.75),
+        ]
+        queues, _conf, notes = parse_list_layout(lines)
+        self.assertEqual(queues, {"2.1": [(540, 780)]})
+        self.assertEqual(notes, [])
+
+    def test_interval_without_a_label_is_reported_not_guessed(self) -> None:
+        lines = [TextLine(x=50, y=0, w=150, h=10, text="09:0013:00", conf=0.8)]
+        queues, conf, notes = parse_list_layout(lines)
+        self.assertEqual(queues, {})
+        self.assertEqual(conf, {})
+        self.assertEqual(notes, ["orphan_interval 540-780"])
+
+    def test_dates_are_read_only_when_unambiguous(self) -> None:
+        self.assertEqual(date_of("05.12"), "05.12")
+        self.assertEqual(date_of("5.12.2026"), "5.12.2026")
+        self.assertIsNone(date_of("1.1"))  # a queue label, not a date
+        self.assertIsNone(date_of("13.13"))  # month 13 does not exist
+        self.assertIsNone(date_of("0.12"))  # day 0 does not exist
+        self.assertIsNone(date_of("графік"))  # letters are not in the charset anyway
+
+    def test_parse_text_image_takes_date_and_honest_confidence(self) -> None:
+        img = np.zeros((60, 400, 3), np.uint8)
+        lines = [
+            TextLine(x=0, y=0, w=60, h=10, text="05.12", conf=0.95),
+            TextLine(x=0, y=20, w=30, h=10, text="1.1", conf=0.9),
+            TextLine(x=40, y=20, w=150, h=10, text="15:0018:00", conf=0.6),
+            TextLine(x=40, y=40, w=150, h=10, text="18:0021:00", conf=0.99),
+        ]
+
+        def reader(crops):
+            return [(t.text, t.conf) for t in lines]
+
+        with unittest.mock.patch("schedparse.text.detect_lines", return_value=lines):
+            res = parse_text_image(img, reader)
+        self.assertEqual(res.layout, "text_list")
+        self.assertEqual(res.date, "05.12")
+        self.assertIn("date_from_text=05.12", res.notes)
+        self.assertEqual(res.queues["1.1"], intervals_to_slots([(900, 1080), (1080, 1260)]))
+        # the confidence of each slot is the confidence of the line it was read from
+        self.assertEqual(res.confidence["1.1"][30], 0.6)   # 15:00-15:30 came from the 0.6 line
+        self.assertEqual(res.confidence["1.1"][36], 0.99)  # 18:00-18:30 came from the 0.99 line
+        self.assertTrue(all(0.0 <= v <= 1.0 for v in res.confidence["1.1"]))
+
+    def test_parse_text_image_without_lines_is_honest(self) -> None:
+        img = np.zeros((60, 400, 3), np.uint8)
+        with unittest.mock.patch("schedparse.text.detect_lines", return_value=[]):
+            res = parse_text_image(img, lambda crops: [])
+        self.assertEqual(res.queues, {})
+        self.assertIn("no_text_lines", res.notes)
 
 
 class ColumnSnapTests(unittest.TestCase):

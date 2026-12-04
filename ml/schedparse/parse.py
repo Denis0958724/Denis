@@ -68,8 +68,11 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
     """Fallback for list/card layouts (Chernihiv, Lviv, Sumy): text lines read by the digit CRNN.
 
     text_reader: callable(list of RGB crops) -> list[(text, conf)]. Returns queues as 48 slots.
+    Slot confidence is the OCR confidence of the line the interval was read from: an unsure line
+    never turns into a confident slot, and an unread value is never substituted.
     """
     from schedparse.text import (
+        date_of,
         detect_lines,
         intervals_to_slots,
         parse_list_layout,
@@ -83,13 +86,26 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
         res.notes.append("no_text_lines")
         return res
     lines = read_lines(img_rgb, lines, text_reader)
-    per_queue, notes = parse_list_layout(lines)
+    for t in lines:
+        if t.conf >= 0.7:
+            d = date_of(t.text)
+            if d is not None and res.date is None:
+                res.date = d
+                res.notes.append(f"date_from_text={d}")
+    per_queue, conf_by_iv, notes = parse_list_layout(lines)
     res.notes.extend(notes)
     for q, ivs in per_queue.items():
         if not ivs:
             continue
         res.queues[q] = intervals_to_slots(ivs)
-        res.confidence[q] = [0.5] * SLOTS
+        conf = [0.0] * SLOTS
+        for a, b in ivs:
+            c = conf_by_iv.get((a, b), 0.0)
+            for i in range(SLOTS):
+                s0, s1 = i * 30, (i + 1) * 30
+                if min(s1, b) - max(s0, a) >= 15:
+                    conf[i] = max(conf[i], c)
+        res.confidence[q] = [round(v, 3) for v in conf]
     if not res.queues:
         res.notes.append("no_queues_in_text")
     return res

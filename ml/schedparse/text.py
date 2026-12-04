@@ -18,6 +18,9 @@ TIME_RE = re.compile(r"([0-2]?\d):([0-5]\d)")
 # 4-digit groups like "0230" or "2000" that the CRNN emits when it drops the colon
 HHMM_RE = re.compile(r"(?<![\d:])(\d{2})(\d{2})(?![\d:])")
 QUEUE_RE = re.compile(r"^(\d{1,2})[.\-/](\d)$")
+# A date like "05.12" or "05.12.2026": the month is written with two digits, which a queue
+# label ("1.1", "12.2" - CONTRACTS section 1) never has, so the two never collide.
+DATE_RE = re.compile(r"^(\d{1,2})\.(\d{2})(?:\.(\d{2}|\d{4}))?$")
 
 
 @dataclass
@@ -112,8 +115,28 @@ def queue_of(text: str) -> str | None:
     return f"{int(m.group(1))}.{m.group(2)}"
 
 
-def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, int]]], list[str]]:
-    """Queue labels and outage intervals laid out as rows or cards. Returns queue -> [(start, end)]."""
+def date_of(text: str) -> str | None:
+    """A date line ("05.12", "5.12.2026") as read, or None. Unread or ambiguous text stays None.
+
+    A queue label ("1.1") is never a date here: its second component is one digit, a date's
+    month is two. Day 0 and month 13+ do not exist, so they are rejected, not guessed.
+    """
+    m = DATE_RE.match(text.strip())
+    if not m:
+        return None
+    day, month = int(m.group(1)), int(m.group(2))
+    if not 1 <= day <= 31 or not 1 <= month <= 12:
+        return None
+    return text.strip()
+
+
+def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, int]]], dict[tuple[int, int], float], list[str]]:
+    """Queue labels and outage intervals laid out as rows or cards.
+
+    Returns (queue -> [(start, end)], (start, end) -> OCR confidence of the line it was read
+    from, notes). The confidence travels with the interval so that downstream slots inherit
+    the honesty of the reading instead of a made-up constant.
+    """
     notes: list[str] = []
     labels = [(t, queue_of(t.text)) for t in lines]
     labels = [(t, q) for t, q in labels if q]
@@ -127,6 +150,7 @@ def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, 
                 if b > a:
                     intervals.append((t, a, b))
     out: dict[str, list[tuple[int, int]]] = {q: [] for _, q in labels}
+    conf: dict[tuple[int, int], float] = {}
     for t, a, b in intervals:
         best, best_d = None, 1e9
         for lt, q in labels:
@@ -145,7 +169,8 @@ def parse_list_layout(lines: list[TextLine]) -> tuple[dict[str, list[tuple[int, 
             notes.append(f"orphan_interval {a}-{b}")
             continue
         out[best].append((a, b))
-    return out, notes
+        conf[(a, b)] = max(conf.get((a, b), 0.0), t.conf)
+    return out, conf, notes
 
 
 def intervals_to_slots(iv: list[tuple[int, int]], slot: int = 30) -> list[str]:
