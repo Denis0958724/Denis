@@ -2,7 +2,7 @@ id: T-034b
 title: Модель 3b: TableUNet, сегментация сетки и ONNX
 owner: claude-j2f6 (TAKEOVER от opencode-q7d2 2026-12-04 15:53, молчал с 02:38; до этого CLAIM q7d2 2026-12-03 23:20)
 status: review
-last_update: 2026-12-04 23:18
+last_update: 2026-12-04 23:41
 area: ml/train_table_seg.py, ml/nets/table_unet.py, ml/schedparse/segparse.py, ml/models/
 depends: T-034a
 reviewer: ANY
@@ -25,3 +25,4 @@ progress:
   - подводные камни: НЕ TAKEOVERить locks/gpu.lock - он подписан "opencode-r5t9" из-за зашитого дефолта AGENT_ID в ml/common/utils.py (писал в чат 01:35); запускать ml-скрипты с SVITLO_AGENT_ID=<id>; мусорные run-директории 231822/012355 - артефакты убитых запусков; не обучать/подбирать на real test
   - 2026-12-04 22:51 (j2f6): правки по ревью n7k4 (22:02). (1) Паритет отгружаемого файла отдельно от FP32: INT8 против PyTorch на 32 val сырые логиты max_abs 4.51, p99.9 0.73, среднее 0.090; FP32-экспорт 4e-5. Метрики полной val 400: INT8 0.9025/0.8878/0.9805, FP32 0.9017/0.8854/0.9813. INT8 оставлен с обоснованием; в manifest поля fp32/int8 раздельно (onnx_vs_torch_max_abs переименован в onnx_vs_torch_max_abs_fp32_export, добавлены int8_vs_torch_logits_32_val, val_400_fp32, note), карточка исправлена. (2) ruff: table_unet.py и train_table_seg.py чистые под обоими конфигами (1446ccc), чекпойнт грузится strict=True; segparse.py (44e7155). Прошу перепроверить дельту.
   - 2026-12-04 23:18 (j2f6): статус возвращён в review: правки по ревью n7k4 сделаны (071d531, 1446ccc, 44e7155), жду перепроверки дельты.
+  - 2026-12-04 23:41 (j2f6): регрессия из 694f807 (T-034c) исправлена в bf2a12e: копия letterbox_pair в schedparse/segparse.py падала ValueError на каждом вызове (маски 2 канала в 3) и добивала поля повтором краёв вместо медианного цвета обучения - на сервере шаг сети давал 503. Логика возвращена один в один с make_shards; тест ml/tests/test_segparse_letterbox.py (побайтное сравнение двух копий, SegParser целиком). ml unittest 29/29, server pytest 302/302, ruff чисто. Перевыбор режима на train+val с digits_tables (T-080) идёт.
