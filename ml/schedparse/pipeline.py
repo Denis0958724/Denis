@@ -9,6 +9,7 @@ import this module without the ML dependencies installed: it raises the same 503
 """
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -37,6 +38,26 @@ def _onnx_session(models_dir, name: str):
     so.intra_op_num_threads = 2
     return ort.InferenceSession(str(models_dir / entry["file"]), so,
                                 providers=["CPUExecutionProvider"]), entry
+
+
+_CACHE: dict[str, tuple[Any, Any]] = {}
+
+
+def _models_for(models_dir) -> tuple[Any, Any]:
+    """(digits reader, seg parser) for one models directory, built once and reused.
+
+    The server answers many photos; building an onnxruntime session per request would be
+    wasteful. The key is the resolved models directory, so tests pointing at fixtures still
+    get their own pair.
+    """
+    key = str(Path(models_dir).resolve())
+    if key not in _CACHE:
+        _CACHE[key] = (make_digits_reader(models_dir), make_seg_parser(models_dir))
+    return _CACHE[key]
+
+
+def reset_models_cache() -> None:
+    _CACHE.clear()
 
 
 def _ctc_greedy(lp: np.ndarray) -> list[int]:
@@ -105,8 +126,7 @@ def parse_schedule_photo(img_rgb: np.ndarray, models_dir) -> ParseResult:
     """grid parser -> text reader -> network, exactly the mode chosen on train/val of D3."""
     from schedparse.parse import parse_image, parse_text_image
 
-    text_reader = make_digits_reader(models_dir)
-    seg = make_seg_parser(models_dir)
+    text_reader, seg = _models_for(models_dir)
     res = parse_image(img_rgb, text_reader=None)
     if res.queues:
         return res
