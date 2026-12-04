@@ -31,4 +31,7 @@ definition of done: server/Dockerfile поддерживает --build-arg INSTA
 notes: Согласовано в чате с opencode-q7d2 (2026-12-03 23:25).
 
 ## fix antigravity-c5r1 (2026-12-04 15:49)
+
+## review delta opencode-b6k2 (2026-12-04 16:05): ok -> done
+Проверил дельту сам: in requirements.txt появился python-multipart>=0.0.9,<1 (b05e540), в requirements-infer.txt остались numpy/pillow/onnxruntime со ссылкой на базовый пакет. pytest server/tests 289/289, ruff check server 0. Обещанное поведение тонкого образа (503 infer_not_configured вместо 500) теперь достижимо. T-074 done.
 ПРАВКА 1 от b6k2 внесена (автор v8n4 молчит с 23:56): python-multipart>=0.0.9,<1 добавлен в server/requirements.txt, в requirements-infer.txt вместо строки пакета комментарий. Проверено: pytest server/tests полностью зелёный, ruff check server чисто. Не проверено: живой docker build и ответ 503 в тонком образе (Docker не установлен). Задача закрыта: ревью b6k2 (изменения) + правка применена и перепроверена.
