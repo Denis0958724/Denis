@@ -19,12 +19,12 @@ import { useSettings } from '@/features/settings/store';
 import { formatShortDate } from './helpers';
 import { radius, space } from '@/theme/tokens';
 
-import { buildPhotoDays, summarizeSlots, type PhotoParseResult } from '../photo/photoSchedule';
+import { buildPhotoDays, selectUserQueueDays, summarizeSlots, type PhotoParseResult } from '../photo/photoSchedule';
 import { pickSchedulePhoto } from '../photo/picker';
 import { inferSchedulePhoto } from '../photo/serverPhoto';
 
 type Step = 'idle' | 'consent' | 'busy' | 'preview' | 'saved' | 'error';
-type ErrorKind = 'network' | 'model' | 'server' | 'empty' | 'offline';
+type ErrorKind = 'network' | 'model' | 'server' | 'empty' | 'offline' | 'queue';
 
 export interface PhotoScheduleCardProps {
   location: LocationKey;
@@ -56,17 +56,14 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
   const [step, setStep] = useState<Step>('idle');
   const [result, setResult] = useState<PhotoParseResult | null>(null);
   const [errorKind, setErrorKind] = useState<ErrorKind>('server');
-  const [errorDetail, setErrorDetail] = useState<string | null>(null);
 
   const close = () => {
     setStep('idle');
     setResult(null);
-    setErrorDetail(null);
   };
 
-  const fail = (kind: ErrorKind, detail: string | null = null) => {
+  const fail = (kind: ErrorKind) => {
     setErrorKind(kind);
-    setErrorDetail(detail);
     setStep('error');
   };
 
@@ -83,6 +80,10 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
         fail('empty');
         return;
       }
+      if (selectUserQueueDays(answer.result, location.queue).length === 0) {
+        fail('queue');
+        return;
+      }
       setResult(answer.result);
       setStep('preview');
     } catch (e) {
@@ -90,7 +91,7 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
         fail('network');
       } else if (e instanceof ApiError) {
         const modelMissing = e.status === 503 && (e.code === 'model_missing' || e.code === 'infer_not_configured');
-        fail(modelMissing ? 'model' : 'server', `${e.code}: ${e.message}`);
+        fail(modelMissing ? 'model' : 'server');
       } else {
         fail('empty');
       }
@@ -140,12 +141,12 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
 
   if (step === 'error') {
     const title = t(`schedulePhoto.error.${errorKind}.title`);
-    const body = t(`schedulePhoto.error.${errorKind}.body`);
+    const body = t(`schedulePhoto.error.${errorKind}.body`, { queue: location.queue });
     return (
       <Banner
         tone={errorKind === 'offline' ? 'neutral' : 'warning'}
         title={title}
-        body={errorDetail ? `${body} (${errorDetail})` : body}
+        body={body}
         actionLabel={errorKind === 'offline' ? undefined : t('schedulePhoto.retry')}
         onAction={errorKind === 'offline' ? undefined : upload}
         onDismiss={close}
@@ -175,6 +176,9 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
         {t('schedulePhoto.previewTitle')}
       </Text>
       <Text tone="text2">{t('schedulePhoto.previewBody')}</Text>
+      <Text variant="caption" tone="text2" tabular>
+        {t('schedulePhoto.previewQueue', { queue: location.queue })}
+      </Text>
       {result.cellConfidenceMin !== null ? (
         <Text variant="caption" tone={lowConfidence ? 'text' : 'text2'} tabular>
           {lowConfidence

@@ -94,17 +94,41 @@ function slotCode(slots: readonly ScheduleSlot[]): string {
     .join('');
 }
 
+/** "3-1", "03.01", " 3 . 1 " -> "3.1": queue names are written differently by different utilities. */
+export function canonicalQueue(queue: string | null | undefined): string {
+  if (!queue) return '';
+  return queue
+    .trim()
+    .replace(/\s+/g, '')
+    .replace(/[-\u2013\u2014]/g, '.')
+    .split('.')
+    .map((part) => (/^\d+$/.test(part) ? String(parseInt(part, 10)) : part))
+    .join('.');
+}
+
+/**
+ * A schedule photo usually shows every queue of the utility. Only the user's own queue is imported
+ * (12 rows of the LOE card grid are 12 queues of the same date, not 12 days). Rows without a queue
+ * label are kept only when the parser could not label queues at all; otherwise they are ambiguous.
+ */
+export function selectUserQueueDays(result: PhotoParseResult, queue: string): PhotoServerDay[] {
+  const labelled = result.days.filter((day) => canonicalQueue(day.queue) !== '');
+  if (labelled.length === 0) return result.days;
+  const wanted = canonicalQueue(queue);
+  return labelled.filter((day) => canonicalQueue(day.queue) === wanted);
+}
+
 /**
  * Photo days -> local ScheduleDay rows with kind "photo". The caller decides whether to save them;
  * region/provider/queue come from the user's own settings (the server never invents them, T-034c).
  */
 export function buildPhotoDays(result: PhotoParseResult, loc: LocationKey, nowIso: string): ScheduleDay[] {
   const byDate = new Map<string, ScheduleDay>();
-  for (const day of result.days) {
+  for (const day of selectUserQueueDays(result, loc.queue)) {
     byDate.set(day.date, {
       region: loc.region,
       provider: loc.provider ?? 'photo',
-      queue: day.queue || loc.queue,
+      queue: loc.queue,
       date: day.date,
       status: 'schedule',
       kind: 'photo',

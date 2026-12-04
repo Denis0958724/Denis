@@ -450,6 +450,7 @@
     "busyBody": "This can take a few seconds.",
     "previewTitle": "Check the recognised schedule",
     "previewBody": "Check the windows before saving. If something is off, enter the schedule manually.",
+    "previewQueue": "Queue from your settings: {{queue}}",
     "confidence": "Lowest cell confidence: {{value}}",
     "confidenceLow": "Recognised with low confidence ({{value}}). Check the windows carefully.",
     "windowsOn": "Power on",
@@ -483,6 +484,10 @@
       "empty": {
         "title": "No schedule found on the photo",
         "body": "Try to photograph the whole table or enter the schedule manually."
+      },
+      "queue": {
+        "title": "Your queue is not on the photo",
+        "body": "The schedule on the photo has no queue {{queue}}. Check that it is the schedule of your region and queue, or enter it manually."
       },
       "offline": {
         "title": "No connection",

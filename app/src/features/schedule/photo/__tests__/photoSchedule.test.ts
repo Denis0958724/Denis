@@ -3,9 +3,11 @@ import { ApiError, NetworkError } from '@/api/client';
 
 import {
   buildPhotoDays,
+  canonicalQueue,
   isPhotoDay,
   normalizePhotoResult,
   normalizeSlots,
+  selectUserQueueDays,
   summarizeSlots,
 } from '../photoSchedule';
 import { postSchedulePhoto } from '../serverPhotoShared';
@@ -124,6 +126,41 @@ describe('schedule photo parsing (T-089a)', () => {
     expect(summary.on.map((s) => s.start)).toEqual(['00:00']);
     expect(summary.off.map((s) => s.start)).toEqual(['02:00']);
     expect(summary.maybe.map((s) => s.start)).toEqual(['04:00']);
+  });
+
+  test('canonicalQueue accepts the spellings utilities use', () => {
+    expect(canonicalQueue('3.1')).toBe('3.1');
+    expect(canonicalQueue('3-1')).toBe('3.1');
+    expect(canonicalQueue(' 03.01 ')).toBe('3.1');
+    expect(canonicalQueue('3 \u2013 1')).toBe('3.1');
+    expect(canonicalQueue('')).toBe('');
+    expect(canonicalQueue(null)).toBe('');
+  });
+
+  test('a photo of all queues imports only the user queue, not one mixed day (T-089 review)', () => {
+    // LOE card grid: 12 rows are 12 queues of the same date, not 12 days.
+    const days = ['1.1', '1.2', '2.1', '2.2', '3.1', '3.2'].map((queue) => ({
+      date: '2026-10-30',
+      queue,
+      slots: [{ start: '00:00', end: '04:00', state: queue === '3.1' ? 'off' : 'on' }],
+    }));
+    const result = normalizePhotoResult({ days });
+    expect(selectUserQueueDays(result, '3.1')).toHaveLength(1);
+    expect(selectUserQueueDays(result, '3.2')).toHaveLength(1);
+    expect(selectUserQueueDays(result, '9.9')).toEqual([]);
+
+    const built = buildPhotoDays(result, LOC, NOW);
+    expect(built).toHaveLength(1);
+    expect(built[0].queue).toBe('3.1');
+    expect(built[0].slots).toEqual([{ start: '00:00', end: '04:00', state: 'off' }]);
+  });
+
+  test('rows without queue labels are accepted when the parser labelled no queue at all', () => {
+    const result = normalizePhotoResult({
+      days: [{ date: '2026-12-05', slots: [{ start: '00:00', end: '04:00', state: 'on' }] }],
+    });
+    expect(selectUserQueueDays(result, '3.1')).toHaveLength(1);
+    expect(buildPhotoDays(result, LOC, NOW)[0].queue).toBe('3.1');
   });
 });
 
