@@ -113,10 +113,10 @@ def test_no_glob_sources() -> None:
 
 
 def test_schedparse_files_ship_for_schedule_image() -> None:
-    """/v1/infer/schedule-image imports ml.schedparse: the seven modules must ship."""
+    """/v1/infer/schedule-image imports ml.schedparse: the nine modules must ship."""
     shipped = {s for src, _dst in copy_pairs() for s in src if s.startswith("ml/schedparse/")}
     assert shipped == {
         "ml/schedparse/__init__.py", "ml/schedparse/cells.py", "ml/schedparse/grid.py",
         "ml/schedparse/parse.py", "ml/schedparse/text.py", "ml/schedparse/segparse.py",
-        "ml/schedparse/pipeline.py",
+        "ml/schedparse/pipeline.py", "ml/schedparse/cards.py", "ml/schedparse/rows.py",
     }

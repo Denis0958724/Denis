@@ -31,6 +31,8 @@ ml/schedparse/*
 !ml/schedparse/text.py
 !ml/schedparse/segparse.py
 !ml/schedparse/pipeline.py
+!ml/schedparse/cards.py
+!ml/schedparse/rows.py
 !ml/models/
 ml/models/*
 !ml/models/outage_text_vocab.json
