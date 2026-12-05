@@ -16,6 +16,7 @@ import { filterRegions, needsCityLookup, supportsAddressLookup } from '@/feature
 import { ManualQueuePicker } from '@/features/onboarding/ManualQueuePicker';
 import { findProvider, regionName, useRegions } from '@/features/schedule/sync/useRegions';
 import { useSettings, type Language } from '@/features/settings/store';
+import { useSettingsDraft } from '@/features/settings/draft';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts, layout, radius, space } from '@/theme/tokens';
 
@@ -79,15 +80,22 @@ export default function OnboardingScreen() {
   const handleFinish = () => {
     if (!selectedRegion || !resolvedQueue) return;
     const useAddr = queueMode === 'address' && hasAddressLookup && addressSelection !== null;
-    setLocation({
+    const location = {
       region: selectedRegion.id,
       provider: (useAddr ? addressSelection.provider : selectedProvider?.id) ?? null,
       queue: resolvedQueue,
       address: useAddr ? addressSelection.address : null,
       buildingId: useAddr ? addressSelection.buildingId : null,
-    });
+    };
+    if (isChangeMode) {
+      // From Settings the new region and queue wait for the Save button there (02_ДИЗАЙН.md 6.4б).
+      useSettingsDraft.getState().patch({ location });
+      router.replace('/settings');
+      return;
+    }
+    setLocation(location);
     completeOnboarding();
-    router.replace(isChangeMode ? '/settings' : '/today');
+    router.replace('/today');
   };
 
   const coverageText = (coverage: 'auto' | 'manual' | 'photo'): string => {
@@ -313,7 +321,7 @@ export default function OnboardingScreen() {
               style={styles.halfBtn}
             />
             <Button
-              label={isChangeMode ? t('common.save') : t('common.done')}
+              label={t('common.done')}
               onPress={handleFinish}
               disabled={!canFinish}
               style={styles.halfBtn}

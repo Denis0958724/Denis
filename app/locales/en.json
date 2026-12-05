@@ -23,6 +23,19 @@
     "maybe": "Possible"
   },
   "settings": {
+    "saveFlow": {
+      "save": "Save",
+      "saving": "Saving settings",
+      "saved": "Settings saved",
+      "unsavedTitle": "Save changes?",
+      "unsavedBody": "You changed settings but have not saved them yet.",
+      "unsavedSave": "Save",
+      "unsavedDiscard": "Don't save",
+      "pendingHint": "Changes apply after you save.",
+      "saveFailedTitle": "Could not save notifications",
+      "saveFailedBody": "Other settings are saved. The server did not accept the notification subscription for your queue right now.",
+      "retry": "Try again"
+    },
     "title": "Settings",
     "language": "Language",
     "languageUk": "Українська",

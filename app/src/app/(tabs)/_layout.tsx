@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { DemoControls } from '@/demo/DemoControls';
 import { useNotificationSync } from '@/features/notifications/useNotificationSync';
 import { useBuildingGroupRecheck } from '@/features/onboarding/useBuildingGroupRecheck';
+import { useSettingsDraft } from '@/features/settings/draft';
 import { Icon, type IconName } from '@/icons/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
@@ -52,6 +53,18 @@ export default function TabsLayout() {
         <Tabs.Screen
           key={tab.name}
           name={tab.name}
+          listeners={({ navigation }) => ({
+            // Unsaved settings are not applied on their own (02_ДИЗАЙН.md 6.4б): leaving Settings asks first.
+            tabPress: (e) => {
+              const state = navigation.getState();
+              const current = state.routes[state.index]?.name;
+              const draft = useSettingsDraft.getState();
+              if (current === 'settings' && tab.name !== 'settings' && draft.dirty) {
+                e.preventDefault();
+                draft.setPendingLeave(tab.name);
+              }
+            },
+          })}
           options={{
             title: t(tab.label),
             tabBarAccessibilityLabel: t(tab.label),
