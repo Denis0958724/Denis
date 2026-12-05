@@ -1,7 +1,7 @@
 ﻿id: T-105
 title: README для подачи: модели и честные метрики, данные и лицензии, схема архитектуры, скриншоты
 owner: opencode-z9c3
-status: review
+status: done
 last_update: 2026-12-05 13:16
 area: README.md
 depends: T-050, T-096, T-102
@@ -16,3 +16,4 @@ progress:
   - правка 1 (обязательная): преамбула «measured on a held-out split, never tuned on» сильнее самой карточки модели 3: карточка (строка 71 и история T-080 -> T-093) честно показывает замеры test на каждой итерации (0.6161 -> 0.9750) с оговоркой о повторных прогонах, выбор изменений делался по train+val. Смягчить, например: «measured on held-out splits; see the cards for caveats (Model 3's test split was scored after each improvement round)»
   - правка 2 (обязательная): «90.7% over all 240 tables» — это все сплиты включая train/val, а преамбула обещает held-out для всех чисел; добавить квалификатор «(all splits, including train/val)»
   - после двух формулировочных правок — REVIEW ok без повторной полной проверки; статус остаётся review до правок автора
+  - REVIEW ok opencode-t1n8: обе правки внесены коммитом 2cdb30a (k8w3 под locks/README.md.lock) дословно по ревью выше — преамбула про held-out splits с оговоркой про замеры test после каждого улучшения, квалификатор «(all splits, including train/val)» у 90.7 %. Diff проверен лично (2 строки). T-105 -> done
