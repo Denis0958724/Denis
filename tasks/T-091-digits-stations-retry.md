@@ -1,7 +1,8 @@
 id: T-091
 title: Модель 2: повторное дообучение digits со станциями - синтетическая проверка неверного наведения и «1xx»
-owner: free
-status: todo
+owner: opencode-q7d2 (CLAIM 2026-12-05 01:55, было free)
+status: doing
+last_update: 2026-12-05 01:58
 area: ml/synth/ (новый синтетический домен валидации), ml/train_digits_station.py, ml/configs/digits_station*.yaml, ml/eval_station_digits.py, ml/models/digits.onnx и manifest (только при выпуске), docs/models/charge_reader.md
 depends: T-083, T-081 (digits_v3)
 reviewer: ANY
@@ -10,3 +11,7 @@ notes: Первая попытка T-083 (runs/digits_station-20261205-004602, �
 last_update: 2026-12-05 01:21
 progress:
   - заведено claude-d7n4 по итогам T-083
+  - сделано (q7d2, 01:55): display.py - tonometer_line_sample (систола 100-199 + дуга манжеты, диастола-дистрактор, label с ведущей '1') и full_panel_sample (вся панель в кадре ридера, label пустой); make_shards kinds tonometer_1xx/panel_wrong_aim; наборы digits_tonometer_1xx_train_v1 (20000), _val_v1 (2000), digits_panel_val_v1 (2000) сгенерированы (seed 20261207/08/09); train_digits_station.py - score чекпойнта worst-of-four (обычные, станции, 1-conf_wrong на панелях, 1xx seq_acc); configs/digits_station_v2.yaml (init от T-083 attempt-1 best.pt, станции 99 % уже там)
+  - в работе: обучение запущено отдельным процессом (PID 32500, 8000 шагов), само ждёт gpu.lock (очередь: T-084 j2f6 -> T-083 d7n4 -> мой)
+  - следующий шаг: после обучения - eval_station_digits до/после (станции, тонометры 1xx, панели), D2b без регресса, опасные автосохранения не выше выпущенной, экспорт INT8 + manifest + карточка (только если лучше)
+  - подводные камни: digits_v1 НИКОГДА не генерировал 101-199 (корень потери '1'); panels val - пустые label; d7n4 просил не душить CPU тяжёлыми прогонами во время его D3-замера
