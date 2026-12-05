@@ -117,7 +117,8 @@ class TextFallbackTests(unittest.TestCase):
 
     def test_dates_are_read_only_when_unambiguous(self) -> None:
         self.assertEqual(date_parts("05.12"), (5, 12, None))
-        self.assertEqual(date_parts("5.12.2026"), (5, 12, 2026))
+        self.assertIsNone(date_parts("5.12.2026"))  # T-130: a one-digit day here is a lost digit
+        self.assertEqual(date_parts("05.12.2026"), (5, 12, 2026))
         self.assertEqual(date_parts("05.12.26"), (5, 12, 2026))  # two-digit year is this century
         self.assertIsNone(date_parts("1.1"))  # a queue label, not a date
         self.assertIsNone(date_parts("13.13"))  # month 13 does not exist

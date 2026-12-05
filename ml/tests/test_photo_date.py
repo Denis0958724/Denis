@@ -42,6 +42,14 @@ class DroppedDot(unittest.TestCase):
         self.assertIsNone(date_parts("111.2026"))
         self.assertIsNone(date_parts("711.2026"))  # right only by luck (07.11 lost its zero)
 
+    def test_one_digit_day_before_a_four_digit_year_is_a_lost_digit(self) -> None:
+        """T-130: Lviv "22.11.2026" read as "2.11.2026" was saved as 02.11 without a warning."""
+        self.assertIsNone(date_parts("2.11.2026"))
+        self.assertIsNone(date_parts("9.11.2026"))
+        self.assertEqual(date_parts("09.11.2026"), (9, 11, 2026))
+        self.assertEqual(date_parts("5.12"), (5, 12, None))  # no year: unchanged, the caller decides
+        self.assertEqual(date_parts("5.12.26"), (5, 12, 2026))  # two-digit year: unchanged
+
     def test_impossible_parts_stay_rejected(self) -> None:
         self.assertIsNone(date_parts("0011.2026"))  # day 0
         self.assertIsNone(date_parts("2513.2026"))  # month 13

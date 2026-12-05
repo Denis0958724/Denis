@@ -184,10 +184,14 @@ def date_parts(text: str) -> tuple[int, int, int | None] | None:
     A date printed without a year keeps year=None: the caller decides what the year is,
     a missing year is never invented. "2511.2026" is 25.11.2026: the reader drops the first dot
     (T-115); without a four-digit year, or with three digits before it ("111.2026", a lost digit
-    of the day), such a run of digits is not taken for a date.
+    of the day), such a run of digits is not taken for a date. For the same reason a one-digit day
+    before a four-digit year is not a date (T-130): the providers print "05.12.2026", and on D3
+    train + val every such reading was a lost digit ("22.11.2026" read as "2.11.2026").
     """
     m = DATE_RE.match(text.strip()) or DATE_NO_DOT_RE.match(text.strip())
     if not m:
+        return None
+    if len(m.group(1)) == 1 and m.group(3) and len(m.group(3)) == 4:
         return None
     day, month = int(m.group(1)), int(m.group(2))
     if not 1 <= day <= 31 or not 1 <= month <= 12:
