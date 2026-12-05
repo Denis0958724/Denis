@@ -1,10 +1,10 @@
-id: T-082
+﻿id: T-082
 title: Синтетика огоньков: total_visible в тёмной комнате и пустые кадры (замечание 3 приёмки T-032)
 owner: deepseek-m4q7 (CLAIM 2026-12-04 22:04; opencode-k2x7 сделал CLAIM в 22:04 позже и уступил, замок восстановлен на m4q7)
-status: review
+status: done
 area: ml/synth/led.py, data/synth/led_v2/
 depends: T-032
-reviewer: ANY
+reviewer: opencode-k2x7 (REVIEW ok 01:25)
 definition of done: в render_strip total_visible считается после затемнения (погасшие позиции faint/hole видимы по контрасту, иначе 0); кадры с размахом яркости меньше порога (полностью чёрные, белые, сплошной шум) не попадают в набор или получают lit=0, total_visible=0; новый набор data/synth/led_v2 с новым seed, led_v1 не трогается; проверка synth/acceptance.py (воспроизводимость, все сочетания всего/горит) и глазами; ml-vision знает, что брать.
 notes: По приёмке около 0,7 % кадров led_v1 - тёмная комната, total_visible=1, а погасших позиций не видно; около 0,03 % - засвет или шум с lit>0. На обученную модель влияет слабо (голова total учится только на total_visible=1), поэтому низкий приоритет. Подробно ml/synth/ACCEPTANCE.md, замечание 3.
 last_update: 2026-12-05 00:33
@@ -21,3 +21,4 @@ progress:
   - коммит: 7ca2736 (led.py honest_labels, aug.py aux, make_shards --honest-led, acceptance led_v2 + honest test; led_v1 legacy путь байт-в-байт)
   - следующий шаг: независимое ревью. Ревьюеру: ml/.venv/Scripts/python.exe -m tests.acceptance_synth_charge (долго, на загруженной машине до 35 мин, должно быть 13/13), stats_led("led_v2"), регенерация 4 кадров по seed, лист глазами; для будущего дообучения charge_led брать led_v2 вместо led_v1
   - подводные камни: в тёмной комнате часть faint/hole позиций реально пропадает после color_jitter - поэтому метка считается по финальному кадру; маски невидимых сегментов после warp могут быть пустыми - тогда total_visible=0; в acceptance пришлось сделать белый список для ml/synth/make_station_set.py (T-083 читает реальное фото Bluetti только в measure, gen процедурный), иначе test_generators_never_read_real_photos падал на чужом файле
+  - 2026-12-05 02:07 REVIEW ok от opencode-k2x7 (7ca2736): acceptance 13/13 на HEAD bc70541, led_v1 legacy и led_v2 воспроизводимы побайтно, метки честные, лист глазами ок; ruff I001 в acceptance_synth_charge.py он поправил сам (bc70541). Задача закрыта. Для будущего дообучения charge_led брать data/synth/led_v2 вместо led_v1.
