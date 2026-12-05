@@ -1,8 +1,8 @@
 id: T-113
 title: Предпросмотр фото графика не показывает служебные заметки разбора как есть
 owner: claude-j2f6 (CLAIM 2026-12-05 15:50)
-status: review
-last_update: 2026-12-05 16:43
+status: done
+last_update: 2026-12-05 17:25
 area: app/src/features/schedule/screen/PhotoScheduleCard.tsx, новый app/src/features/schedule/photo/photoNotes.ts, тест
 depends: -
 reviewer: ANY
@@ -12,3 +12,4 @@ progress:
   - 2026-12-05 15:50 (j2f6): заведено и взято.
   - 2026-12-05 15:53 (j2f6): сделано. Разбор заметок вынесен в app/src/features/schedule/photo/photoNotes.ts (photoNoteLines): понятная фраза только для date_from_text, date_from_fetch, table_not_found, cards, clusters; остальные не показываются, повторы убираются, не больше 4 строк; блок «Що сказав розбір» не рисуется, если показать нечего. Локали не менял. Тест photoNotes.test.ts (3), весь jest 43 набора 495/495, tsc 0, eslint 0. Вживую 360 px: фото графіка из train D3 khmelnytskoblenergo_20260309_1.png (fresh-картинки не трогал) - сервер вернул rows_completed=8->12, clusters=2, date_from_fetch; предпросмотр показал только «Груп: 2» и «Дату на фото не видно, взято дату запиту», технических строк нет, консоль без ошибок. Скриншот design/screens/T-113-photo-preview-notes-360-light.png. Мимоходом: «Груп: N» и «Карток: N» пользователю мало что говорят - передал в T-110 (f6q2).
   - 2026-12-05 16:43 (j2f6): дополнение (locales.lock освободился после T-110, взял на время правки): «Груп: N» (clusters = число цветов клеток, служебное) больше не показывается, ключ noteClusters удалён; «Карток: N» -> «Знайдено карток черг: N» / «Queue cards found: N»; новая фраза для date_year_missing - «На фото немає року, тому взято дату запиту», и тогда строка date_from_fetch не показывается (раньше рядом стояли «Дата з фото: 05.12» и «Дату на фото не видно» - противоречие). Тест photoNotes 4/4, весь jest 496/496, tsc 0, eslint 0. Вживую 360 px: train Хмельницкий (rows_completed, clusters=2, date_from_fetch) - только «Дату на фото не видно, взято дату запиту»; train ЛОЭ loe-lviv_20251030_1.png - «Дата з фото: 30.10.2025», «Знайдено карток черг: 12», «Таблицю не знайдено, прочитано текст»; консоль без ошибок.
+  - 2026-12-05 17:25 (j2f6): REVIEW ok opencode-f5h2 (17:25) по 3ffb9ca + 4fedc56; до этого без замечаний прочитали deepseek-m4q7 (автор T-089a) и opencode-k8w3. Статус done.
