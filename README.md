@@ -149,6 +149,8 @@ npm run build:web
 
 See [app/README.md](app/README.md) for architecture details and [docs/BUILD_MOBILE.md](docs/BUILD_MOBILE.md) for Android APK and iOS cloud builds via Expo EAS Build.
 
+**On iPhone and iPad** the app is used as a web app installed from Safari (a native App Store build needs a paid Apple developer account, which the project does not have). Open the web build in Safari, tap **Share**, then **Add to Home Screen**; the Settings screen shows this hint on iOS, because iOS has no install prompt. Installed this way it opens full screen, keeps working offline through the service worker, and can receive web push notifications on iOS 16.4 or later (Safari allows web push only for apps added to the Home Screen; before that the Settings screen says so instead of reporting an error). What we checked: the iOS meta tags and the 180 px Home Screen icon in the build, and the Settings hint and notification status in Chromium emulating an iPhone. Not checked yet: a real iPhone and Safari itself.
+
 ### 3. ML tools (optional, `ml/`)
 
 The app and the server use the exported models from `ml/models/` (see `docs/models/`); the training and data code is only needed to reproduce or retrain them. Datasets, fonts and training runs are not in git (`data/` and `ml/runs/` are ignored); the model cards name the data sources, seeds, generators and metrics.

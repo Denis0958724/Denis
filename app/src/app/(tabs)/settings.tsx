@@ -83,7 +83,7 @@ export default function SettingsScreen() {
   const system = useColorScheme();
   const reduced = useReducedMotion();
   const { regions } = useRegions();
-  const { canInstall, promptInstall } = useInstallPrompt();
+  const { canInstall, iosInstallHint, promptInstall } = useInstallPrompt();
 
   const applied = useApplied();
   const draft = useSettingsDraft((s) => s.draft);
@@ -228,9 +228,16 @@ export default function SettingsScreen() {
   // so the card shows no status line instead of a second copy of that hint or a status that is about to change.
   const notificationsPending =
     draft.notificationsEnabled !== undefined && draft.notificationsEnabled !== applied.notificationsEnabled;
+  const statusKey = notifyStatusKey ?? (applied.notificationsEnabled ? defaultActiveKey : 'settings.notificationsStatusOff');
+  // On an iPhone that has not installed the app, "this browser does not support push" is not the whole
+  // truth: push works there once the app is on the Home Screen (iOS 16.4+), so say that instead (T-125).
   const notificationStatusText = notificationsPending
     ? null
-    : t(notifyStatusKey ?? (applied.notificationsEnabled ? defaultActiveKey : 'settings.notificationsStatusOff'));
+    : t(
+        iosInstallHint && statusKey === 'settings.notificationsStatusUnsupported'
+          ? 'settings.notificationsStatusIosInstall'
+          : statusKey,
+      );
 
   return (
     <View style={styles.root}>
@@ -339,6 +346,10 @@ export default function SettingsScreen() {
               }}
               last
             />
+          </Card>
+        ) : iosInstallHint ? (
+          <Card>
+            <ListRow label={t('settings.installApp')} description={t('settings.installIosHint')} last />
           </Card>
         ) : null}
 

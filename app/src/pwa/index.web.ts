@@ -14,7 +14,20 @@ declare global {
 export interface InstallPromptHook {
   canInstall: boolean;
   isStandalone: boolean;
+  /** iPhone/iPad Safari, not installed yet: iOS has no install prompt, the user adds it by hand (T-125). */
+  iosInstallHint: boolean;
   promptInstall: () => Promise<'accepted' | 'dismissed' | 'unavailable'>;
+}
+
+/**
+ * iPhone, iPod or iPad (iPadOS reports itself as a Mac with touch). On iOS installing is done by hand
+ * through Share -> Add to Home Screen, and web push works only in the installed app (iOS 16.4+).
+ */
+export function isIosDevice(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const iPadOs = navigator.platform === 'MacIntel' && (navigator.maxTouchPoints ?? 0) > 1;
+  return /iPad|iPhone|iPod/.test(ua) || iPadOs;
 }
 
 export function isStandalonePwa(): boolean {
@@ -81,6 +94,7 @@ export function useInstallPrompt(): InstallPromptHook {
   return {
     canInstall: deferred !== null && !standalone,
     isStandalone: standalone,
+    iosInstallHint: !standalone && isIosDevice(),
     promptInstall,
   };
 }
