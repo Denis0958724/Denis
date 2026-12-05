@@ -17,7 +17,6 @@ import time
 
 import numpy as np
 import torch
-
 from common.utils import ML_DIR, ROOT, JsonLog, gpu_lock, load_config, run_dir, seed_everything
 from nets.crnn import DigitCRNN, encode
 from train_digits import build_val, evaluate, gpu_augment, load_real_test, normalize
@@ -49,7 +48,7 @@ def confident_wrong_rate(model, x: torch.Tensor, device: str, threshold: float,
     with torch.no_grad():
         for i in range(0, len(x), batch):
             xb = normalize(x[i:i + batch]).to(device)
-            logp = model(xb).float().permute(1, 0, 2)
+            logp = model(xb).float()  # [N, T, C]: greedy_decode expects batch first (T-091 review fix)
             for text, conf in greedy_decode(logp.cpu()):
                 total += 1
                 if text and conf >= threshold:
