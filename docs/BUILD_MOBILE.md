@@ -54,4 +54,5 @@
 ## Что проверено и что нет
 
 - **Проверено локально (2026-12-03):** `expo-doctor` (20/20 проверок без ошибок), `expo config --type introspect` (все 10 плагинов `app.json` резолвятся для Android и iOS), `app/eas.json` и `app/.easignore` покрыты тестом `app/src/pwa/__tests__/mobileConfig.test.ts`.
-- **Не проверено:** реальный облачный прогон `eas build` и установка полученного `.apk` / `.ipa` на физический телефон (выполняется после `eas init` под аккаунтом Дениса).
+- **Проверено облачными сборками (2026-12-05):** Android `preview` (APK, сборка `14f87668`, T-119) и iOS `preview` для симулятора (сборка [`51360c47`](https://expo.dev/accounts/deni3232/projects/svitlo-planer/builds/51360c47-9ffa-41e5-ad58-bfc182cc83aa), T-126: iOS, 0.1.0 build 1, SDK 58, собрана за 6 минут без аккаунта Apple). В `ios.infoPlist` добавлен `ITSAppUsesNonExemptEncryption: false` (приложение использует только стандартный HTTPS). Адрес сервера в эти сборки не встроен (`EXPO_PUBLIC_API_URL` не задан) - на телефоне работает офлайн-часть до хостинга сервера (`N-08`).
+- **Не проверено:** установка `.apk` на физический Android-телефон, запуск iOS-сборки в симуляторе (нужен Mac с Xcode) и на iPhone (нужен Apple Developer, `N-10`). Перед App Store ещё сузить `NSAllowsArbitraryLoads` (сейчас разрешён http для `localhost`).
