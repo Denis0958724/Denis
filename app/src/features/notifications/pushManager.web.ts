@@ -76,15 +76,23 @@ export async function enablePush(
     return { status: 'error', reason: err instanceof Error ? err.message : String(err) };
   }
 
+  // The browser's own push subscription comes first and can fail on the browser side: Chrome has no
+  // Push API in incognito windows, and some browsers switch the push service off. That is not the
+  // server refusing anything, so it is reported as "this browser does not support push" (T-120).
+  let subscription: PushSubscription;
   try {
     const registration = await navigator.serviceWorker.ready;
-    let subscription = await registration.pushManager.getSubscription();
-    if (!subscription) {
-      subscription = await registration.pushManager.subscribe({
+    subscription =
+      (await registration.pushManager.getSubscription()) ??
+      (await registration.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: urlBase64ToUint8Array(publicKey),
-      });
-    }
+      }));
+  } catch (err) {
+    return { status: 'unsupported', reason: err instanceof Error ? err.message : String(err) };
+  }
+
+  try {
     const target = toPushTarget(subscription);
     if (!target || !target.subscription) {
       return { status: 'error', reason: 'invalid_subscription' };

@@ -506,6 +506,28 @@ describe('web push manager', () => {
     });
     expect(res).toEqual({ status: 'denied' });
   });
+
+  it('a browser that cannot create the push subscription is unsupported, not a server refusal (T-120)', async () => {
+    jest.spyOn(api, 'vapidKey').mockResolvedValue({ public_key: 'AQIDBAUGBwgJCgsMDQ4PEA', updated_at: '2026-12-05T18:00:00Z' });
+    const subSpy = jest.spyOn(api, 'subscribePush').mockResolvedValue(undefined);
+    permissionState = 'granted';
+    currentSub = null;
+    const sw = (globalThis.navigator as unknown as { serviceWorker: { ready: Promise<{ pushManager: { subscribe: jest.Mock } }> } })
+      .serviceWorker;
+    const registration = await sw.ready;
+    registration.pushManager.subscribe.mockRejectedValueOnce(new Error('Registration failed - push service not available'));
+    const res = await enableWebPush({ region: 'kyiv-city', queue: '19.1', lang: 'uk', leadMinutes: 30 });
+    expect(res).toEqual({ status: 'unsupported', reason: 'Registration failed - push service not available' });
+    expect(subSpy).not.toHaveBeenCalled();
+  });
+
+  it('a server that refuses the subscription is still an error the user can retry', async () => {
+    jest.spyOn(api, 'vapidKey').mockResolvedValue({ public_key: 'AQIDBAUGBwgJCgsMDQ4PEA', updated_at: '2026-12-05T18:00:00Z' });
+    jest.spyOn(api, 'subscribePush').mockRejectedValue(new ApiError(500, 'internal', 'boom'));
+    permissionState = 'granted';
+    const res = await enableWebPush({ region: 'kyiv-city', queue: '19.1', lang: 'uk', leadMinutes: 30 });
+    expect(res.status).toBe('error');
+  });
 });
 
 describe('clearAllUserData notification cleanup', () => {
