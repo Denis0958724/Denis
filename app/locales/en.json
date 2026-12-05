@@ -237,7 +237,7 @@
       "horizonShort": "The schedule is known only until {{until}}",
       "horizonShort_tomorrow": "The schedule is known only until {{until}} tomorrow",
       "horizonShort_later": "The schedule is known only until {{until}} the day after tomorrow",
-      "powerCycle": "{{device}}: the power chain is circular, check what it is powered from",
+      "powerCycle": "{{device}}: power loops back on itself, check what it is powered from",
       "willNotLast": "{{device}} will not last past {{time}}",
       "willNotLast_tomorrow": "{{device}} will not last past {{time}} tomorrow",
       "willNotLast_later": "{{device}} will not last past {{time}} the day after tomorrow",
@@ -428,7 +428,7 @@
     "stateMaybe": "possible outage",
     "manualCellA11y": "From {{start}} to {{end}}: {{state}}",
     "manualReset": "All on",
-    "manualRemove": "Remove manual"
+    "manualRemove": "Remove manual schedule"
   },
   "notify": {
     "charge": {

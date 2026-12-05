@@ -227,24 +227,24 @@
       "scheduleMismatch": "бо світло є не за графіком, тож графіку зараз не можна довіряти",
       "outletBusy": "щоб звільнити розетку для {{device}}",
       "economyExtends": "щоб до {{time}} вистачило живлення: {{protected}}",
-      "economyExtends_tomorrow": "щоб до завтра {{time}} вистачило живлення: {{protected}}",
-      "economyExtends_later": "щоб до післязавтра {{time}} вистачило живлення: {{protected}}",
+      "economyExtends_tomorrow": "щоб до {{time}} завтра вистачило живлення: {{protected}}",
+      "economyExtends_later": "щоб до {{time}} післязавтра вистачило живлення: {{protected}}",
       "economyKeeps": "щоб живлення вистачило на весь час: {{protected}}"
     },
     "warning": {
       "noBackup": "{{device}} не має резервного живлення і вимкнеться разом зі світлом",
       "staleLevel": "Заряд «{{device}}» вказано {{hours}} год тому, показуємо оцінку",
       "horizonShort": "Графік відомий лише до {{until}}",
-      "horizonShort_tomorrow": "Графік відомий лише до завтра, {{until}}",
-      "horizonShort_later": "Графік відомий лише до післязавтра, {{until}}",
+      "horizonShort_tomorrow": "Графік відомий лише до {{until}} завтра",
+      "horizonShort_later": "Графік відомий лише до {{until}} післязавтра",
       "powerCycle": "{{device}}: живлення замкнене по колу, перевірте, від чого живиться цей пристрій",
       "willNotLast": "{{device}} протримається лише до {{time}}",
-      "willNotLast_tomorrow": "{{device}} протримається лише до завтра {{time}}",
-      "willNotLast_later": "{{device}} протримається лише до післязавтра {{time}}",
+      "willNotLast_tomorrow": "{{device}} протримається лише до {{time}} завтра",
+      "willNotLast_later": "{{device}} протримається лише до {{time}} післязавтра",
       "overload": "{{device}} не витримає навантаження: {{loadW}} Вт при максимумі {{outputW}} Вт",
       "partialCharge": "{{device}}: до {{time}} встигне зарядитися лише до {{level}}\u00a0%",
-      "partialCharge_tomorrow": "{{device}}: до завтра {{time}} встигне зарядитися лише до {{level}} %",
-      "partialCharge_later": "{{device}}: до післязавтра {{time}} встигне зарядитися лише до {{level}} %",
+      "partialCharge_tomorrow": "{{device}}: до {{time}} завтра встигне зарядитися лише до {{level}} %",
+      "partialCharge_later": "{{device}}: до {{time}} післязавтра встигне зарядитися лише до {{level}} %",
       "noSchedule": "Графіка на сьогодні немає",
       "scheduleMismatch": "Світло є, хоча за графіком його не мало б бути"
     }
@@ -370,7 +370,7 @@
     "ledA11y": "Вогник {{n}} з {{total}}",
     "blinking": "Останній блимає",
     "result": "Це приблизно {{level}}",
-    "resultExact": "Буде збережено {{level}}",
+    "resultExact": "Буде збережено як {{level}}",
     "displayLabel": "Число на екрані",
     "displayError": "Від 0 до 100",
     "sliderLabel": "Заряд приблизно",
@@ -428,7 +428,7 @@
     "stateMaybe": "можливе відключення",
     "manualCellA11y": "З {{start}} до {{end}}: {{state}}",
     "manualReset": "Усе зі світлом",
-    "manualRemove": "Прибрати ручний"
+    "manualRemove": "Прибрати ручний графік"
   },
   "notify": {
     "charge": {
@@ -472,7 +472,7 @@
     "busyTitle": "Розпізнаємо фото",
     "busyBody": "Це може зайняти кілька секунд.",
     "previewTitle": "Перевірте розпізнаний графік",
-    "previewBody": "Перевірте вікна перед збереженням. Якщо щось не так - введіть графік вручну.",
+    "previewBody": "Перевірте вікна перед збереженням. Якщо щось не так — введіть графік вручну.",
     "previewQueue": "Черга з налаштувань: {{queue}}",
     "confidence": "Найнижча впевненість клітинки: {{value}}",
     "confidenceLow": "Розпізнано невпевнено ({{value}}). Перевірте вікна уважно.",
