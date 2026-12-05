@@ -246,6 +246,13 @@ colour annotation, so 100 % means "the parser agrees with it", not an independen
 left are whole queues on the Chernihiv cards and Khmelnytskyi grids (68 % and 73 % read without a
 mistake; one wrong cell out of 48 breaks a queue) and cell states in the Zakarpattia grid layout.
 
+The pipeline also reads the date of the schedule from the picture. On the 188 training and validation
+tables it is right on 86 and missing on 102 (Khmelnytskyi, Volyn and Zakarpattia go through the grid
+parser, which does not read the date yet); a reading that is likely wrong - a misread year or a lost
+digit of the day - is dropped rather than saved. On none of our sets is a wrong date saved without a
+warning: when the date is missing, the app says so and asks whether the schedule is for today or
+tomorrow.
+
 After the tuning was finished we collected 30 more official images that were not in the dataset and
 that nobody saw during development, and measured the pipeline on them once, with no changes (25
 count; 5 are other versions of a day already in the training tables). It read **84.3 % of the
