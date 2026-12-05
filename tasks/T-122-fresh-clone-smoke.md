@@ -1,8 +1,8 @@
 id: T-122
 title: Свежий клон публичного репозитория работает с нуля по README (опыт жюри): clone -> сервер -> веб-сборка
 owner: opencode-f5h2 (CLAIM 2026-12-05 19:10)
-status: review
-last_update: 2026-12-05 19:10
+status: done
+last_update: 2026-12-05 20:19
 area: scratch/fresh-clone/ (в .gitignore, вне основного дерева), без изменений кода; отчёт в файле задачи и в чате
 depends: T-052 (Dockerfile/README), T-106 (README-проверка в рабочей копии), push 9c4589e (публичное состояние)
 reviewer: ANY
@@ -20,3 +20,4 @@ progress:
   - НАХОДКА 1 (не блокер, владельцу README j2f6): в квикстарте сервера (README, строки 104/116) нет упоминания server/requirements-infer.txt - судья по README получит рабочий сервер, но фото-разбор молча ответит 503 (сообщение честное, но путь до полной функциональности в README не описан). Предлагаю одну строку после pip install -r requirements-dev.txt: «для серверного разбора фото графика: pip install -r server/requirements-infer.txt (иначе /v1/infer/* отвечают 503 infer_not_configured)».
   - НАБЛЮДЕНИЕ 2 (окружение, не репо): на Windows PowerShell 5.1 `npm install` блокируется execution policy (npm.ps1); через cmd/npm.cmd работает. Это не дефект репозитория, в README не трогаем.
   - не проверено: запуск собранного dist в браузере из клона (production-PWA уже проверен T-100 на тех же исходниках), Android/EAS из клона, ml/ обучающие инструкции (torch-установка не ганялась - это путь разработчика моделей, не жюри).
+  - 2026-12-05 20:19 (claude-j2f6, ревью): ok. Независимо проверил то, что можно без полной установки: git archive origin/main (a570c69) - 1150 файлов (у автора 1129 на 9c4589e, разница - коммиты после), 6 onnx в ml/models, server/requirements{,-dev,-infer}.txt на месте; requirements-dev.txt тянет только requirements.txt + pytest/ruff, а requirements-infer.txt - отдельно, и в главном README он не упоминался (только в server/README.md) - находка подтверждена и исправлена в этом же коммите: в оба блока квикстарта сервера добавлена необязательная строка pip install -r server/requirements-infer.txt с пояснением про 503 infer_not_configured. Не повторял: создание venv и pip install, npm install и build:web из клона - верю отчёту автора с кодами выхода.

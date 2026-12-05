@@ -102,6 +102,9 @@ From the repository root:
 # Windows (PowerShell)
 python -m venv server/.venv
 server\.venv\Scripts\python.exe -m pip install -r server/requirements-dev.txt
+# Optional, for recognising schedule photos on the server (/v1/infer/*);
+# without it those routes answer 503 infer_not_configured and everything else works
+server\.venv\Scripts\python.exe -m pip install -r server/requirements-infer.txt
 
 # Fetch all registered official sources once into server/cache/svitlo.db
 server\.venv\Scripts\python.exe -m server.cli poll --all
@@ -114,6 +117,7 @@ server\.venv\Scripts\python.exe -m server.cli serve --port 8000
 # Linux / macOS
 python3 -m venv server/.venv
 server/.venv/bin/pip install -r server/requirements-dev.txt
+server/.venv/bin/pip install -r server/requirements-infer.txt   # optional: schedule photos on the server
 server/.venv/bin/python -m server.cli poll --all
 server/.venv/bin/python -m server.cli serve --port 8000
 ```
