@@ -230,7 +230,8 @@ power bank.
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
 240 real tables from 6 utilities is built and annotated. The classical part (OpenCV grid detection,
 readers for utilities that publish one card or one row per queue, colour rules and a text fallback)
-was tuned on the train and validation tables only, never on the test tables. Queue names and hours
+had its rules and thresholds chosen on the train and validation tables; the test tables were not
+used to choose them, but we did score them after each improvement (see below). Queue names and hours
 are read by a digit reader fine-tuned on synthetic table and card fonts (`digits_tables.onnx`, a
 separate file, so the reader of device displays and its calibrated thresholds stay as they were). On
 the 52 held-out test tables the pipeline finds the table in every case and reads **97.5 % of the
