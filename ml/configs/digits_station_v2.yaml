@@ -1,0 +1,31 @@
+# T-091: fine-tune the Model 2 digit reader that fixes power-station panels (T-083 attempt 1)
+# AND keeps tonometer values 100-199 (their leading '1' was being lost) - both domains are in the
+# checkpoint score, plus the wrong-aiming panel domain where a confident reading is a dangerous
+# autosave (D-017). Starts from the T-083 attempt-1 checkpoint (stations already at 99 %).
+name: digits_station_v2
+seed: 20261210
+init_from: runs/digits_station-20261205-004602/best.pt
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards: digits_v1            # the set the shipped model was trained on
+  shard_limit: 8
+  station_shards: digits_station_v1   # 30 000 station panels (T-083)
+  station_frac: 0.15
+  tonometer_shards: digits_tonometer_1xx_train_v1   # 20 000 lines, values 100-199 (T-091)
+  tonometer_frac: 0.15
+  display_fraction: 0.6        # ordinary synthetic validation, same as configs/digits.yaml
+  val_size: 3000
+  val_seed: 777
+  station_val: digits_station_val_v1  # 5 000: samples 0..2499 select the checkpoint, 2500..4999 held out
+  station_val_select: 2500
+  panel_val: digits_panel_val_v1      # 2 000 whole panels (wrong aiming): empty label, confident
+  tonometer_val: digits_tonometer_1xx_val_v1   # 2 000 held-out 1xx lines
+  autosave_conf: 0.95          # D-017: a decode at or above this conf would be autosaved
+train:
+  batch_size: 256
+  steps: 8000
+  lr: 0.0003                   # low: fine-tune
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 500

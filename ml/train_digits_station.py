@@ -36,6 +36,27 @@ def load_npz(dirname: str, limit: int | None = None) -> tuple[torch.Tensor, list
     return torch.from_numpy(np.concatenate(xs)), ys
 
 
+def confident_wrong_rate(model, x: torch.Tensor, device: str, threshold: float,
+                         batch: int = 256) -> float:
+    """T-091 domain 'wrong aiming': the reader sees a whole multi-row panel. The honest answer is
+    no reading or a low-confidence one; any non-empty decode at or above `threshold` (the
+    autosave confidence, D-017) would silently overwrite a real charge. Lower is better."""
+    from nets.crnn import greedy_decode
+
+    model.eval()
+    dangerous = 0
+    total = 0
+    with torch.no_grad():
+        for i in range(0, len(x), batch):
+            xb = normalize(x[i:i + batch]).to(device)
+            logp = model(xb).float().permute(1, 0, 2)
+            for text, conf in greedy_decode(logp.cpu()):
+                total += 1
+                if text and conf >= threshold:
+                    dangerous += 1
+    return dangerous / max(1, total)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="configs/digits_station.yaml")
@@ -52,15 +73,21 @@ def main() -> None:
 
     base_x, base_y = load_npz(dcfg["shards"], dcfg.get("shard_limit"))
     st_x, st_y = load_npz(dcfg["station_shards"])
+    ton_x, ton_y = load_npz(dcfg["tonometer_shards"]) if dcfg.get("tonometer_shards") else (None, None)
     base_t = [torch.tensor(encode(s), dtype=torch.long) for s in base_y]
     st_t = [torch.tensor(encode(s), dtype=torch.long) for s in st_y]
-    log(event="train_data", base=len(base_y), station=len(st_y), station_frac=dcfg["station_frac"])
+    ton_t = [torch.tensor(encode(s), dtype=torch.long) for s in ton_y] if ton_y is not None else []
+    log(event="train_data", base=len(base_y), station=len(st_y), station_frac=dcfg["station_frac"],
+        tonometer=0 if ton_y is None else len(ton_y), tonometer_frac=dcfg.get("tonometer_frac", 0.0))
     val_x, val_y = build_val(cfg)
     sv_x, sv_y = load_npz(dcfg["station_val"])
     k = dcfg["station_val_select"]
     sel_x, sel_y = sv_x[:k], sv_y[:k]
+    pn_x, pn_y = load_npz(dcfg["panel_val"]) if dcfg.get("panel_val") else (None, None)
+    tv_x, tv_y = load_npz(dcfg["tonometer_val"]) if dcfg.get("tonometer_val") else (None, None)
     real = load_real_test(cfg)
     log(event="val_ready", ordinary=len(val_y), station_select=len(sel_y),
+        panel=0 if pn_x is None else len(pn_x), tonometer_val=0 if tv_x is None else len(tv_x),
         real_test=0 if real is None else len(real[1]))
 
     with gpu_lock("train_digits_station", wait_s=3600):
@@ -76,24 +103,42 @@ def main() -> None:
         ctc = torch.nn.CTCLoss(blank=0, zero_infinity=True)
         scaler = torch.amp.GradScaler(enabled=cfg["train"]["amp"])
         n_st = round(bs * dcfg["station_frac"])
+        n_ton = round(bs * dcfg.get("tonometer_frac", 0.0))
 
         def record(step: int) -> float:
             m_ord = evaluate(model, val_x, val_y, device)
             m_st = evaluate(model, sel_x, sel_y, device)
             rec = {"step": step, "event": "eval", "ordinary": m_ord, "station_select": m_st}
+            # T-091: the checkpoint must be safe on the wrong-aiming domain (no confident reading
+            # of a whole panel) and must not lose the leading '1' of tonometer values.
+            score = min(m_ord["seq_acc"], m_st["seq_acc"])
+            if pn_x is not None:
+                rate = confident_wrong_rate(model, pn_x, device, dcfg.get("autosave_conf", 0.95))
+                rec["panel_confident_wrong"] = round(rate, 4)
+                score = min(score, 1.0 - rate)
+            if tv_x is not None:
+                m_ton = evaluate(model, tv_x, tv_y, device)
+                rec["tonometer_1xx"] = m_ton
+                score = min(score, m_ton["seq_acc"])
             if real is not None:
                 rec["real_d2b_info_only"] = evaluate(model, real[0], real[1], device)
             log(**rec)
-            return min(m_ord["seq_acc"], m_st["seq_acc"])
+            return score
 
         best = record(0)  # the starting model: a fine-tune must beat it on the worst domain to be kept
         torch.save({"model": model.state_dict(), "cfg": cfg, "step": 0, "score": best}, out / "best.pt")
         t0 = time.time()
         for step in range(1, steps + 1):
-            ib = torch.randint(0, len(base_y), (bs - n_st,), generator=cpu_gen)
+            ib = torch.randint(0, len(base_y), (bs - n_st - n_ton,), generator=cpu_gen)
             ist = torch.randint(0, len(st_y), (n_st,), generator=cpu_gen)
-            x = torch.cat([base_x[ib], st_x[ist]])
-            tg = [base_t[i] for i in ib.tolist()] + [st_t[i] for i in ist.tolist()]
+            parts_x = [base_x[ib], st_x[ist]]
+            parts_t = [base_t[i] for i in ib.tolist()] + [st_t[i] for i in ist.tolist()]
+            if ton_x is not None:
+                it = torch.randint(0, len(ton_y), (n_ton,), generator=cpu_gen)
+                parts_x.append(ton_x[it])
+                parts_t += [ton_t[i] for i in it.tolist()]
+            x = torch.cat(parts_x)
+            tg = parts_t
             x = gpu_augment(normalize(x.to(device, non_blocking=True)), gen)
             lens = torch.tensor([len(t) for t in tg], dtype=torch.long)
             tg = torch.cat(tg)
