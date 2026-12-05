@@ -19,6 +19,20 @@ export function catalogFor(kind: DeviceKind): CatalogItem[] {
   return catalog.filter((c) => c.type === kind);
 }
 
+/**
+ * The name shown for a catalog model. Many official model names already start with the brand
+ * ("Anker 325 Power Bank"), so the brand is added only when the model does not begin with it.
+ */
+export function catalogName(item: Pick<CatalogItem, 'brand' | 'model'>): string {
+  const brand = item.brand.trim();
+  const model = item.model.trim();
+  if (!brand) return model;
+  const head = model.slice(0, brand.length);
+  const next = model.charAt(brand.length);
+  if (head.toLowerCase() === brand.toLowerCase() && (next === '' || /[\s(]/.test(next))) return model;
+  return `${brand} ${model}`;
+}
+
 interface KindDefaults {
   /** Typical battery capacity in Wh; null for devices without a battery. */
   capacityWh: number | null;

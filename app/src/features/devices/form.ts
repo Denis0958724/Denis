@@ -1,6 +1,6 @@
 import type { Device, DeviceKind, LevelSource, Priority } from '@/domain/types';
 
-import { KIND_DEFAULTS, mahToWh, whToMah, type CatalogItem } from './presets';
+import { catalog, catalogName, KIND_DEFAULTS, mahToWh, whToMah, type CatalogItem } from './presets';
 
 export type CapacityUnit = 'wh' | 'mah';
 
@@ -65,12 +65,32 @@ export function formFromDevice(device: Device): DeviceForm {
   };
 }
 
+/**
+ * A new device type keeps what the user typed (name, level, what powers it) but not the picked
+ * model: a model name from the previous type would otherwise stay on a device of another type.
+ */
+export function switchKind(form: DeviceForm, kind: DeviceKind): DeviceForm {
+  const picked = form.catalogId ? catalog.find((c) => c.id === form.catalogId) : undefined;
+  const name = picked && form.name === catalogName(picked) ? '' : form.name;
+  return formForKind(kind, { name, level: form.level, levelSource: form.levelSource, poweredBy: form.poweredBy });
+}
+
 export function applyCatalog(form: DeviceForm, item: CatalogItem): DeviceForm {
+  // A model without a published capacity (lead 12 V batteries, some UPS) leaves the field as it is,
+  // unless the value there came from the previously picked model: then it falls back to the typical
+  // value of the kind, so one model's capacity is never shown under another model's name.
+  const prev = form.catalogId ? catalog.find((c) => c.id === form.catalogId) : undefined;
+  const prevCapacity = prev?.capacityWh ?? null;
   const capacity =
-    item.capacityWh === null ? {} : { hasBattery: true, capacity: String(item.capacityWh), unit: 'wh' as const };
+    item.capacityWh !== null
+      ? { hasBattery: true, capacity: String(item.capacityWh), unit: 'wh' as const }
+      : prevCapacity !== null && form.unit === 'wh' && parseNumber(form.capacity) === prevCapacity
+        ? { capacity: str(KIND_DEFAULTS[item.type].capacityWh) }
+        : {};
+  const prevName = prev ? catalogName(prev) : null;
   return {
     ...form,
-    name: form.name.trim() ? form.name : `${item.brand} ${item.model}`,
+    name: form.name.trim() && form.name !== prevName ? form.name : catalogName(item),
     ...capacity,
     chargeInputW: item.inputW ? String(item.inputW) : form.chargeInputW,
     outputW: item.outputW ? String(item.outputW) : form.outputW,

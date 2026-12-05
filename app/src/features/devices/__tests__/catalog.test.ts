@@ -5,6 +5,7 @@ import { catalog, catalogFor, mahToWh } from '../presets';
 
 interface ServerItem {
   id: string;
+  type: string;
   capacity_wh: number | null;
   capacity_mah: number | null;
   input_max_w: number | null;
@@ -26,8 +27,10 @@ describe('device catalog snapshot', () => {
     for (const item of server.items) {
       const app = catalog.find((c) => c.id === item.id);
       expect(app).toBeDefined();
+      // mAh is converted only for power banks; other types without capacity_wh stay empty.
       const capacityWh =
-        item.capacity_wh ?? (item.capacity_mah === null ? null : mahToWh(item.capacity_mah));
+        item.capacity_wh ??
+        (item.type === 'powerbank' && item.capacity_mah !== null ? mahToWh(item.capacity_mah) : null);
       expect({ id: item.id, capacityWh: app?.capacityWh }).toEqual({ id: item.id, capacityWh });
       expect({ id: item.id, inputW: app?.inputW }).toEqual({ id: item.id, inputW: item.input_max_w ?? null });
       expect({ id: item.id, outputW: app?.outputW }).toEqual({
@@ -43,6 +46,25 @@ describe('device catalog snapshot', () => {
     expect(byId('anker-powercore-10000-a1263')?.outputW).toBe(12);
     expect(byId('ecoflow-river-2')?.outputW).toBe(300);
     expect(byId('jackery-explorer-300-plus')?.outputW).toBe(300);
+  });
+
+  it('leaves lead 12 V batteries and UPS without a capacity when the server has none', () => {
+    // Their usable energy depends on the discharge current, so nominal 12 V x Ah is not shown as a
+    // capacity; the user enters it (T-103 review). Converted at 3.7 V they would read about 30 Wh.
+    const byId = (id: string) => catalog.find((c) => c.id === id);
+    for (const id of [
+      'logicpower-lpm-agm-12v-9ah',
+      'logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-850va-510vt',
+      'logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-850va-6ps-595vt',
+      'logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-ul850va-8ps-480vt',
+    ]) {
+      expect({ id, capacityWh: byId(id)?.capacityWh }).toEqual({ id, capacityWh: null });
+    }
+    // A LiFePO4 battery with a published Wh keeps it, and a power bank still converts its mAh.
+    expect(byId('logicpower-lp-lifepo4-12-8v-100ah-smart-bt')?.capacityWh).toBe(1280);
+    expect(byId('anker-325-powercore-20k')?.capacityWh).toBe(74);
+    const derived = server.items.filter((i) => i.capacity_wh === null && i.capacity_mah !== null);
+    expect(derived.filter((i) => byId(i.id)?.capacityWh !== null).every((i) => i.type === 'powerbank')).toBe(true);
   });
 
   it('covers the five catalog types and catalogFor returns each of them', () => {

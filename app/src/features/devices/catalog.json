@@ -505,7 +505,7 @@
    "brand": "LogicPower",
    "model": "AGM LPM 12V 9 Ah",
    "type": "battery_12v",
-   "capacityWh": 33.3,
+   "capacityWh": null,
    "inputW": null,
    "outputW": null,
    "leds": null
@@ -515,7 +515,7 @@
    "brand": "LogicPower",
    "model": "LP 850VA (510W)",
    "type": "ups",
-   "capacityWh": 33.3,
+   "capacityWh": null,
    "inputW": null,
    "outputW": 510,
    "leds": null
@@ -525,7 +525,7 @@
    "brand": "LogicPower",
    "model": "LP 850VA-6PS (595W)",
    "type": "ups",
-   "capacityWh": 29.6,
+   "capacityWh": null,
    "inputW": null,
    "outputW": 595,
    "leds": null
@@ -535,7 +535,7 @@
    "brand": "LogicPower",
    "model": "LP-UL850VA-8PS (480W)",
    "type": "ups",
-   "capacityWh": 29.6,
+   "capacityWh": null,
    "inputW": null,
    "outputW": 480,
    "leds": null

@@ -16,12 +16,13 @@ import {
   applyCatalog,
   formForKind,
   formFromDevice,
+  switchKind,
   switchUnit,
   toDevice,
   validate,
   type DeviceForm,
 } from '@/features/devices/form';
-import { canPowerOthers, catalogFor, consumes } from '@/features/devices/presets';
+import { canPowerOthers, catalogFor, catalogName, consumes } from '@/features/devices/presets';
 import { sampleFromLevelChange, useReadings } from '@/features/devices/readings';
 import { newDeviceId, useDevices } from '@/features/devices/store';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
@@ -101,7 +102,7 @@ export default function DeviceEditScreen() {
 
   const changeKind = (kind: DeviceKind) => {
     if (kind === form.kind) return;
-    setForm((f) => formForKind(kind, { name: f.name, level: f.level, levelSource: f.levelSource, poweredBy: f.poweredBy }));
+    setForm((f) => switchKind(f, kind));
   };
 
   return (
@@ -152,8 +153,12 @@ export default function DeviceEditScreen() {
                     lines={2}
                     label={
                       c.capacityWh === null
-                        ? t('device.catalogItemNoWh', { name: `${c.brand} ${c.model}` })
-                        : t('device.catalogItem', { name: `${c.brand} ${c.model}`, wh: c.capacityWh })
+                        ? t('device.catalogItemNoWh', { name: catalogName(c) })
+                        : t('device.catalogItem', {
+                            name: catalogName(c),
+                            // Ukrainian writes the decimal with a comma: 115,2 Вт·год.
+                            wh: lang === 'uk' ? String(c.capacityWh).replace('.', ',') : String(c.capacityWh),
+                          })
                     }
                     onPress={() => setForm((f) => applyCatalog(f, c))}
                   />

@@ -1,5 +1,5 @@
-import { applyCatalog, formForKind, formFromDevice, parseNumber, switchUnit, toDevice, validate } from '../form';
-import { mahToWh, whToMah } from '../presets';
+import { applyCatalog, formForKind, formFromDevice, parseNumber, switchKind, switchUnit, toDevice, validate } from '../form';
+import { catalog, catalogName, mahToWh, whToMah } from '../presets';
 
 const NOW = '2026-12-05T13:00:00+02:00';
 
@@ -66,6 +66,47 @@ describe('device form', () => {
     });
     expect(f).toMatchObject({ hasBattery: true, capacity: '84', outputW: '510', catalogId: 'logicpower-lp-850va-510vt' });
     expect(f.capacity).not.toBe('null');
+  });
+
+  it('does not keep the previous model capacity under a model that has none', () => {
+    const lifepo = catalog.find((c) => c.id === 'logicpower-lp-lifepo4-12-8v-100ah-smart-bt');
+    const agm = catalog.find((c) => c.id === 'logicpower-lpm-agm-12v-9ah');
+    expect(lifepo?.capacityWh).toBe(1280);
+    expect(agm?.capacityWh).toBeNull();
+    if (!lifepo || !agm) return;
+    const first = applyCatalog(formForKind('battery_12v'), lifepo);
+    expect(first.capacity).toBe('1280');
+    const second = applyCatalog(first, agm);
+    // Back to the typical value of the kind, not 1280 Wh shown under the AGM name.
+    expect(second.capacity).toBe('600');
+    expect(second.name).toBe(catalogName(agm));
+    // A capacity the user typed stays when the model has none.
+    const typed = applyCatalog({ ...first, capacity: '110' }, agm);
+    expect(typed.capacity).toBe('110');
+  });
+
+  it('a new device type drops the picked model name but keeps a typed one', () => {
+    const agm = catalog.find((c) => c.id === 'logicpower-lpm-agm-12v-9ah');
+    if (!agm) throw new Error('catalog entry missing');
+    const picked = applyCatalog(formForKind('battery_12v'), agm);
+    const asUps = switchKind(picked, 'ups');
+    expect(asUps).toMatchObject({ kind: 'ups', name: '', capacity: '84' });
+    expect(asUps.catalogId).toBeUndefined();
+    const typed = switchKind({ ...picked, name: 'Гаражний акумулятор' }, 'ups');
+    expect(typed.name).toBe('Гаражний акумулятор');
+  });
+
+  it('names a model without doubling the brand', () => {
+    expect(catalogName({ brand: 'Anker', model: 'Anker 325 Power Bank (PowerCore 20K)' })).toBe(
+      'Anker 325 Power Bank (PowerCore 20K)',
+    );
+    expect(catalogName({ brand: 'Xiaomi', model: '20000 mAh Redmi Fast Charge Power Bank' })).toBe(
+      'Xiaomi 20000 mAh Redmi Fast Charge Power Bank',
+    );
+    expect(catalogName({ brand: 'UGREEN', model: 'UGREENX 100' })).toBe('UGREEN UGREENX 100');
+    for (const c of catalog) {
+      expect(catalogName(c).toLowerCase().startsWith(`${c.brand.toLowerCase()} ${c.brand.toLowerCase()} `)).toBe(false);
+    }
   });
 
   it('validates capacity and draw', () => {
