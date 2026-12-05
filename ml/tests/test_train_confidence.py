@@ -22,15 +22,21 @@ from train_digits_station import confident_wrong_rate  # noqa: E402
 
 
 class FakeModel(torch.nn.Module):
-    """Returns one fixed class with high probability for every frame and timestep."""
+    """One class with high probability; by default for every frame and timestep."""
 
-    def __init__(self, cls: int) -> None:
+    def __init__(self, cls: int, only_frame: int | None = None) -> None:
         super().__init__()
         self.cls = cls
+        self.only_frame = only_frame
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         out = torch.zeros(x.shape[0], 48, len(CHARSET) + 1)
-        out[:, :, self.cls] = 10.0
+        if self.only_frame is None:
+            out[:, :, self.cls] = 10.0
+        else:
+            out[:, :, 0] = 10.0  # the other frames are blank
+            out[self.only_frame, :, :] = 0.0
+            out[self.only_frame, :, self.cls] = 10.0
         return out
 
 
@@ -42,6 +48,13 @@ class ConfidentWrongRate(unittest.TestCase):
     def test_a_confident_reading_is_counted(self) -> None:
         model = FakeModel(1 + CHARSET.index("5"))
         self.assertEqual(confident_wrong_rate(model, frames(), "cpu", 0.95), 1.0)
+
+    def test_a_mixed_batch_counts_only_the_confident_frame(self) -> None:
+        # The orientation test: frame 0 decodes "5" on every timestep, frames 1..3 stay blank.
+        # With [N, T, C] (correct) the rate is 1/4; with the old [T, N, C] permute every one of the
+        # 48 timesteps would look like a confident frame and the rate would be 1.0.
+        model = FakeModel(1 + CHARSET.index("5"), only_frame=0)
+        self.assertAlmostEqual(confident_wrong_rate(model, frames(4), "cpu", 0.95), 0.25, places=6)
 
     def test_blank_output_is_not_dangerous(self) -> None:
         self.assertEqual(confident_wrong_rate(FakeModel(0), frames(), "cpu", 0.95), 0.0)
