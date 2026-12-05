@@ -9,6 +9,7 @@ import { ApiError, NetworkError } from '@/api/client';
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
 import type { ScheduleDay, ScheduleSlot } from '@/domain/types';
@@ -19,7 +20,14 @@ import { formatShortDate } from './helpers';
 import { radius, space } from '@/theme/tokens';
 
 import { photoNoteLines } from '../photo/photoNotes';
-import { buildPhotoDays, previewDays, summarizeSlots, type PhotoParseResult } from '../photo/photoSchedule';
+import {
+  buildPhotoDays,
+  isDateGuessed,
+  previewDays,
+  summarizeSlots,
+  withDayShift,
+  type PhotoParseResult,
+} from '../photo/photoSchedule';
 import { pickSchedulePhoto } from '../photo/picker';
 import { inferSchedulePhoto } from '../photo/serverPhoto';
 
@@ -41,6 +49,8 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
   const lang = useSettings((s) => s.language);
   const [step, setStep] = useState<Step>('idle');
   const [result, setResult] = useState<PhotoParseResult | null>(null);
+  // Which day a photo is for when the server could not read its date: 0 = today, 1 = tomorrow (T-129).
+  const [dayShift, setDayShift] = useState<'0' | '1'>('0');
   const [errorKind, setErrorKind] = useState<ErrorKind>('server');
 
   const close = () => {
@@ -71,6 +81,7 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
         return;
       }
       setResult(answer.result);
+      setDayShift('0');
       setStep('preview');
     } catch (e) {
       if (e instanceof NetworkError) {
@@ -92,9 +103,12 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
     setStep('consent');
   };
 
+  const dateGuessed = result !== null && isDateGuessed(result);
+  const shown = result && dateGuessed ? withDayShift(result, Number(dayShift)) : result;
+
   const save = () => {
-    if (!result) return;
-    onSaveDays(buildPhotoDays(result, location, new Date().toISOString()));
+    if (!shown) return;
+    onSaveDays(buildPhotoDays(shown, location, new Date().toISOString()));
     setStep('saved');
   };
 
@@ -155,8 +169,13 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
     return null;
   }
 
-  const userDays = previewDays(result, location.queue);
-  const noteLines = photoNoteLines(result.notes, t);
+  const userDays = previewDays(shown ?? result, location.queue);
+  // When the user picks the day, "the request date was used" is no longer true: the question below
+  // replaces those date notes (the date text read from the photo, if any, stays as a hint).
+  const noteLines = photoNoteLines(
+    dateGuessed ? result.notes.filter((n) => !['date_from_fetch', 'date_implausible', 'date_year_missing'].includes(n)) : result.notes,
+    t,
+  );
   const lowConfidence = result.cellConfidenceMin !== null && result.cellConfidenceMin < 0.5;
   return (
     <Card>
@@ -173,6 +192,22 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
             ? t('schedulePhoto.confidenceLow', { value: formatPercent(result.cellConfidenceMin, lang) })
             : t('schedulePhoto.confidence', { value: formatPercent(result.cellConfidenceMin, lang) })}
         </Text>
+      ) : null}
+      {dateGuessed ? (
+        <View style={styles.notes}>
+          <Text variant="caption" tone="text2">
+            {t('schedulePhoto.dateChooseTitle')}
+          </Text>
+          <SegmentedControl<'0' | '1'>
+            segments={[
+              { value: '0', label: t('schedulePhoto.dateToday') },
+              { value: '1', label: t('schedulePhoto.dateTomorrow') },
+            ]}
+            value={dayShift}
+            onChange={setDayShift}
+            accessibilityLabel={t('schedulePhoto.dateChooseTitle')}
+          />
+        </View>
       ) : null}
       <View style={styles.days}>
         {userDays.slice(0, 5).map((day) => {

@@ -148,6 +148,32 @@ export function buildPhotoDays(result: PhotoParseResult, loc: LocationKey, nowIs
   }));
 }
 
+/**
+ * The server put the request date on the days because it could not read a trustworthy date from the
+ * picture (no date, a misread year, no year: T-115 adds `date_from_fetch` in every such case).
+ */
+export function isDateGuessed(result: PhotoParseResult): boolean {
+  return result.notes.includes('date_from_fetch');
+}
+
+function addDaysIso(iso: string, days: number): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}
+
+/**
+ * When the date was guessed, the user says which day the photo is for (a schedule for tomorrow is
+ * often published in the evening, T-129); every day of the result moves by that many days.
+ */
+export function withDayShift(result: PhotoParseResult, shiftDays: number): PhotoParseResult {
+  if (shiftDays === 0) return result;
+  return {
+    ...result,
+    date: result.date ? addDaysIso(result.date, shiftDays) : null,
+    days: result.days.map((day) => ({ ...day, date: addDaysIso(day.date, shiftDays) })),
+  };
+}
+
 /** A day that came from the user's own photo import (T-089), as opposed to operator data. */
 export function isPhotoDay(day: ScheduleDay | null | undefined): boolean {
   return Boolean(day && day.kind === 'photo' && day.version_hash.startsWith('photo:'));
