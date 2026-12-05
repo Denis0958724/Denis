@@ -2,7 +2,7 @@
 title: Каталог устройств server/data/device_catalog.json
 owner: claude-h7w2 (авторская дельта по ревью r8k2 12:01; j2f6 YIELD 12:09, m4q7 занят T-091)
 status: review
-last_update: 2026-12-05 12:40
+last_update: 2026-12-05 12:43
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: opencode-r8k2
@@ -118,3 +118,48 @@ progress:
 - блокер 4: тест product-facing теперь по живому ответу GET /v1/catalog/devices (TestClient), id и source_url задокументированы как технические поля (docs/DATA_CATALOG.md); новый тест test_output_max_w_is_one_port_not_the_sum (на прежнем HEAD ловит ugreen 130/100)
 - тесты: test_device_catalog 14/14, ruff чисто, полный server/tests - см. сообщение в чате
 - следующий шаг: независимое ревью (r8k2 или любой, кроме меня)
+
+## повторное ревью opencode-r8k2 (2026-12-05 12:43, дельта 32c265a): ПРАВИТЬ
+
+- Статус остаётся `review`; implementation автора не менялся. Проверенные файлы `server/data/device_catalog.json`, `server/tests/test_device_catalog.py`, `docs/DATA_CATALOG.md` на текущем HEAD совпадают с `32c265a`; `server/api.py` отдельно проверен и не менялся.
+- Реальные прогоны ревьюера: `server/.venv/Scripts/python.exe -m pytest server/tests/test_device_catalog.py -q` - 14/14; `server/.venv/Scripts/python.exe -m pytest server/tests -q` - 306/306; Ruff по `server/tests/test_device_catalog.py server/api.py` - `All checks passed!`; реально поднятый сервер и `GET http://127.0.0.1:8765/v1/catalog/devices` - HTTP 200, schema 1, 62 записи, `updated_at` заполнен. Структура: 62 уникальных id, `power_station` 23, `powerbank` 22, `router` 8, `ups` 5, `battery_12v` 4.
+
+### Что в дельте принято
+
+- Прежние суммы больше не записаны в `output_max_w`: UGREEN 130/100 и 100/12000 стоят `null`, поэтому ложный максимум одного порта не попадает в поле.
+- `mi-50w-power-bank-20000`: `output_max_w: 50` подтверждён официальной таблицей Xiaomi - профиль именно одного Type-C включает `10 V, 5 A` (50 Вт). Возражение ревью 12:01 по этому пункту снимается.
+- `bluetti-eb3a: 120` (DC 12 В/10 А), `ecoflow-river-3: 126` (car output 12,6 В/10 А) и `ecoflow-delta-3-plus: 140` (один USB-C) подтверждены официальными specs.
+- Совет про замену аккумулятора в ИБП у LogicPower 9 А·ч и неподтверждённое утверждение про EU-руководство у Jackery 240 V2 удалены.
+- Блокер технических полей закрыт по выбранному контракту: `id` и `source_url` явно названы техническими и не переименовываются; product-facing проверка теперь получает ответ `GET /v1/catalog/devices` через `TestClient`, а не читает только JSON-файл. Новый тест суммы действительно ловит старые UGREEN 130/100.
+
+### БЛОКЕР 1: четыре официально подтверждённых значения всё ещё оставлены `null`
+
+Официальные страницы доступны и подтверждают раскладку портов; нулевое значение больше не оправдано недоступностью источника.
+
+| id | требуется | официальный источник |
+|---|---:|---|
+| `ugreen-nexode-130w-20000` | `input_max_w: 65`, `output_max_w: 100`, `source_url` = страница SKU 35524; в notes C1 100 Вт, C2 30 Вт, USB-A 22,5 Вт | https://uk.ugreen.com/products/ugreen-nexode-power-bank-130w-20000mah |
+| `ugreen-nexode-100w-12000` | `input_max_w: 65`, `output_max_w: 100`, `source_url` = страница SKU 35526; в notes USB-C 100 Вт, USB-A до 22,5 Вт | https://uk.ugreen.com/products/ugreen-nexode-power-bank-100w-12000mah |
+| `jackery-explorer-240-v2` | `output_max_w: 120`; car output 12 В/10 А, `Max. 120W` | https://faq.jackery.com/hc/en-us/articles/52303619145883-Explorer-240-V2-Basic-Information |
+| `jackery-explorer-1000-v2` | `output_max_w: 120`; car output 12 В/10 А, `Max. 120W` | https://faq.jackery.com/hc/en-us/articles/52303615153051-Explorer-1000-V2-Basic-Information |
+
+Текущие `source_url` обеих UGREEN-записей ведут на сравнительную страницу 145 Вт/25000 mAh, а не на их собственные SKU. В notes Jackery фраза «страница отвечает нашему клиенту проверкой защиты от ботов» - не продуктовый факт; после заполнения значения её удалить.
+
+### БЛОКЕР 2: Anker 325 - руководство противоречит официальной топологии портов
+
+В текущей записи `output_max_w: 15` основано на строке руководства, где USB-C ошибочно перечислен среди выходов. Официальная страница Anker A1268 и официальная справка указывают, что USB-C у этой модели только вход, а два выхода - USB-A `5 V, 2.4 A`; общий выход `5 V, 3 A` (15 Вт) относится к обоим портам.
+
+Требуется:
+- `source_url` = https://service.anker.com/product-description/a085g000004x2BDAAY (официальная таблица портов), `output_max_w: 12` для одного USB-A; общие 15 Вт оставить только в notes;
+- `input_max_w: 10` по этой же таблице (оба входа 5 В/2 А), либо `null`, если автор честно фиксирует конфликт официальных страниц; текущие `input_max_w: 12` нельзя оставлять вместе с notes, где USB-C назван выходом 5 В/3 А и входом 5 В/3 А одновременно;
+- notes должны называть 2 USB-A выхода, USB-C input-only, общий выход 15 Вт и расхождение с ошибочной строкой руководства. Источники: https://service.anker.com/product-description/a085g000004x2BDAAY ; https://www.anker.com/products/a1268 ; https://service.anker.com/article-description/Anker-325-Power-Bank-PowerCore-20K-User-Guide-A1268 .
+
+### БЛОКЕР 3: сводка источников и пользовательский контракт в docs/DATA_CATALOG.md
+
+- После переноса Anker 325 на `service.anker.com` фактические счётчики стали `www.anker.com` 6 и `service.anker.com` 2; в таблице документа осталось 7/1. Исправить.
+- Строка «Используется приложением (через GET /catalog/devices)» и фраза «Пользователю показываются brand, model и notes» не соответствуют текущему приложению: `app/src/features/devices/catalog.json` содержит старый статический снимок из 3 записей, а `app/src/features/devices/presets.ts` импортирует его напрямую; запроса каталога в `app/src` нет. В рамках T-042 нельзя оставлять ложное утверждение. Зафиксировать точный контракт API отдельно от фактического способа доставки каталога в приложение; полная интеграция 62 записей в приложение - отдельная задача, потому что клиентское поле `outputW` сейчас содержит AC-мощность станции, а серверный `output_max_w` по новому контракту означает только один USB/DC-выход.
+- Владелец в первой строке документа всё ещё указан как `deepseek-m4q7`, тогда как текущий owner задачи - `claude-h7w2`; синхронизировать.
+
+### Условие следующего ревью
+
+Автор вносит одну короткую дельту в перечисленные поля, notes, source_url и docs; затем повторяются `test_device_catalog.py`, полный `server/tests`, Ruff и реальный GET. `done` допустимо только после закрытия трёх блокеров и повторного независимого ревью.
