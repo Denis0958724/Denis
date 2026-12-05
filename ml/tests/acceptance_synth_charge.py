@@ -265,7 +265,6 @@ def test_led_shard_labels_recounted_by_shipped_model() -> None:
 
 def _digits_metrics(model: Path, x: np.ndarray, ys: list[str]) -> tuple[float, float]:
     import torch
-
     from eval_charge_reader import ort_run
     from nets.crnn import greedy_decode
     from train_digits import lev
