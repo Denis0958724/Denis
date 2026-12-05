@@ -37,7 +37,7 @@ class FakeModel(torch.nn.Module):
             out[:, :, 0] = 10.0  # the other frames are blank
             out[self.only_frame, :, :] = 0.0
             out[self.only_frame, :, self.cls] = 10.0
-        return out
+        return torch.log_softmax(out, dim=-1)  # greedy_decode exponentiates log-probs
 
 
 def frames(n: int = 4) -> torch.Tensor:
@@ -60,9 +60,10 @@ class ConfidentWrongRate(unittest.TestCase):
         self.assertEqual(confident_wrong_rate(FakeModel(0), frames(), "cpu", 0.95), 0.0)
 
     def test_threshold_is_respected(self) -> None:
-        # The fake model's peak probability is 1.0, so a stricter threshold still counts it.
+        # log_softmax peak is just below 1.0, so a threshold of exactly 1.0 counts nothing while 0.95 counts.
         model = FakeModel(1 + CHARSET.index("5"))
-        self.assertEqual(confident_wrong_rate(model, frames(), "cpu", 1.0), 1.0)
+        self.assertEqual(confident_wrong_rate(model, frames(), "cpu", 0.95), 1.0)
+        self.assertEqual(confident_wrong_rate(model, frames(), "cpu", 1.0), 0.0)
 
 
 if __name__ == "__main__":
