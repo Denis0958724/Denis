@@ -196,7 +196,7 @@ def _seg_text_width(h: float, n: int) -> float:
     return n * h * 0.53 + (n - 1) * h * 0.53 * 0.29  # mean cell width and spacing of _draw_number_segments
 
 
-def render_station_display(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+def render_station_display(rng: np.random.Generator, with_bbox: bool = False):
     """Clean render of a power-station panel (T-083), as on Bluetti AC50B or EcoFlow River: the charge percent
     inside a ring gauge, INPUT/OUTPUT watts with ghost zeros on both sides, a small remaining-time line. Only the
     percent is the label; the side numbers are distractors of 40-70 % of its height, which a reader trained on
@@ -294,7 +294,54 @@ def render_station_display(rng: np.random.Generator) -> tuple[np.ndarray, str]:
         a = np.asarray(img, np.float32)
         g = np.asarray(glow, np.float32)
         out = Image.fromarray(np.clip(a + g * rng.uniform(0.15, 0.5), 0, 255).astype(np.uint8))
+    if with_bbox:
+        pad = main_h * 0.15
+        bbox = (max(0, int(x0 - pad)), max(0, int(y0 - pad)),
+                min(W, int(x0 + width + main_h * 0.55)), min(H, int(y0 + main_h * 1.2)))
+        return to_np(out), label, bbox
     return to_np(out), label
+
+
+def station_zoom_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    """T-112 domain: a photo cropped around the percent of a station panel (as the app frames it).
+
+    The Bluetti AC50B photo in D2b is read through the display bbox (+10 %): the ring arcs and the ghost
+    side watts remain in the crop, and the reader must still return the labelled percent. This domain is
+    synthetic: the panel is rendered by render_station_display, cropped around its percent with context,
+    then degraded like a photo. Label = the percent text as rendered (with or without %)."""
+    import cv2
+
+    img, label, bbox = render_station_display(rng, with_bbox=True)
+    h, w = img.shape[:2]
+    x0, y0, x1, y1 = bbox
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    bh = (y1 - y0) * rng.uniform(1.3, 2.4)
+    bw = bh * rng.uniform(1.2, 2.2)
+    cx += rng.uniform(-0.12, 0.12) * bw
+    cy += rng.uniform(-0.10, 0.10) * bh
+    ax0, ay0 = int(max(0, cx - bw / 2)), int(max(0, cy - bh / 2))
+    ax1, ay1 = int(min(w, cx + bw / 2)), int(min(h, cy + bh / 2))
+    if ax1 - ax0 < 12 or ay1 - ay0 < 8:
+        ax0, ay0, ax1, ay1 = 0, 0, w, h
+    crop = img[ay0:ay1, ax0:ax1].copy()
+    target_h = int(rng.integers(56, 132))
+    s = target_h / crop.shape[0]
+    crop = cv2.resize(crop, (max(8, int(crop.shape[1] * s)), target_h), interpolation=cv2.INTER_AREA)
+    if rng.random() < 0.5:  # a small tilt, as when the phone is not perfectly parallel
+        ang = float(rng.uniform(-7, 7))
+        m = cv2.getRotationMatrix2D((crop.shape[1] / 2, crop.shape[0] / 2), ang, 1.0)
+        crop = cv2.warpAffine(crop, m, (crop.shape[1], crop.shape[0]), borderMode=cv2.BORDER_REPLICATE)
+    a = crop.astype(np.float32) * rng.uniform(0.85, 1.15) + rng.uniform(-12, 12)
+    a += rng.normal(0, rng.uniform(1.5, 6), a.shape)
+    crop = np.clip(a, 0, 255).astype(np.uint8)
+    if rng.random() < 0.7:
+        crop = cv2.GaussianBlur(crop, (3, 3), rng.uniform(0.3, 1.2))
+    if rng.random() < 0.8:
+        q = int(rng.integers(55, 92))
+        ok, buf = cv2.imencode(".jpg", cv2.cvtColor(crop, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, q])
+        if ok:
+            crop = cv2.cvtColor(cv2.imdecode(buf, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+    return crop, label
 
 
 def display_sample(rng: np.random.Generator, station_p: float = 0.0) -> tuple[np.ndarray, str]:

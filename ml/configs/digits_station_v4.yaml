@@ -1,0 +1,33 @@
+# T-112: station zoom crops (app-style bbox around the percent), more 1xx and clean digits_v3,
+# with wrong-aimed panels as training negatives (T-109). Start from the T-109 checkpoint.
+name: digits_station_v4
+seed: 20261213
+init_from: runs/digits_station_v3-20261205-132046/best.pt
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards: digits_v3
+  shard_limit: 8
+  station_shards: digits_station_v1
+  station_frac: 0.15
+  zoom_shards: digits_station_zoom_v1
+  zoom_frac: 0.15
+  tonometer_shards: digits_tonometer_1xx_train_v1
+  tonometer_frac: 0.20
+  panel_shards: digits_panel_train_v1
+  panel_frac: 0.15
+  display_fraction: 0.6
+  val_size: 3000
+  val_seed: 777
+  station_val: digits_station_val_v1
+  station_val_select: 2500
+  panel_val: digits_panel_val_v1
+  tonometer_val: digits_tonometer_1xx_val_v1
+  autosave_conf: 0.95
+train:
+  batch_size: 256
+  steps: 8000
+  lr: 0.0002
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 500
