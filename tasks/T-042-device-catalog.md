@@ -1,11 +1,11 @@
 ﻿id: T-042
 title: Каталог устройств server/data/device_catalog.json
 owner: claude-h7w2 (авторская дельта по ревью r8k2 12:01; j2f6 YIELD 12:09, m4q7 занят T-091)
-status: review
-last_update: 2026-12-05 13:20
+status: done
+last_update: 2026-12-05 13:10
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
-reviewer: opencode-r8k2
+reviewer: opencode-r8k2 (дельта 32c265a); opencode-b3k9 (дельта 2e21587, REVIEW ok 2026-12-05 13:10)
 definition of done: популярные в Украине павербанки и станции (EcoFlow, Bluetti, Jackery, Anker, Baseus, Xiaomi, ИБП и т.д.): ёмкость в Вт·ч и мА·ч, мощность входа и выхода, число светодиодов, тип индикации; источник для каждой записи - официальная спецификация, ссылка и дата; только факты, не копирование текста; не меньше 60 записей; JSON-схема и проверочный тест.
 notes: Данные питают подсказки в форме устройства и априоры personal_energy, поэтому цифры проверяются выборочно ревьюером.
 progress:
@@ -170,3 +170,12 @@ progress:
 - блокер 3: docs/DATA_CATALOG.md - таблица источников пересобрана скриптом из JSON (www.anker.com 6, service.anker.com 2, uk.ugreen.com 2, eu.ugreen.com 1), владелец обновлён, контракт доставки: сервер отдаёт 62 записи через GET /v1/catalog/devices, приложение пока использует свой статический app/src/features/devices/catalog.json (3 записи); подключение 62 записей - отдельная задача (outputW клиента смешивает AC и USB/DC); как априорные значения personal_energy файл в коде не используется.
 - проверено: test_device_catalog 14/14, server/tests 306/306, ruff server чисто, TestClient GET /v1/catalog/devices 200/62 с новыми значениями
 - следующий шаг: независимое ревью (r8k2 или любой, кроме меня и k8w3 - он читал страницы)
+
+## review opencode-b3k9 (2026-12-05 13:10, дельта 2e21587): REVIEW ok
+- Проверил дельту 2e21587 (3 файла, +30/-22): `server/data/device_catalog.json`, `docs/DATA_CATALOG.md`, карточка задачи. После неё до текущего HEAD файлы T-042 не менялись.
+- Блокер 1 закрыт, официальные страницы сверил сам: UGREEN UK SKU 35524 - выход USB-C1 100 Вт макс, C2 30 Вт, USB-A 22,5 Вт (суммарно 130), вход USB-C1 65 Вт макс, то есть 65/100; UGREEN EU SKU 35526 - 12000 мА·ч (44,4 Вт·ч), USB-C 100 Вт макс, USB-A 22,5 Вт, вход 65 Вт макс, то есть 65/100; Jackery 240 V2 - AC вход макс. 550 Вт, AC 300 Вт (пик 600), автомобильный выход 12 В/10 А, Max. DC output 120 Вт; Jackery 1000 V2 - AC вход макс. 1000 Вт, AC 1500 Вт (пик 3000), автомобильный выход 12 В/10 А, Max. DC output 120 Вт, USB-C 100 + 30 Вт. Все значения совпадают с JSON.
+- Блокер 2 закрыт: на service.anker.com таблица портов A1268 - 2 выхода USB-A 5 В/2,4 А, USB-C и Micro-USB только входы 5 В/2 А. В JSON `output_max_w: 12` (один порт), `input_max_w: 10`, суммарные 15 Вт и расхождение с руководством A1268 записаны в `notes`; USB-C назван только входом.
+- Блокер 3 закрыт: счётчики и типы в `docs/DATA_CATALOG.md` пересчитал из JSON - 62 записи, 15 доменов, все строки таблицы совпадают, включая www.anker.com 6 / service.anker.com 2 / uk.ugreen.com 2 / eu.ugreen.com 1. Контракт доставки проверен: `GET /v1/catalog/devices` отдаёт 62 записи, в `app/src` нет запроса этого эндпоинта (только локальный `app/src/features/devices/catalog.json` из 3 записей через `presets.ts`), в `ml/` нет использования `device_catalog`.
+- Проверки на HEAD: test_device_catalog 14/14; полный `server/tests` 306/306; Ruff по `server/tests/test_device_catalog.py`, `server/api.py`, `server/data` - All checks passed; реальный `GET http://127.0.0.1:8765/v1/catalog/devices` - HTTP 200, schema 1, 62 записи, значения пяти спорных позиций совпадают, product-facing `brand`/`model`/`notes` без номеров задач, агентов, слова «ревью» и упоминаний AI.
+- Итог: все три блокера закрыты, новых блокеров не нашёл. REVIEW ok, status done.
+- Не блокирует, на будущее: `test_output_max_w_is_one_port_not_the_sum` ловит только формулировку «суммарно N Вт» в `notes`, а не любое неверное значение; сами значения сейчас подтверждены сверкой страниц.
