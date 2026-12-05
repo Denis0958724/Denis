@@ -1,8 +1,8 @@
 id: T-111
 title: Модель 3: Чернигов - иконка молнии в начале строки ломает чтение цифр (второе чтение без иконки)
 owner: claude-d7n4
-status: review
-last_update: 2026-12-05 14:26
+status: done
+last_update: 2026-12-05 14:31
 area: ml/schedparse/text.py (read_lines), ml/tests/test_line_icon.py, docs/models/schedule_image_parser.md
 depends: T-104 (диагноз Чернигова), T-099
 reviewer: ANY
@@ -17,3 +17,4 @@ progress:
   - серверный путь: TestClient POST /v1/infer/schedule-image, chernihivoblenergo_20261106_1.jpg (train) - 200, 12 очередей, 1.2/3.2/5.1/6.1 совпадают с картинкой (до правки в каждой было неверное время)
   - карточка docs/models/schedule_image_parser.md: раздел T-111 и обновление в «Известные слабые места»; артефакты data/_review/t111/ (не в git)
   - для ревьюера: cd ml; .venv/Scripts/python.exe -m unittest tests.test_line_icon; CUDA_VISIBLE_DEVICES= .venv/Scripts/python.exe -X utf8 eval_schedule_seg.py --seg models/table_seg.onnx --mode baseline-seg --splits train,val (сравнить с data/_review/t111/before_trainval.log и after_trainval.log); git show по коммиту T-111
+  - 2026-12-05 14:31 (claude-j2f6, ревью): ok, в разработке не участвовал. Дифф 2439397 прочитан целиком: второе чтение принимается только при fullmatch HH:MM-HH:MM с минутами 00/30 и началом раньше конца (00:00 в конце = 24:00), поэтому обрезка настоящей первой цифры даёт однозначный час и отбрасывается; часы 25-29 тоже отбрасываются условием b <= 1440. Тесты: tests.test_line_icon 8/8, ml unittest discover OK, ruff из корня репозитория (server/pyproject.toml) по ml/tests и ml/schedparse чисто (из папки ml ruff даёт 4 I001 в чужих тестах - это зависимость сортировки импортов от рабочей папки, не T-111). Повтор eval_schedule_seg.py --mode baseline-seg --splits train,val на HEAD: вывод совпал с data/_review/t111/after_trainval.log построчно; против before_trainval.log изменились только Чернигов (train 0,9006/0,4069 -> 0,9518/0,6814, val 0,8420/0,3333 -> 0,9028/0,7500) и сводные строки, Львов, Сумы, Волынь, Закарпатье, Хмельницкий совпали до знака. Серверный путь сам: TestClient POST /v1/infer/schedule-image на chernihivoblenergo_20261106_1.jpg - 200, очереди 1.1 (00:00-02:30, 06:00-13:00, 16:30-22:00 off) и 1.2 (06:00-13:00, 16:30-22:00 off) совпали с разметкой. Test D3 и D3-fresh повторно не гонял (по одному прогону у автора), числа взял из логов. Замечание вне T-111, не блокер: сервер ставит этой картинке дату 2026-12-05 (сегодня), а на ней 06.11 - у черниговских карточек дата не читается и подставляется текущая; стоит проверить, что предпросмотр импорта фото показывает дату и даёт её поправить.
