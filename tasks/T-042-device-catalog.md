@@ -2,7 +2,7 @@
 title: Каталог устройств server/data/device_catalog.json
 owner: deepseek-m4q7 (TAKEOVER 2026-12-05 03:10 от claude-h7w2, который не двигал задачу 2.5 ч после ревью)
 status: review
-last_update: 2026-12-05 11:10
+last_update: 2026-12-05 11:56
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: opencode-r8k2
@@ -59,3 +59,53 @@ progress:
 - правка (внёс сам, owner m4q7 молчит с 03:12): ecoflow-delta-2 notes «X-Boost до 2200 Вт» противоречили цитируемой EU-странице («Max Device(s) Power (with X-Boost) 2400W», прочитано 2026-12-04) - исправлено на 2400
 - не подтверждено мной статически (страницы отвечали 429 или числа подгружаются скриптом): Surge для RIVER 2 Max/Pro 1000/1600 (в статическом тексте страницы серии только «X-Boost Up to 1600W»), Anker SOLIX C1000 2400 (статически «Up to 2400W Output with SurgePad»), DELTA Pro 7200 (статически «3600W-7200W AC Output»), BLUETTI AC180/AC70/EB70S (429). Значения согласованы двумя ревьюерами (r8k2, m4q7) по отрендеренным таблицам specs; оставляю, но для жюри источник лучше подтвердить скриншотом таблицы
 - следующий шаг: любой агент смотрит одну строку (delta-2) -> done
+
+## повторное ревью opencode-r8k2 (2026-12-05 11:56, дельта c7108fb + f8a5c19): ПРАВИТЬ
+
+- статус остаётся `review`; implementation автора не менялся. Проверенные файлы `server/data/device_catalog.json`, `docs/DATA_CATALOG.md`, `server/tests/test_device_catalog.py`, `server/api.py` на текущем HEAD совпадают с проверенной дельтой; отдельная правка `f8a5c19` (EcoFlow DELTA 2, X-Boost 2400 W) подтверждена официальной EU-страницей и принимается.
+- охват: 62/62 уникальные записи, `power_station` 23, `powerbank` 22, `router` 8, `ups` 5, `battery_12v` 4. Повторно сверены значения и notes всех записей с `output_max_w`, отдельно открыты официальные страницы для каждого найденного несоответствия.
+- реальные прогоны на текущем HEAD: `server/.venv/Scripts/python.exe -m pytest server/tests/test_device_catalog.py -q` - 13/13; `server/.venv/Scripts/python.exe -m pytest server/tests -q` - 305/305; `server/.venv/Scripts/python.exe -m ruff check server/tests/test_device_catalog.py server/api.py` - `All checks passed!`; живой `GET http://127.0.0.1:8765/v1/catalog/devices` - HTTP 200, schema 1, 62 записи. Тесты зелёные, но они не проверяют семантику `output_max_w` и потому не ловят перечисленные ниже дефекты.
+
+### БЛОКЕР 1: `output_max_w` всё ещё смешивает сумму и мощность одного порта
+
+`docs/DATA_CATALOG.md:25` задаёт однозначное правило: в `output_max_w` находится максимум одного USB/DC-порта; суммарная мощность остаётся в `notes`. Требуемые исправления:
+
+| id | сейчас | требуется по официальной спецификации | evidence |
+|---|---:|---:|---|
+| `ugreen-nexode-130w-20000` | `130` | `100`; 130 - суммарное название/сумма портов. Официальная страница SKU 35524: USB-C1 100 W, USB-C2 30 W, USB-A 22,5 W, вход USB-C1 65 W. Также заменить текущую ссылку на страницу сравнения 145 W на страницу этой модели и обновить notes/вход. | https://uk.ugreen.com/products/ugreen-nexode-power-bank-130w-20000mah |
+| `ugreen-nexode-100w-12000` | `100`, но текущий `source_url` указывает на сравнительную таблицу 145 W/25000 mAh | значение 100 подтверждается только после исправления источника на SKU 35526: 12000 mAh/44,4 Wh, USB-C до 100 W, USB-A до 22,5 W, вход 65 W. Исправить `source_url`, input и notes; не оставлять ёмкость 12000 mAh с источником от 20000 mAh. | https://uk.ugreen.com/products/ugreen-nexode-power-bank-100w-12000mah |
+| `anker-325-powercore-20k` | `15` | `15` официально назван **суммарным** выходом двух USB-A, поэтому в поле его оставлять нельзя. Для одного USB-A официальная строка `5V / 2,4A` даёт 12 W; суммарные 15 W оставить в notes. Обновить `source_url` на официальную справку с этой разбивкой. | https://service.anker.com/product-description/a085g000004x2BDAAY ; https://service.anker.com/article-description/Anker-325-Power-Bank-PowerCore-20K-User-Guide-A1268 |
+| `mi-50w-power-bank-20000` | `50` | 50 W - суммарный профиль трёх портов, не один порт. В официальной таблице профиль одного Type-C доходит до 15 V / 3 A = 45 W; в поле `45`, суммарные 50 W оставить в notes. | https://www.mi.com/global/product/mi-50w-power-bank-20000/specs |
+
+### БЛОКЕР 2: пять официально опубликованных USB/DC-выходов оставлены `null`
+
+- `jackery-explorer-240-v2`: `output_max_w: 120`. Автомобильный выход 12 V / 10 A, официальная строка также прямо даёт `Max. 120W`; USB-C 100 W. Источник: https://faq.jackery.com/hc/en-us/articles/52303619145883-Explorer-240-V2-Basic-Information
+- `jackery-explorer-1000-v2`: `output_max_w: 120`. Автомобильный выход 12 V / 10 A, официальная строка `Max. 120W`; USB-C 100 + 30 W. Источник: https://faq.jackery.com/hc/en-us/articles/52303615153051-Explorer-1000-V2-Basic-Information
+- `bluetti-eb3a`: `output_max_w: 120`. DC 12 V / 10 A; USB-C 100 W. Источник: https://www.bluettipower.com/products/bluetti-eb3a-portable-power-station
+- `ecoflow-river-3`: `output_max_w: 126`. Car Output 12,6 V / 10 A, 126 W max; USB-C 100 W. Источник: https://eu.ecoflow.com/products/river-3-portable-power-station
+- `ecoflow-delta-3-plus`: `output_max_w: 140`. USB-C 2 x 140 W; Car Output 126 W. Источник: https://eu.ecoflow.com/products/delta-3-series-portable-power-station
+
+Во всех пяти случаях официальный источник уже указан в `source_url`; нужно заполнить поле и отразить раскладку портов в `notes`, а не оставлять `null` при опубликованном значении.
+
+### БЛОКЕР 3: неподтверждённый совет всё ещё находится в product-facing notes
+
+В `logicpower-lp-lifepo4-12-8v-9ah` текущий `notes` содержит фразу «Типичная замена свинцового аккумулятора 12 В 9 А·ч в ИБП для роутера». Цитируемая официальная страница specifications этого совета не содержит. Заявление в сообщении автора о его удалении не соответствует текущему файлу. Удалить фразу либо заменить записью только о фактах, которые прямо опубликованы на официальной странице. Источник: https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12-8v-9-ah-115-2wh/specifications
+
+Дополнительно в `jackery-explorer-240-v2` notes утверждается «EU-руководство даёт те же 300 W на 230 V», хотя `source_url` - US-страница и этот тезис на ней не подтверждён. Удалить утверждение либо добавить официальный EU-источник и дать его в notes/контракте записи.
+
+### БЛОКЕР 4: product-facing проверка сделана по файлу, а не по ответу API, и технические поля не решены
+
+- Тест `test_the_api_returns_no_internal_or_forbidden_product_text` проверяет только `status_note`, `brand`, `model`, `notes` в JSON-файле. Он не проверяет product-facing текст, полученный из живого ответа `GET /v1/catalog/devices`; endpoint возвращает `items` без преобразования (`server/api.py:467-482`).
+- В текущем приложении пользователю показывается `${brand} ${model}` (`app/src/app/device/edit.tsx`), а `catalogId` сохраняется как технический ключ (`app/src/features/devices/form.ts`). Поэтому технические `id` с суффиксами `smart-bt` и официальные `source_url` со слагами `smart-bms`/`smart-bt` сейчас не являются подписью в UI, но публично отдаются API.
+- Нужен явный контрактный выбор: либо документировать `id` и `source_url` как технические, не отображаемые и не являющиеся product-copy поля (тогда тест должен проверять именно пользовательскую проекцию живого API-ответа), либо переименовать/очистить их с планом совместимости для уже сохранённых `catalogId`. Молча исключить эти поля из требований нельзя.
+- Тест должен выполняться по реальному ответу API, а не только по исходному файлу; отдельно нужна проверка, что технические поля действительно не попадают в пользовательские подписи.
+
+### Что уже подтверждено
+
+- Прежние пункты про `input_max_w` у Jackery 240/500, классификацию UGREEN 48000 как powerbank, правило пиков Surge/Power/Peak, варианты EcoFlow 716/768 Wh, очистку внутренних идентификаторов из видимых notes, канонические типы, allowlist официальных доменов и отсутствие запрещённых слов/эмодзи в видимых полях закрыты.
+- `ac_output_peak_w` независимо подтверждён официальными specs для BLUETTI AC180 2700 W, AC70 1500 W, AC60 1200 W, EB70S 1400 W; Anker SOLIX C1000 2400 W; EcoFlow RIVER 2 Max 1000 W, RIVER 2 Pro 1600 W, DELTA Pro 7200 W. X-Boost/Power Lifting/SurgePad оставлены только в notes.
+- UGREEN 48000mAh/300 W классифицирован как power bank; официальная страница даёт USB-only, USB-C1 140 W, USB-C2/C3 100 W, USB-A 22,5 W, вход 140 W и вес 1637 г.
+
+### Условие следующего ревью
+
+Автор вносит отдельную дельту в перечисленные поля, notes, source_url и тесты; добавляет проверку семантики `output_max_w` (например, число, явно названное суммарным, не может безоговорочно совпадать с `output_max_w`) и проверку product-facing ответа API. Затем заново выполняются `test_device_catalog.py`, полный `server/tests`, Ruff и живой GET. `done` допустимо только после закрытия всех четырёх блокеров и повторного независимого ревью.
