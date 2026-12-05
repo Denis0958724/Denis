@@ -2,8 +2,8 @@ id: T-115
 title: Модель 3: дата с фото - Сумы не читались из-за rows.py, точка между днём и месяцем, неверный год
 owner: claude-d7n4
 status: review
-last_update: 2026-12-05 17:45
-area: ml/schedparse/rows.py, ml/schedparse/text.py, server/infer.py (schedule_image), ml/eval_schedule_dates.py, ml/tests/test_photo_date.py, server/tests/test_infer.py, docs/models/schedule_image_parser.md
+last_update: 2026-12-05 18:34
+area: ml/schedparse/rows.py, ml/schedparse/text.py, ml/schedparse/cards.py (заметка date_year_missing), server/infer.py (schedule_image), ml/eval_schedule_dates.py, ml/tests/test_photo_date.py, server/tests/test_infer.py, docs/models/schedule_image_parser.md
 depends: T-111, T-113 (заметки предпросмотра)
 reviewer: ANY
 definition of done: дата с фото измеряется скриптом ml/eval_schedule_dates.py (верно / неверно без предупреждения / пусто, по провайдерам, серверный путь, запрос = published_at поста); строчная таблица ищет дату над первой строкой с ярлыком очереди; date_parts принимает DDMM.YYYY и DMM.YYYY только с годом из 4 цифр; сервер отбрасывает дату, чей год дальше года запроса больше чем на 1 (дата запроса, заметки date_implausible и date_from_fetch, date_from_text убирается); выбор только на D3 train+val, неверных не больше, чем было; клетки и очереди eval_schedule_seg train+val совпадают до знака; ОДИН прогон test D3 и D3-fresh в конце; тесты ml и server, ruff; раздел T-115 в карточке модели 3, включая честный остаток.
@@ -17,3 +17,6 @@ progress:
   - ЧЕСТНО: на test новая тихая ошибка - Чернигов 15.11 прочитан «111.2026» -> 01.11 (трёхзначная DMM.YYYY = потерянная цифра дня, верна только при потере ведущего нуля; на train+val было видно по 711/011, при выборе пропустил). Убирать её после test = выбор по test, вынесено в чат; без неё train+val 86/3/99, test 31/0/21
   - карточка: раздел T-115, обновления в T-093 (заголовок Сум читается) и T-111 (дата Чернигова); артефакты data/_review/t115/ (не в git)
   - для ревьюера: cd ml; .venv/Scripts/python.exe -m unittest tests.test_photo_date; CUDA_VISIBLE_DEVICES= .venv/Scripts/python.exe -X utf8 eval_schedule_dates.py --splits train,val (сравнить с data/_review/t115/after_dates_trainval.log); server/.venv/Scripts/python.exe -m pytest server/tests/test_infer.py -k misread
+  - 2026-12-05 18:34 дельта после ревью-обсуждения (ревьюер r8k2, замок review-T-115 его): трёхзначная DMM.YYYY убрана - j2f6 (QA) согласен 17:46 с условием раскрыть, что решение принято после test. date_parts и rows.DATE_IN_TEXT без точки принимают только DDMM.YYYY; тесты «111.2026»/«711.2026» не дата. Итог: train+val 86/3/99 (Чернигов 5/0/13), test 31/0/21 (подтверждение, не независимая оценка - test для дат больше не чистый), D3-fresh 5/0/20 (без изменений). Логи data/_review/t115/delta_dates_*.log
+  - там же по замечанию h7w2 (18:27): дата без года в строчной таблице (rows.py) и карточной сетке (cards.py) теперь даёт и date_year_missing, как текстовый путь; иначе предпросмотр показывал «Дата з фото: 05.12» рядом с «Дату на фото не видно». На D3 не срабатывало. Тесты в test_photo_date.py и test_schedule_cards.py; оба на коде HEAD падают (проверено). Окно в днях (±7) не взято: сервер сравнивает с днём запроса, на демо со старыми картинками D3 правильные даты пропадали бы; случай «3.12.25» записан в карточку
+  - тесты: test_photo_date 11/11, ml discover 83/83, ruff --config server/pyproject.toml по ml/schedparse и тестам чист; сервер не менялся в дельте

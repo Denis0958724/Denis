@@ -145,5 +145,7 @@ def read_card_grid(img_rgb: np.ndarray, text_reader) -> ParseResult | None:
         res.date = date
     if date_note:
         res.notes.append(date_note)
+        if not date:  # read without a year: say so, as the text path does (T-115)
+            res.notes.append("date_year_missing")
     res.notes.append(f"cards={len(res.queues)}")
     return res

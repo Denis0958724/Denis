@@ -120,6 +120,15 @@ class ReadCardGrid(unittest.TestCase):
         res = cards.read_card_grid(draw_grid(2, 2), self.fake_reader)
         self.assertAlmostEqual(res.confidence["1.2"][0], 0.9)
 
+    def test_date_without_a_year_says_so(self):
+        """T-115 (h7w2): "05.12" alone kept date_from_text but not date_year_missing, so the app
+        showed "date from the photo: 05.12" next to "no date on the photo"."""
+        with mock.patch.object(cards, "_date_from_top", lambda img, reader, y: (None, "date_from_text=05.12")):
+            res = cards.read_card_grid(draw_grid(2, 2), self.fake_reader)
+        self.assertIsNone(res.date)
+        self.assertIn("date_from_text=05.12", res.notes)
+        self.assertIn("date_year_missing", res.notes)
+
     def test_no_cards_no_result(self):
         self.assertIsNone(cards.read_card_grid(np.full((200, 200, 3), 255, np.uint8), self.fake_reader))
 

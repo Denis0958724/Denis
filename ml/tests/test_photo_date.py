@@ -1,7 +1,7 @@
 """T-115: the schedule date Model 3 reads from a photo.
 
 Three rules: a row table looks for its date above the first queue row (the title that carries the
-date is itself the first text row); a date whose day/month dot the reader dropped ("2511.2026")
+date is itself the first text row); a date whose day/month dot the reader dropped ("2511.2026", two-digit day only)
 still counts when the year has four digits; the server drops a date whose year is more than one
 year away from the request, because a wrong year is saved silently while an empty date is not.
 Run from ml/:  .venv/Scripts/python.exe -m unittest tests.test_photo_date
@@ -31,14 +31,19 @@ class DroppedDot(unittest.TestCase):
     def test_day_and_month_run_together_with_a_four_digit_year(self) -> None:
         self.assertEqual(date_parts("2511.2026"), (25, 11, 2026))
         self.assertEqual(date_parts("3011.2026"), (30, 11, 2026))
-        self.assertEqual(date_parts("711.2026"), (7, 11, 2026))
+        self.assertEqual(date_parts("0711.2026"), (7, 11, 2026))
 
     def test_without_a_four_digit_year_it_is_not_a_date(self) -> None:
         self.assertIsNone(date_parts("2511.26"))
         self.assertIsNone(date_parts("2511"))
 
+    def test_three_digits_before_the_year_are_a_lost_digit_not_a_date(self) -> None:
+        """D3 test: "15.11.2026" read as "111.2026" was taken for 01.11 and saved silently."""
+        self.assertIsNone(date_parts("111.2026"))
+        self.assertIsNone(date_parts("711.2026"))  # right only by luck (07.11 lost its zero)
+
     def test_impossible_parts_stay_rejected(self) -> None:
-        self.assertIsNone(date_parts("011.2026"))  # day 0
+        self.assertIsNone(date_parts("0011.2026"))  # day 0
         self.assertIsNone(date_parts("2513.2026"))  # month 13
 
     def test_dotted_dates_and_queue_labels_are_unchanged(self) -> None:
@@ -65,9 +70,8 @@ class PlausibleYear(unittest.TestCase):
 
 
 class RowTableDate(unittest.TestCase):
-    def test_date_in_the_title_above_the_table_is_found(self) -> None:
-        """The title is read with the page; before T-115 it counted as the first row and hid itself."""
-        title = line(100, 40, "ГПВ на 04.11.2026")
+    @staticmethod
+    def _table_under(title: TextLine):
         page = [title]
         for i in range(5):
             y = 120 + i * 40
@@ -80,16 +84,31 @@ class RowTableDate(unittest.TestCase):
 
         with mock.patch.object(rows, "read_lines", fake_read_lines), \
                 mock.patch.object(rows, "detect_lines", lambda img: []):
-            res = rows.read_row_table(np.full((600, 1000, 3), 255, np.uint8), lambda crops: [])
+            return rows.read_row_table(np.full((600, 1000, 3), 255, np.uint8), lambda crops: [])
+
+    def test_date_in_the_title_above_the_table_is_found(self) -> None:
+        """The title is read with the page; before T-115 it counted as the first row and hid itself."""
+        res = self._table_under(line(100, 40, "ГПВ на 04.11.2026"))
         self.assertIsNotNone(res)
         assert res is not None
         self.assertEqual(res.date, "2026-11-04")
         self.assertIn("date_from_text=04.11.2026", res.notes)
+        self.assertNotIn("date_year_missing", res.notes)
+
+    def test_date_without_a_year_says_so(self) -> None:
+        """h7w2: "05.12" alone kept date_from_text but not date_year_missing, so the app showed
+        "date from the photo: 05.12" next to "no date on the photo"."""
+        res = self._table_under(line(100, 40, "ГПВ на 05.12"))
+        assert res is not None
+        self.assertIsNone(res.date)
+        self.assertIn("date_from_text=05.12", res.notes)
+        self.assertIn("date_year_missing", res.notes)
 
     def test_date_with_a_dropped_dot_inside_a_title(self) -> None:
         self.assertEqual(rows.DATE_IN_TEXT.search("ГПВ на 1211.2026").group(0), "1211.2026")
         self.assertEqual(rows.DATE_IN_TEXT.search("ГПВ на 04.11.2026").group(0), "04.11.2026")
         self.assertEqual(rows.DATE_IN_TEXT.search("на 04.11").group(0), "04.11")
+        self.assertIsNone(rows.DATE_IN_TEXT.search("ГПВ на 111.2026"))
 
 
 if __name__ == "__main__":

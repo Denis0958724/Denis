@@ -22,8 +22,9 @@ from schedparse.text import TextLine, date_parts, detect_lines, iso_date, queue_
 
 # A date may sit inside a title ("ГПВ на 04.11.2026"), unlike the plain date line of the text
 # fallback: the month must have two digits, so a queue label ("1.1") can never match. With a
-# four-digit year the dot between day and month may be missing: the reader drops it (T-115).
-DATE_IN_TEXT = re.compile(r"(?<!\d)(?:\d{1,2}\.?\d{2}\.\d{4}|\d{1,2}\.\d{2}(?:\.\d{2,4})?)")
+# four-digit year the dot between a two-digit day and the month may be missing: the reader drops
+# it (T-115); three digits there mean a lost digit of the day, not a date.
+DATE_IN_TEXT = re.compile(r"(?<!\d)(?:\d{4}\.\d{4}|\d{1,2}\.\d{2}(?:\.\d{2,4})?)")
 
 LABEL_COLUMN_SPREAD = 0.12  # labels share one left column, as a fraction of the image width
 MIN_ROWS = 4
@@ -113,5 +114,7 @@ def read_row_table(img_rgb: np.ndarray, text_reader) -> ParseResult | None:
     res.date = date
     if note:
         res.notes.append(note)
+        if date is None:  # read without a year: say so, as the text path does (T-115)
+            res.notes.append("date_year_missing")
     res.notes.append(f"rows={len(queues)}")
     return res

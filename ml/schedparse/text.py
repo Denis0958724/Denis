@@ -25,8 +25,10 @@ CLEAN_INTERVAL_RE = re.compile(r"([0-2]\d):([03]0)-([0-2]\d):([03]0)")
 # label ("1.1", "12.2" - CONTRACTS section 1) never has, so the two never collide.
 DATE_RE = re.compile(r"^(\d{1,2})\.(\d{2})(?:\.(\d{2}|\d{4}))?$")
 # The same date with the dot between day and month dropped by the reader ("2511.2026", T-115).
-# Only with a four-digit year: then neither a queue label nor a time can look like it.
-DATE_NO_DOT_RE = re.compile(r"^(\d{1,2})(\d{2})\.(\d{4})$")
+# Only with a four-digit year: then neither a queue label nor a time can look like it. Only a
+# two-digit day: "111.2026" means a lost digit of the day ("15.11" -> 01.11 on D3 test), and it is
+# right only when the lost digit was a leading zero, so three digits are not a date.
+DATE_NO_DOT_RE = re.compile(r"^(\d{2})(\d{2})\.(\d{4})$")
 
 
 @dataclass
@@ -181,7 +183,8 @@ def date_parts(text: str) -> tuple[int, int, int | None] | None:
     month is two. Day 0 and month 13+ do not exist, so they are rejected, not guessed.
     A date printed without a year keeps year=None: the caller decides what the year is,
     a missing year is never invented. "2511.2026" is 25.11.2026: the reader drops the first dot
-    (T-115); without a four-digit year such a run of digits is not taken for a date.
+    (T-115); without a four-digit year, or with three digits before it ("111.2026", a lost digit
+    of the day), such a run of digits is not taken for a date.
     """
     m = DATE_RE.match(text.strip()) or DATE_NO_DOT_RE.match(text.strip())
     if not m:
