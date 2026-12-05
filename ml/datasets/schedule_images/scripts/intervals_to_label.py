@@ -18,7 +18,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-ANN = ROOT / "ml" / "datasets" / "schedule_images" / "annotations"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _d3common import ANN  # noqa: E402  (D3_ANN, T-096)
+
 QUEUES = [f"{q}.{s}" for q in range(1, 7) for s in (1, 2)]
 REGION = {"sumyoblenergo": "sumy", "chernihivoblenergo": "chernihiv", "khmelnytskoblenergo": "khmelnytskyi",
           "zakarpattiaoblenergo": "zakarpattia", "volynoblenergo": "volyn"}

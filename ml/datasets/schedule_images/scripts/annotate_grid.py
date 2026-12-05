@@ -23,7 +23,9 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[4]
-ANN = ROOT / "ml" / "datasets" / "schedule_images" / "annotations"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _d3common import ANN, RAW  # noqa: E402  (D3_ANN / D3_RAW, T-096)
+
 QUEUES = [f"{q}.{s}" for q in range(1, 7) for s in (1, 2)]
 CFG = {
     "khmelnytskoblenergo": {"region": "khmelnytskyi", "cols": 24, "slot": 60,
@@ -144,7 +146,7 @@ def main() -> int:
     ap.add_argument("--overlay", action="store_true")
     a = ap.parse_args()
     cfg = CFG[a.provider]
-    raw = ROOT / "data" / "schedule_images" / "raw" / a.provider
+    raw = RAW / a.provider
     ok = fail = 0
     for img in sorted(list(raw.glob("*.png")) + list(raw.glob("*.jpg"))):
         side = json.loads(img.with_suffix(".json").read_text(encoding="utf-8"))

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import struct
 import sys
@@ -19,8 +20,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _polite import ROOT, now_kyiv  # noqa: E402
 
-RAW = ROOT / "data" / "schedule_images" / "raw"
-ANN = ROOT / "ml" / "datasets" / "schedule_images" / "annotations"
+MAIN_RAW = ROOT / "data" / "schedule_images" / "raw"
+
+
+def _env_dir(name: str, default: Path) -> Path:
+    """D3_RAW / D3_ANN switch the image and label folders (T-096: a separate fresh holdout set); relative paths
+    are taken from the project root. Unset: the main D3 folders."""
+    v = os.environ.get(name)
+    if not v:
+        return default
+    p = Path(v)
+    return p if p.is_absolute() else ROOT / p
+
+
+RAW = _env_dir("D3_RAW", MAIN_RAW)
+ANN = _env_dir("D3_ANN", ROOT / "ml" / "datasets" / "schedule_images" / "annotations")
 STD_QUEUES = ["1.1", "1.2", "2.1", "2.2", "3.1", "3.2", "4.1", "4.2", "5.1", "5.2", "6.1", "6.2"]
 
 # provider id -> (region id from server/regions.py, utility name for the manifest "author" column)
@@ -83,13 +97,15 @@ def image_size(b: bytes) -> tuple[int | None, int | None, str]:
 
 
 class Store:
-    """Index of everything already saved under data/schedule_images/raw (rebuilt from sidecars)."""
+    """Index of everything already saved (rebuilt from sidecars). New images go to RAW; with D3_RAW set to another
+    folder the main D3 folder is indexed too, so a fresh set never repeats a D3 image (same bytes or same URL)."""
 
     def __init__(self) -> None:
         self.by_sha: dict[str, Path] = {}
         self.by_url: dict[str, Path] = {}
         self.by_key: dict[str, Path] = {}
-        for side in RAW.glob("*/*.json"):
+        sides = list(MAIN_RAW.glob("*/*.json")) + (list(RAW.glob("*/*.json")) if RAW != MAIN_RAW else [])
+        for side in sides:
             try:
                 m = json.loads(side.read_text(encoding="utf-8"))
             except (OSError, ValueError):

@@ -54,6 +54,7 @@ def main() -> int:
     ap.add_argument("--max", type=int, default=35)
     ap.add_argument("--delay", type=float, default=3.0)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--refresh-list", action="store_true", help="re-read list pages; images stay cached")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     f = Fetcher(delay=a.delay)
@@ -61,7 +62,7 @@ def main() -> int:
     url = f"https://t.me/s/{CHANNEL}"
     for _ in range(a.max_pages):
         try:
-            r = f.get(url)
+            r = f.get(url, refresh=a.refresh_list)
         except Blocked as ex:
             print("blocked", ex)
             break

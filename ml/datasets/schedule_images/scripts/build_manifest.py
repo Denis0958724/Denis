@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -24,7 +25,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _d3common import ANN, PROVIDERS, RAW  # noqa: E402
 from _polite import ROOT  # noqa: E402
 
-OUT = ROOT / "ml" / "datasets" / "schedule_images" / "manifest.csv"
+# T-096: D3_MANIFEST writes another manifest (e.g. manifest_fresh.csv for the fresh holdout read via D3_RAW/D3_ANN);
+# D3_FORCE_SPLIT=test puts every row in one split (the holdout is never trained or tuned on).
+_DEFAULT_OUT = ROOT / "ml" / "datasets" / "schedule_images" / "manifest.csv"
+OUT = (ROOT / os.environ["D3_MANIFEST"]) if os.environ.get("D3_MANIFEST") else _DEFAULT_OUT
+FORCE_SPLIT = os.environ.get("D3_FORCE_SPLIT", "")
 COLS = ["file", "source_url", "license", "author", "collected_at", "class", "annotation_file", "split",
         "is_synthetic", "notes", "group"]
 
@@ -90,7 +95,7 @@ def main() -> int:
             "class": provider,
             "annotation_file": ann.relative_to(ROOT).as_posix() if ann.exists() else "",
             # third-party renders never go to test: test = official images of the utilities only
-            "split": "train" if provider.startswith("dtek-") else split_for(group),
+            "split": FORCE_SPLIT or ("train" if provider.startswith("dtek-") else split_for(group)),
             "is_synthetic": 0,
             "notes": ";".join(notes),
             "group": group,

@@ -76,6 +76,7 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=3.0)
     ap.add_argument("--both", action="store_true", help="also the first post of each date (default: last only)")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--refresh-list", action="store_true", help="re-read list pages; images stay cached")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     f = Fetcher(delay=a.delay)
@@ -83,7 +84,7 @@ def main() -> int:
     for page in range(1, a.max_pages + 1):
         url = f"{SITE}/press-service/news" + (f"?page={page}" if page > 1 else "")
         try:
-            r = f.get(url)
+            r = f.get(url, refresh=a.refresh_list)
         except Blocked as ex:
             print("blocked", ex)
             break

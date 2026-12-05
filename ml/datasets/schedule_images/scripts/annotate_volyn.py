@@ -22,8 +22,11 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[4]
-RAW = ROOT / "data" / "schedule_images" / "raw" / "volynoblenergo"
-ANN = ROOT / "ml" / "datasets" / "schedule_images" / "annotations"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _d3common import ANN  # noqa: E402  (D3_ANN, T-096)
+from _d3common import RAW as _RAW  # noqa: E402
+
+RAW = _RAW / "volynoblenergo"
 REV = ROOT / "data" / "_review" / "schedule_images" / "volyn"
 ON = np.array([185, 200, 215], dtype=np.float32)
 OFF = np.array([68, 110, 155], dtype=np.float32)
