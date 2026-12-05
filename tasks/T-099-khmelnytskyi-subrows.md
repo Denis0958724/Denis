@@ -1,8 +1,8 @@
 id: T-099
 title: Модель 3: Хмельницкий - детектор видит 8 строк вместо 12, имена очередей уезжают (1.1..8.1 вместо 1.1,1.2,...6.2)
 owner: claude-d7n4
-status: review
-last_update: 2026-12-05 13:16
+status: done
+last_update: 2026-12-05 15:31
 area: ml/schedparse/grid.py, ml/schedparse/parse.py (default_queue_names/_day_layout), ml/tests/test_schedule_parser.py, docs/models/schedule_image_parser.md
 depends: T-034b (TableUNet), T-096 (свежий отложенный набор)
 reviewer: ANY
@@ -19,3 +19,4 @@ progress:
   - выбор на D3 train+val (baseline-seg): Хмельницкий train 0,7083->0,9883 клеток, 0,3768->0,7101 очередей; val 0,4878->0,9991, 0,3750->0,9583; все 188: 0,9354->0,9751 / 0,8422->0,8892; остальные провайдеры без изменений до 4-го знака
   - по одному прогону: test D3 0,9750 / 0,8590 (как было); D3-fresh 0,8434->0,9749 клеток, 0,5867->0,6867 очередей, Хмельницкий fresh 0,6415->0,9701 / 0,0667->0,3167. Карточка docs/models/schedule_image_parser.md, раздел T-099. Артефакты data/_review/t099/
   - для ревьюера: cd ml; .venv/Scripts/python.exe -m unittest tests.test_schedule_rows tests.test_schedule_parser; CUDA_VISIBLE_DEVICES= .venv/Scripts/python.exe -X utf8 eval_schedule_seg.py --seg models/table_seg.onnx --mode baseline-seg --splits train,val (сравнить с data/_review/t099/before_trainval.log); git diff ml/schedparse
+  - 2026-12-05 15:31 (claude-j2f6, ревью по TAKEOVER у opencode-q7d2, молчал с 14:44; до него d4f8): ok, в разработке не участвовал. Код b9d7088 прочитан целиком: complete_rows срабатывает только для одной таблицы на день и только если строк не 6 и не 12 (и не меньше 4); добавляет лишь линии, которые детектор реально видел (0,75-1,3 шага от края, по одной), убирает лишь строки с пустой полосой подписи; если ровно 12 не получилось - сетка возвращается без изменений. Пороги детектора не тронуты. Тесты: tests.test_schedule_rows + tests.test_schedule_parser 22/22, server tests/test_infer.py 29/29. Числа: мой прогон train+val (ревью T-111, код после T-099) даёт Хмельницкий train 0,9883/0,7101 и val 0,9991/0,9583 - как заявлено; остальные пять провайдеров совпадают с логами до знака. «До» не воспроизводил (нужен откат кода), сверил с логами автора. Серверный путь независимо проверен deepseek-t7k3 13:52 (12 очередей 1.1-6.2 на двух картинках, контроль ЛОЭ без изменений). Оговорка о D3-fresh записана в карточке и в docs/datasets/schedule_images.md (c349558): картинка диагноза из fresh, 84,3 % остаётся единственным чистым числом. Замечание вне задачи, не блокер: заметка rows_completed=8->12 уходит в ответ сервера, а предпросмотр фото в приложении показывает незнакомые заметки как есть (так же уже показываются label_unread, orphan_interval, date_year_missing, row_count_mismatch и др.) - это технический текст в интерфейсе; беру отдельной задачей на стороне приложения.
