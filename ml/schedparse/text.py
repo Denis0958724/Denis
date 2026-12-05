@@ -18,6 +18,8 @@ TIME_RE = re.compile(r"([0-2]?\d):([0-5]\d)")
 # 4-digit groups like "0230" or "2000" that the CRNN emits when it drops the colon
 HHMM_RE = re.compile(r"(?<![\d:])(\d{2})(\d{2})(?![\d:])")
 QUEUE_RE = re.compile(r"^(\d{1,2})[.\-/](\d)$")
+# One outage interval as printed on a card line (T-111): two-digit hours, half-hour minutes
+CLEAN_INTERVAL_RE = re.compile(r"([0-2]\d):([03]0)-([0-2]\d):([03]0)")
 # A date like "05.12" or "05.12.2026": the month is written with two digits, which a queue
 # label ("1.1", "12.2" - CONTRACTS section 1) never has, so the two never collide.
 DATE_RE = re.compile(r"^(\d{1,2})\.(\d{2})(?:\.(\d{2}|\d{4}))?$")
@@ -67,18 +69,71 @@ def detect_lines(img_rgb: np.ndarray, min_h: int = 7) -> list[TextLine]:
     return lines
 
 
+def is_clean_interval(text: str) -> bool:
+    """One interval "HH:MM-HH:MM" on the half-hour grid, start before end (00:00 as the end is 24:00)."""
+    m = CLEAN_INTERVAL_RE.fullmatch(text.strip())
+    if not m:
+        return False
+    a = int(m.group(1)) * 60 + int(m.group(2))
+    b = int(m.group(3)) * 60 + int(m.group(4))
+    return a < (b or 1440) <= 1440
+
+
+def trim_leading_icon(crop: np.ndarray) -> np.ndarray | None:
+    """The crop without a separate blob at its left edge (an icon), or None when there is none.
+
+    A blob counts when it is at most 0.9 of the crop height wide and a gap of at least 0.12 of
+    the height follows it; the cut keeps 0.15 of the height before the next ink. Characters of a
+    line sit closer than that, so a plain line comes back as None (T-111).
+    """
+    gray = cv2.cvtColor(crop, cv2.COLOR_RGB2GRAY)
+    _, bw = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    ink = bw > 0
+    if ink.mean() > 0.5:  # light text on a dark background
+        ink = ~ink
+    cols = ink.any(0)
+    xs = np.flatnonzero(cols)
+    if xs.size == 0:
+        return None
+    h, n = crop.shape[0], len(cols)
+    x = int(xs[0])
+    while x < n and cols[x]:
+        x += 1
+    first_w, gap_start = x - int(xs[0]), x
+    while x < n and not cols[x]:
+        x += 1
+    if x >= n or first_w > 0.9 * h or x - gap_start < 0.12 * h:
+        return None
+    return crop[:, max(0, x - int(0.15 * h)):]
+
+
 def read_lines(
     img_rgb: np.ndarray,
     lines: list[TextLine],
     reader: Callable[[list[np.ndarray]], list[tuple[str, float]]],
     pad: float = 0.25,
 ) -> list[TextLine]:
+    """Read every line crop; a crop with an icon in front is read again without it (T-111).
+
+    Chernihiv prints a lightning icon before each interval and the reader took it for a digit
+    (06:00 -> "0:00", 16:30 -> "10:30"). The second reading replaces the first only when it is a
+    clean interval: trimming a real first character leaves a one-digit hour, which is not clean,
+    so lines without an icon (Lviv, Sumy) keep their reading.
+    """
     crops = []
     H, W = img_rgb.shape[:2]
     for t in lines:
         p = int(t.h * pad)
         crops.append(img_rgb[max(0, t.y - p):min(H, t.y + t.h + p), max(0, t.x - p):min(W, t.x + t.w + p)])
-    for t, (txt, conf) in zip(lines, reader(crops) if crops else [], strict=True):
+    if not crops:
+        return lines
+    trimmed = [(i, cut) for i, crop in enumerate(crops) if (cut := trim_leading_icon(crop)) is not None]
+    reads = reader(crops + [c for _, c in trimmed])
+    first = list(reads[:len(crops)])
+    for (i, _), second in zip(trimmed, reads[len(crops):], strict=True):
+        if is_clean_interval(second[0]):
+            first[i] = second
+    for t, (txt, conf) in zip(lines, first, strict=True):
         t.text, t.conf = txt, conf
     return lines
 
