@@ -66,12 +66,12 @@ export function formFromDevice(device: Device): DeviceForm {
 }
 
 export function applyCatalog(form: DeviceForm, item: CatalogItem): DeviceForm {
+  const capacity =
+    item.capacityWh === null ? {} : { hasBattery: true, capacity: String(item.capacityWh), unit: 'wh' as const };
   return {
     ...form,
     name: form.name.trim() ? form.name : `${item.brand} ${item.model}`,
-    hasBattery: true,
-    capacity: String(item.capacityWh),
-    unit: 'wh',
+    ...capacity,
     chargeInputW: item.inputW ? String(item.inputW) : form.chargeInputW,
     outputW: item.outputW ? String(item.outputW) : form.outputW,
     catalogId: item.id,

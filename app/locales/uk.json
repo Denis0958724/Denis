@@ -256,6 +256,7 @@
     "battery": "Акумулятор",
     "popular": "Популярні моделі",
     "catalogItem": "{{name}} · {{wh}} Вт·год",
+    "catalogItemNoWh": "{{name}}",
     "unit": "Одиниці ємності",
     "unitWh": "Вт·год",
     "unitMah": "мА·год",

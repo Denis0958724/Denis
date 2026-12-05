@@ -256,6 +256,7 @@
     "battery": "Battery",
     "popular": "Popular models",
     "catalogItem": "{{name}} · {{wh}} Wh",
+    "catalogItemNoWh": "{{name}}",
     "unit": "Capacity units",
     "unitWh": "Wh",
     "unitMah": "mAh",

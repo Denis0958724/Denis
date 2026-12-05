@@ -7,7 +7,7 @@ export interface CatalogItem {
   brand: string;
   model: string;
   type: DeviceKind;
-  capacityWh: number;
+  capacityWh: number | null;
   inputW: number | null;
   outputW: number | null;
   leds: number | null;

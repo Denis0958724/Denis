@@ -53,6 +53,21 @@ describe('device form', () => {
     expect(f).toMatchObject({ name: 'EcoFlow RIVER 2', capacity: '256', outputW: '300', catalogId: 'ecoflow-river-2' });
   });
 
+  it('does not write a null capacity from the catalog', () => {
+    const f = applyCatalog({ ...formForKind('ups'), capacity: '84' }, {
+      id: 'logicpower-lp-850va-510vt',
+      brand: 'LogicPower',
+      model: 'LP 850VA',
+      type: 'ups',
+      capacityWh: null,
+      inputW: 12,
+      outputW: 510,
+      leds: null,
+    });
+    expect(f).toMatchObject({ hasBattery: true, capacity: '84', outputW: '510', catalogId: 'logicpower-lp-850va-510vt' });
+    expect(f.capacity).not.toBe('null');
+  });
+
   it('validates capacity and draw', () => {
     expect(validate({ ...formForKind('powerbank'), capacity: '' }).capacity).toBe('device.errors.capacity');
     expect(validate({ ...formForKind('powerbank'), capacity: '99999' }).capacity).toBe('device.errors.capacityTooBig');

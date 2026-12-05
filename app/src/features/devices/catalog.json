@@ -26,8 +26,598 @@
    "model": "Explorer 300 Plus (JE-300B)",
    "type": "power_station",
    "capacityWh": 288,
-   "inputW": 100,
+   "inputW": 200,
    "outputW": 300,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-delta-2",
+   "brand": "EcoFlow",
+   "model": "DELTA 2",
+   "type": "power_station",
+   "capacityWh": 1024,
+   "inputW": 1200,
+   "outputW": 1800,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-river-2-max",
+   "brand": "EcoFlow",
+   "model": "RIVER 2 Max",
+   "type": "power_station",
+   "capacityWh": 512,
+   "inputW": null,
+   "outputW": 500,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-river-2-pro",
+   "brand": "EcoFlow",
+   "model": "RIVER 2 Pro",
+   "type": "power_station",
+   "capacityWh": 768,
+   "inputW": null,
+   "outputW": 800,
+   "leds": null
+  },
+  {
+   "id": "jackery-explorer-240",
+   "brand": "Jackery",
+   "model": "Explorer 240",
+   "type": "power_station",
+   "capacityWh": 241.9,
+   "inputW": null,
+   "outputW": 200,
+   "leds": null
+  },
+  {
+   "id": "jackery-explorer-240-v2",
+   "brand": "Jackery",
+   "model": "Explorer 240 V2 (JE-240A)",
+   "type": "power_station",
+   "capacityWh": 256,
+   "inputW": 550,
+   "outputW": 300,
+   "leds": null
+  },
+  {
+   "id": "anker-325-powercore-20k",
+   "brand": "Anker",
+   "model": "Anker 325 Power Bank (PowerCore 20K, A1268)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 10,
+   "outputW": 12,
+   "leds": 4
+  },
+  {
+   "id": "anker-525-powercore-20k-pd",
+   "brand": "Anker",
+   "model": "Anker 525 Power Bank (PowerCore 20K PD, A1287)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 18,
+   "outputW": 20,
+   "leds": null
+  },
+  {
+   "id": "anker-335-powercore-20k",
+   "brand": "Anker",
+   "model": "Anker 335 Power Bank (PowerCore 20K)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 18,
+   "outputW": 20,
+   "leds": null
+  },
+  {
+   "id": "baseus-adaman-65w-20000",
+   "brand": "Baseus",
+   "model": "Baseus Adaman Power Bank 65W 20000mAh (PPIMDA-E03)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 60,
+   "outputW": 65,
+   "leds": null
+  },
+  {
+   "id": "baseus-elf-65w-20000",
+   "brand": "Baseus",
+   "model": "Baseus Elf Power Bank 65W 20000mAh (PPJL000001)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 65,
+   "outputW": 65,
+   "leds": null
+  },
+  {
+   "id": "baseus-amblight-65w-30000",
+   "brand": "Baseus",
+   "model": "Baseus Amblight Power Bank 65W 30000mAh (PPLG000101)",
+   "type": "powerbank",
+   "capacityWh": 111,
+   "inputW": 60,
+   "outputW": 65,
+   "leds": null
+  },
+  {
+   "id": "xiaomi-power-bank-20000-integrated-cable",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Power Bank 20000 (Integrated Cable, PB2020MI)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 22.5,
+   "outputW": 22.5,
+   "leds": null
+  },
+  {
+   "id": "redmi-fast-charge-power-bank-20000-18w",
+   "brand": "Xiaomi",
+   "model": "20000 mAh Redmi Fast Charge Power Bank (18W)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 18,
+   "outputW": 18,
+   "leds": null
+  },
+  {
+   "id": "xiaomi-power-bank-20000-22-5w",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Power Bank 20000 22.5W",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 22.5,
+   "outputW": 22.5,
+   "leds": null
+  },
+  {
+   "id": "xiaomi-power-bank-5i-20000-67w",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Power Bank 5i 20000mAh 67W (PB2067)",
+   "type": "powerbank",
+   "capacityWh": 74.374,
+   "inputW": 65,
+   "outputW": 67,
+   "leds": null
+  },
+  {
+   "id": "mi-power-bank-3-pro-20000-45w",
+   "brand": "Xiaomi",
+   "model": "20000mAh Mi Power Bank 3 Pro (PLM07ZM)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 45,
+   "outputW": 45,
+   "leds": null
+  },
+  {
+   "id": "mi-50w-power-bank-20000",
+   "brand": "Xiaomi",
+   "model": "Mi 50W Power Bank 20000mAh (PB200SZM)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 45,
+   "outputW": 50,
+   "leds": null
+  },
+  {
+   "id": "xiaomi-power-bank-4i-20000-33w",
+   "brand": "Xiaomi",
+   "model": "Xiaomi Power Bank 4i 20000mAh 33W (PB2030IN)",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": 30,
+   "outputW": 33,
+   "leds": null
+  },
+  {
+   "id": "baseus-adaman2-30w-10000",
+   "brand": "Baseus",
+   "model": "Baseus Adaman2 Power Bank 30W 10000mAh (PPAD040101)",
+   "type": "powerbank",
+   "capacityWh": 37,
+   "inputW": 30,
+   "outputW": 30,
+   "leds": null
+  },
+  {
+   "id": "ugreen-nexode-145w-25000",
+   "brand": "UGREEN",
+   "model": "UGREEN Nexode Power Bank 25000mAh 145W (90597A)",
+   "type": "powerbank",
+   "capacityWh": 90,
+   "inputW": 65,
+   "outputW": 140,
+   "leds": null
+  },
+  {
+   "id": "ugreen-nexode-130w-20000",
+   "brand": "UGREEN",
+   "model": "UGREEN Nexode Power Bank 20000mAh 130W",
+   "type": "powerbank",
+   "capacityWh": 72,
+   "inputW": 65,
+   "outputW": 100,
+   "leds": null
+  },
+  {
+   "id": "ugreen-portable-power-station-48000-300w",
+   "brand": "UGREEN",
+   "model": "UGREEN 48000 мА·ч, USB-C 140 Вт",
+   "type": "powerbank",
+   "capacityWh": 153.6,
+   "inputW": 140,
+   "outputW": 140,
+   "leds": null
+  },
+  {
+   "id": "ugreen-nexode-100w-12000",
+   "brand": "UGREEN",
+   "model": "UGREEN Nexode Power Bank 12000mAh 100W",
+   "type": "powerbank",
+   "capacityWh": 44.4,
+   "inputW": 65,
+   "outputW": 100,
+   "leds": null
+  },
+  {
+   "id": "bluetti-eb3a",
+   "brand": "BLUETTI",
+   "model": "BLUETTI EB3A",
+   "type": "power_station",
+   "capacityWh": 268.8,
+   "inputW": 430,
+   "outputW": 600,
+   "leds": null
+  },
+  {
+   "id": "bluetti-ac50b",
+   "brand": "BLUETTI",
+   "model": "BLUETTI AC50B",
+   "type": "power_station",
+   "capacityWh": 448,
+   "inputW": 580,
+   "outputW": 700,
+   "leds": null
+  },
+  {
+   "id": "jackery-explorer-500",
+   "brand": "Jackery",
+   "model": "Jackery Explorer 500 (EU/UK)",
+   "type": "power_station",
+   "capacityWh": 518.4,
+   "inputW": null,
+   "outputW": 500,
+   "leds": null
+  },
+  {
+   "id": "jackery-explorer-1000",
+   "brand": "Jackery",
+   "model": "Jackery Explorer 1000",
+   "type": "power_station",
+   "capacityWh": 1002,
+   "inputW": 180,
+   "outputW": 1000,
+   "leds": null
+  },
+  {
+   "id": "jackery-explorer-1000-v2",
+   "brand": "Jackery",
+   "model": "Jackery Explorer 1000 V2 (JE-1000D)",
+   "type": "power_station",
+   "capacityWh": 1070,
+   "inputW": 1000,
+   "outputW": 1500,
+   "leds": null
+  },
+  {
+   "id": "bluetti-ac180",
+   "brand": "BLUETTI",
+   "model": "AC180",
+   "type": "power_station",
+   "capacityWh": 1152,
+   "inputW": 1440,
+   "outputW": 1800,
+   "leds": null
+  },
+  {
+   "id": "bluetti-ac70",
+   "brand": "BLUETTI",
+   "model": "AC70",
+   "type": "power_station",
+   "capacityWh": 768,
+   "inputW": 950,
+   "outputW": 1000,
+   "leds": null
+  },
+  {
+   "id": "bluetti-ac60",
+   "brand": "BLUETTI",
+   "model": "AC60",
+   "type": "power_station",
+   "capacityWh": 403,
+   "inputW": 600,
+   "outputW": 600,
+   "leds": null
+  },
+  {
+   "id": "bluetti-eb70s",
+   "brand": "BLUETTI",
+   "model": "EB70S",
+   "type": "power_station",
+   "capacityWh": 716,
+   "inputW": 200,
+   "outputW": 800,
+   "leds": null
+  },
+  {
+   "id": "anker-solix-c1000",
+   "brand": "Anker",
+   "model": "SOLIX C1000",
+   "type": "power_station",
+   "capacityWh": 1056,
+   "inputW": 1300,
+   "outputW": 1800,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-delta-max-2000",
+   "brand": "EcoFlow",
+   "model": "DELTA Max (2000)",
+   "type": "power_station",
+   "capacityWh": 2016,
+   "inputW": 1800,
+   "outputW": 2400,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-delta-pro",
+   "brand": "EcoFlow",
+   "model": "DELTA Pro",
+   "type": "power_station",
+   "capacityWh": 3600,
+   "inputW": null,
+   "outputW": 3600,
+   "leds": null
+  },
+  {
+   "id": "anker-737-power-bank-a1289",
+   "brand": "Anker",
+   "model": "737 Power Bank (PowerCore 24K) A1289",
+   "type": "powerbank",
+   "capacityWh": null,
+   "inputW": null,
+   "outputW": 140,
+   "leds": null
+  },
+  {
+   "id": "anker-313-powercore-10k-a1229",
+   "brand": "Anker",
+   "model": "313 Power Bank (PowerCore 10K) A1229",
+   "type": "powerbank",
+   "capacityWh": 37,
+   "inputW": null,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "anker-power-bank-20k-87w-a1383",
+   "brand": "Anker",
+   "model": "Power Bank (20K, 87W, Built-In USB-C Cable) A1383",
+   "type": "powerbank",
+   "capacityWh": 74,
+   "inputW": null,
+   "outputW": 87,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-river-3",
+   "brand": "EcoFlow",
+   "model": "EcoFlow RIVER 3",
+   "type": "power_station",
+   "capacityWh": 245,
+   "inputW": 305,
+   "outputW": 300,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-delta-3-classic",
+   "brand": "EcoFlow",
+   "model": "EcoFlow DELTA 3 Classic (1024Wh)",
+   "type": "power_station",
+   "capacityWh": 1024,
+   "inputW": 1400,
+   "outputW": 1800,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-c6",
+   "brand": "TP-Link",
+   "model": "Archer C6 (AC1200)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 12,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-ax23",
+   "brand": "TP-Link",
+   "model": "Archer AX23 (AX1800)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 12,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-ax12",
+   "brand": "TP-Link",
+   "model": "Archer AX12 (AX1500)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 12,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-ax55",
+   "brand": "TP-Link",
+   "model": "Archer AX55 (AX3000)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 24,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "logicpower-lp-lifepo4-12-8v-100ah-smart-bt",
+   "brand": "LogicPower",
+   "model": "LP LiFePO4 12,8 В 100 А·ч (1280 Вт·ч)",
+   "type": "battery_12v",
+   "capacityWh": 1280,
+   "inputW": null,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "logicpower-lp-lifepo4-12-8v-50ah-smart-bt",
+   "brand": "LogicPower",
+   "model": "LP LiFePO4 12,8 В 50 А·ч (640 Вт·ч)",
+   "type": "battery_12v",
+   "capacityWh": 640,
+   "inputW": null,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "logicpower-lp-lifepo4-12-8v-9ah",
+   "brand": "LogicPower",
+   "model": "LP LiFePO4 12,8V 9 Ah (115,2Wh)",
+   "type": "battery_12v",
+   "capacityWh": 115.2,
+   "inputW": null,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "logicpower-lpm-agm-12v-9ah",
+   "brand": "LogicPower",
+   "model": "AGM LPM 12V 9 Ah",
+   "type": "battery_12v",
+   "capacityWh": 33.3,
+   "inputW": null,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-850va-510vt",
+   "brand": "LogicPower",
+   "model": "LP 850VA (510W)",
+   "type": "ups",
+   "capacityWh": 33.3,
+   "inputW": null,
+   "outputW": 510,
+   "leds": null
+  },
+  {
+   "id": "logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-850va-6ps-595vt",
+   "brand": "LogicPower",
+   "model": "LP 850VA-6PS (595W)",
+   "type": "ups",
+   "capacityWh": 29.6,
+   "inputW": null,
+   "outputW": 595,
+   "leds": null
+  },
+  {
+   "id": "logicpower-istochnik-bespereboynogo-pitaniya-ibp-lp-ul850va-8ps-480vt",
+   "brand": "LogicPower",
+   "model": "LP-UL850VA-8PS (480W)",
+   "type": "ups",
+   "capacityWh": 29.6,
+   "inputW": null,
+   "outputW": 480,
+   "leds": null
+  },
+  {
+   "id": "logicpower-ibp-s-pravilnoy-sinusoidoy-12v-lpm-psw-1500va-1050vt",
+   "brand": "LogicPower",
+   "model": "LPM-PSW-1500VA (1050W) 12V",
+   "type": "ups",
+   "capacityWh": null,
+   "inputW": null,
+   "outputW": 1050,
+   "leds": null
+  },
+  {
+   "id": "logicpower-ibp-s-pravilnoy-sinusoidoy-12v-lpe-b-psw-1500va-1000vt-1-35a",
+   "brand": "LogicPower",
+   "model": "LPE-B-PSW-1500VA+ (1000W) 12V 1-35A",
+   "type": "ups",
+   "capacityWh": null,
+   "inputW": null,
+   "outputW": 1000,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-delta-3-plus",
+   "brand": "EcoFlow",
+   "model": "EcoFlow DELTA 3 Plus (1024Wh)",
+   "type": "power_station",
+   "capacityWh": 1024,
+   "inputW": 1500,
+   "outputW": 1800,
+   "leds": null
+  },
+  {
+   "id": "ecoflow-river-3-plus",
+   "brand": "EcoFlow",
+   "model": "EcoFlow RIVER 3 Plus (286Wh)",
+   "type": "power_station",
+   "capacityWh": 286,
+   "inputW": 360,
+   "outputW": 600,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-c54",
+   "brand": "TP-Link",
+   "model": "Archer C54 (AC1200)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 7.65,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-c24",
+   "brand": "TP-Link",
+   "model": "Archer C24 (AC750)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 5.4,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-ax53",
+   "brand": "TP-Link",
+   "model": "Archer AX53 (AX3000)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 12,
+   "outputW": null,
+   "leds": null
+  },
+  {
+   "id": "tp-link-archer-ax10",
+   "brand": "TP-Link",
+   "model": "Archer AX10 (AX1500)",
+   "type": "router",
+   "capacityWh": null,
+   "inputW": 18,
+   "outputW": null,
    "leds": null
   }
  ]
