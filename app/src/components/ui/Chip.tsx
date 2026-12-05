@@ -16,9 +16,11 @@ export interface ChipProps {
   accessibilityLabel?: string;
   /** 'radio' inside a single-choice group, 'checkbox' for an on/off option, 'button' for suggestions. */
   role?: 'radio' | 'checkbox' | 'button';
+  /** Lines the label may take; long suggestion labels wrap instead of running past the edge (BUG-029). */
+  lines?: number;
 }
 
-export function Chip({ label, selected = false, onPress, icon, accessibilityLabel, role = 'radio' }: ChipProps) {
+export function Chip({ label, selected = false, onPress, icon, accessibilityLabel, role = 'radio', lines = 1 }: ChipProps) {
   const { colors } = useTheme();
   return (
     <Pressable
@@ -40,7 +42,7 @@ export function Chip({ label, selected = false, onPress, icon, accessibilityLabe
         >
           <View style={styles.row}>
             {icon}
-            <Text variant="bodyStrong" tone={selected ? 'onPrimary' : 'text'} numberOfLines={1}>
+            <Text variant="bodyStrong" tone={selected ? 'onPrimary' : 'text'} numberOfLines={lines} style={styles.label}>
               {label}
             </Text>
           </View>
@@ -60,14 +62,17 @@ export function ChipGroup({ children, label }: { children: ReactNode; label: str
 
 const styles = StyleSheet.create({
   // Same corners as the chip, so the browser focus outline around the pressable band follows the chip.
-  hit: { borderRadius: radius.sm },
+  // A chip is never wider than the row it sits in: a long label shrinks and ends with an ellipsis or wraps.
+  hit: { borderRadius: radius.sm, maxWidth: '100%' },
   chip: {
     minHeight: COMPACT_HEIGHT,
+    maxWidth: '100%',
     paddingHorizontal: space.md,
     borderRadius: radius.sm,
     borderWidth: 1,
     justifyContent: 'center',
   },
-  row: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.xs, flexShrink: 1 },
+  label: { flexShrink: 1 },
   group: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
 });

@@ -104,3 +104,17 @@ export function formatShortDate(dateIso: string, lang: Language): string {
   const mName = MONTHS_EN[idx] ?? String(month);
   return `${mName} ${day}`;
 }
+
+/**
+ * Title of a day whose schedule the operator has not published yet (BUG-028): the Tomorrow tab and the
+ * week view used to say "today's schedule is not published" for any day.
+ */
+export function waitingTitle(
+  targetDate: string,
+  nowMs: number,
+  lang: Language,
+): { key: string; params?: Record<string, string> } {
+  if (targetDate === kyivToday(nowMs)) return { key: 'schedule.waitingToday' };
+  if (targetDate === kyivTomorrow(nowMs)) return { key: 'schedule.waitingTomorrow' };
+  return { key: 'schedule.waitingDate', params: { date: formatShortDate(targetDate, lang) } };
+}

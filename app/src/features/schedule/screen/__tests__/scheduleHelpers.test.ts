@@ -8,6 +8,7 @@ import {
   pickPreviousSlotsFromHistory,
   summarizeSpans,
   type HistoryVersion,
+  waitingTitle,
 } from '../helpers';
 
 const BASE_DAY: ScheduleDay = {
@@ -91,5 +92,23 @@ describe('schedule screen helpers', () => {
   it('formats short dates for uk and en', () => {
     expect(formatShortDate('2026-12-03', 'uk')).toBe('3 груд.');
     expect(formatShortDate('2026-12-03', 'en')).toBe('Dec 3');
+  });
+});
+
+// BUG-028: the Tomorrow tab said "today's schedule is not published" when tomorrow was still waiting.
+describe('waitingTitle', () => {
+  const NOW = Date.UTC(2026, 11, 5, 9, 0); // 11:00 in Kyiv on 5 December 2026
+
+  it('names today, tomorrow or the date of the day that is still waiting', () => {
+    expect(waitingTitle('2026-12-05', NOW, 'uk')).toEqual({ key: 'schedule.waitingToday' });
+    expect(waitingTitle('2026-12-06', NOW, 'uk')).toEqual({ key: 'schedule.waitingTomorrow' });
+    expect(waitingTitle('2026-12-08', NOW, 'uk')).toEqual({ key: 'schedule.waitingDate', params: { date: '8 груд.' } });
+    expect(waitingTitle('2026-12-08', NOW, 'en')).toEqual({ key: 'schedule.waitingDate', params: { date: 'Dec 8' } });
+  });
+
+  it('follows the Kyiv day, not UTC, around midnight', () => {
+    const late = Date.UTC(2026, 11, 5, 22, 30); // 00:30 on 6 December in Kyiv
+    expect(waitingTitle('2026-12-06', late, 'uk')).toEqual({ key: 'schedule.waitingToday' });
+    expect(waitingTitle('2026-12-07', late, 'uk')).toEqual({ key: 'schedule.waitingTomorrow' });
   });
 });

@@ -149,6 +149,7 @@ export default function DeviceEditScreen() {
                     key={c.id}
                     role="button"
                     selected={form.catalogId === c.id}
+                    lines={2}
                     label={t('device.catalogItem', { name: `${c.brand} ${c.model}`, wh: c.capacityWh })}
                     onPress={() => setForm((f) => applyCatalog(f, c))}
                   />

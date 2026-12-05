@@ -23,6 +23,7 @@ import {
   pickPreviousSlotsFromHistory,
   summarizeSpans,
   type HistoryVersion,
+  waitingTitle,
 } from './helpers';
 import { useMinuteNow } from '@/features/today/useNow';
 
@@ -102,10 +103,11 @@ export function DayScheduleView({
   }
 
   if (day.status === 'waiting') {
+    const title = waitingTitle(targetDate, now, lang);
     return (
       <Banner
         tone="neutral"
-        title={t('today.waitingTitle')}
+        title={t(title.key, title.params ?? {})}
         body={t('today.waitingBody')}
         actionLabel={t('common.refresh')}
         onAction={onRefresh}
