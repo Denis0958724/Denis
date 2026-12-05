@@ -1,5 +1,10 @@
 """Generate Svitlo-Planer app icon SVGs, PNG assets, and preview HTML.
 
+УСТАРЕЛО (2026-12-05): этот генератор рисует прежнюю полосу дня. Актуальная иконка
+v3 (лампа и карточка-закладка) лежит в design/app-icon/v3/ и уже в app/assets и
+app/public/icons. Не запускайте с --apply: он скопирует старые PNG поверх v3.
+Оставлен для истории; обновлять под v3 не нужно, пока не решено иначе.
+
 Reads design palette from design/tokens.json so no hex colors are duplicated.
 Outputs go to design/app-icon/ by default. Pass --apply to copy PNGs into
 app/assets/ and app/public/icons/ after T-003 is committed.
