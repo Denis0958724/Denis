@@ -43,13 +43,13 @@
       "capacity_mah": null,
       "capacity_wh": 288,
       "input_max_w": 200,
-      "output_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 300,
       "ac_output_peak_w": 600,
       "led_count": null,
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303549157787-Explorer-300-Plus-Basic-Information",
       "source_checked": "2026-12-05",
-      "notes": "Официальная справка Jackery: 288 Вт·ч, AC 300 Вт (пик 600 Вт), AC вход 100-120 В, макс. 10 А, Max. Input Power 200 Вт ± 20 Вт (input_max_w, как у остальных станций - вход AC); вход USB-C 12-27 В 5 А до 100 Вт. Страница US (110 В). Выход по портам не подтверждён - output_max_w null. Исправлено по ревью q7d2: раньше в input_max_w стоял вход USB-C."
+      "notes": "Официальная справка Jackery (US, JE-300B): 288 Вт·ч LiFePO4, AC-выход 100 В/3 А, максимум 300 Вт, мгновенный пик 600 Вт; AC-вход 100-120 В, макс. 10 А (Max. Input Power 200 Вт ± 20 Вт); USB-C до 100 Вт, USB-A до 15 Вт, прикуриватель 12 В/10 А, максимум 120 Вт (output_max_w - максимальный один USB/DC-выход). Европейский вариант не сверен."
     },
     {
       "id": "ecoflow-delta-2",
@@ -59,13 +59,13 @@
       "capacity_mah": null,
       "capacity_wh": 1024,
       "input_max_w": 1200,
-      "output_max_w": null,
+      "output_max_w": 126,
       "ac_output_w": 1800,
       "ac_output_peak_w": 2700,
       "led_count": null,
       "source_url": "https://eu.ecoflow.com/products/delta-2-portable-power-station",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница EcoFlow Europe, Specs: 1024 Вт·ч LFP, AC 4 розетки 1800 Вт (Surge 2700 Вт), X-Boost до 2400 Вт (только notes; на прежней US-странице было 2200 Вт), AC Charging 1200 Вт. Прежний адрес www.ecoflow.com/products/... отвечал 404 (ревью q7d2). Ёмкость в mAh и мощность USB-C выхода не сводились в одно число - null."
+      "notes": "Официальная спецификация EcoFlow DELTA 2: 1024 Вт·ч LFP, AC 4 розетки 1800 Вт суммарно (Surge 2700 Вт), X-Boost до 2200 Вт (сниженное напряжение для нагревателей, в пик не входит), AC-заряд 1200 Вт. USB-C 2 порта до 100 Вт, USB-A 2 порта 12 Вт (быстрый 18 Вт), прикуриватель 12,6 В/10 А до 126 Вт (output_max_w - максимальный один USB/DC-выход), DC5521 2 порта до 38 Вт. Ёмкость в mAh не названа - null."
     },
     {
       "id": "ecoflow-river-2-max",
@@ -77,11 +77,11 @@
       "input_max_w": null,
       "output_max_w": null,
       "ac_output_w": 500,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 1000,
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/river-2-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Страница серии RIVER 2: 512 Wh, AC 500 W, X-Boost 1000 W. Входная мощность и mAh на странице не названы - null. ac_output_peak_w = null: 1000 Вт на странице - режим X-Boost (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница серии EcoFlow RIVER 2: RIVER 2 Max, 512 Вт·ч, AC 500 Вт, пик инвертора 1000 Вт (ac_output_peak_w), X-Boost 1000 Вт (сниженное напряжение для нагревателей, в пик не входит). Вход и ёмкость в mAh на странице не названы - null. Отдельный коммерческий вариант RIVER 2 Max 500 на 499 Вт·ч в каталог не внесён."
     },
     {
       "id": "ecoflow-river-2-pro",
@@ -93,11 +93,11 @@
       "input_max_w": null,
       "output_max_w": null,
       "ac_output_w": 800,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 1600,
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/river-2-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Страница серии RIVER 2: 768 Wh (716 Wh в карточке магазина - разница ревизии прошивки торговой страницы; взята спецификация серии), AC 800 W, X-Boost 1600 W. Входная мощность и mAh не названы - null. ac_output_peak_w = null: 1600 Вт на странице - режим X-Boost (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница серии EcoFlow RIVER 2: RIVER 2 Pro, 768 Вт·ч, AC 800 Вт, пик инвертора 1600 Вт (ac_output_peak_w), X-Boost 1600 Вт (в пик не входит). 716 Вт·ч - отдельный коммерческий вариант RIVER 2 Pro (700), а не ревизия прошивки; в каталог внесён вариант 768 Вт·ч. Вход и mAh на странице не названы - null."
     },
     {
       "id": "jackery-explorer-240",
@@ -106,14 +106,14 @@
       "type": "power_station",
       "capacity_mah": null,
       "capacity_wh": 241.9,
-      "input_max_w": 65,
-      "output_max_w": null,
+      "input_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 200,
       "ac_output_peak_w": 400,
       "led_count": null,
       "source_url": "https://helpcenter.eu.jackery.com/hc/en-gb/articles/52682941687963-Explorer-240-Basic-Information",
       "source_checked": "2026-12-04",
-      "notes": "Официальная справка Jackery Europe (EU-спека): 241.9 Wh, AC 230 V 200 W (пик 400 W), AC вход мин. 65 W. Литий-ион NCM, 2 USB-A. Ёмкость в mAh на странице не названа."
+      "notes": "Официальная справка Jackery Europe (EU-спека): 241,9 Вт·ч, AC 230 В 200 Вт, мгновенный пик 400 Вт; AC-вход 220-240 В, 1,5 А макс., минимальная мощность входа 65 Вт (это не максимум в ваттах, поэтому input_max_w null); прикуриватель 12 В/10 А, максимум 120 Вт (output_max_w - максимальный один USB/DC-выход), USB-A 5 В/2,4 А. Литий-ион NCM, 2 USB-A, LED-подсветки нет, ёмкость в mAh не названа."
     },
     {
       "id": "jackery-explorer-240-v2",
@@ -193,7 +193,7 @@
       "led_count": null,
       "source_url": "https://www.baseus.com/products/adaman-power-bank-65w-20000mah",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница Baseus, Specs: «20000mAh/74Wh», выход 65 Вт PD, вход PD 60 Вт, цифровой дисплей (проценты, напряжение, ток) - не полоса огоньков, поэтому led_count null. Вт·ч внесены по ревью q7d2 (раньше ошибочно указано, что не опубликованы)."
+      "notes": "Официальная страница Baseus, Specs: 20000 мА·ч / 74 Вт·ч, выход 65 Вт PD, вход PD 60 Вт, цифровой дисплей (проценты, напряжение, ток) - не полоса огоньков, поэтому led_count null."
     },
     {
       "id": "baseus-elf-65w-20000",
@@ -289,7 +289,7 @@
       "led_count": null,
       "source_url": "https://www.mi.com/in/product/xiaomi-power-bank-5i-20000-67w/specs/",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница specs (Xiaomi India): 20 000 mAh; элементы 11,1 В 6700 mAh (три элемента по 6700 mAh), Rated energy 74,374 Вт·ч; вход до 65 Вт, выход до 67 Вт, умный цифровой дисплей (не полоса огоньков). Формулировка уточнена по ревью q7d2."
+      "notes": "Официальная страница specs (Xiaomi India): 20 000 мА·ч; три ячейки по 6700 мА·ч, номинал пакета 11,1 В, Rated energy 74,374 Вт·ч; вход до 65 Вт, выход до 67 Вт, цифровой дисплей (не полоса огоньков), поэтому led_count null."
     },
     {
       "id": "mi-power-bank-3-pro-20000-45w",
@@ -390,18 +390,18 @@
     {
       "id": "ugreen-portable-power-station-48000-300w",
       "brand": "UGREEN",
-      "model": "UGREEN Portable Power Station 48000mAh 300W",
-      "type": "power_station",
+      "model": "UGREEN 48000 мА·ч, USB-C 140 Вт",
+      "type": "powerbank",
       "capacity_mah": 48000,
       "capacity_wh": 153.6,
-      "input_max_w": null,
-      "output_max_w": 300,
+      "input_max_w": 140,
+      "output_max_w": 140,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": null,
-      "source_url": "https://uk.ugreen.com/products/ugreen-145w-25000mah-power-bank-for-laptop-3-ports-power-bank",
+      "source_url": "https://uk.ugreen.com/products/25286",
       "source_checked": "2026-12-04",
-      "notes": "Официальная таблица сравнения UGREEN UK: 48 000 mAh (153,6 Вт·ч), суммарно 300 Вт, LED-дисплей, 5 портов (2 USB-A + 3 USB-C), 1637 г. AC-выход и вход на странице не названы - null."
+      "notes": "Официальная страница UGREEN UK (25286): товар в разделе Power Banks, 48 000 мА·ч (153,6 Вт·ч), только USB-выходы: USB-C1 до 140 Вт (output_max_w - максимальный один USB/DC-выход), USB-C2 и USB-C3 до 100 Вт, USB-A до 22,5 Вт; вход USB-C до 140 Вт; вес 1637 г. AC-выхода нет (ac_output_w null). Суммарную мощность всех портов страница одной цифрой не публикует."
     },
     {
       "id": "ugreen-nexode-100w-12000",
@@ -443,13 +443,13 @@
       "capacity_mah": null,
       "capacity_wh": 448,
       "input_max_w": 580,
-      "output_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 700,
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac50b",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница specs: 448 Вт·ч, AC 700 Вт (Power Lifting 1000 Вт), USB-C 2 x 65 Вт, USB-A 15 Вт, прикуриватель 120 Вт; вход AC 580 Вт макс., solar 200 Вт. LiFePO4 3000+ циклов, UPS <= 20 мс. Ёмкость в mAh на странице не названа. ac_output_peak_w = null: 1000 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница BLUETTI, specs: 448 Вт·ч, AC 700 Вт, режим Power Lifting 1000 Вт (сниженное напряжение для нагревателей, в пик не входит, ac_output_peak_w null); USB-C 2 x 65 Вт, USB-A 15 Вт, прикуриватель 120 Вт (output_max_w - максимальный один USB/DC-выход); вход AC 580 Вт, солнце 200 Вт. LiFePO4, 3000+ циклов, UPS <= 20 мс. Ёмкость в mAh не названа - null."
     },
     {
       "id": "jackery-explorer-500",
@@ -458,14 +458,14 @@
       "type": "power_station",
       "capacity_mah": null,
       "capacity_wh": 518.4,
-      "input_max_w": 90,
-      "output_max_w": null,
+      "input_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 500,
       "ac_output_peak_w": 1000,
       "led_count": null,
       "source_url": "https://helpcenter.eu.jackery.com/hc/en-gb/articles/52682931554075-Explorer-500-Basic-Information",
       "source_checked": "2026-12-04",
-      "notes": "Официальная справка Jackery Europe: 518,4 Вт·ч, AC 230 В 500 Вт (пик 1000 Вт), AC вход мин. 90 Вт (220-240 В). Ёмкость в mAh на странице не названа."
+      "notes": "Официальная справка Jackery Europe: 518,4 Вт·ч, AC 230 В 500 Вт, мгновенный пик 1000 Вт; AC-вход 220-240 В, 1,5 А макс., минимальная мощность входа 90 Вт (не максимум в ваттах, поэтому input_max_w null); прикуриватель 12 В/10 А, максимум 120 Вт (output_max_w - максимальный один USB/DC-выход), USB-A 5 В/2,4 А, USB-C выхода нет. Ёмкость в mAh не названа."
     },
     {
       "id": "jackery-explorer-1000",
@@ -509,11 +509,11 @@
       "input_max_w": 1440,
       "output_max_w": null,
       "ac_output_w": 1800,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 2700,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac180",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 1152 Вт·ч, AC 1800 Вт суммарно, вход AC до 1440 Вт, солнце до 500 Вт. 2700 Вт - режим Power Lifting для нагревательных приборов, не пик инвертора. Вариант для 230 В не сверен. Ёмкость в mAh не названа. ac_output_peak_w = null: 2700 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница BLUETTI (US, 120 В): 1152 Вт·ч, AC 1800 Вт суммарно, Surge 2700 Вт (ac_output_peak_w); Power Lifting даёт 2700 Вт на нагревательных приборах отдельным режимом и в поле пика не входит. Вход AC до 1440 Вт, солнце до 500 Вт. Вариант 230 В не сверен, ёмкость в mAh не названа - null."
     },
     {
       "id": "bluetti-ac70",
@@ -525,11 +525,11 @@
       "input_max_w": 950,
       "output_max_w": null,
       "ac_output_w": 1000,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 1500,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac70",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 768 Вт·ч, AC 1000 Вт суммарно, вход AC до 950 Вт (в тексте рядом упомянут Turbo 850 Вт), солнце до 500 Вт. 2000 Вт - режим Power Lifting, не пик инвертора. Вариант для 230 В не сверен. ac_output_peak_w = null: 2000 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница BLUETTI (US, 120 В): 768 Вт·ч, AC 1000 Вт суммарно, Surge 1500 Вт (ac_output_peak_w); Power Lifting 2000 Вт - отдельный режим для нагревателей, в пик не входит. Вход AC до 950 Вт, солнце до 500 Вт. Вариант 230 В не сверен, ёмкость в mAh не названа - null."
     },
     {
       "id": "bluetti-ac60",
@@ -541,11 +541,11 @@
       "input_max_w": 600,
       "output_max_w": null,
       "ac_output_w": 600,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 1200,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/ac60",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 403 Вт·ч, AC 600 Вт суммарно, вход AC до 600 Вт, солнце до 200 Вт. 1200 Вт - режим Power Lifting, не пик инвертора. Вариант для 230 В не сверен. ac_output_peak_w = null: 1200 Вт на странице - режим Power Lifting (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница BLUETTI (US, 120 В): 403 Вт·ч, AC 600 Вт суммарно, Surge 1200 Вт (ac_output_peak_w); Power Lifting 1200 Вт - отдельный режим для нагревателей, в пик не входит. Вход AC до 600 Вт, солнце до 200 Вт. Вариант 230 В не сверен, ёмкость в mAh не названа - null."
     },
     {
       "id": "bluetti-eb70s",
@@ -557,11 +557,11 @@
       "input_max_w": 200,
       "output_max_w": null,
       "ac_output_w": 800,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 1400,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/eb70s",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница (US, 120 В): 716 Вт·ч (22,4 В, 32 А·ч), AC 800 Вт суммарно, вход AC до 200 Вт, солнце до 200 Вт. Пик AC на странице не назван, поэтому null."
+      "notes": "Официальная страница BLUETTI (US, 120 В): 716 Вт·ч (22,4 В, 32 А·ч), AC 800 Вт суммарно, Surge 1400 Вт (ac_output_peak_w), вход AC до 200 Вт, солнце до 200 Вт. Ёмкость в mAh не названа - null."
     },
     {
       "id": "anker-solix-c1000",
@@ -573,11 +573,11 @@
       "input_max_w": 1300,
       "output_max_w": null,
       "ac_output_w": 1800,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 2400,
       "led_count": null,
       "source_url": "https://www.anker.com/eu-en/products/a1761",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница Anker EU: 1056 Вт·ч, AC 1800 Вт, вход AC 1300 Вт (HyperFlash), солнце до 600 Вт. 2400 Вт - режим SurgePad при превышении номинала, не гарантированный пик. Ёмкость в mAh не названа. ac_output_peak_w = null: 2400 Вт на странице - режим SurgePad (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница Anker EU: 1056 Вт·ч, AC 1800 Вт, AC Surge Output 2400 Вт (ac_output_peak_w); SurgePad - отдельный режим работы при превышении номинала, в поле пика не входит. Вход AC 1300 Вт (HyperFlash), солнце до 600 Вт. Ёмкость в mAh не названа - null."
     },
     {
       "id": "ecoflow-delta-max-2000",
@@ -593,7 +593,7 @@
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/delta-max-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница EcoFlow US, вариант DELTA Max (2000): 2016 Вт·ч, AC 2400 Вт, X-Boost до 3400 Вт, вход AC 1800 Вт (вариант DELTA Max (1600): 1602 Вт·ч и 1600 Вт входа, в каталог не внесён). ac_output_peak_w = null: 3400 Вт на странице - режим X-Boost (сниженное напряжение для нагревательных приборов), а не пик инвертора; правило поля - только Surge (T-042, claude-h7w2)."
+      "notes": "Официальная страница EcoFlow US, вариант DELTA Max (2000): 2016 Вт·ч, AC 2400 Вт, X-Boost до 3400 Вт (сниженное напряжение для нагревателей, в пик не входит, ac_output_peak_w null), вход AC 1800 Вт. Вариант DELTA Max (1600): 1602 Вт·ч и 1600 Вт входа, в каталог не внесён."
     },
     {
       "id": "ecoflow-delta-pro",
@@ -605,11 +605,11 @@
       "input_max_w": null,
       "output_max_w": null,
       "ac_output_w": 3600,
-      "ac_output_peak_w": null,
+      "ac_output_peak_w": 7200,
       "led_count": null,
       "source_url": "https://www.ecoflow.com/us/delta-pro-portable-power-station",
       "source_checked": "2026-12-04",
-      "notes": "Официальная страница EcoFlow US: базовая ёмкость 3,6 кВт·ч (расширяется до 25 кВт·ч), AC 3600 Вт. 7200 Вт на странице относится к двум соединённым блокам с отдельным хабом, поэтому пик null. Вход на странице не подтверждён: null."
+      "notes": "Официальная страница EcoFlow US: базовая ёмкость 3,6 кВт·ч (расширяется до 25 кВт·ч), AC 3600 Вт, в заголовке страницы 3600-7200 Вт: пик инвертора 7200 Вт (ac_output_peak_w). 7200 Вт при 240 В требует двух блоков и Double Voltage Hub - это отдельный сценарий; X-Boost до 4500 Вт в пик не входит. Вход на странице не подтверждён - null."
     },
     {
       "id": "anker-737-power-bank-a1289",
@@ -758,7 +758,7 @@
     {
       "id": "logicpower-lp-lifepo4-12-8v-100ah-smart-bt",
       "brand": "LogicPower",
-      "model": "LP LiFePO4 12V (12,8V) 100 Ah (1280Wh) Smart BMS 100A BT",
+      "model": "LP LiFePO4 12,8 В 100 А·ч (1280 Вт·ч)",
       "type": "battery_12v",
       "capacity_mah": 100000,
       "capacity_wh": 1280,
@@ -769,12 +769,12 @@
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12v-12-8v-100-ah-1280wh-smart-bms-100a-s-bt-plastik/specifications",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница производителя (LogicPower, Украина), характеристики: 100 А·ч, 1280 Вт·ч, 100000 мА·ч, номинал 12 (12,8) В, полный заряд 14,6 В, макс. ток заряда 50 А, разряда 100 А, пиковый 200 А (100 мс), 7000 циклов. input_max_w и output_max_w null: страница даёт токи, а не ватты, мощность зависит от напряжения в моменте (12-14,6 В) - не пересчитываем."
+      "notes": "Официальная страница производителя (LogicPower, Украина), характеристики: 100 А·ч, 1280 Вт·ч, 100 000 мА·ч, номинал 12 (12,8) В, полный заряд 14,6 В, макс. ток заряда 50 А, разряда 100 А, пиковый 200 А (100 мс), 7000 циклов, BMS с Bluetooth. input_max_w и output_max_w null: страница даёт токи, а не ватты, мощность зависит от напряжения (12-14,6 В), не пересчитываем."
     },
     {
       "id": "logicpower-lp-lifepo4-12-8v-50ah-smart-bt",
       "brand": "LogicPower",
-      "model": "LP LiFePO4 12,8V 50 Ah (640Wh) BMS 80A/50A LCD Smart BT",
+      "model": "LP LiFePO4 12,8 В 50 А·ч (640 Вт·ч)",
       "type": "battery_12v",
       "capacity_mah": 50000,
       "capacity_wh": 640,
@@ -785,7 +785,7 @@
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12-8v-50-ah-640wh-bms-80a-50a-plastik-lcd-smart-bt/specifications",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница LogicPower: 50 А·ч, 640 Вт·ч, номинал 12 (12,8) В, минимальное 10,5 В, буферный заряд 13,6 В; ток заряда номинальный 25 А, максимальный 50 А; разряда 80 А, пиковый 150 А (100 мс); 7000 циклов. Ватты не пересчитываем (токи, не мощность) - input_max_w и output_max_w null."
+      "notes": "Официальная страница LogicPower: 50 А·ч, 640 Вт·ч, номинал 12 (12,8) В, минимальное 10,5 В, буферный заряд 13,6 В; ток заряда номинальный 25 А, максимальный 50 А; разряда 80 А, пиковый 150 А (100 мс); 7000 циклов, индикация LCD, BMS с Bluetooth. Ватты не пересчитываем (токи, не мощность) - input_max_w и output_max_w null."
     },
     {
       "id": "logicpower-lp-lifepo4-12-8v-9ah",
@@ -897,7 +897,7 @@
       "led_count": null,
       "source_url": "https://logicpower.ua/ibp-s-pravilnoy-sinusoidoy/ibp-s-pravilnoy-sinusoidoy-12v-lpe-b-psw-1500va-1000vt-1-35a/specifications",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница LogicPower: 1500 ВА / 1000 Вт, правильная синусоида, переключение 10 мс, ток заряда от сети 1-35 А, индикация LCD. Внешний АКБ 12 В на клеммах, capacity null. Исправлено: раньше ошибочно указано, что время переключения не заполнено."
+      "notes": "Официальная страница LogicPower: 1500 ВА / 1000 Вт, правильная синусоида, переключение 10 мс, ток заряда от сети 1-35 А, индикация LCD. Внешний АКБ 12 В на клеммах; capacity null, потому что ёмкость задаётся внешним аккумулятором."
     },
     {
       "id": "ecoflow-delta-3-plus",

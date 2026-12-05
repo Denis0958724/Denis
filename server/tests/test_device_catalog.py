@@ -10,15 +10,50 @@ from __future__ import annotations
 import json
 import re
 from datetime import date
+from urllib.parse import urlparse
 
 import pytest
 
 from server.api import DEVICE_CATALOG_PATH
 
-TYPES = {"powerbank", "power_station", "router", "laptop", "phone", "ups", "lamp", "battery_12v", "other"}
+# Canonical classes of model 1: ml/DATA_CONTRACT.md, app/src/domain/types.ts, docs/CONTRACTS.md.
+TYPES = {
+    "powerbank",
+    "power_station",
+    "laptop",
+    "smartphone",
+    "tablet",
+    "router",
+    "ups",
+    "rechargeable_lamp",
+    "battery_12v",
+    "other",
+}
+# Manufacturer domains only: the catalog cites the official product support pages.
+OFFICIAL_DOMAINS = {
+    "logicpower.ua",
+    "tp-link.com",
+    "anker.com",
+    "mi.com",
+    "bluettipower.com",
+    "ecoflow.com",
+    "jackery.com",
+    "baseus.com",
+    "ugreen.com",
+}
+# Text of the fields the API returns to the app: no internal identifiers, review history or AI wording.
+FORBIDDEN_PRODUCT_TEXT = [
+    re.compile(r"T-\d{3}"),  # task ids
+    re.compile(r"\b(q7d2|b6k2|h7w2|c5r1|claude|deepseek|opencode|antigravity)\b", re.IGNORECASE),
+    re.compile(r"(ревью|исправлен|раньше)", re.IGNORECASE),
+    re.compile(r"\bsmart\b", re.IGNORECASE),
+    re.compile(r"\b(AI|ML)\b"),
+    re.compile(r"[\U0001F300-\U0001FAFF]"),  # emoji
+]
 NUM_FIELDS = ("capacity_mah", "capacity_wh", "input_max_w", "output_max_w", "ac_output_w",
               "ac_output_peak_w", "led_count")
 SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+PRODUCT_TEXT_FIELDS = ("brand", "model", "notes")
 
 
 def load() -> dict:
@@ -61,10 +96,24 @@ def test_every_entry_has_an_official_source_and_a_recent_check() -> None:
     for it in load()["items"]:
         url = it["source_url"]
         assert url.startswith("https://"), f"{it['id']}: source_url {url!r} is not https"
+        host = (urlparse(url).hostname or "").lower()
+        assert any(host == d or host.endswith("." + d) for d in OFFICIAL_DOMAINS), \
+            f"{it['id']}: source host {host!r} is not a manufacturer domain"
         checked = it["source_checked"]
         assert re.match(r"^\d{4}-\d{2}-\d{2}$", checked), f"{it['id']}: source_checked {checked!r}"
         day = date.fromisoformat(checked)
         assert day >= date(2026, 11, 1), f"{it['id']}: source_checked {checked} is older than the project"
+
+
+def test_the_api_returns_no_internal_or_forbidden_product_text() -> None:
+    """notes and model are shown in the app, so they must read as product facts only."""
+    data = load()
+    for text in [data.get("status_note") or ""] + [
+        str(it.get(field, "")) for it in data["items"] for field in PRODUCT_TEXT_FIELDS
+    ]:
+        for pattern in FORBIDDEN_PRODUCT_TEXT:
+            match = pattern.search(text)
+            assert match is None, f"product-facing text {text!r} contains {match.group(0)!r}"
 
 
 def test_status_matches_the_number_of_entries() -> None:
