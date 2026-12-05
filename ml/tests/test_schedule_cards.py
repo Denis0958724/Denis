@@ -129,6 +129,18 @@ class ReadCardGrid(unittest.TestCase):
         self.assertIn("date_from_text=05.12", res.notes)
         self.assertIn("date_year_missing", res.notes)
 
+    def test_a_yearless_date_does_not_hide_a_later_full_date(self):
+        lines = [
+            TextLine(x=0, y=0, w=60, h=10, text="05.12", conf=0.9),
+            TextLine(x=0, y=20, w=80, h=10, text="04.11.2026", conf=0.9),
+        ]
+        with mock.patch.object(cards, "read_lines", return_value=lines):
+            date, note = cards._date_from_top(
+                np.zeros((100, 100, 3), np.uint8), lambda crops: [], 80
+            )
+        self.assertEqual(date, "2026-11-04")
+        self.assertEqual(note, "date_from_text=04.11.2026")
+
     def test_no_cards_no_result(self):
         self.assertIsNone(cards.read_card_grid(np.full((200, 200, 3), 255, np.uint8), self.fake_reader))
 

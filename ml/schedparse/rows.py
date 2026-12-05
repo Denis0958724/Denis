@@ -54,15 +54,23 @@ def _date_from_top(img_rgb: np.ndarray, text_reader, first_row_y: float) -> tupl
     if first_row_y < 30:
         return None, None
     top = img_rgb[: max(30, int(first_row_y) - 5)]
+    fallback: tuple[str | None, str | None] | None = None
     for line in read_lines(top, detect_lines(top), text_reader):
         if line.conf < 0.5:
             continue
         for match in DATE_IN_TEXT.finditer(line.text or ""):
             parts = date_parts(match.group(0))
-            if parts is not None:
-                day, month, year = parts
-                return iso_date(day, month, year), f"date_from_text={match.group(0)}"
-    return None, None
+            if parts is None:
+                continue
+            day, month, year = parts
+            note = f"date_from_text={match.group(0)}"
+            if year is not None:
+                # A complete date is more specific than a date without a year. Keep looking
+                # after a yearless candidate so a full date later in the title is not hidden.
+                return iso_date(day, month, year), note
+            if fallback is None:
+                fallback = (None, note)
+    return fallback if fallback is not None else (None, None)
 
 
 def read_row_table(img_rgb: np.ndarray, text_reader) -> ParseResult | None:

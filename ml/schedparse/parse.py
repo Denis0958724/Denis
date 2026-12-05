@@ -87,16 +87,28 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
         res.notes.append("no_text_lines")
         return res
     lines = read_lines(img_rgb, lines, text_reader)
+    chosen_date: str | None = None
+    chosen_text: str | None = None
+    chosen_has_year = False
     for t in lines:
-        if t.conf >= 0.7:
-            parts = date_parts(t.text)
-            if parts is not None and res.date is None:
-                day, month, year = parts
-                iso = iso_date(day, month, year)
-                res.date = iso if iso is not None else None
-                res.notes.append(f"date_from_text={t.text.strip()}")
-                if iso is None:
-                    res.notes.append("date_year_missing")
+        if chosen_text is not None and chosen_has_year:
+            break
+        if t.conf < 0.7:
+            continue
+        parts = date_parts(t.text)
+        if parts is None:
+            continue
+        day, month, year = parts
+        iso = iso_date(day, month, year)
+        if chosen_text is None or (not chosen_has_year and year is not None):
+            chosen_date = iso
+            chosen_text = t.text.strip()
+            chosen_has_year = year is not None
+    if chosen_text is not None:
+        res.date = chosen_date
+        res.notes.append(f"date_from_text={chosen_text}")
+        if chosen_date is None:
+            res.notes.append("date_year_missing")
     per_queue, conf_by_iv, notes = parse_list_layout(lines)
     res.notes.extend(notes)
     for q, ivs in per_queue.items():

@@ -159,6 +159,40 @@ class TextFallbackTests(unittest.TestCase):
         self.assertGreater(res.cell_confidence_min, 0.0)
         self.assertTrue(all(0.0 <= v <= 1.0 for v in res.confidence["1.1"]))
 
+    def test_parse_text_image_prefers_a_full_date_over_an_earlier_yearless_one(self) -> None:
+        img = np.zeros((60, 400, 3), np.uint8)
+        lines = [
+            TextLine(x=0, y=0, w=60, h=10, text="05.12", conf=0.95),
+            TextLine(x=0, y=20, w=80, h=10, text="04.11.2026", conf=0.95),
+        ]
+
+        def reader(crops):
+            return [(t.text, t.conf) for t in lines]
+
+        with unittest.mock.patch("schedparse.text.detect_lines", return_value=lines):
+            res = parse_text_image(img, reader)
+        self.assertEqual(res.date, "2026-11-04")
+        self.assertIn("date_from_text=04.11.2026", res.notes)
+        self.assertNotIn("date_from_text=05.12", res.notes)
+        self.assertNotIn("date_year_missing", res.notes)
+
+    def test_parse_text_image_keeps_only_the_first_full_date(self) -> None:
+        img = np.zeros((60, 400, 3), np.uint8)
+        lines = [
+            TextLine(x=0, y=0, w=80, h=10, text="04.11.2026", conf=0.95),
+            TextLine(x=0, y=20, w=60, h=10, text="05.12", conf=0.95),
+        ]
+
+        def reader(crops):
+            return [(t.text, t.conf) for t in lines]
+
+        with unittest.mock.patch("schedparse.text.detect_lines", return_value=lines):
+            res = parse_text_image(img, reader)
+        self.assertEqual(res.date, "2026-11-04")
+        self.assertIn("date_from_text=04.11.2026", res.notes)
+        self.assertNotIn("date_from_text=05.12", res.notes)
+        self.assertNotIn("date_year_missing", res.notes)
+
     def test_parse_text_image_without_lines_is_honest(self) -> None:
         img = np.zeros((60, 400, 3), np.uint8)
         with unittest.mock.patch("schedparse.text.detect_lines", return_value=[]):

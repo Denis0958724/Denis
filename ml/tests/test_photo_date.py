@@ -79,15 +79,16 @@ class PlausibleYear(unittest.TestCase):
 
 class RowTableDate(unittest.TestCase):
     @staticmethod
-    def _table_under(title: TextLine):
-        page = [title]
+    def _table_under(title: TextLine | list[TextLine]):
+        titles = [title] if isinstance(title, TextLine) else list(title)
+        page = list(titles)
         for i in range(5):
             y = 120 + i * 40
             page += [line(30, y, f"{i + 1}.1"), line(200, y, "00:00 - 04:00")]
 
         def fake_read_lines(img, detected, reader):
             if img.shape[0] < 300:  # the strip above the table: only what fits in it is read
-                return [t for t in (title,) if t.y + t.h <= img.shape[0]]
+                return [t for t in titles if t.y + t.h <= img.shape[0]]
             return list(page)
 
         with mock.patch.object(rows, "read_lines", fake_read_lines), \
@@ -111,6 +112,25 @@ class RowTableDate(unittest.TestCase):
         self.assertIsNone(res.date)
         self.assertIn("date_from_text=05.12", res.notes)
         self.assertIn("date_year_missing", res.notes)
+
+    def test_a_yearless_date_does_not_hide_a_later_full_date_in_the_title(self) -> None:
+        res = self._table_under(line(100, 40, "ГПВ 05.12 та 04.11.2026"))
+        assert res is not None
+        self.assertEqual(res.date, "2026-11-04")
+        self.assertIn("date_from_text=04.11.2026", res.notes)
+        self.assertNotIn("date_from_text=05.12", res.notes)
+        self.assertNotIn("date_year_missing", res.notes)
+
+    def test_a_yearless_date_does_not_hide_a_later_full_date_in_the_header(self) -> None:
+        res = self._table_under([
+            line(100, 20, "ГПВ 05.12"),
+            line(100, 50, "на 04.11.2026"),
+        ])
+        assert res is not None
+        self.assertEqual(res.date, "2026-11-04")
+        self.assertIn("date_from_text=04.11.2026", res.notes)
+        self.assertNotIn("date_from_text=05.12", res.notes)
+        self.assertNotIn("date_year_missing", res.notes)
 
     def test_date_with_a_dropped_dot_inside_a_title(self) -> None:
         self.assertEqual(rows.DATE_IN_TEXT.search("ГПВ на 1211.2026").group(0), "1211.2026")
