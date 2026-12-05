@@ -21,7 +21,7 @@ notes:
   - photoSoonTitle/photoSoonBody и stub.inProgress - мёртвые ключи (не используются в app/src, фото-фича уже работает); не удалял, чтобы не менять паритет ключей - удалить можно отдельной задачей
 progress:
   - сделано: полное чтение uk.json и en.json, сверка смыслового паритета, проверки раздела 8 гайда (тон, время, проценты, «!», КАПС, эмодзи, слова ИИ - автотесты + ручная проверка)
-  - находки и правки (коммит 1 строка uk + 2 en... см. ниже, 11 строк uk + 2 en):
+  - находки и правки (коммит 93e3876: 11 строк uk + 2 en):
     uk schedulePhoto.previewBody: дефис вместо тире -> тире «—», как в остальных строках
     uk chargeSheet.resultExact: «Буде збережено {{level}}» -> «Буде збережено як {{level}}» (паритет с en «Will be saved as»)
     uk schedule.manualRemove: «Прибрати ручний» -> «Прибрати ручний графік» (обрубанная фраза; кнопка в row с flexWrap, помещается)
@@ -29,7 +29,7 @@ progress:
     uk plan.warning.{willNotLast,partialCharge,horizonShort}_tomorrow/_later: «до завтра {{time}}» / «до післязавтра {{time}}» -> «до {{time}} завтра» / «до {{time}} післязавтра» (естественный порядок, паритет с en; NBSP перед % сохранён)
     uk plan.reason.economyExtends_tomorrow/_later: тот же порядок слов
     en plan.warning.powerCycle: «the power chain is circular» -> «power loops back on itself» (калька в en)
-    en device.deleteConfirmBody: добавлено «This cannot be undone.» (в uk это предложение было, в en отсутствовало)
+    en device.deleteConfirmBody: проверка показала - «This cannot be undone.» уже было в en с 54abaa6; правка не потребовалась (в первоначальной выписке ошибочно посчитал это отсутствующим)
   - что проверено: jest 43 набора / 495 тестов PASS (exit 0), tsc --noEmit 0, expo lint 0; NBSP перед % в uk на месте (тест i18n зелёный); JSON парсится; git diff - ровно 13 строк
   - что проверено вручную и оставлено как есть: plan.warning.powerCycle uk «живлення замкнене по колу» (понятно, не русизм); schedulePhoto.moreDays «у відповіді» (техзаметка парсера); onboarding.byQueueNumber uk «Вручну» vs en «By queue» (оба корректны в своём языке); saveFailedReason.* - зона T-097, не тронута
   - следующий шаг: ревью другим агентом
