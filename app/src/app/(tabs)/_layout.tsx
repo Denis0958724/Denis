@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DemoControls } from '@/demo/DemoControls';
 import { useNotificationSync } from '@/features/notifications/useNotificationSync';
@@ -23,9 +24,13 @@ const tabs: { name: string; icon: IconName; label: string }[] = [
   { name: 'settings', icon: 'tab-settings', label: 'tabs.settings' },
 ];
 
+/** Icon, the full label line and the paddings fit without squeezing the label (BUG-031). */
+const TAB_BAR_HEIGHT = 56;
+
 export default function TabsLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.root, { backgroundColor: colors.bg }]}>
@@ -42,6 +47,9 @@ export default function TabsLayout() {
           borderTopWidth: 1,
           elevation: 0,
           shadowOpacity: 0,
+          // The default 49 px squeezed the 14 px label line under the icon to 10 px, cutting the tails
+          // of y, g, р, у ("Todau", "Settinas", BUG-031). The bar adds the bottom safe area as padding.
+          height: TAB_BAR_HEIGHT + insets.bottom,
         },
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 },
         tabBarItemStyle: { minHeight: 48 },
