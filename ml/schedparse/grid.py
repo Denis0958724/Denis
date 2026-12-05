@@ -22,6 +22,7 @@ class Grid:
     score: float = 0.0
     header_y0: float = 0.0     # top of the header band above the rows
     notes: list[str] = field(default_factory=list)
+    line_ys: list[float] = field(default_factory=list)  # every horizontal rule seen in the table region
 
     @property
     def n_cols(self) -> int:
@@ -218,7 +219,8 @@ def find_grids(img_rgb: np.ndarray) -> list[Grid]:
                 cols_e = _quantize_cols(cols_e, target_cols)
                 x0c, x1c = cols_e[0], cols_e[-1]
                 rows_e = _extend_run(rows, lambda a, b, x0c=x0c, x1c=x1c: _share(nonbg, a, b, x0c, x1c), y, y + bh, 64)
-                g = Grid(xs=cols_e, ys=rows_e, label_x0=float(x), polarity=polarity, header_y0=float(y))
+                g = Grid(xs=cols_e, ys=rows_e, label_x0=float(x), polarity=polarity, header_y0=float(y),
+                         line_ys=list(ys_all))
                 exact = raw_cols == target_cols  # the detector saw exactly the target count without the snap
                 g.score = len(cols_e) * len(rows_e) * (1.0 if exact else 0.8)
                 found.append(g)
@@ -239,6 +241,53 @@ def find_grids(img_rgb: np.ndarray) -> list[Grid]:
             out.append(g)
     out.sort(key=lambda g: g.ys[0])
     return out
+
+
+def _label_blank(gray: np.ndarray, x0: float, x1: float, y0: float, y1: float) -> bool:
+    """True when the row-label strip of one row holds no text (dark ink under 0.5 % of its pixels)."""
+    mx, my = (x1 - x0) * 0.05, (y1 - y0) * 0.2
+    ya, yb, xa, xb = int(y0 + my), int(y1 - my), int(x0 + mx), int(x1 - mx)
+    if yb <= ya or xb <= xa:
+        return True
+    return float((gray[ya:yb, xa:xb] < 128).mean()) < 0.005
+
+
+def complete_rows(img_rgb: np.ndarray, g: Grid, target: int = 12) -> tuple[Grid, str | None]:
+    """T-099: bring a queue-row run that is not 6 or 12 rows to the 12 sub-queue rows of the day.
+
+    Khmelnytskyi tables (light rules) have rows of slightly different height (the first one taller), so the
+    equal-spacing run stops after 8 rows and the top queues 1.1-2.2 are lost; the newer design adds an empty
+    band between the header and the rows, giving 13. Only rules the detector really saw are added (one at a time,
+    0.75-1.3 of the run's step from the current edge), and only rows whose label strip is empty are dropped.
+    Grids with 6 or 12 rows are returned unchanged, so the other providers cannot be affected.
+    """
+    if g.n_rows in (6, target) or g.n_rows < 4 or not g.line_ys:
+        return g, None
+    ys = list(g.ys)
+    step = float(np.median(np.diff(ys)))
+    lines = sorted(g.line_ys)
+    while len(ys) - 1 < target:
+        up = [p for p in lines if ys[0] - 1.3 * step <= p <= ys[0] - 0.75 * step]
+        down = [p for p in lines if ys[-1] + 0.75 * step <= p <= ys[-1] + 1.3 * step]
+        if up:
+            ys.insert(0, max(up))
+        elif down:
+            ys.append(min(down))
+        else:
+            break
+    gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
+    while len(ys) - 1 > target:
+        if _label_blank(gray, g.label_x0, g.xs[0], ys[0], ys[1]):
+            ys.pop(0)
+        elif _label_blank(gray, g.label_x0, g.xs[0], ys[-2], ys[-1]):
+            ys.pop()
+        else:
+            break
+    if len(ys) - 1 != target:
+        return g, None
+    note = f"rows_completed={g.n_rows}->{target}"
+    return Grid(xs=g.xs, ys=ys, label_x0=g.label_x0, polarity=g.polarity, score=g.score, header_y0=g.header_y0,
+                notes=g.notes + [note], line_ys=g.line_ys), note
 
 
 def draw(img_rgb: np.ndarray, grids: list[Grid]) -> np.ndarray:

@@ -1,109 +1,75 @@
-"""T-093: row-table layouts (Sumy) - grouping, gate and slot building without the real model.
+"""T-099: complete_rows brings a lost or padded queue-row run to the 12 sub-queue rows, and nothing else.
 
-A row table is a queue label in the left column and interval cells in the same row. These tests
-replace line detection and OCR with stubs, so they run without onnxruntime and without images of
-the operators. Run from ml/:
-    .venv/Scripts/python.exe -m unittest tests.test_schedule_rows
+Run from ml/:  .venv/Scripts/python.exe -m unittest tests.test_schedule_rows
 """
 from __future__ import annotations
 
 import sys
 import unittest
 from pathlib import Path
-from unittest import mock
 
 import numpy as np
 
 ML = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ML))
 
-from schedparse import rows  # noqa: E402
-from schedparse.text import TextLine  # noqa: E402
+from schedparse.grid import Grid, complete_rows  # noqa: E402
+
+XS = [200.0 + 40 * i for i in range(25)]  # 24 hourly columns
+LABEL_X0 = 100.0
 
 
-def line(x: int, y: int, text: str, conf: float = 0.9, w: int = 60, h: int = 20) -> TextLine:
-    return TextLine(x=x, y=y, w=w, h=h, text=text, conf=conf)
+def page(label_rows: list[tuple[float, float]], h: int = 900, w: int = 1300) -> np.ndarray:
+    """White page; a dark 'label' blob in the label strip of every given row."""
+    img = np.full((h, w, 3), 255, np.uint8)
+    for y0, y1 in label_rows:
+        ym = int((y0 + y1) / 2)
+        img[ym - 6:ym + 6, 130:170] = 30
+    return img
 
 
-class GroupRows(unittest.TestCase):
-    def test_lines_of_one_row_are_grouped(self):
-        lines = [line(10, 10, "1.1"), line(200, 12, "00:00 - 04:00"), line(10, 60, "1.2"),
-                 line(200, 62, "06:00 - 10:00")]
-        got = rows.group_rows(lines)
-        self.assertEqual(len(got), 2)
-        self.assertEqual([ln.text for ln in got[0]], ["1.1", "00:00 - 04:00"])
-        self.assertEqual([ln.text for ln in got[1]], ["1.2", "06:00 - 10:00"])
-
-    def test_lines_are_sorted_left_to_right(self):
-        lines = [line(300, 10, "12:00 - 16:00"), line(30, 12, "1.1"), line(160, 11, "06:00 - 10:00")]
-        got = rows.group_rows(lines)
-        self.assertEqual([ln.text for ln in got[0]], ["1.1", "06:00 - 10:00", "12:00 - 16:00"])
-
-    def test_empty(self):
-        self.assertEqual(rows.group_rows([]), [])
+def grid(ys: list[float], line_ys: list[float]) -> Grid:
+    return Grid(xs=XS, ys=ys, label_x0=LABEL_X0, polarity="any", line_ys=line_ys)
 
 
-class ReadRowTable(unittest.TestCase):
-    def _fake(self, lines, top_lines=None):
-        def fake_read_lines(img, detected, reader):
-            return list(top_lines or []) if img.shape[0] < 300 else list(lines)
+class CompleteRows(unittest.TestCase):
+    def test_lost_top_rows_are_added_from_real_rules(self) -> None:
+        ys = [300.0 + 50 * i for i in range(9)]                 # 8 rows found
+        extra = [254.0, 205.0, 156.0, 96.0]                     # 4 rules above, uneven (last gap 60 = 1.2 step)
+        g, note = complete_rows(page([]), grid(ys, sorted(extra + ys + [20.0])))
+        self.assertEqual(note, "rows_completed=8->12")
+        self.assertEqual(g.n_rows, 12)
+        self.assertEqual(g.ys[0], 96.0)
+        self.assertEqual(g.ys[-1], ys[-1])
 
-        return mock.patch.object(rows, "read_lines", fake_read_lines), \
-            mock.patch.object(rows, "detect_lines", lambda img: [])
+    def test_twelve_rows_are_untouched(self) -> None:
+        ys = [100.0 + 50 * i for i in range(13)]
+        g0 = grid(ys, ys + [40.0, 760.0])
+        g, note = complete_rows(page([]), g0)
+        self.assertIsNone(note)
+        self.assertIs(g, g0)
 
-    def _run(self, lines, top_lines=None, width=1000, height=600):
-        p1, p2 = self._fake(lines, top_lines)
-        with p1, p2:
-            img = np.full((height, width, 3), 255, np.uint8)
-            return rows.read_row_table(img, lambda crops: [])
+    def test_empty_band_above_the_rows_is_dropped(self) -> None:
+        ys = [100.0 + 50 * i for i in range(14)]                # 13 rows, the first is an empty band
+        rows = list(zip(ys[1:-1], ys[2:], strict=True))         # labels only in rows 2..13
+        g, note = complete_rows(page(rows), grid(ys, ys))
+        self.assertEqual(note, "rows_completed=13->12")
+        self.assertEqual(g.ys, ys[1:])
 
-    def test_table_is_parsed(self):
-        lines = []
-        for i in range(6):
-            y = 120 + i * 40
-            lines.append(line(30, y, f"{i + 1}.1", conf=0.95))
-            lines.append(line(200, y, "00:00 - 04:00", conf=0.8))
-            lines.append(line(400, y, "06:00 - 10:00", conf=0.7))
-        res = self._run(lines)
-        self.assertIsNotNone(res)
-        self.assertEqual(res.layout, "row_table")
-        self.assertEqual(len(res.queues), 6)
-        slots = res.queues["1.1"]
-        self.assertEqual(slots[:8], ["off"] * 8)  # 00:00-04:00
-        self.assertEqual(slots[8:12], ["on"] * 4)  # 04:00-06:00
-        self.assertEqual(slots[12:20], ["off"] * 8)  # 06:00-10:00
-        self.assertAlmostEqual(res.confidence["1.1"][0], 0.7)  # weakest line of the row
+    def test_thirteen_labelled_rows_are_not_guessed(self) -> None:
+        ys = [100.0 + 50 * i for i in range(14)]
+        rows = list(zip(ys[:-1], ys[1:], strict=True))          # every row has a label: nothing to drop
+        g0 = grid(ys, ys)
+        g, note = complete_rows(page(rows), g0)
+        self.assertIsNone(note)
+        self.assertIs(g, g0)
 
-    def test_scattered_labels_are_not_a_table(self):
-        lines = []
-        for i in range(6):
-            y = 120 + i * 40
-            lines.append(line(30 + i * 150, y, f"{i + 1}.1"))
-            lines.append(line(200 + i * 150, y, "00:00 - 04:00"))
-        self.assertIsNone(self._run(lines))
-
-    def test_rows_without_times_are_skipped_not_all_on(self):
-        lines = []
-        for i in range(6):
-            y = 120 + i * 40
-            lines.append(line(30, y, f"{i + 1}.1"))
-        self.assertIsNone(self._run(lines))
-
-    def test_fewer_than_four_rows_is_not_a_table(self):
-        lines = [line(30, 120 + i * 40, f"{i + 1}.1") for i in range(3)]
-        for i in range(3):
-            lines.append(line(200, 120 + i * 40, "00:00 - 04:00"))
-        self.assertIsNone(self._run(lines))
-
-    def test_date_from_the_top_strip(self):
-        lines = []
-        for i in range(5):
-            y = 120 + i * 40
-            lines.append(line(30, y, f"{i + 1}.1"))
-            lines.append(line(200, y, "00:00 - 04:00"))
-        res = self._run(lines, top_lines=[line(100, 20, "ГПВ на 04.11.2026", conf=0.9)])
-        self.assertIsNotNone(res)
-        self.assertEqual(res.date, "2026-11-04")
+    def test_no_rules_beyond_the_run_leaves_it_alone(self) -> None:
+        ys = [300.0 + 50 * i for i in range(9)]
+        g0 = grid(ys, ys + [100.0])                             # the only other rule is too far away
+        g, note = complete_rows(page([]), g0)
+        self.assertIsNone(note)
+        self.assertIs(g, g0)
 
 
 if __name__ == "__main__":

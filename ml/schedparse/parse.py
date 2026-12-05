@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from schedparse import cells
-from schedparse.grid import Grid, find_grids
+from schedparse.grid import Grid, complete_rows, find_grids
 
 SLOTS = 48
 
@@ -125,6 +125,11 @@ def parse_image(img_rgb: np.ndarray, palette_model=None, text_reader=None) -> Pa
     res = ParseResult()
     grids = find_grids(img_rgb)
     parts, layout = _day_layout(grids)
+    if len(parts) == 1:  # one table for the whole day: a run of 8 or 13 rows means rows were lost or a band added
+        g, note = complete_rows(img_rgb, parts[0][0])
+        if note:
+            parts = [(g, parts[0][1], parts[0][2])]
+            res.notes.append(note)
     res.layout = layout
     if not parts:
         res.notes.append("table_not_found")
