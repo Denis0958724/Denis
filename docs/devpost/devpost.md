@@ -228,17 +228,20 @@ power bank.
 **Model 3 - `schedule_image_parser` (runs on the server, measured, used by the photo import in the Schedule tab).**
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
 240 real tables from 6 utilities is built and annotated. The classical part (OpenCV grid detection,
-a reader for utilities that publish one card per queue, colour rules and a text fallback) was tuned
-on the train and validation tables only, never on the test tables. Queue names and hours are read by
-a digit reader fine-tuned on synthetic table and card fonts (`digits_tables.onnx`, a separate file,
-so the reader of device displays and its calibrated thresholds stay as they were). On the 52
-held-out test tables the pipeline finds the table in every case and reads **95.6 % of the cells**
-correctly, and a whole queue is read without a single mistake in 76.1 % of them; the first
-rule-based version read 61.6 % and 44.7 %. The target of 97 % correct cells is **not met**. By
-utility (all 240 tables): Lviv 99.98 % of cells, Chernihiv 89.6 %, Sumy 87.7 %, Zakarpattia 70.0 %,
-Khmelnytskyi 61.1 %, and Volyn 100 % - though for Volyn the ground truth is our own automatic colour
-annotation, so 100 % means "the parser agrees with it", not an independent truth. What is left are
-cell states in two grid layouts and whole queues on the Chernihiv cards.
+readers for utilities that publish one card or one row per queue, colour rules and a text fallback)
+was tuned on the train and validation tables only, never on the test tables. Queue names and hours
+are read by a digit reader fine-tuned on synthetic table and card fonts (`digits_tables.onnx`, a
+separate file, so the reader of device displays and its calibrated thresholds stay as they were). On
+the 52 held-out test tables the pipeline finds the table in every case and reads **97.5 % of the
+cells** correctly, above our 97 % target on that split, and a whole queue is read without a single
+mistake in 85.9 % of them; the first rule-based version read 61.6 % and 44.7 %. It is not 97 % for
+every utility yet: the test split has no Khmelnytskyi tables, and we scored the test split after
+each of the four improvements, so treat the number as somewhat optimistic. By utility (all 240
+tables, train and validation included; 90.7 % of the cells overall): Lviv 99.98 %, Sumy 99.2 %,
+Chernihiv 89.6 %, Zakarpattia 70.0 %, Khmelnytskyi 61.1 %, and Volyn 100 % - though for Volyn the
+ground truth is our own automatic colour annotation, so 100 % means "the parser agrees with it", not
+an independent truth. What is left are cell states in the Khmelnytskyi and Zakarpattia grid layouts
+and whole queues on the Chernihiv cards.
 
 The second learned part is a small segmentation network (TableUNet, 1.37 M parameters,
 `table_seg.onnx`, INT8, 1.43 MB) trained only on synthetic tables. On 400 synthetic validation tables
@@ -246,8 +249,8 @@ it finds row boundaries with F1 0.90 and column boundaries with F1 0.89 and read
 states. On real photos it is strong on grid tables (Khmelnytskyi 81 % of cells against 62 % for the
 classical parser on the train split) and fails on card layouts it never saw. We chose how to combine
 it with the classical parser on the train and validation tables only: the classical parser first,
-then the network when it finds no table. That raises cell accuracy from 87.5 % to 92.2 % on train
-and validation, but on the 52 held-out test tables the result is exactly the same 95.6 %, because
+then the network when it finds no table. That raises cell accuracy from 88.8 % to 93.5 % on train
+and validation, but on the 52 held-out test tables the result is exactly the same 97.5 %, because
 the classical parser finds every test table and the network never runs. We report that as
 it is: no gain from the network on the held-out test. The model card has every number by split and
 provider.
@@ -344,10 +347,10 @@ the models against held-out test splits that are never used for tuning.
 - **Nobody can read the schedules from one screenshot.** The queue headers are text in
   different layouts, the hours are columns with different widths, and some utilities publish
   a table where the cell meaning is only in the fill color. We detect the grid geometrically
-  and classify cells, and the measured pipeline reads 95.6 % of the cells correctly on the
-  held-out tables against our 97 % target (61.6 % for the first rule-based version); the
-  trained segmenter helps only on grid tables the classical detector misses, and the held-out
-  test has none of those.
+  and classify cells. The measured pipeline reads 97.5 % of the cells correctly on the held-out
+  tables, just above our 97 % target on that split (61.6 % for the first rule-based version),
+  while two grid layouts are still far below it; the trained segmenter helps only on grid tables
+  the classical detector misses, and the held-out test has none of those.
 
 ## Accomplishments that we are proud of
 
@@ -384,9 +387,10 @@ the models against held-out test splits that are never used for tuning.
 
 ## What's next
 
-- Finish Model 3 (`schedule_image_parser`): the card layouts and the table digit reader are done;
-  what is left is the cell states in two grid layouts and whole queues on the Chernihiv cards. The
-  photo import was checked in the web build at 360 and 1280 px, not yet on a phone.
+- Finish Model 3 (`schedule_image_parser`): the card and row layouts and the table digit reader are
+  done; what is left is the cell states in the Khmelnytskyi and Zakarpattia grid layouts and whole
+  queues on the Chernihiv cards. The photo import was checked in the web build at 360 and 1280 px,
+  not yet on a phone.
 - Collect more real photos of the rare classes (charging stations and UPS units) under open
   licenses, because that is what holds `device_type` below the 0.90 top-1 target.
 - Connect `onnxruntime-react-native` to the native mobile builds in an EAS development build.
