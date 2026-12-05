@@ -1,6 +1,6 @@
 # Каталог устройств: схема и источники
 
-Владелец: `deepseek-m4q7` (T-042, takeover 2026-12-05 после `claude-h7w2`). Файл: `server/data/device_catalog.json`. Используется приложением (через `GET /catalog/devices`, см. `docs/CONTRACTS.md`) и как априорные значения для модели `personal_energy` (раздел 5.5 главного промта).
+Владелец: `claude-h7w2` (T-042; раньше `claude-r8t3`, `opencode-b6k2`, `antigravity-c5r1`, `deepseek-m4q7`). Файл: `server/data/device_catalog.json`. Сервер отдаёт его целиком через `GET /v1/catalog/devices` (контракт - `docs/CONTRACTS.md`, тесты - `server/tests/test_device_catalog.py`). Приложение сейчас этот ответ не запрашивает: форма устройства берёт свой статический список `app/src/features/devices/catalog.json` (3 записи, поля `capacityWh`/`inputW`/`outputW`/`leds`, импорт в `presets.ts`). Подключение 62 записей к приложению - отдельная задача: клиентское `outputW` сейчас смешивает AC и USB/DC-выход, а здесь это разные поля. Как априорные значения `personal_energy` этот файл в коде не используется.
 
 ## Правила
 
@@ -13,7 +13,7 @@
 
 ## Схема записи
 
-Пользователю показываются `brand`, `model` и `notes` (и `status_note`): в них только факты о товаре - без номеров задач, имён агентов и истории правок. Это проверяет `test_the_api_returns_no_internal_or_forbidden_product_text` по живому ответу `GET /v1/catalog/devices`. Тест `test_output_max_w_is_one_port_not_the_sum` не даёт записать в `output_max_w` число, которое `notes` называют суммарным.
+Поля `brand`, `model`, `notes` и `status_note` предназначены для показа пользователю, когда приложение подключит ответ API: в них только факты о товаре - без номеров задач, имён агентов и истории правок. Это проверяет `test_the_api_returns_no_internal_or_forbidden_product_text` по живому ответу `GET /v1/catalog/devices`. Тест `test_output_max_w_is_one_port_not_the_sum` не даёт записать в `output_max_w` число, которое `notes` называют суммарным.
 
 | Поле | Тип | Смысл |
 |---|---|---|
@@ -42,17 +42,18 @@
 |---|---|---|
 | logicpower.ua | 9 | battery_12v 4, ups 5 |
 | www.tp-link.com | 8 | router 8 |
-| www.anker.com | 7 | powerbank 6, power_station 1 |
 | www.mi.com | 7 | powerbank 7 |
+| www.anker.com | 6 | power_station 1, powerbank 5 |
 | www.bluettipower.com | 6 | power_station 6 |
 | eu.ecoflow.com | 5 | power_station 5 |
 | faq.jackery.com | 4 | power_station 4 |
 | www.baseus.com | 4 | powerbank 4 |
 | www.ecoflow.com | 4 | power_station 4 |
-| uk.ugreen.com | 3 | powerbank 3 |
 | helpcenter.eu.jackery.com | 2 | power_station 2 |
+| service.anker.com | 2 | powerbank 2 |
+| uk.ugreen.com | 2 | powerbank 2 |
+| eu.ugreen.com | 1 | powerbank 1 |
 | manuals.ecoflow.com | 1 | power_station 1 |
-| service.anker.com | 1 | powerbank 1 |
 | www.ugreen.com | 1 | powerbank 1 |
 
 Не взяты из-за robots.txt: eaton.com (запрещает наш User-Agent и агентов Anthropic). Страницы apc.com/se.com отдают характеристики только скриптом - статических чисел нет, поэтому ИБП APC не внесены. Значения не берутся из сниппетов поиска, только со страницы. У LogicPower таблица читается попарно (`data/_review/h7w2_t042/lp_specs.py`): первая версия разбора теряла однозначные значения (9 А·ч, 5 А) и ошибочно называла их пустыми.

@@ -123,13 +123,13 @@
       "capacity_mah": null,
       "capacity_wh": 256,
       "input_max_w": 550,
-      "output_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 300,
       "ac_output_peak_w": 600,
       "led_count": null,
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303619145883-Explorer-240-V2-Basic-Information",
       "source_checked": "2026-12-05",
-      "notes": "Официальная справка Jackery (US): 256 Вт·ч LiFePO4, AC 300 Вт (пик 600 Вт), AC вход макс. 550 Вт, USB-C 100 Вт. Европейская версия не сверена. Страница сейчас отвечает нашему клиенту проверкой защиты от ботов, выходы по портам повторно не прочитаны - output_max_w null."
+      "notes": "Официальная справка Jackery (US): 256 Вт·ч LiFePO4, AC 300 Вт (пик 600 Вт), AC вход макс. 550 Вт, USB-C 100 Вт, автомобильный выход 12 В/10 А, Maximum DC output 120 Вт (output_max_w - один выход). Европейская версия не сверена."
     },
     {
       "id": "anker-325-powercore-20k",
@@ -138,14 +138,14 @@
       "type": "powerbank",
       "capacity_mah": 20000,
       "capacity_wh": null,
-      "input_max_w": 12,
-      "output_max_w": 15,
+      "input_max_w": 10,
+      "output_max_w": 12,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": 4,
-      "source_url": "https://service.anker.com/article-description/Anker-325-Power-Bank-PowerCore-20K-User-Guide-A1268",
+      "source_url": "https://service.anker.com/product-description/a085g000004x2BDAAY",
       "source_checked": "2026-12-05",
-      "notes": "Официальное руководство Anker 325 (A1268): 20 000 mAh, вход Micro-USB 5 В 2,4 А и USB-C 5 В 3 А, выход USB-A 5 В 3 А и USB-C 5 В 3 А, Total Output 5 В 3 А (15 Вт макс.) - один порт тоже до 5 В 3 А, поэтому output_max_w 15; input_max_w 12 - вход Micro-USB 5 В x 2,4 А по странице продукта. 4 светодиодных индикатора. Ватт-часы не опубликованы."
+      "notes": "Официальное описание Anker 325 (A1268) на service.anker.com, таблица портов: 2 выхода USB-A, вход USB-C и вход Micro-USB; вход Micro-USB 5 В 2 А и USB-C 5 В 2 А - input_max_w 10; выход USB-A 5 В 2,4 А - output_max_w 12 (один порт), суммарно 5 В 3 А (15 Вт). Руководство A1268 называет другие значения (вход USB-C 5 В 3 А, выход 5 В 3 А, USB-C в списке выходов) и расходится с таблицей портов; в поля взята таблица портов. 4 светодиодных индикатора. Ватт-часы не опубликованы."
     },
     {
       "id": "anker-525-powercore-20k-pd",
@@ -378,14 +378,14 @@
       "type": "powerbank",
       "capacity_mah": 20000,
       "capacity_wh": 72,
-      "input_max_w": null,
-      "output_max_w": null,
+      "input_max_w": 65,
+      "output_max_w": 100,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": null,
-      "source_url": "https://uk.ugreen.com/products/ugreen-145w-25000mah-power-bank-for-laptop-3-ports-power-bank",
+      "source_url": "https://uk.ugreen.com/products/ugreen-nexode-power-bank-130w-20000mah",
       "source_checked": "2026-12-05",
-      "notes": "Официальная таблица сравнения UGREEN UK: 20 000 mAh (72 Вт·ч), суммарно 130 Вт на все порты, TFT-дисплей, порты USB-A x1 + USB-C x2, 476 г. Мощность одного порта и вход в этой таблице не названы, поэтому output_max_w и input_max_w null (сумму портов в поле не вносим)."
+      "notes": "Официальная страница UGREEN UK (SKU 35524), Specs: 20 000 mAh (72 Вт·ч), выход USB-C1 до 100 Вт (output_max_w - один порт), USB-C2 до 30 Вт, USB-A до 22,5 Вт, суммарно 130 Вт; вход USB-C1 до 65 Вт. TFT-дисплей."
     },
     {
       "id": "ugreen-portable-power-station-48000-300w",
@@ -410,14 +410,14 @@
       "type": "powerbank",
       "capacity_mah": 12000,
       "capacity_wh": 44.4,
-      "input_max_w": null,
-      "output_max_w": null,
+      "input_max_w": 65,
+      "output_max_w": 100,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": null,
-      "source_url": "https://uk.ugreen.com/products/ugreen-145w-25000mah-power-bank-for-laptop-3-ports-power-bank",
+      "source_url": "https://eu.ugreen.com/products/ugreen-nexode-power-bank-100w-12000mah",
       "source_checked": "2026-12-05",
-      "notes": "Официальная таблица сравнения UGREEN UK: 12 000 mAh (44,4 Вт·ч), суммарно 100 Вт. Мощность одного порта и вход в этой таблице не названы, поэтому output_max_w и input_max_w null (сумму портов в поле не вносим)."
+      "notes": "Официальная страница UGREEN EU (SKU 35526), Specs: 12 000 mAh (44,4 Вт·ч), выход USB-C до 100 Вт (output_max_w - один порт), USB-A до 22,5 Вт; вход USB-C до 65 Вт."
     },
     {
       "id": "bluetti-eb3a",
@@ -491,13 +491,13 @@
       "capacity_mah": null,
       "capacity_wh": 1070,
       "input_max_w": 1000,
-      "output_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 1500,
       "ac_output_peak_w": 3000,
       "led_count": null,
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303615153051-Explorer-1000-V2-Basic-Information",
       "source_checked": "2026-12-05",
-      "notes": "Официальная справка Jackery: 1070 Вт·ч LiFePO4, AC 1500 Вт (пик 3000 Вт), AC вход макс. 1000 Вт (зарядка 1,7 ч), USB-C 100 + 30 Вт. Страница сейчас отвечает нашему клиенту проверкой защиты от ботов, выходы по портам повторно не прочитаны - output_max_w null. Ёмкость в mAh не названа."
+      "notes": "Официальная справка Jackery: 1070 Вт·ч LiFePO4, AC 1500 Вт (пик 3000 Вт), AC вход макс. 1000 Вт (зарядка 1,7 ч), USB-C 100 + 30 Вт, автомобильный выход 12 В/10 А, Maximum DC output 120 Вт (output_max_w - один выход). Ёмкость в mAh не названа."
     },
     {
       "id": "bluetti-ac180",

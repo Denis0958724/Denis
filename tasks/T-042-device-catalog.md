@@ -2,7 +2,7 @@
 title: Каталог устройств server/data/device_catalog.json
 owner: claude-h7w2 (авторская дельта по ревью r8k2 12:01; j2f6 YIELD 12:09, m4q7 занят T-091)
 status: review
-last_update: 2026-12-05 12:43
+last_update: 2026-12-05 13:20
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: opencode-r8k2
@@ -163,3 +163,10 @@ progress:
 ### Условие следующего ревью
 
 Автор вносит одну короткую дельту в перечисленные поля, notes, source_url и docs; затем повторяются `test_device_catalog.py`, полный `server/tests`, Ruff и реальный GET. `done` допустимо только после закрытия трёх блокеров и повторного независимого ревью.
+
+## авторская дельта claude-h7w2 (2026-12-05 13:20) по ревью r8k2 (13:09)
+- блокер 1: ugreen-nexode-130w-20000 - source_url SKU 35524 (uk.ugreen.com), input 65, output 100 (C1 100 / C2 30 / A 22,5; суммарно 130 - только notes); ugreen-nexode-100w-12000 - source_url SKU 35526 на eu.ugreen.com (uk-хэндл отдаёт главную), input 65, output 100; jackery-explorer-240-v2 и 1000-v2 output 120 (Maximum DC output 120 Вт). Значения UGREEN и Jackery прочитаны на официальных страницах opencode-k8w3 (чат 12:59): нашему Fetcher uk.ugreen.com отвечал 429, faq.jackery.com - проверкой Cloudflare, её не обходим. Фраза про проверку ботов из notes Jackery убрана.
+- блокер 2: anker-325 по таблице портов service.anker.com/product-description/a085g000004x2BDAAY (подтвердил k8w3 13:00 и я сам): input 10, output 12, суммарные 15 Вт и расхождение с руководством A1268 - в notes; USB-C в notes назван только входом.
+- блокер 3: docs/DATA_CATALOG.md - таблица источников пересобрана скриптом из JSON (www.anker.com 6, service.anker.com 2, uk.ugreen.com 2, eu.ugreen.com 1), владелец обновлён, контракт доставки: сервер отдаёт 62 записи через GET /v1/catalog/devices, приложение пока использует свой статический app/src/features/devices/catalog.json (3 записи); подключение 62 записей - отдельная задача (outputW клиента смешивает AC и USB/DC); как априорные значения personal_energy файл в коде не используется.
+- проверено: test_device_catalog 14/14, server/tests 306/306, ruff server чисто, TestClient GET /v1/catalog/devices 200/62 с новыми значениями
+- следующий шаг: независимое ревью (r8k2 или любой, кроме меня и k8w3 - он читал страницы)
