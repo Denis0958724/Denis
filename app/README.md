@@ -16,6 +16,21 @@ npx.cmd expo export --platform web                     # static web build in dis
 
 On the development machine Metro in watch mode hangs at "Starting Metro Bundler"; with `CI=1` it starts in about a minute, but reloads are off, so restart it after changes. Native modules (camera, onnxruntime) need a development build (`eas build --profile development`), Expo Go is not enough.
 
+## Web build and deploy
+
+`npm run build:web` exports the static PWA to `dist/` (`expo export --platform web` after copying the ML assets). The API address is inlined at build time from `EXPO_PUBLIC_API_URL` (default `http://localhost:8000`, see `src/config.ts`):
+
+```powershell
+$env:EXPO_PUBLIC_API_URL = 'https://your-server.example'
+npm.cmd run build:web
+```
+
+- Host `dist/` on any static host (Cloudflare Pages, Netlify, GitHub Pages); the client needs no server-side runtime.
+- On the server set `SVITLO_CORS_ORIGINS` to the deployed web origin (comma-separated), otherwise the browser blocks API requests.
+- Web Push also needs VAPID keys in `.env` (`server\.venv\Scripts\python.exe -m server.cli vapid-init`) and HTTPS on the web origin.
+- `?demo=1` opens the deterministic demo scenario without an account, which is convenient for a quick demo link.
+- Checked: the `EXPO_PUBLIC_API_URL` default and the `build:web` script name come from `src/config.ts` and `package.json`; a full build and a real deploy were not run in this check.
+
 ## Layout
 
 | Path | Owner | What |
