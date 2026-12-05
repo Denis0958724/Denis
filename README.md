@@ -13,6 +13,18 @@ Submitted to **Arbiter Hacks V1** (General Track).
 - **Offline-first and private by default:** No accounts, no phone numbers, no email, no location tracking, no ads, no third-party analytics. Devices, charge history, manual schedules, and caches stay on your device; the backend runs without HTTP access logs so client IP addresses are never written to disk.
 - **Interactive demo mode:** Open the web app with `?demo=1` for a deterministic 4-step scenario (normal schedule, schedule change + push preview, emergency outage, offline cache) backed by a persistent snapshot that automatically restores real user data when reopening without `?demo=1`.
 
+## Screenshots
+
+Real frames from the app (web build, 360 px and desktop, light and dark themes), not mockups. The full set and the rules for re-capturing are in [docs/devpost/screenshots.md](docs/devpost/screenshots.md).
+
+| Today | Schedule week | Devices |
+|---|---|---|
+| ![Today](design/screens/demo-changed-360-dark.png) | ![Schedule week](design/screens/schedule-week-360-light.png) | ![Devices](design/screens/T-019-devices-360-light.png) |
+
+| Photo import preview | Emergency state (desktop) | Onboarding |
+|---|---|---|
+| ![Photo import preview](design/screens/T-089-preview-360-light.png) | ![Emergency](design/screens/demo-emergency-1280-light.png) | ![Onboarding](design/screens/onboarding-360-light.png) |
+
 ## Repository layout
 
 | Path | Description |
@@ -23,12 +35,57 @@ Submitted to **Arbiter Hacks V1** (General Track).
 | `design/` | Design tokens (`design/tokens.json`), custom SVG icon set, and screen checks. |
 | `docs/` | Cross-zone contracts ([docs/CONTRACTS.md](docs/CONTRACTS.md)), planner specification ([docs/PLANNER.md](docs/PLANNER.md)), honest regional coverage ([docs/COVERAGE.md](docs/COVERAGE.md)), privacy policy ([docs/PRIVACY.md](docs/PRIVACY.md)), QA plan ([docs/QA.md](docs/QA.md)), and dataset/model cards. |
 
+## Architecture at a glance
+
+```
+official regional sources (utility sites, Telegram, YASNO, Ukrenergo)
+        |   one polite parser per source: robots.txt (RFC 9309), >=5 s per host, cache
+        v
+server/  FastAPI + SQLite + APScheduler
+         normalize -> version hash -> diff summary -> push notification
+         /v1/regions  /v1/schedule  /v1/schedule/history  /v1/outage/*
+         /v1/address/*  /v1/push/*  /v1/catalog/devices  /v1/infer/*
+         |
+         | HTTPS, offline-first cache on the client
+         v
+app/     Expo + React Native + TypeScript (web PWA, Android, iOS)
+         Zustand state, localStorage / expo-sqlite persistence
+         pure-TS charging planner + personal_energy estimator
+         on-device ONNX (device_type, charge_led, digits)
+         expo-notifications local scheduling, Expo Push and Web Push
+```
+
 ## Regional coverage (honest status)
 
 Official sources are read politely (honest User-Agent, `robots.txt` respected per RFC 9309, minimum 5-second pause per host, no bot-protection bypass, no third-party DTEK scraping mirrors). Full details live in [server/SOURCES.md](server/SOURCES.md) and [docs/COVERAGE.md](docs/COVERAGE.md).
 
 - **Automatic official parsers live in the server registry (11 regions, 12 sources):** Kyiv city (YASNO), Dnipropetrovsk Oblast (DTEK DnEM and CEK via YASNO), Lviv Oblast (`api.loe.lviv.ua`), Kharkiv Oblast (`oblenergo.kharkiv.ua` RSS), Zaporizhzhia Oblast (`zoe.com.ua`), Mykolaiv Oblast (`off.energy.mk.ua`), Rivne Oblast (`roe.vsei.ua`), Chernivtsi Oblast (`oblenergo.cv.ua`, today and `?next`), Khmelnytskyi Oblast (`hoe.com.ua`), Cherkasy Oblast (`cherkasyoblenergo.com`, 2-step list + detail merge), Ivano-Frankivsk Oblast (`be-svitlo.oe.if.ua`, 12 subqueues).
 - **Manual / photo-schedule regions:** Regions whose utility sites are behind anti-bot challenges, disallow crawlers in `robots.txt`, require form POST with tokens/CAPTCHA, or publish schedules only as PNG tables (Kyiv Oblast, Odesa, Donetsk, Vinnytsia, Poltava, Zhytomyr, Zakarpattia, Volyn, Sumy, Chernihiv, Ternopil, Kirovohrad, Kherson, Luhansk) remain usable via manual queue selection and the offline 24-hour manual schedule editor; in the Schedule tab a photo of a published table can also be imported, parsed on the server and confirmed by the user before it is saved as a day marked "from photo" (model 3, `docs/models/schedule_image_parser.md`).
+
+## Models and measured results
+
+Five models, each with a model card in [docs/models/](docs/models/). Targets are the ones the project set for itself; every number below is measured on a held-out split, never tuned on.
+
+| Model | Runs | Measured result | Target | Status |
+|---|---|---|---|---|
+| `device_type` | on device | top-1 **0.748**, top-3 **0.924**, balanced 0.761 on 314 clean real photos | 0.90 top-1 | below |
+| `charge_reader` | on device | LED bars **13/13** exact on real bars, 17/18 within one segment; digits **0.900** char accuracy on 3 single-line real displays, **0.800** on 55 real seven-segment displays | LED 0.90, digits 0.95 | LED met, digits below |
+| `schedule_image_parser` | server | **97.5 %** of cells and **85.9 %** of whole queues on 52 held-out tables; **84.3 %** of cells on 25 fresh unseen images; 90.7 % over all 240 tables | 97 % of cells | met on the held-out split; gaps in Khmelnytskyi and Zakarpattia grid layouts and Chernihiv queues |
+| `outage_text` | server | macro-F1 **0.876** on 136 newest posts of known providers, **0.636** on 262 posts of 3 fully held-out providers | 0.9 type, 0.85 queues/time | partially |
+| `personal_energy` | on device | median runtime error 32.9 % with catalog priors only -> **2.8 %** after 12 measurements (400 simulated users) | - | simulation |
+
+The honest weak points are written in the cards: rare device classes are scarce in openly licensed data, the real charge test sets are small, Model 3 has no Khmelnytskyi tables in its test split, and Model 4 falls back to `offtopic` on one-line notices from unseen providers.
+
+## Datasets and licenses
+
+Every image or text is a manifest row with source URL, license, author, class, label and split. Full attribution: [docs/DATA_ATTRIBUTION.md](docs/DATA_ATTRIBUTION.md); per-dataset details in [docs/datasets/](docs/datasets/).
+
+- **D1 device type**: 2,172 photos (1,546 train / 298 validation / 328 test), 2,167 open-licensed and 5 participant home photos: Open Images V7 (1,141, CC BY 2.0), Wikimedia Commons (783, CC0 / CC BY / CC BY-SA / public domain), Flickr CC BY 2.0 via CommonCatalog (153), GIZ e-waste (90, CC BY 4.0).
+- **D2 charge indicators**: 21 real LED photos (14 test / 6 train / 1 validation) and 61 real display photos (55 MIT blood-pressure monitors used as a digit benchmark, 4 open device displays, 2 participant displays).
+- **D3 schedule images**: 240 real schedule tables from 6 utilities with cell-level annotations.
+- **D4 outage messages**: 1,700 posts from 14 providers and 20 official channels, split by time and by provider.
+
+Training also uses programmatically generated synthetic renders (no product photos, no marketplace images). One experiment used 1,060 web images of unknown license for training only; it did not improve the model and is not shipped, not used in validation or test, and not redistributed.
 
 ## Local development
 
