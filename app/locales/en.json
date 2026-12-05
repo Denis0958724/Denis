@@ -489,8 +489,8 @@
     "noteDateFromText": "Date from the photo: {{value}}",
     "noteDateFromFetch": "The photo shows no date, the request date is used",
     "noteTableNotFound": "Table not found, the text was read",
-    "noteCards": "Cards: {{n}}",
-    "noteClusters": "Groups: {{n}}",
+    "noteCards": "Queue cards found: {{n}}",
+    "noteDateYearMissing": "The photo shows no year, so the request date is used",
     "error": {
       "network": {
         "title": "No connection to the server",

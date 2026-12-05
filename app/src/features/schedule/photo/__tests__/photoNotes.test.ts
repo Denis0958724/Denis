@@ -18,21 +18,28 @@ describe('photoNoteLines (T-113)', () => {
   it('does not show internal parser notes', () => {
     const internal = [
       'rows_completed=8->12',
+      'clusters=2',
       'label_unread',
       'orphan_interval=3',
       'row_count_mismatch=13',
       'rows=8',
       'no_queues_in_text',
       'no_text_lines',
-      'date_year_missing',
     ];
     expect(photoNoteLines(internal, t)).toEqual([]);
     expect(photoNoteLines([...internal, 'table_not_found'], t)).toEqual(['schedulePhoto.noteTableNotFound']);
   });
 
+  it('a date without a year gets one clear line instead of "no date on the photo"', () => {
+    expect(photoNoteLines(['date_from_text=05.12', 'date_year_missing', 'date_from_fetch'], t)).toEqual([
+      'schedulePhoto.noteDateFromText {"value":"05.12"}',
+      'schedulePhoto.noteDateYearMissing',
+    ]);
+  });
+
   it('keeps at most four lines and drops repeats', () => {
     const lines = photoNoteLines(
-      ['cards=12', 'cards=12', 'clusters=3', 'table_not_found', 'date_from_fetch', 'date_from_text=05.12'],
+      ['cards=12', 'cards=12', 'cards=6', 'table_not_found', 'date_from_fetch', 'date_from_text=05.12'],
       t,
     );
     expect(lines).toHaveLength(4);

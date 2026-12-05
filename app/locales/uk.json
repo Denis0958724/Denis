@@ -489,8 +489,8 @@
     "noteDateFromText": "Дата з фото: {{value}}",
     "noteDateFromFetch": "Дату на фото не видно, взято дату запиту",
     "noteTableNotFound": "Таблицю не знайдено, прочитано текст",
-    "noteCards": "Карток: {{n}}",
-    "noteClusters": "Груп: {{n}}",
+    "noteCards": "Знайдено карток черг: {{n}}",
+    "noteDateYearMissing": "На фото немає року, тому взято дату запиту",
     "error": {
       "network": {
         "title": "Немає зв'язку з сервером",
