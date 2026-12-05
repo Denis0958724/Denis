@@ -1,0 +1,41 @@
+import type { TFunction } from 'i18next';
+
+import { photoNoteLines } from '../photoNotes';
+
+// A stand-in for i18next: the key plus its parameters, so the test sees which phrase was chosen.
+const t = ((key: string, params?: Record<string, unknown>) =>
+  params ? `${key} ${JSON.stringify(params)}` : key) as unknown as TFunction;
+
+describe('photoNoteLines (T-113)', () => {
+  it('turns the known notes into plain phrases', () => {
+    expect(photoNoteLines(['date_from_text=05.12.2026', 'cards=12', 'date_from_fetch'], t)).toEqual([
+      'schedulePhoto.noteDateFromText {"value":"05.12.2026"}',
+      'schedulePhoto.noteCards {"n":"12"}',
+      'schedulePhoto.noteDateFromFetch',
+    ]);
+  });
+
+  it('does not show internal parser notes', () => {
+    const internal = [
+      'rows_completed=8->12',
+      'label_unread',
+      'orphan_interval=3',
+      'row_count_mismatch=13',
+      'rows=8',
+      'no_queues_in_text',
+      'no_text_lines',
+      'date_year_missing',
+    ];
+    expect(photoNoteLines(internal, t)).toEqual([]);
+    expect(photoNoteLines([...internal, 'table_not_found'], t)).toEqual(['schedulePhoto.noteTableNotFound']);
+  });
+
+  it('keeps at most four lines and drops repeats', () => {
+    const lines = photoNoteLines(
+      ['cards=12', 'cards=12', 'clusters=3', 'table_not_found', 'date_from_fetch', 'date_from_text=05.12'],
+      t,
+    );
+    expect(lines).toHaveLength(4);
+    expect(new Set(lines).size).toBe(4);
+  });
+});

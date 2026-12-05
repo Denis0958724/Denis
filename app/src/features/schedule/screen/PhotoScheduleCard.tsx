@@ -4,7 +4,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import type { TFunction } from 'i18next';
 
 import { ApiError, NetworkError } from '@/api/client';
 import { Banner } from '@/components/ui/Banner';
@@ -19,6 +18,7 @@ import { useSettings } from '@/features/settings/store';
 import { formatShortDate } from './helpers';
 import { radius, space } from '@/theme/tokens';
 
+import { photoNoteLines } from '../photo/photoNotes';
 import { buildPhotoDays, previewDays, summarizeSlots, type PhotoParseResult } from '../photo/photoSchedule';
 import { pickSchedulePhoto } from '../photo/picker';
 import { inferSchedulePhoto } from '../photo/serverPhoto';
@@ -34,20 +34,6 @@ export interface PhotoScheduleCardProps {
 
 function windowsLine(slots: readonly ScheduleSlot[]): string {
   return slots.map((slot) => `${slot.start}\u2013${slot.end}`).join(', ');
-}
-
-/** Known parser notes become short human lines; unknown ones stay as they are (data, not commands). */
-function noteLines(notes: readonly string[], t: TFunction): string[] {
-  return notes.slice(0, 4).map((note) => {
-    if (note.startsWith('date_from_text=')) return t('schedulePhoto.noteDateFromText', { value: note.slice('date_from_text='.length) });
-    if (note === 'date_from_fetch') return t('schedulePhoto.noteDateFromFetch');
-    if (note === 'table_not_found') return t('schedulePhoto.noteTableNotFound');
-    const cards = /^cards=(\d+)$/.exec(note);
-    if (cards) return t('schedulePhoto.noteCards', { n: cards[1] });
-    const clusters = /^clusters=(\d+)$/.exec(note);
-    if (clusters) return t('schedulePhoto.noteClusters', { n: clusters[1] });
-    return note;
-  });
 }
 
 export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoScheduleCardProps) {
@@ -170,6 +156,7 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
   }
 
   const userDays = previewDays(result, location.queue);
+  const noteLines = photoNoteLines(result.notes, t);
   const lowConfidence = result.cellConfidenceMin !== null && result.cellConfidenceMin < 0.5;
   return (
     <Card>
@@ -219,12 +206,12 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
           </Text>
         ) : null}
       </View>
-      {result.notes.length > 0 ? (
+      {noteLines.length > 0 ? (
         <View style={styles.notes}>
           <Text variant="caption" tone="text3">
             {t('schedulePhoto.notesTitle')}
           </Text>
-          {noteLines(result.notes, t).map((line) => (
+          {noteLines.map((line) => (
             <Text key={line} variant="caption" tone="text3">
               {line}
             </Text>
