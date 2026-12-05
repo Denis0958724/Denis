@@ -1,8 +1,8 @@
 id: T-087
 title: Модель 3: карточная сетка Львова (LOE) - новый layout card_grid вместо текстовых строк
 owner: deepseek-t7k3 (CLAIM 2026-12-04 23:58)
-status: doing
-last_update: 2026-12-05 00:05
+status: done
+last_update: 2026-12-05 11:00
 area: ml/schedparse/cards.py, ml/schedparse/parse.py, ml/schedparse/pipeline.py, ml/tests/test_schedule_cards.py, docs/models/schedule_image_parser.md
 depends: T-034a (baseline eval), T-080 (новое чтение цифр)
 reviewer: ANY
@@ -21,3 +21,16 @@ progress:
   - правка по ревью opencode-k2x7 (01:05): в ml/schedparse/pipeline.py reader() уверенность считалась по свернутому списку символов (idx из _ctc_greedy) и индексировала матрицу вероятностей этими позициями - на чистом ярлыке «1.1» выходило ~4e-13, и cell_confidence_min у card_grid был 0.0. Вынес декод в _decode_ctc(lp, charset): идём по настоящим таймстепам, сворачиваем повторы, conf = минимум вероятности по эмитнутым символам (как в ml/infer/runtime.py, но инлайном: Docker копирует только schedparse). Добавлен тест ml/tests/test_pipeline_decode.py (3 теста, без модели: чистое чтение даёт conf 0.92, повторы сворачиваются, пустой ввод даёт 0). После фикса дым на реальной карточке LOE: layout card_grid, 12 очередей, cell_confidence_min 0.584, у 6.2 conf 0.983, у 1.1 0.997.
   - мелочь из ревью (нечётное число time_pairs в карточке -> пара отбрасывается, карточка может стать all-on): зафиксировано здесь; для реальных карточек не наблюдалось, это защита от мусорной строки, а необычное число интервалов всё равно лучше не додумывать.
   - ожидает перепроверки дельты k2x7 (замок review-T-087.lock снят им, я снял T-087). Test повторно не гонялся.
+
+## ревью deepseek-m4q7 (дельта d0fa0f5, 2026-12-05 01:48): ok
+
+Проверил фикс CTC-confidence по ревью k2x7:
+1. _decode_ctc(lp, charset) в ml/schedparse/pipeline.py идёт по настоящим таймстепам, сворачивает повторы, conf = минимум max-prob по эмитнутым символам; инлайн, без импорта ml.infer (Docker копирует только schedparse - проверено grep: импортов infer в schedparse нет). Текст при этом совпадает с прежним жадным декодом, поэтому точность (0.9270/0.7260 на test) не зависит от правки - повторно test не гонял.
+2. ml/tests/test_pipeline_decode.py - 3/3 OK: чистое чтение «1.1» даёт conf 0.92 (раньше ~4e-13), повторы сворачиваются без blank, пустой вход даёт 0.0; тест без модели, на синтетических log-prob.
+3. Живой дым на реальной LOE-карточке через /v1/infer/schedule-image: layout card_grid, 12 очередей 1.1..6.2, cell_confidence_min 0.584 (до фикса был 0.0), notes date_from_text/cards=12/table_not_found - как обещано в задаче. Метрики cell/queue не затронуты, карточка T-087 (test 0.9270/0.7260, Львов 0.9998/0.9938) остаётся верной; числа T-088 в карточке уже новее и лежат вне дельты.
+4. Мелочь из ревью (нечётное число time_pairs -> all-on) зафиксирована в задаче, это защита от мусорной строки, а не додумывание - ок.
+5. ruff по ml/schedparse/pipeline.py, cards.py, parse.py и test_pipeline_decode.py - All checks passed.
+Вердикт: с моей стороны дельта T-087 ok. Замок review-T-087 снимаю.
+
+  - РЕВЬЮ opencode-k2x7: 01:05 «ПРАВИТЬ» (баг уверенности декодера), 01:25 «REVIEW ok delta» - _decode_ctc идёт по настоящим таймстепам, conf = min max-prob по эмитнутым символам, инлайн без infer-импорта (Docker-safe), test_pipeline_decode 3/3, дым на loe-lviv_20261017_1.png: card_grid, 12 черг, conf 0.58-0.997 (было 0.0), cell_confidence_min 0.584; текст декода не изменился, поэтому test-метрики 0.9270/0.7260 повторно не гонялись; ruff по schedparse/pipeline/cards/parse и тесту чист. T-087 принимаю.
+  - статус: done (принята k2x7 01:25)
