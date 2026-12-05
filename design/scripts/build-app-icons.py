@@ -6,8 +6,8 @@ app/public/icons. Не запускайте с --apply: он скопирует 
 Оставлен для истории; обновлять под v3 не нужно, пока не решено иначе.
 
 Reads design palette from design/tokens.json so no hex colors are duplicated.
-Outputs go to design/app-icon/ by default. Pass --apply to copy PNGs into
-app/assets/ and app/public/icons/ after T-003 is committed.
+Outputs go to design/app-icon/ by default. --apply is disabled (see the
+stale note above): this generator must not overwrite the v3 icons.
 """
 
 from __future__ import annotations
@@ -386,9 +386,14 @@ def main() -> None:
     parser.add_argument(
         "--apply",
         action="store_true",
-        help="Copy generated PNGs into app/assets/ and app/public/icons/.",
+        help="DISABLED (stale generator): would copy old-design PNGs over the v3 icons.",
     )
     args = parser.parse_args()
+    if args.apply:
+        parser.error(
+            "stale generator: --apply is disabled (see docstring); "
+            "the current icon is v3 in design/app-icon/v3/"
+        )
 
     palette = load_palette()
     write_svgs(palette)
