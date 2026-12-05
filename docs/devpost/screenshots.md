@@ -31,7 +31,7 @@ optional `T-018c-server-result-360-light.png` is dark too.
 - `settings-360-zoom130-dark.png` - the same screen at 130 % text scale, proof that nothing is
   clipped.
 - `schedule-1280-light.png` - desktop layout of the schedule screen.
-- `T-069-manual-editor-360-light.png` - offline 24-hour manual schedule editor for manual regions (re-captured 2026-12-05, T-128: the editor also shows the current «Прибрати ручний графік» action).
+- `T-069-manual-editor-360-light.png` - offline 24-hour manual schedule editor for manual regions (re-captured 2026-12-05, T-128: the full 24-hour grid where each tap cycles no power / maybe / power, hours 08-10 marked «Немає», and the Зберегти / Усе зі світлом / Скасувати actions).
 - `T-018c-server-result-360-light.png` - the explicit "Recognize on the server" button with the
   note that the photo is sent only for recognition and is not stored.
 - `T-073-demo-bar-360-dark.png` and `T-073-demo-bar-1280-light.png` - non-overlapping top demo bar.
