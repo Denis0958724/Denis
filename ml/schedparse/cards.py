@@ -22,21 +22,29 @@ import numpy as np
 from schedparse.parse import SLOTS, ParseResult
 from schedparse.text import date_parts, detect_lines, iso_date, queue_of, read_lines
 
-# Two digits, an optional colon, two digits: the reader drops the colon on small bold text
-# ("15:0018:00" instead of "15:00 - 18:00"), and that must still be two times, not one.
-TIME_PAIR = re.compile(r"(\d{2}):?(\d{2})")
+# The reader drops characters on small bold text: a missing colon ("15:0018:00" instead of
+# "15:00 - 18:00") and a missing leading zero ("0:00" instead of "00:00"). Both must still be
+# two times, so a time with a colon is read first (one or two digit hours), then bare HHMM groups
+# are read from what is left.
+TIME_COLON = re.compile(r"(\d{1,2}):(\d{2})")
+TIME_BARE = re.compile(r"(?<!\d)(\d{2})(\d{2})(?!\d)")
 LABEL_AREA = 1200  # px^2, ignores dots and the operator logo
 LABEL_ASPECT = 3.2  # a queue label box is tall-ish, the logo is wide
 
 
 def time_pairs(text: str) -> list[int]:
-    """All times in a line as minutes from midnight, in reading order, colon optional."""
-    out = []
-    for m in TIME_PAIR.finditer(text):
+    """All times in a line as minutes from midnight, in reading order."""
+    found: list[tuple[int, int]] = []
+    for m in TIME_COLON.finditer(text):
         h, mi = int(m.group(1)), int(m.group(2))
         if h <= 24 and mi <= 59:
-            out.append(h * 60 + mi)
-    return out
+            found.append((m.start(), h * 60 + mi))
+    rest = TIME_COLON.sub(lambda m: " " * len(m.group(0)), text)
+    for m in TIME_BARE.finditer(rest):
+        h, mi = int(m.group(1)), int(m.group(2))
+        if h <= 24 and mi <= 59:
+            found.append((m.start(), h * 60 + mi))
+    return [v for _, v in sorted(found)]
 
 
 def label_boxes(img_rgb: np.ndarray) -> list[tuple[int, int, int, int]]:
