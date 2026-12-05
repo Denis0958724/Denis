@@ -5,8 +5,9 @@ seed bug (the shard rng must be [seed, idx], not [seed, 0]), compares labels as 
 as pixels, and adds: shard/meta contracts, byte-exact regeneration of stored table
 files, a label-vs-picture recount through the shipped ONNX readers (charge_led.onnx,
 digits.onnx), and a perceptual-hash leak check of synth shards against every real
-photo on disk. Covers led_v1/v2 and digits_v1/v2/v3 (T-081 added digits_v3 with the
-current default fonts; v1/v2 replay with legacy_fonts=True).
+photo on disk. Covers led_v1/v2, digits_v1/v2/v3 (T-081 added digits_v3 with the
+current default fonts; v1/v2 replay with legacy_fonts=True) and the T-080/T-088
+table-text sets queue_text_v1 / chernihiv_lines_v1.
 
 Run from ml/ with the project venv:
     .venv\Scripts\python.exe -m tests.acceptance_synth_charge
@@ -27,6 +28,7 @@ ROOT = ML.parent
 SYNTH = ROOT / "data" / "synth"
 sys.path.insert(0, str(ML))
 
+from synth import chernihiv_cards, queue_text  # noqa: E402
 from synth.display import CHARSET as DIGIT_CHARSET  # noqa: E402
 from synth.display import display_sample, line_sample  # noqa: E402
 from synth.led import led_sample  # noqa: E402
@@ -36,6 +38,10 @@ SAMPLES = 200
 DIGITS_FRAC = 0.6  # must match synth.make_shards main()
 # digits_v3 (T-081) uses the current default fonts; only digits_v1/v2 replay with legacy_fonts
 SHARD_SETS = ("led_v1", "digits_v1", "digits_v2", "led_v2", "digits_v3")
+# T-080/T-088 table-text sets: same npz contract as digits, own samplers and charset
+TEXT_SETS = ("queue_text_v1", "chernihiv_lines_v1")
+ALL_SHARD_SETS = SHARD_SETS + TEXT_SETS
+_TEXT_CHARSET = {"queue_text": queue_text.CHARSET, "card_line": chernihiv_cards.CHARSET}
 
 
 # ------------------------------------------------------------------ reproducibility
@@ -59,6 +65,22 @@ def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = Fal
             xs.append(letterbox_rgb(img, 80, 240))
             ys.append((total, lit, int(vis)))
         return np.stack(xs), np.array(ys, dtype=np.int16)
+    if kind == "queue_text":
+        from synth.queue_text import letterbox_gray, queue_text_sample
+
+        for _ in range(n):
+            img, lab = queue_text_sample(rng)
+            xs.append(letterbox_gray(img, 64, 192))
+            ys.append(lab)
+        return np.stack(xs), np.array(ys)
+    if kind == "card_line":
+        from synth.chernihiv_cards import card_line_sample, letterbox_gray
+
+        for _ in range(n):
+            img, lab = card_line_sample(rng)
+            xs.append(letterbox_gray(img, 64, 192))
+            ys.append(lab)
+        return np.stack(xs), np.array(ys)
     from synth.display import letterbox_gray
 
     for _ in range(n):
@@ -78,9 +100,10 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
     stale: list[str] = []
     bad_contract: list[str] = []
     checked = 0
-    for name in SHARD_SETS:
+    for name in ALL_SHARD_SETS:
         meta = json.loads((SYNTH / name / "meta.json").read_text(encoding="utf-8"))
         kind, seed, per_shard = meta["kind"], meta["seed"], meta["per_shard"]
+        charset = _TEXT_CHARSET.get(kind, DIGIT_CHARSET)
         shards = sorted((SYNTH / name).glob("shard_*.npz"))
         if len(shards) != meta["shards"]:
             bad_contract.append(f"{name}: meta says {meta['shards']} shards, {len(shards)} on disk")
@@ -105,7 +128,7 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
                     x.dtype == np.uint8
                     and x.shape == (per_shard, 64, 192)
                     and y.ndim == 1
-                    and all(1 <= len(lbl) <= 12 and set(lbl) <= set(DIGIT_CHARSET) for lbl in labels)
+                    and all(1 <= len(lbl) <= 12 and set(lbl) <= set(charset) for lbl in labels)
                 )
             if not ok:
                 bad_contract.append(f"{name} shard_{idx:04d}: shape/dtype/label contract violated")
@@ -177,7 +200,7 @@ def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
     assert not led2["missing_total_lit_combos"], (
         f"led_v2 missing (total,lit) combos: {led2['missing_total_lit_combos']}")
 
-    for name in SHARD_SETS:
+    for name in ALL_SHARD_SETS:
         hashes: Counter = Counter()
         frames: dict[str, np.ndarray] = {}
         for shard in sorted((SYNTH / name).glob("shard_*.npz")):
@@ -190,12 +213,12 @@ def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
         non_uniform = [h for h in dups if float(frames[h].astype(np.float32).std()) > 0.0]
         print(f"{name}: exact duplicates {sum(c - 1 for c in dups.values())} "
               f"(non-uniform: {len(non_uniform)})")
-        if name.startswith("digits"):
-            assert not dups, f"{name} has {sum(c - 1 for c in dups.values())} exact duplicate images"
-        else:
+        if name.startswith("led"):
             assert not non_uniform, f"{name}: {len(non_uniform)} duplicated frames are not uniform (copied?)"
+        else:
+            assert not dups, f"{name} has {sum(c - 1 for c in dups.values())} exact duplicate images"
 
-    for name in ("digits_v1", "digits_v2", "digits_v3"):
+    for name in ("digits_v1", "digits_v2", "digits_v3", *TEXT_SETS):
         st = stats_digits(name)
         print(f"{name} over all shards: n={st['n']} bad={st['bad_charset_or_range']} empty={st['empty_labels']} "
               f"max_len={st['max_len']} kinds={st['kinds']}")
@@ -299,6 +322,26 @@ def test_digits_labels_recounted_by_shipped_model() -> None:
         # digits_v3 adds Cyrillic line glyphs and new LCD fonts the shipped digits.onnx was not
         # trained on (T-081; retrain is T-091); measured 0.904 on shard_0000, so 0.85 is honest
         assert char_acc >= 0.85, f"{name}: shipped digits.onnx reads stored labels at char_acc {char_acc:.3f}"
+
+
+def test_table_text_labels_recounted_by_digits_tables_model() -> None:
+    """digits_tables.onnx (T-080/T-088) must read back the stored labels of the table-text sets.
+
+    The shipped digits.onnx is NOT expected to read them (measured 2026-12-05 on shard_0000:
+    char_acc 0.597 queue_text_v1 / 0.813 chernihiv_lines_v1) - that gap is exactly why
+    digits_tables exists, so no assertion on digits.onnx here.
+    """
+    model = ML / "models" / "digits_tables.onnx"
+    assert model.exists(), "ml/models/digits_tables.onnx missing (T-080)"
+    for name in TEXT_SETS:
+        z = np.load(SYNTH / name / "shard_0000.npz")
+        x = z["x"][:3000]
+        ys = [str(v) for v in z["y"][:3000]]
+        seq, char_acc = _digits_metrics(model, x, ys)
+        print(f"{name} shard_0000 n=3000: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+        # measured 2026-12-05: queue_text_v1 0.9985/0.9992, chernihiv_lines_v1 0.9884/0.9985
+        assert char_acc >= 0.95, f"{name}: digits_tables.onnx reads stored labels at char_acc {char_acc:.3f}"
+        assert seq >= 0.95, f"{name}: digits_tables.onnx seq_acc {seq:.3f}"
 
 
 # ------------------------------------------------------------------ tables
@@ -415,6 +458,10 @@ def test_no_real_photos_in_synth_shards() -> None:
     z = np.load(SYNTH / "digits_v2" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     z = np.load(SYNTH / "digits_v3" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    z = np.load(SYNTH / "queue_text_v1" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    z = np.load(SYNTH / "chernihiv_lines_v1" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     for jpg in sorted((SYNTH / "tables_v1").glob("*.jpg"))[:50]:
         img = cv2.imdecode(np.fromfile(str(jpg), np.uint8), cv2.IMREAD_COLOR)
