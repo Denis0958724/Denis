@@ -64,13 +64,13 @@ Official sources are read politely (honest User-Agent, `robots.txt` respected pe
 
 ## Models and measured results
 
-Five models, each with a model card in [docs/models/](docs/models/). Targets are the ones the project set for itself; every number below is measured on a held-out split, never tuned on.
+Five models, each with a model card in [docs/models/](docs/models/). Targets are the ones the project set for itself; numbers below are measured on held-out splits; see the cards for caveats (Model 3's test split was scored after each improvement round).
 
 | Model | Runs | Measured result | Target | Status |
 |---|---|---|---|---|
 | `device_type` | on device | top-1 **0.748**, top-3 **0.924**, balanced 0.761 on 314 clean real photos | 0.90 top-1 | below |
 | `charge_reader` | on device | LED bars **13/13** exact on real bars, 17/18 within one segment; digits **0.900** char accuracy on 3 single-line real displays, **0.800** on 55 real seven-segment displays | LED 0.90, digits 0.95 | LED met, digits below |
-| `schedule_image_parser` | server | **97.5 %** of cells and **85.9 %** of whole queues on 52 held-out tables; **84.3 %** of cells on 25 fresh unseen images; 90.7 % over all 240 tables | 97 % of cells | met on the held-out split; gaps in Khmelnytskyi and Zakarpattia grid layouts and Chernihiv queues |
+| `schedule_image_parser` | server | **97.5 %** of cells and **85.9 %** of whole queues on 52 held-out tables; **84.3 %** of cells on 25 fresh unseen images; 90.7 % over all 240 tables (all splits, including train/val) | 97 % of cells | met on the held-out split; gaps in Khmelnytskyi and Zakarpattia grid layouts and Chernihiv queues |
 | `outage_text` | server | macro-F1 **0.876** on 136 newest posts of known providers, **0.636** on 262 posts of 3 fully held-out providers | 0.9 type, 0.85 queues/time | partially |
 | `personal_energy` | on device | median runtime error 32.9 % with catalog priors only -> **2.8 %** after 12 measurements (400 simulated users) | - | simulation |
 
