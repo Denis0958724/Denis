@@ -119,26 +119,33 @@ export function selectUserQueueDays(result: PhotoParseResult, queue: string): Ph
 }
 
 /**
+ * Days a user should see in the preview: only their own queue, one row per date. The server returns
+ * one row per queue (12 rows of the LOE card grid are 12 queues of the same date), so the preview
+ * must not show "5 Dec" five times with different queues.
+ */
+export function previewDays(result: PhotoParseResult, queue: string): PhotoServerDay[] {
+  const byDate = new Map<string, PhotoServerDay>();
+  for (const day of selectUserQueueDays(result, queue)) byDate.set(day.date, day);
+  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
  * Photo days -> local ScheduleDay rows with kind "photo". The caller decides whether to save them;
  * region/provider/queue come from the user's own settings (the server never invents them, T-034c).
  */
 export function buildPhotoDays(result: PhotoParseResult, loc: LocationKey, nowIso: string): ScheduleDay[] {
-  const byDate = new Map<string, ScheduleDay>();
-  for (const day of selectUserQueueDays(result, loc.queue)) {
-    byDate.set(day.date, {
-      region: loc.region,
-      provider: loc.provider ?? 'photo',
-      queue: loc.queue,
-      date: day.date,
-      status: 'schedule',
-      kind: 'photo',
-      slots: day.slots,
-      source_url: '/v1/infer/schedule-image',
-      fetched_at: nowIso,
-      version_hash: `photo:${day.date}:${slotCode(day.slots)}`,
-    });
-  }
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+  return previewDays(result, loc.queue).map((day) => ({
+    region: loc.region,
+    provider: loc.provider ?? 'photo',
+    queue: loc.queue,
+    date: day.date,
+    status: 'schedule',
+    kind: 'photo',
+    slots: day.slots,
+    source_url: '/v1/infer/schedule-image',
+    fetched_at: nowIso,
+    version_hash: `photo:${day.date}:${slotCode(day.slots)}`,
+  }));
 }
 
 /** A day that came from the user's own photo import (T-089), as opposed to operator data. */

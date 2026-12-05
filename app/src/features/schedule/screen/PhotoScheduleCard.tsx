@@ -19,7 +19,7 @@ import { useSettings } from '@/features/settings/store';
 import { formatShortDate } from './helpers';
 import { radius, space } from '@/theme/tokens';
 
-import { buildPhotoDays, selectUserQueueDays, summarizeSlots, type PhotoParseResult } from '../photo/photoSchedule';
+import { buildPhotoDays, previewDays, summarizeSlots, type PhotoParseResult } from '../photo/photoSchedule';
 import { pickSchedulePhoto } from '../photo/picker';
 import { inferSchedulePhoto } from '../photo/serverPhoto';
 
@@ -80,7 +80,7 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
         fail('empty');
         return;
       }
-      if (selectUserQueueDays(answer.result, location.queue).length === 0) {
+      if (previewDays(answer.result, location.queue).length === 0) {
         fail('queue');
         return;
       }
@@ -169,6 +169,7 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
     return null;
   }
 
+  const userDays = previewDays(result, location.queue);
   const lowConfidence = result.cellConfidenceMin !== null && result.cellConfidenceMin < 0.5;
   return (
     <Card>
@@ -187,7 +188,7 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
         </Text>
       ) : null}
       <View style={styles.days}>
-        {result.days.slice(0, 5).map((day) => {
+        {userDays.slice(0, 5).map((day) => {
           const summary = summarizeSlots(day.slots);
           return (
             <View key={day.date} style={styles.day}>
@@ -212,9 +213,9 @@ export function PhotoScheduleCard({ location, offline, onSaveDays }: PhotoSchedu
             </View>
           );
         })}
-        {result.days.length > 5 ? (
+        {userDays.length > 5 ? (
           <Text variant="caption" tone="text3">
-            {t('schedulePhoto.moreDays', { n: result.days.length - 5 })}
+            {t('schedulePhoto.moreDays', { n: userDays.length - 5 })}
           </Text>
         ) : null}
       </View>

@@ -7,6 +7,7 @@ import {
   isPhotoDay,
   normalizePhotoResult,
   normalizeSlots,
+  previewDays,
   selectUserQueueDays,
   summarizeSlots,
 } from '../photoSchedule';
@@ -148,11 +149,25 @@ describe('schedule photo parsing (T-089a)', () => {
     expect(selectUserQueueDays(result, '3.1')).toHaveLength(1);
     expect(selectUserQueueDays(result, '3.2')).toHaveLength(1);
     expect(selectUserQueueDays(result, '9.9')).toEqual([]);
+    expect(previewDays(result, '3.1')).toHaveLength(1);
 
     const built = buildPhotoDays(result, LOC, NOW);
     expect(built).toHaveLength(1);
     expect(built[0].queue).toBe('3.1');
     expect(built[0].slots).toEqual([{ start: '00:00', end: '04:00', state: 'off' }]);
+  });
+
+  test('the preview shows one row per date for the user queue, sorted by date', () => {
+    const days = [
+      { date: '2026-12-07', queue: '1.1', slots: [{ start: '00:00', end: '02:00', state: 'on' }] },
+      { date: '2026-12-05', queue: '1.1', slots: [{ start: '00:00', end: '02:00', state: 'off' }] },
+      { date: '2026-12-06', queue: '1.1', slots: [{ start: '00:00', end: '02:00', state: 'on' }] },
+      { date: '2026-12-05', queue: '1.1', slots: [{ start: '02:00', end: '04:00', state: 'on' }] },
+    ];
+    const preview = previewDays(normalizePhotoResult({ days }), '1.1');
+    expect(preview.map((day) => day.date)).toEqual(['2026-12-05', '2026-12-06', '2026-12-07']);
+    // the last row for a date wins, and no duplicate React keys remain
+    expect(preview[0].slots).toEqual([{ start: '02:00', end: '04:00', state: 'on' }]);
   });
 
   test('rows without queue labels are accepted when the parser labelled no queue at all', () => {
