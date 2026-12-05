@@ -5,7 +5,8 @@ seed bug (the shard rng must be [seed, idx], not [seed, 0]), compares labels as 
 as pixels, and adds: shard/meta contracts, byte-exact regeneration of stored table
 files, a label-vs-picture recount through the shipped ONNX readers (charge_led.onnx,
 digits.onnx), and a perceptual-hash leak check of synth shards against every real
-photo on disk.
+photo on disk. Covers led_v1/v2 and digits_v1/v2/v3 (T-081 added digits_v3 with the
+current default fonts; v1/v2 replay with legacy_fonts=True).
 
 Run from ml/ with the project venv:
     .venv\Scripts\python.exe -m tests.acceptance_synth_charge
@@ -33,7 +34,8 @@ from synth.tables import table_sample  # noqa: E402
 
 SAMPLES = 200
 DIGITS_FRAC = 0.6  # must match synth.make_shards main()
-SHARD_SETS = ("led_v1", "digits_v1", "digits_v2", "led_v2")
+# digits_v3 (T-081) uses the current default fonts; only digits_v1/v2 replay with legacy_fonts
+SHARD_SETS = ("led_v1", "digits_v1", "digits_v2", "led_v2", "digits_v3")
 
 
 # ------------------------------------------------------------------ reproducibility
@@ -193,7 +195,7 @@ def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
         else:
             assert not non_uniform, f"{name}: {len(non_uniform)} duplicated frames are not uniform (copied?)"
 
-    for name in ("digits_v1", "digits_v2"):
+    for name in ("digits_v1", "digits_v2", "digits_v3"):
         st = stats_digits(name)
         print(f"{name} over all shards: n={st['n']} bad={st['bad_charset_or_range']} empty={st['empty_labels']} "
               f"max_len={st['max_len']} kinds={st['kinds']}")
@@ -240,7 +242,6 @@ def test_led_shard_labels_recounted_by_shipped_model() -> None:
 
 def _digits_metrics(model: Path, x: np.ndarray, ys: list[str]) -> tuple[float, float]:
     import torch
-
     from eval_charge_reader import ort_run
     from nets.crnn import greedy_decode
     from train_digits import lev
@@ -289,12 +290,14 @@ def test_digits_labels_recounted_by_shipped_model() -> None:
     print(f"fresh line samples n=500 (report; harder kinds, T-034 retrains): seq_acc {seq:.4f} char_acc {char_acc:.4f}")
     assert char_acc >= 0.80, f"line char_acc {char_acc:.3f}"
 
-    for name in ("digits_v1", "digits_v2"):
+    for name in ("digits_v1", "digits_v2", "digits_v3"):
         z = np.load(SYNTH / name / "shard_0000.npz")
         x = z["x"][:3000]
         ys = [str(v) for v in z["y"][:3000]]
         seq, char_acc = _digits_metrics(model, x, ys)
         print(f"{name} shard_0000 n=3000: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+        # digits_v3 adds Cyrillic line glyphs and new LCD fonts the shipped digits.onnx was not
+        # trained on (T-081; retrain is T-091); measured 0.904 on shard_0000, so 0.85 is honest
         assert char_acc >= 0.85, f"{name}: shipped digits.onnx reads stored labels at char_acc {char_acc:.3f}"
 
 
@@ -410,6 +413,8 @@ def test_no_real_photos_in_synth_shards() -> None:
     z = np.load(SYNTH / "led_v1" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     z = np.load(SYNTH / "digits_v2" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    z = np.load(SYNTH / "digits_v3" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     for jpg in sorted((SYNTH / "tables_v1").glob("*.jpg"))[:50]:
         img = cv2.imdecode(np.fromfile(str(jpg), np.uint8), cv2.IMREAD_COLOR)
