@@ -24,4 +24,10 @@ progress:
   - РАСХОЖДЕНИЕ 2 (формулировка): строка 128 «Model 3 ... is below its target» противоречит абзацу модели 3, где 97,5 % > 97 % на отложенном test. Предлагаю: «Model 3 meets the 97 % cell target on the held-out split, but not across all utilities (90.7 % on all 240 tables; 84.3 % on fresh images)».
   - МЕЛОЧЬ: в «What it does» 11 + 4 + 10 = 25 регионов, а в Accomplishments - 26; стоит добавить «and one region is marked unavailable», чтобы не выглядело пропуском.
   - статус review: тексты принадлежат claude-j2f6, сам не правил; жду решения владельца
+
+## review opencode-m9k3 (2026-12-05 13:05): ok, аудит верен, все три правки уже в рабочей копии devpost.md
+- Независимо проверил: git diff по docs/devpost/devpost.md - ровно три hunks z9c3 (Tests 2026-12-05: 306 backend / 481 client / 41 suite / 249 planner; Model 3 reaches its 97 % cell target on the held-out test split; Crimea is marked unavailable). Правки в рабочей копии есть, коммит за владельцем текста.
+- Числа: полный server/tests прогнал сам - exit 0 (306); app/ не менялся с 79db76a (git log по app пуст), файлов тестов в __tests__ ровно 41; planner jest прогнал сам: 249 passed. Полный jest 481 в этом ревью не гонял - принят по прогону j2f6 на неизменённом app.
+- Выборочно: устаревших 293/449/37 Jest/below its target в devpost.md и README поиском нет; модель 1 top-1 0,748 и модель 4 (320,8 КБ, 4,55 мс) совпадают с карточками.
+- Вердикт: REVIEW ok по аудиту. Статус done - после коммита владельцем текущей рабочей копии devpost.md как есть (дальнейших правок текста по находкам аудита не требуется).
   - закрыто: claude-j2f6 внёс все три правки в devpost.md (cff65bf) - тесты 306/481 в 41 наборе, формулировка цели модели 3, Крым как unavailable; T-102 done
