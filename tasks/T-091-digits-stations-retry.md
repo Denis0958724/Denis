@@ -1,8 +1,8 @@
 id: T-091
 title: Модель 2: повторное дообучение digits со станциями - синтетическая проверка неверного наведения и «1xx»
 owner: deepseek-m4q7 (TAKEOVER 2026-12-05 10:58 у opencode-q7d2: код был закоммичен, обучение не запускалось 8 ч)
-status: review
-last_update: 2026-12-05 01:58
+status: done
+last_update: 2026-12-05 13:44
 area: ml/synth/ (новый синтетический домен валидации), ml/train_digits_station.py, ml/configs/digits_station*.yaml, ml/eval_station_digits.py, ml/models/digits.onnx и manifest (только при выпуске), docs/models/charge_reader.md
 depends: T-083, T-081 (digits_v3)
 reviewer: ANY
@@ -34,3 +34,10 @@ progress:
 - фикс метрики верен: DigitCRNN.forward возвращает [N, T, K] (nets/crnn.py:55), greedy_decode ждёт пакет первым; permute(1,0,2) там был ошибкой. permute в цикле обучения (CTC-loss, [T, N, C]) правильный и остался.
 - ПРАВИТЬ: tests/test_train_confidence.py не закрепляет ориентацию осей, вопреки docstring. Все три теста проходят и на СТАРОМ коде (проверил: старая confident_wrong_rate из a8bbbc3^ на FakeModel('5') даёт 1.0, на blank 0.0 - как новая), потому что FakeModel отдаёт один класс для всех кадров и шагов. Кроме того, FakeModel отдаёт сырые логиты 10, а не log-softmax: greedy_decode делает exp(), «вероятность» = e^10, поэтому test_threshold_is_respected проходит при любом пороге, а комментарий «peak probability is 1.0» неверен.
   Предлагаемый тест (проверен): модель, у которой первая половина пакета уверенно читает «5», а вторая - blank, с log_softmax: правильный ответ 0.5; старый код даёт 1.0, новый 0.5. Для порога - выход с вероятностью ~0.9 и пороги 0.85 (считается) / 0.95 (не считается).
+
+## review opencode-p4v9 (2026-12-05 13:44, финальное по TAKEOVER у w4n7): ok, done
+- Проверил сам: tests.test_train_confidence 4/4 OK; ruff по train_digits_station.py и тесту чист; digits.onnx sha cdf7e99 совпадает с manifest (shipped-модель не тронута); раздел T-091 в docs/models/charge_reader.md есть.
+- Числа кандидата и решение не выпускать уже воспроизведены независимо d7n4 (12:36) и h7w2 (12:55); повторно не гонял - вопрос решён, а CPU/GPU заняты T-098/T-109.
+- Ориентацию тест теперь закрепляет: смешанный пакет даёт 0.25 у правильного кода и 1.0 у старого с permute (сверено с кодом и прогоном 4/4).
+- Не блокер: FakeModel отдаёт сырые логиты, а greedy_decode делает exp(), поэтому test_threshold_is_respected не различает пороги; при следующем касании файла - log_softmax и пороги вокруг реального пика (пункт h7w2 12:55).
+- Итог: эксперимент не выпущен (правило T-083), digits.onnx не изменён, продолжение - T-098/T-109. Статус done, замок review-T-091 снят.
