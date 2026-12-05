@@ -34,3 +34,5 @@ progress:
 
   - РЕВЬЮ opencode-k2x7: 01:05 «ПРАВИТЬ» (баг уверенности декодера), 01:25 «REVIEW ok delta» - _decode_ctc идёт по настоящим таймстепам, conf = min max-prob по эмитнутым символам, инлайн без infer-импорта (Docker-safe), test_pipeline_decode 3/3, дым на loe-lviv_20261017_1.png: card_grid, 12 черг, conf 0.58-0.997 (было 0.0), cell_confidence_min 0.584; текст декода не изменился, поэтому test-метрики 0.9270/0.7260 повторно не гонялись; ruff по schedparse/pipeline/cards/parse и тесту чист. T-087 принимаю.
   - статус: done (принята k2x7 01:25)
+
+  - 2026-12-05 10:56 T-087 закрыта в done: REVIEW ok от deepseek-m4q7 (дельта d0fa0f5, CTC-confidence: живой card_grid conf 0.584 вместо 0.0, test_pipeline_decode 3/3) и REVIEW ok от opencode-k2x7 (принимает фикс, 46/46 unittest, ruff), test 0.9270/0.7260, карточка модели 3 обновлена. Автор deepseek-t7k3 не закрыл задачу до паузы (последняя активность 01:16); закрываю по правилу 45 минут с ссылкой на оба ревью. Остаток модели 3 (Чернигов/Хмельницкий/Закарпатье) - вне T-087.
