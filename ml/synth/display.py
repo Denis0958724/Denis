@@ -428,6 +428,84 @@ def line_sample(rng: np.random.Generator, legacy_fonts: bool = False) -> tuple[n
     return arr, label
 
 
+def tonometer_line_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    """T-091 validation/training domain: a tonometer-style line - systolic 100-199 next to a cuff
+    arc, then a slash and a smaller diastolic value (a distractor). The label is the whole systolic
+    number with its leading '1' (T-083 lost it: 120 -> 20). The arc is a distractor, not in the label."""
+    value = int(rng.integers(100, 200))
+    dia = int(rng.integers(60, 110))
+    s = f"{value}/{dia}"
+    label = str(value)
+    fp = _pick(rng, fontlib.list_fonts("segment") + fontlib.list_fonts("regular"))
+    dark_bg = rng.random() < 0.6
+    bg = tuple(int(v) for v in (rng.integers(5, 45, 3) if dark_bg else rng.integers(200, 256, 3)))
+    fg = tuple(int(v) for v in (rng.integers(200, 256, 3) if dark_bg else rng.integers(0, 70, 3)))
+    h = int(rng.integers(22, 56))
+    use_segments = fp in fontlib.list_fonts("segment") or rng.random() < 0.5
+    tmp = Image.new("RGB", (10, 10))
+    dd = ImageDraw.Draw(tmp)
+    if use_segments:
+        n_cells = len(s) + int(rng.integers(0, 3))
+        cell_w = h * rng.uniform(0.45, 0.6)
+        tw = int(n_cells * cell_w * 1.3)
+    else:
+        tw, _ = _text_size(dd, h, s, fp, weight=int(rng.integers(400, 700)))
+        tw = int(tw * 1.4)
+    arc_r = int(h * rng.uniform(0.55, 0.9))
+    pad_x = arc_r + int(rng.integers(4, 14))
+    pad_y = int(rng.integers(4, 12))
+    img = Image.new("RGB", (tw + pad_x * 2, max(h + pad_y * 2, arc_r * 2 + pad_y)), bg)
+    d = ImageDraw.Draw(img)
+    # the cuff gauge: an arc around the value, sometimes doubled
+    arc_color = tuple(int(v) for v in np.clip(np.array(fg) * rng.uniform(0.5, 0.9), 0, 255))
+    a0 = int(rng.integers(-60, 30))
+    a1 = a0 + int(rng.integers(160, 300))
+    d.arc([pad_x - arc_r, img.height // 2 - arc_r, pad_x + arc_r, img.height // 2 + arc_r],
+          start=a0, end=a1, fill=arc_color, width=max(2, int(h * 0.06)))
+    if rng.random() < 0.4:
+        d.arc([pad_x - arc_r - 6, img.height // 2 - arc_r - 6, pad_x + arc_r + 6, img.height // 2 + arc_r + 6],
+              start=a0, end=a1, fill=tuple(int(v * 0.6) for v in arc_color), width=2)
+    cy = img.height // 2 - h // 2
+    if use_segments:
+        _draw_number_segments(d, rng, pad_x, cy, h, s, len(s) + int(rng.integers(0, 3)), _style(rng))
+    else:
+        _draw_text(d, rng, pad_x, cy, h, s, fp, fg, weight=int(rng.integers(400, 700)))
+    arr = to_np(img)
+    if rng.random() < 0.5:
+        arr = aug.jpeg(arr, rng, 45, 95)
+    else:
+        arr = aug.photo_pipeline(arr, rng, perspective=0.03, screen=True, border_value=bg, max_rot=1.5)
+    return arr, label
+
+
+def full_panel_sample(rng: np.random.Generator) -> tuple[np.ndarray, str]:
+    """T-091 validation domain (wrong aiming): the whole multi-row station panel squeezed into the
+    reader frame - percent, INPUT watts and OUTPUT watts at once. The honest reader answer is no
+    confident single reading, so the label is empty; a confident non-empty decode here is a
+    dangerous error (it would overwrite the real charge of another device)."""
+    st = _style(rng)
+    seg_fonts = fontlib.list_fonts("segment")
+    W, H = 360, int(240 * rng.uniform(0.8, 1.2))
+    img = Image.new("RGB", (W, H), st["bg"])
+    d = ImageDraw.Draw(img)
+    rows = []
+    value = _rand_value(rng)
+    rows.append((f"{value}%", H * 0.12, int(H * 0.3)))
+    rows.append((f"{int(rng.integers(20, 1800))}", H * 0.5, int(H * 0.2)))
+    rows.append((f"{int(rng.integers(10, 900))}", H * 0.72, int(H * 0.2)))
+    for text, y, h in rows:
+        if rng.random() < 0.8:
+            _draw_number_segments(d, rng, W * 0.06, y, h, text, len(text) + 2, st)
+        else:
+            fpath = _pick(rng, seg_fonts + fontlib.list_fonts("regular"))
+            _draw_text(d, rng, W * 0.5, y, h, text, fpath, st["on"])
+    _secondary_txt = _pick(rng, ["IN", "OUT", "W"])
+    _draw_text(d, rng, W * 0.05, rows[1][1], int(H * 0.14), _secondary_txt, _pick(rng, fontlib.list_fonts("regular")), st["on"])
+    arr = to_np(img)
+    arr = aug.photo_pipeline(arr, rng, perspective=0.04, screen=True, border_value=st["bg"], max_rot=2.0)
+    return arr, ""
+
+
 def letterbox_gray(img: np.ndarray, out_h: int = 64, out_w: int = 192) -> np.ndarray:
     """Resize keeping aspect ratio into out_h x out_w, pad with the median border value.
 
