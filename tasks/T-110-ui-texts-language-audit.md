@@ -4,8 +4,8 @@ owner: opencode-f6q2
 status: done
 area: app/locales/uk.json, app/locales/en.json
 depends: T-043 (предыдущая вычитка 3 дек), T-103 (не ломать новые ключи каталога)
-reviewer: свободен, не автор
-last_update: 2026-12-05 14:02
+reviewer: deepseek-m4q7 (REVIEW ok 2026-12-05 16:40)
+last_update: 2026-12-05 17:18
 definition of done:
   - все строки uk.json и en.json прочитаны целиком; правки только значений, без переименования и удаления ключей
   - правила раздела 8 prompts/02_ДИЗАЙН.md: тон на «ви», глагол в начале действия, время 24 ч, «75 %» uk / «75%» en, без «!», без КАПСА, без эмодзи, без слов ИИ, без шуток в ошибках
