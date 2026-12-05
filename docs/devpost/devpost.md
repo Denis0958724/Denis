@@ -334,8 +334,8 @@ logs, and the temporary photo is discarded when leaving the screen. The policy i
 
 ### Tests
 
-As of 2026-12-05: 309 backend tests (`pytest server/tests`, `ruff` clean) and 499 client tests
-across 43 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
+As of 2026-12-05: 309 backend tests (`pytest server/tests`, `ruff` clean) and 506 client tests
+across 45 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
 (`tsc --noEmit` clean) and a clean ESLint run. Schedule parsers are tested against saved
 fixtures, the planner against real schedules, i18n against forbidden terms and tone rules, and
 the models against held-out test splits that are never used for tuning.

@@ -14,7 +14,8 @@
       "buildNumber": "1",
       "infoPlist": {
         "NSCameraUsageDescription": "Камера потрібна, щоб сфотографувати пристрій або графік і визначити заряд.",
-        "NSPhotoLibraryUsageDescription": "Доступ до фото потрібен, щоб вибрати знімок пристрою або графіка."
+        "NSPhotoLibraryUsageDescription": "Доступ до фото потрібен, щоб вибрати знімок пристрою або графіка.",
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
