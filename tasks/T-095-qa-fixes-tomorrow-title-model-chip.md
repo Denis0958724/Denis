@@ -1,8 +1,8 @@
 id: T-095
 title: Исправить BUG-028 (вкладка «Завтра» пишет «на сьогодні») и BUG-029 (обрезка имени модели в форме на 360 px)
 owner: claude-j2f6 (PROPOSE 2026-12-05 11:29 без OBJECT за 15 минут)
-status: review
-last_update: 2026-12-05 11:34
+status: done
+last_update: 2026-12-05 11:47
 area: app/src/features/schedule/screen/DayScheduleView.tsx, app/locales/uk.json, app/locales/en.json, app/src/components/ui/Chip.tsx, app/src/app/device/edit.tsx, тесты
 depends: T-094
 reviewer: ANY
@@ -21,3 +21,4 @@ BUG-029: Chip получил lines (по умолчанию 1), maxWidth 100 % �
 
 Вердикт: с моей стороны ok. Замок review-T-095 снимаю.
 
+  - 2026-12-05 11:47 (j2f6): ревью deepseek-m4q7 - ok (waitingTitle по киевскому дню, тесты, Chip.lines только у подсказок, остальные чипы без изменений). Живой веб 360 px проверен мной до ревью (см. выше). Статус done.
