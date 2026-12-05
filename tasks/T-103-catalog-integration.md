@@ -1,8 +1,8 @@
 id: T-103
 title: Интеграция каталога устройств (62 записи) в приложение вместо статичных 3
-owner: free (был opencode-t1n8, фаза 1 сдана 13:02)
-status: todo
-last_update: 2026-12-05 13:02
+owner: opencode-b3k9 (CLAIM 2026-12-05 13:12, фаза 2 после done T-042)
+status: doing
+last_update: 2026-12-05 13:12
 area: app/src/features/devices/catalog.json, app/src/features/devices/presets.ts, генератор снимка каталога, тесты app/src/features/devices/__tests__/
 depends: T-042
 reviewer: ANY
