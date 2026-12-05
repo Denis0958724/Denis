@@ -6,8 +6,10 @@ as pixels, and adds: shard/meta contracts, byte-exact regeneration of stored tab
 files, a label-vs-picture recount through the shipped ONNX readers (charge_led.onnx,
 digits.onnx), and a perceptual-hash leak check of synth shards against every real
 photo on disk. Covers led_v1/v2, digits_v1/v2/v3 (T-081 added digits_v3 with the
-current default fonts; v1/v2 replay with legacy_fonts=True) and the T-080/T-088
-table-text sets queue_text_v1 / chernihiv_lines_v1.
+current default fonts; v1/v2 replay with legacy_fonts=True), the T-080/T-088
+table-text sets queue_text_v1 / chernihiv_lines_v1, and the T-084 Blender renders
+blender_v1 (labels cross-checked against the render metadata; leak check includes
+the raw frames).
 
 Run from ml/ with the project venv:
     .venv\Scripts\python.exe -m tests.acceptance_synth_charge
@@ -407,6 +409,63 @@ def test_stored_tables_regenerate_byte_exact_and_masks_are_valid() -> None:
         assert set(np.unique(m[..., 2]).tolist()) <= {0, 1, 2, 3}, f"{mp.name}: state mask outside 0..3"
 
 
+# ------------------------------------------------------------------ blender renders (T-084)
+def test_blender_v1_labels_match_the_render_metadata() -> None:
+    """blender_v1 (T-084): frames + labels jsonl + led/digits shards must tell one story.
+
+    The shards are crops of frames/*.png labelled from frames/labels_00000.jsonl
+    (ml/synth/blender/to_shards.py), in jsonl order per kind. Byte-regen does not apply
+    (renders need Blender), but the stored labels must equal the render metadata exactly.
+    """
+    import hashlib
+
+    d = SYNTH / "blender_v1"
+    report = json.loads((d / "report.json").read_text(encoding="utf-8"))
+    frames = sorted((d / "frames").glob("*.png"))
+    rows = [json.loads(line) for line in
+            (d / "frames" / "labels_00000.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert report["frames"] == len(frames) == len(rows), (
+        f"blender_v1: report {report['frames']} frames, {len(frames)} png, {len(rows)} label rows")
+    assert [r["file"] for r in rows] == [f.name for f in frames], "label rows not aligned with frame files"
+
+    for sub, kind in (("led", "led"), ("digits", "digits")):
+        meta = json.loads((d / sub / "meta.json").read_text(encoding="utf-8"))
+        assert meta["kind"] == kind and meta.get("source") == "blender", f"blender_v1/{sub}: meta {meta}"
+        z = np.load(d / sub / f"shard_{0:04d}.npz", allow_pickle=False)
+        x, y = z["x"], z["y"]
+        assert x.dtype == np.uint8 and len(x) == meta["per_shard"] == meta["shards"] * meta["per_shard"]
+        if kind == "led":
+            assert x.shape == (len(x), 80, 240, 3) and y.shape == (len(x), 3) and y.dtype == np.int16
+            assert bool((y[:, 0] >= 2).all() and (y[:, 0] <= 5).all())
+            assert bool((y[:, 1] >= 0).all() and (y[:, 1] <= y[:, 0]).all())
+            assert set(np.unique(y[:, 2]).tolist()) <= {0, 1}
+            expect = [(r["n_segments"], r["n_lit"], r["total_visible"]) for r in rows if r["kind"] == "led"]
+            assert [tuple(v) for v in y.tolist()] == expect, "blender led labels != render metadata"
+        else:
+            assert x.shape == (len(x), 64, 192) and y.ndim == 1
+            labels = [str(v) for v in y]
+            assert all(1 <= len(lbl) <= 12 and set(lbl) <= set(DIGIT_CHARSET) for lbl in labels), (
+                "blender digits label outside CHARSET")
+            expect = [r["text"] for r in rows if r["kind"] == "display"]
+            assert labels == expect, "blender digits labels != render metadata"
+        # duplicates: none for digits; led only perfectly uniform frames
+        from collections import Counter
+        frames_by_hash: dict[str, np.ndarray] = {}
+        c = Counter()
+        for img in x:
+            h = hashlib.sha1(img.tobytes()).hexdigest()
+            c[h] += 1
+            frames_by_hash.setdefault(h, img)
+        dup_total = sum(n - 1 for n in c.values() if n > 1)
+        non_uniform_dups = sum(n - 1 for h, n in c.items()
+                               if n > 1 and float(frames_by_hash[h].astype(np.float32).std()) > 0.0)
+        print(f"blender_v1/{sub}: exact duplicates {dup_total} (non-uniform {non_uniform_dups})")
+        if kind == "led":
+            assert non_uniform_dups == 0, f"blender_v1/{sub}: duplicated crops are not uniform"
+        else:
+            assert dup_total == 0, f"blender_v1/{sub} has duplicate crops"
+
+
 # ------------------------------------------------------------------ no real photos in train
 def test_generators_never_read_real_photos() -> None:
     """Static check: the procedural generators must not read any image file from data/.
@@ -463,6 +522,10 @@ def test_no_real_photos_in_synth_shards() -> None:
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     z = np.load(SYNTH / "chernihiv_lines_v1" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    for png in sorted((SYNTH / "blender_v1" / "frames").glob("*.png"))[::12][:100]:  # T-084 renders
+        img = cv2.imdecode(np.fromfile(str(png), np.uint8), cv2.IMREAD_COLOR)
+        if img is not None:
+            synth_hashes.append(_phash256(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)))
     for jpg in sorted((SYNTH / "tables_v1").glob("*.jpg"))[:50]:
         img = cv2.imdecode(np.fromfile(str(jpg), np.uint8), cv2.IMREAD_COLOR)
         if img is not None:
