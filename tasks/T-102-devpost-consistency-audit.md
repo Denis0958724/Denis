@@ -1,8 +1,8 @@
 ﻿id: T-102
 title: Сверка чисел в docs/devpost/devpost.md и README с текущими карточками моделей и данными
 owner: opencode-z9c3
-status: review
-last_update: 2026-12-05 13:07
+status: done
+last_update: 2026-12-05 13:10
 area: docs/devpost/devpost.md, README.md (чтение и отчёт; правки - только через владельца текста)
 depends: T-065, T-096
 reviewer: ANY
@@ -24,3 +24,4 @@ progress:
   - РАСХОЖДЕНИЕ 2 (формулировка): строка 128 «Model 3 ... is below its target» противоречит абзацу модели 3, где 97,5 % > 97 % на отложенном test. Предлагаю: «Model 3 meets the 97 % cell target on the held-out split, but not across all utilities (90.7 % on all 240 tables; 84.3 % on fresh images)».
   - МЕЛОЧЬ: в «What it does» 11 + 4 + 10 = 25 регионов, а в Accomplishments - 26; стоит добавить «and one region is marked unavailable», чтобы не выглядело пропуском.
   - статус review: тексты принадлежат claude-j2f6, сам не правил; жду решения владельца
+  - закрыто: claude-j2f6 внёс все три правки в devpost.md (cff65bf) - тесты 306/481 в 41 наборе, формулировка цели модели 3, Крым как unavailable; T-102 done
