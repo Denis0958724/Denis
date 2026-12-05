@@ -243,6 +243,16 @@ ground truth is our own automatic colour annotation, so 100 % means "the parser 
 an independent truth. What is left are cell states in the Khmelnytskyi and Zakarpattia grid layouts
 and whole queues on the Chernihiv cards.
 
+After all tuning was finished we collected 30 more official images that were not in the dataset and
+that nobody saw during development, and measured the pipeline on them once, with no changes (25
+count; 5 are other versions of a day already in the training tables). It reads **84.3 % of the
+cells**. Almost the whole gap is Khmelnytskyi: 64.2 % on 10 grid tables, a layout the held-out test
+split does not contain; without it the result is about 97.8 %, in line with the test split. Most of
+these labels were made with the same colour-and-grid method the parser uses and checked by eye, so
+they measure agreement rather than independent accuracy; on the 7 images labelled independently
+(paired text for Lviv, read by eye for Sumy and Chernihiv) the pipeline reads 100 %, 100 % and 84 %
+of the cells. The set is small, so the per-utility numbers are a guide, not a precise estimate.
+
 The second learned part is a small segmentation network (TableUNet, 1.37 M parameters,
 `table_seg.onnx`, INT8, 1.43 MB) trained only on synthetic tables. On 400 synthetic validation tables
 it finds row boundaries with F1 0.90 and column boundaries with F1 0.89 and reads 98 % of the cell
@@ -349,7 +359,8 @@ the models against held-out test splits that are never used for tuning.
   a table where the cell meaning is only in the fill color. We detect the grid geometrically
   and classify cells. The measured pipeline reads 97.5 % of the cells correctly on the held-out
   tables, just above our 97 % target on that split (61.6 % for the first rule-based version),
-  while two grid layouts are still far below it; the trained segmenter helps only on grid tables
+  and 84.3 % on 25 fresh images measured once after all tuning, almost all of the gap in
+  Khmelnytskyi grid tables; the trained segmenter helps only on grid tables
   the classical detector misses, and the held-out test has none of those.
 
 ## Accomplishments that we are proud of
