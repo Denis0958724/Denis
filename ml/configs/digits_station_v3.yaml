@@ -1,4 +1,4 @@
-# T-099: station fine-tune with wrong-aimed panels as training negatives (empty label), so the
+# T-109: station fine-tune with wrong-aimed panels as training negatives (empty label), so the
 # reader learns to stay silent instead of only being penalised at checkpoint selection (T-091/T-098).
 name: digits_station_v3
 seed: 20261212

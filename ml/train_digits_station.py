@@ -77,7 +77,7 @@ def main() -> None:
     base_t = [torch.tensor(encode(s), dtype=torch.long) for s in base_y]
     st_t = [torch.tensor(encode(s), dtype=torch.long) for s in st_y]
     ton_t = [torch.tensor(encode(s), dtype=torch.long) for s in ton_y] if ton_y is not None else []
-    # T-099: whole wrong-aimed panels are training negatives with an empty label, so the reader
+    # T-109: whole wrong-aimed panels are training negatives with an empty label, so the reader
     # learns to stay silent on them instead of only being judged on them at checkpoint selection.
     pn_tr_t = [torch.tensor(encode(s), dtype=torch.long) for s in pn_tr_y] if pn_tr_y is not None else []
     log(event="train_data", base=len(base_y), station=len(st_y), station_frac=dcfg["station_frac"],
