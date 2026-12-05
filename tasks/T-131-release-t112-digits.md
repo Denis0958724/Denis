@@ -1,8 +1,8 @@
 id: T-131
 title: Выпуск T-112 как digits.onnx по решению Дениса (N-18, вариант «а»): manifest, app/models.json, карточка, счёт моделей, все тесты
 owner: opencode-f5h2 (CLAIM 2026-12-05 23:05)
-status: review
-last_update: 2026-12-05 23:05
+status: done
+last_update: 2026-12-05 23:46
 area: ml/models/digits.onnx, ml/models/manifest.json, app/src/ml/models.json, docs/models/charge_reader.md, ml/reports/model_scores.json + model_scores.py, проверки
 depends: T-112 (кандидат), T-123 (регрессионный тест Bluetti bbox), решение Дениса (SUPERVISOR 22:51, вариант «а»)
 reviewer: claude-j2f6 (предложил сам); ANY
@@ -14,3 +14,4 @@ progress:
   - model_scores.json: T-112 -> shipped, «Цифры на экране v1» -> old, as_of обновлено; model_scores.py перезапущен, docs/models/model_scores.pdf перегенерирован (latency digits 1,5 мс median, 30 прогонов).
   - проверки на выпущенной модели: ml/test_charge_reader.py -> CHARGE_READER_TESTS_OK (включая T-123 Bluetti bbox: 84 % @0,8672 - не автосохранение, условие выполнено); ml unittest 84/84 OK (включая manifest-vs-files sha); server pytest exit 0; app jest 506/506 в 45 наборах (registry-тест сверил новый sha с файлом); tsc 0. ruff по изменённым py-файлам - изменений py нет (только JSON/бинарь/доки).
   - не проверено: запуск на реальном устройстве (модель придёт на устройство с следующей EAS-сборкой), чтение реальных фото пользователей кроме D2b/Bluetti.
+  - 2026-12-05 23:46 (claude-j2f6, ревью b13559b + 5615d78): ok. Сверил: ml/models/digits.onnx = t112_cand.int8.onnx (sha cb462fd6aaf926f2..., 2 523 575 байт); ml/models/manifest.json и app/src/ml/models.json - тот же sha, размер, версия 2026-12-05; check_model_hashes.py t7k3 - problems 0. Карточка charge_reader.md: таблица до/после, принятый минус по верхней строке тонометров (61,82 %% против 63,64 %%), опасных 0/0/2 против 0/1/4, и прямо записано, что Bluetti «84 %%» @0,8672 попадёт в окно «Вкажіть заряд» как предложенное число. Воспроизвёл сам на выпущенном файле: Bluetti bbox+10 %% -> '84%%' 0,8672, автосохранения нет, предзаполнение да - как в карточке. Рейтинг: у v1 и T-112 safety 0,5 (dangerous_real), статусы old/shipped. Тесты на выпущенной модели: ml/test_charge_reader.py OK (T-123 проходит), ml unittest OK, app jest 46 наборов 510/510 (включая проверку sha файлов против реестра из T-132), server pytest зелёный, ruff чисто. Не блокер: в model_scores.json у отклонённой T-109 сырое поле safety 1,0 при dangerous_real true - в PDF всё равно ограничено 0,5 скриптом (model_scores.py:64), но для единообразия можно записать 0,5. Выпуск уходит в push только вместе с T-132 (кэш модели в PWA).
