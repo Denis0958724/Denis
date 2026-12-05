@@ -103,7 +103,12 @@ def parse_text_image(img_rgb: np.ndarray, text_reader) -> ParseResult:
         if not ivs:
             continue
         res.queues[q] = intervals_to_slots(ivs)
-        conf = [0.0] * SLOTS
+        # Slots outside the read intervals are "on" because those intervals were the only outages
+        # in the row, so they inherit the weakest line of the queue instead of 0.0. A zero there
+        # made cell_confidence_min always 0 for a text parse, and the app then warned "low
+        # confidence" even on a clean read (the client shows the minimum, T-089a).
+        q_conf = min(conf_by_iv.get((a, b), 0.0) for a, b in ivs)
+        conf = [q_conf] * SLOTS
         for a, b in ivs:
             c = conf_by_iv.get((a, b), 0.0)
             for i in range(SLOTS):

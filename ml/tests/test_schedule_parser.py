@@ -151,6 +151,10 @@ class TextFallbackTests(unittest.TestCase):
         # the confidence of each slot is the confidence of the line it was read from
         self.assertEqual(res.confidence["1.1"][30], 0.6)   # 15:00-15:30 came from the 0.6 line
         self.assertEqual(res.confidence["1.1"][36], 0.99)  # 18:00-18:30 came from the 0.99 line
+        # a slot outside the intervals is "on" because the read lines said so, so it carries the
+        # weakest line of the queue instead of 0.0 (that zero made cell_confidence_min always 0)
+        self.assertEqual(res.confidence["1.1"][0], 0.6)
+        self.assertGreater(res.cell_confidence_min, 0.0)
         self.assertTrue(all(0.0 <= v <= 1.0 for v in res.confidence["1.1"]))
 
     def test_parse_text_image_without_lines_is_honest(self) -> None:
