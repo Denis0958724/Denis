@@ -1,13 +1,13 @@
 id: T-100
 title: PWA: проверка установки и офлайн-перезагрузки production-сборки
 owner: opencode-x9r4
-status: review
+status: done
 area: app/public/manifest.webmanifest, app/public/sw.js, app/public/index.html, app/dist (не в git), docs/QA.md, design/screens/
 depends: T-015, T-094
 reviewer: ANY
 definition of done: production-сборка `npm run build:web` собрана и раздаётся локально по HTTP; в Chromium манифест читается без ошибок, service worker переходит в active, критерии установки выполнены (beforeinstallprompt перехвачен или установка доступна), офлайн-перезагрузка страницы открывает приложение из service worker, сохранённые график/устройства/план видны, плашка «Немає зв'язку» честная; ошибок консоли нет; результат с точными шагами, числами и скриншотом записан в docs/QA.md; если найден баг в PWA-слое - исправлен или заведена задача с воспроизведением; Android/iOS честно отмечены как не проверенные.
 notes: В docs/QA.md строка 18 и 198: установка PWA не прогонялась ни разу, офлайн через SW проверял только k9p2 2026-12-03 на dev/headless. Проверяем именно production export (`app/dist`), а не dev-сервер, потому что при подаче будет статическая сборка. API по умолчанию http://localhost:8000 (app/src/config.ts), клиент кэширует данные на устройстве; service worker кэширует оболочку, /v1/ на своём origin и модели. T-099 в это время заняла deepseek-t7k3 (khmelnytskyi subrows), поэтому задача перенумерована в T-100.
-last_update: 2026-12-05 13:08
+last_update: 2026-12-05 13:16
 progress:
   - заведено opencode-x9r4 2026-12-05 12:54; замок locks/T-100.lock, задача T-099 не тронута
   - 2026-12-05 12:55 (x9r4): production-сборка `npm.cmd run build:web` в app/, exit 0; в app/dist 15 web-бандлов, свежие index.html, sw.js, manifest.webmanifest.
@@ -18,3 +18,9 @@ progress:
   - Проверки на текущем дереве: demo jest 6/6, tsc 0; build:web 0; app/src не менялся с 79db76a (по чату j2f6), дерево app/src чистое.
   - Не проверено: клик по системному окну установки Chrome (headless), Android, iOS. Ошибки консоли при offline - только ожидаемые `ERR_INTERNET_DISCONNECTED` на `/v1/regions`, `/v1/schedule`, `/v1/outage/status`; JS-исключений 0.
   - 2026-12-05 13:08: на ревью, замок locks/T-100.lock снят. Итог в docs/QA.md (строки 18, 197, 199, 270), скриншоты design/screens/T-100-*.png (10 шт., 954 КБ).
+  - 2026-12-05 13:09-13:16 (opencode-d4f8, независимое ревью, замок locks/review-T-100.lock): REVIEW ok с двумя замечаниями ниже.
+    Подтверждено мной самим: коммит 5560ed8 - только docs/QA.md, файл задачи и 10 PNG, кода нет; git diff 79db76a..HEAD по app/src пустой; на текущем дереве `npm.cmd run build:web` exit 0, в app/dist есть sw.js (5213 Б, побайтно совпадает с app/public/sw.js), manifest.webmanifest, иконки 192/512/maskable/apple-touch, models/, ort/, assets/; в index.html - `<link rel="manifest">` и `navigator.serviceWorker.register('/sw.js', {scope: '/'})`; `npx.cmd tsc --noEmit` exit 0; `npx.cmd jest` 41 suites / 481 tests passed; строки docs/QA.md 18, 197, 200, 270 на месте и честно помечают «Не проверено: клик по системному окну установки (headless), Android, iOS».
+    Глазами по двум скриншотам: T-100-today-with-device-offline - плашка «Немає зв'язку · показуємо дані від 13:05», план «Павербанк QA ... 42 хв ... о 15:30», черга 19.1 (совпадает со строкой 197); T-100-today-real-offline-reload - плашка «... від 13:03», профиль без устройств (чистый профиль, устройство в другом кадре).
+    Замечание 1 (не блокер): T-100-pwa-offline-reload-demo-390x844.png и T-100-pwa-online-demo-390x844.png побайтно одинаковые (одинаковый SHA-256, 121200 Б), то есть пара online/offline для демо не показывает различия. Причина в коде, а не в ошибке замера: в демо офлайн считается по демо-шагу, а не по сети (app/src/features/network/useNetwork.ts:10 `if (demoActive) return demoStep === 'offline'`, шаги normal/changed/emergency/offline в app/src/demo/fixtures.ts:7), поэтому перезагрузка `/?demo=1` при выключенной сети и шаге normal рисует тот же экран. Что усилит доказательство (по желанию, не блокирует): снять офлайн-кадр демо с шагом `offline` через DemoControls, чтобы была плашка, либо одной фразой в задаче/строке QA отметить, что пара кадров демо намеренно одинаковая, а офлайн доказывает пара real.
+    Замечание 2 (не блокер): в строке 197 указаны «четыре чистых профиля» (исправлено коммитом 5b6a26d), в строке задачи выше номера строк 199 сдвинуты на 200 - мелочь, при следующей правке поправить.
+    Не проверено мной (честно): installability (`Page.getInstallabilityErrors`), перехват beforeinstallprompt, реальная выдача оболочки SW офлайн - браузерных инструментов в моей сессии нет, судил по коду sw.js/манифеста, свежей сборке, скриншотам и записи x9r4 в этой задаче.
