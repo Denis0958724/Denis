@@ -7,6 +7,7 @@ design, so "Черга 1.1" reads as "1.1" and "з 15:00 по 18:00" as "15:0018
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -23,6 +24,9 @@ CLEAN_INTERVAL_RE = re.compile(r"([0-2]\d):([03]0)-([0-2]\d):([03]0)")
 # A date like "05.12" or "05.12.2026": the month is written with two digits, which a queue
 # label ("1.1", "12.2" - CONTRACTS section 1) never has, so the two never collide.
 DATE_RE = re.compile(r"^(\d{1,2})\.(\d{2})(?:\.(\d{2}|\d{4}))?$")
+# The same date with the dot between day and month dropped by the reader ("2511.2026", T-115).
+# Only with a four-digit year: then neither a queue label nor a time can look like it.
+DATE_NO_DOT_RE = re.compile(r"^(\d{1,2})(\d{2})\.(\d{4})$")
 
 
 @dataclass
@@ -176,9 +180,10 @@ def date_parts(text: str) -> tuple[int, int, int | None] | None:
     A queue label ("1.1") is never a date here: its second component is one digit, a date's
     month is two. Day 0 and month 13+ do not exist, so they are rejected, not guessed.
     A date printed without a year keeps year=None: the caller decides what the year is,
-    a missing year is never invented.
+    a missing year is never invented. "2511.2026" is 25.11.2026: the reader drops the first dot
+    (T-115); without a four-digit year such a run of digits is not taken for a date.
     """
-    m = DATE_RE.match(text.strip())
+    m = DATE_RE.match(text.strip()) or DATE_NO_DOT_RE.match(text.strip())
     if not m:
         return None
     day, month = int(m.group(1)), int(m.group(2))
@@ -192,6 +197,21 @@ def date_parts(text: str) -> tuple[int, int, int | None] | None:
     if not 2020 <= year <= 2100:
         return None
     return day, month, year
+
+
+def photo_date_plausible(iso: str, today: dt.date) -> bool:
+    """Whether a date read from a photo can be believed: the calendar has it and its year is at
+    most one year away from the request (T-115).
+
+    A misread year ("03.12.2026" read as "3.12.23" -> 2023-12-03) would be saved without a word,
+    while a dropped date makes the server use the request date and say so. Old pictures of the
+    previous year still pass, so the 2025-2026 sets keep their dates.
+    """
+    try:
+        day = dt.date.fromisoformat(iso)
+    except (TypeError, ValueError):
+        return False
+    return abs(day.year - today.year) <= 1
 
 
 def iso_date(day: int, month: int, year: int | None, default_year: int | None = None) -> str | None:

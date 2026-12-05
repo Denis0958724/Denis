@@ -165,6 +165,53 @@ class TestScheduleSeg:
         assert day["slots"] == [{"start": "00:00", "end": "24:00", "state": "on"}]
         assert "region" not in day
 
+    @pytest.mark.parametrize(("read", "kept"), [("2026-12-04", True), ("2025-11-22", True), ("2023-12-03", False)])
+    def test_a_date_with_a_misread_year_is_not_believed(self, monkeypatch: pytest.MonkeyPatch, storage: Storage,
+                                                        read: str, kept: bool) -> None:
+        """T-115: "03.12.2026" read as "3.12.23" gave 2023-12-03, and the app saved it silently.
+
+        A year more than one year away from the request is dropped: the request date is used, the
+        notes say why (date_implausible, date_from_fetch) and the misread text is not shown.
+        """
+        pytest.importorskip("cv2", reason="server/requirements-infer.txt")
+        pytest.importorskip("onnxruntime", reason="server/requirements-infer.txt")
+        monkeypatch.setenv("SVITLO_MODELS_DIR", str(FIXTURES / "seg"))
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ml"))
+        import schedparse.pipeline as pipeline
+        from schedparse.parse import ParseResult
+
+        from server import infer
+
+        def fake_parse(img_rgb, models_dir):
+            res = ParseResult()
+            res.queues["1.1"] = ["on"] * 48
+            res.confidence["1.1"] = [0.9] * 48
+            res.date = read
+            res.notes.append(f"date_from_text={read}")
+            return res
+
+        monkeypatch.setattr(pipeline, "parse_schedule_photo", fake_parse)
+        monkeypatch.setattr(infer, "_now_iso", lambda: "2026-12-05T10:00:00+02:00")
+        reset_recognizer()
+        app = create_app(Settings(scheduler_enabled=False), storage=storage)
+        with TestClient(app) as client:
+            res = post_image(client, "/v1/infer/schedule-image", png_bytes())
+        reset_recognizer()
+        assert res.status_code == 200
+        out = res.json()["result"]
+        if kept:
+            assert out["date"] == read
+            assert out["days"][0]["date"] == read
+            assert f"date_from_text={read}" in out["notes"]
+            assert "date_implausible" not in out["notes"]
+            assert "date_from_fetch" not in out["notes"]
+        else:
+            assert out["date"] == "2026-12-05"  # the request date
+            assert out["days"][0]["date"] == "2026-12-05"
+            assert "date_implausible" in out["notes"]
+            assert "date_from_fetch" in out["notes"]
+            assert not any(n.startswith("date_from_text=") for n in out["notes"])
+
     def test_answers_503_when_the_parser_deps_are_missing(self, monkeypatch: pytest.MonkeyPatch,
                                                           storage: Storage) -> None:
         monkeypatch.setenv("SVITLO_MODELS_DIR", str(FIXTURES / "seg"))

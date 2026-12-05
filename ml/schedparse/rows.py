@@ -21,8 +21,9 @@ from schedparse.parse import SLOTS, ParseResult
 from schedparse.text import TextLine, date_parts, detect_lines, iso_date, queue_of, read_lines
 
 # A date may sit inside a title ("ГПВ на 04.11.2026"), unlike the plain date line of the text
-# fallback: the month must have two digits, so a queue label ("1.1") can never match.
-DATE_IN_TEXT = re.compile(r"\d{1,2}\.\d{2}(?:\.\d{2,4})?")
+# fallback: the month must have two digits, so a queue label ("1.1") can never match. With a
+# four-digit year the dot between day and month may be missing: the reader drops it (T-115).
+DATE_IN_TEXT = re.compile(r"(?<!\d)(?:\d{1,2}\.?\d{2}\.\d{4}|\d{1,2}\.\d{2}(?:\.\d{2,4})?)")
 
 LABEL_COLUMN_SPREAD = 0.12  # labels share one left column, as a fraction of the image width
 MIN_ROWS = 4
@@ -74,7 +75,7 @@ def read_row_table(img_rgb: np.ndarray, text_reader) -> ParseResult | None:
     queues: dict[str, list[str]] = {}
     confs: dict[str, float] = {}
     label_xs: list[float] = []
-    first_row_y = rows[0][0].y if rows else 0
+    label_ys: list[float] = []
     for row in rows:
         label, label_line = None, None
         for line in row:
@@ -96,6 +97,7 @@ def read_row_table(img_rgb: np.ndarray, text_reader) -> ParseResult | None:
         queues[label] = _slots_from_times(times)
         confs[label] = min([label_line.conf, *line_confs])
         label_xs.append(label_line.x)
+        label_ys.append(label_line.y)
     if len(queues) < MIN_ROWS or len(label_xs) < MIN_ROWS:
         return None
     width = img_rgb.shape[1]
@@ -105,7 +107,9 @@ def read_row_table(img_rgb: np.ndarray, text_reader) -> ParseResult | None:
     res.layout = "row_table"
     res.queues = queues
     res.confidence = {q: [round(confs[q], 3)] * SLOTS for q in queues}
-    date, note = _date_from_top(img_rgb, text_reader, first_row_y)
+    # The date sits above the first QUEUE row. The first text row is the title that carries the
+    # date itself ("ГПВ на 04.11.2026"), so cutting above it never found one (T-115).
+    date, note = _date_from_top(img_rgb, text_reader, min(label_ys))
     res.date = date
     if note:
         res.notes.append(note)

@@ -329,8 +329,15 @@ class Recognizer:
                 sys.path.insert(0, str(ml_dir))
             from schedparse.parse import to_contract
             from schedparse.pipeline import parse_schedule_photo
+            from schedparse.text import photo_date_plausible
             res = parse_schedule_photo(rgb, models_dir())
-            out = to_contract(res, date=res.date or _now_iso()[:10], fetched_at=_now_iso())
+            now = _now_iso()
+            if res.date is not None and not photo_date_plausible(res.date, datetime.fromisoformat(now).date()):
+                # A misread year (2023 for 2026) would be saved silently: use the request date and
+                # say so instead; the misread text is not shown as "the date on the photo" (T-115).
+                res.notes = [n for n in res.notes if not n.startswith("date_from_text=")] + ["date_implausible"]
+                res.date = None
+            out = to_contract(res, date=res.date or now[:10], fetched_at=now)
             if res.date is None:
                 out["notes"].append("date_from_fetch")  # the picture carried no date
             return out
