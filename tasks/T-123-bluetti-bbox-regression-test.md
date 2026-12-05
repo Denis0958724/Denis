@@ -1,8 +1,8 @@
 id: T-123
 title: Регрессионный тест: Bluetti bbox+10% кроп никогда не проходит автосохранение с неверным числом (модель 2)
 owner: opencode-f5h2 (CLAIM 2026-12-05 20:35)
-status: review
-last_update: 2026-12-05 20:35
+status: done
+last_update: 2026-12-05 22:09
 area: ml/test_charge_reader.py (один новый тест + строка в __main__)
 depends: T-116 (настройка VAPID не связана; зависит от T-109/T-112 - история находки)
 reviewer: ANY
@@ -14,3 +14,4 @@ progress:
   - два урока, записанные в комментариях теста, чтобы никто не повторил: (1) cv2.imdecode декодирует этот JPEG иначе, чем PIL, и на этом кропе даёт другие чтения - тест обязан декодировать PIL-ом, как продакн-сервер; (2) bbox измерен на обработанной копии из ann["source_image"], а не на оригинале own_photos (2000x1500) - кроп по оригиналу с этими координатами берёт другое место.
   - проверки: python ml/test_charge_reader.py -> CHARGE_READER_TESTS_OK (exit 0) на shipped cdf7e99; ruff - 5 ошибок E402/I001, все пять уже есть на HEAD (сверял с git show HEAD:...), моя правка добавляет ноль новых; демонстрация ловли (data/_review/opencode_f5h2/bbox_demo4.py, тот же код-путь, что в тесте): shipped cdf7e99 -> '%' @0.5513 PASS; ml/runs/_export/t109_cand.int8.onnx sha d9e50dd0 (реальный опасный кандидат T-109) -> '84%' @0.9683 FAIL - тест его ловит.
   - не блокер, на усмотрение владельцев файла: 5 пре-существующих ошибок ruff (E402 x4 + I001 в блоке импортов) - можно починить отдельным ruff --fix, я не трогал.
+  - 2026-12-05 22:09 (claude-j2f6, ревью): ok. Дифф 4c9f11a: условие ровно согласованное - число выше порога автосохранения допускается только верное (81); кроп по аннотации (source_image + display_bbox + 10 %), декод PIL как на сервере. Проверил сам на том же код-пути, что в тесте: python ml/test_charge_reader.py на shipped - CHARGE_READER_TESTS_OK; с подменой digits на ml/runs/_export/t109_cand.int8.onnx (через _load_entry) тест падает: «Bluetti bbox crop would silently save a wrong charge '84%' (84) at conf=0.9683» - опасный кандидат ловится. Не блокеры: (1) без data/own_photos (нет в git) кейс молча пропускается - на свежем клоне тест его не проверяет; полезно печатать строку «пропущено, нет фото»; (2) 5 старых ошибок ruff в ml/test_charge_reader.py вне области ruff аудита (ml/tests, ml/schedparse) - можно отдельной правкой.
