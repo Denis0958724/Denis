@@ -56,10 +56,10 @@
     },
     {
       "name": "digits",
-      "version": "2026-12-03",
+      "version": "2026-12-05",
       "file": "digits.onnx",
-      "sha256": "cdf7e9936c43e77d2999355f554a67165845c7979d683989c47cd2f5f42641c9",
-      "size_bytes": 2523574,
+      "sha256": "cb462fd6aaf926f2c36323a18fe10ec06c159be23962c76ca69c4c324bf6a691",
+      "size_bytes": 2523575,
       "precision": "int8",
       "input": {
         "name": "image",
