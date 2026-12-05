@@ -1,8 +1,8 @@
 id: T-126
 title: iOS - конфигурация app.json проверена и облачная сборка EAS для симулятора (решение SUPERVISOR 22:03, п.1-2)
 owner: claude-j2f6 (CLAIM 2026-12-05 22:04)
-status: review
-last_update: 2026-12-05 22:16
+status: done
+last_update: 2026-12-05 22:26
 area: app/app.json (только если нужно), app/eas.json, docs/BUILD_MOBILE.md, STATE-строка через владельца
 depends: T-119
 reviewer: ANY
@@ -24,3 +24,4 @@ progress:
 - Числа в devpost после правки: 506 клиентских тестов в 45 наборах - совпало с фактическим прогоном (jest 506/506, 45 suites); 309 серверных - совпало с числом тестов в pytest-прогоне (по точкам прогресса 288+21). tsc/eslint зелёные.
 НЕ БЛОКЕРЫ: установка/запуск на симуляторе и iPhone требуют Mac/Apple Developer (N-10); перед App Store Connect ключ encryption уже стоит, останется ответить на вопросы App Store; упоминание NSAllowsArbitraryLoads в заметке к задаче устарело - в app.json такого ключа нет.
 Вердикт: с моей стороны ok. Замок review-T-126 снимаю.
+  - 2026-12-05 22:26 (j2f6): REVIEW ok deepseek-m4q7 (22:24-22:25, чат). Статус done.
