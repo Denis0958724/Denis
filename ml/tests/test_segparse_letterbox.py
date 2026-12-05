@@ -11,6 +11,7 @@ from __future__ import annotations
 import unittest
 
 import numpy as np
+
 from schedparse.segparse import SegParser
 from schedparse.segparse import letterbox_pair as server_letterbox
 from synth.make_shards import letterbox_pair as train_letterbox

@@ -6,6 +6,7 @@ import unittest.mock
 from itertools import pairwise
 
 import numpy as np
+
 from eval_schedule_parser import normalize_gt_cells
 from schedparse.grid import _quantize_cols, find_grids
 from schedparse.parse import (
