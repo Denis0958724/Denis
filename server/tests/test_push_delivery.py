@@ -348,7 +348,9 @@ def test_subscription_table_has_a_ceiling(storage: Storage) -> None:
 
 
 def test_vapid_key_endpoint(storage: Storage) -> None:
-    off = next(_client(storage))
+    # Explicit empty keys: the behaviour must not depend on whether the machine has a local .env with
+    # VAPID credentials (T-116 adds one for the web-push demo; a clean checkout has none). T-118.
+    off = next(_client(storage, vapid_private_key=None, vapid_public_key=None, vapid_subject=None))
     response = off.get("/v1/push/vapid-key")
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "web_push_not_configured"
