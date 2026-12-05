@@ -35,6 +35,9 @@ optional `T-018c-server-result-360-light.png` is dark too.
 - `T-018c-server-result-360-light.png` - the explicit "Recognize on the server" button with the
   note that the photo is sent only for recognition and is not stored.
 - `T-073-demo-bar-360-dark.png` and `T-073-demo-bar-1280-light.png` - non-overlapping top demo bar.
+- `T-089-preview-360-light.png` and `T-089-saved-1280-dark.png` - photo import of a schedule: the
+  preview of the user's own queue (Volyn, queue 1.1, real published table) and the saved day marked
+  "from photo"; captured with the local server running the shipped models.
 
 ## How to re-capture
 

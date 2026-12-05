@@ -58,8 +58,11 @@ offline.
   recognises a device's type, and `charge_led.onnx` and `digits.onnx` read a charge level from an LED
   bar, a digital display or a battery screenshot. Nothing is uploaded on its own; if the user wants a
   second opinion, an explicit "Recognize on the server" button sends that single photo to our own
-  backend. Parsing a photo of a published schedule table (`schedule_image_parser`) has a measured
-  baseline, but it is not in the app yet and is shown as coming soon in the Schedule tab.
+  backend. A photo of a published schedule table goes the same way: in the Schedule tab the user
+  picks it after a one-line consent, our server parses it (`schedule_image_parser`), the app shows
+  the windows of the user's own queue with the lowest cell confidence, and only after they confirm
+  is it saved as a day marked "from photo". Offline the button says that recognition needs the
+  server.
 - **Offline by design.** The last schedule, manual schedules, the devices, the plan and the
   local notifications are stored on the device and keep working when the network is gone,
   which is exactly when they matter most. No accounts, no phone numbers, no ads, no
@@ -121,8 +124,9 @@ light) survive.
 
 Five models, each with its own model card in [docs/models/](docs/models/); the data the other four
 learn from is described in [docs/datasets/](docs/datasets/) and in the README files under
-`ml/datasets/` (`personal_energy` learns only from the user's own readings). All five are measured; Model 3 (schedule photos) is not in the app yet and
-is below its target. The numbers below are only the ones we actually measured.
+`ml/datasets/` (`personal_energy` learns only from the user's own readings). All five are
+measured; Model 3 (schedule photos) runs on the server and is below its target. The numbers below
+are only the ones we actually measured.
 
 **Model 4 - `outage_text` (server, ONNX).** Classifies a post from an official utility channel
 into five types (`new_schedule`, `schedule_change`, `emergency_outage`, `restoration`,
@@ -221,7 +225,7 @@ likely types. With top-3 at 0.92 the right type is almost always one tap away. T
 confusions are honest ones: a black UPS box looks like a router, a phone in a hand looks like a
 power bank.
 
-**Model 3 - `schedule_image_parser` (runs on the server, measured, not in the app yet).**
+**Model 3 - `schedule_image_parser` (runs on the server, measured, used by the photo import in the Schedule tab).**
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
 240 real tables from 6 utilities is built and annotated. The classical part (OpenCV grid detection,
 a reader for utilities that publish one card per queue, colour rules and a text fallback) was tuned
@@ -381,8 +385,8 @@ the models against held-out test splits that are never used for tuning.
 ## What's next
 
 - Finish Model 3 (`schedule_image_parser`): the card layouts and the table digit reader are done;
-  what is left is the cell states in two grid layouts, whole queues on the Chernihiv cards, and
-  putting the parser into the app.
+  what is left is the cell states in two grid layouts and whole queues on the Chernihiv cards. The
+  photo import was checked in the web build at 360 and 1280 px, not yet on a phone.
 - Collect more real photos of the rare classes (charging stations and UPS units) under open
   licenses, because that is what holds `device_type` below the 0.90 top-1 target.
 - Connect `onnxruntime-react-native` to the native mobile builds in an EAS development build.
