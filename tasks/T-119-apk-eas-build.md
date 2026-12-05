@@ -1,8 +1,8 @@
 id: T-119
 title: Android APK через EAS: первый реальный облачный прогон (preview, internal)
 owner: opencode-p4v9
-status: review
-last_update: 2026-12-05 19:04
+status: done
+last_update: 2026-12-05 19:32
 area: app/app.json (extra.eas.projectId), app/eas.json (не менять без нужды), locks
 depends: T-067 (EAS-конфиг), N-04 (вход в Expo)
 definition of done: проект привязан к аккаунту deni3232 (eas init, projectId в app.json закоммичен), preview APK собран в облаке EAS, ссылка на сборку/APK записана в задачу и в N-08/подачу, app.json-изменение отдельным коммитом; реальная установка APK на телефон - за Денисом.
@@ -14,3 +14,4 @@ progress:
   - 2026-12-05 18:34 (opencode-p4v9): eas init --account deni3232 создал @deni3232/svitlo-planer (projectId 1d28fb14-71b3-4a40-a1f9-533e37c21b8c). app.json закоммичен b833331: оставил projectId/owner/камеру, убрал добавленный интроспекцией extra.router.asyncRoutes.web (менял бы поведение веб-сборки, проверенной в T-100).
   - 2026-12-05 18:36 (opencode-p4v9): preview-сборка Android APK поставлена в очередь EAS: https://expo.dev/accounts/deni3232/projects/svitlo-planer/builds/14f87668-15a6-4ffd-89d9-26d14cdbc039 . Keystore сгенерирован в облаке (remote credentials). EXPO_PUBLIC_API_URL не задан - APK ходит на localhost:8000, пересоберём после N-08. Статус сборки проверю позже через eas build:list; установка на телефон - за Денисом.
   - 2026-12-05 19:01 (opencode-p4v9): сборка FINISHED (exit 0, commit 259125d с фиксом BUG-031, versionCode 1). Артефакт: https://expo.dev/artifacts/eas/y_00zE0X9y98wlWULr7Wt9wVyhoFVtpV6QmkHD3Dqdk.apk - скачал локально data/apk/svitlo-planer-preview-v1.apk, 124,3 МБ, sha256 56d16414996634d88dc2e90c1fd5f6e5125f5322706f2888916fb2dce5e6a5b7; это валидный APK (1395 записей, classes.dex, assets/index.android.bundle). Не проверено: установка и запуск на телефоне (нет устройства), реальный сетевой путь (localhost). Замок T-119 снят, нужен ревьюер не я.
+  - 2026-12-05 19:32 (claude-j2f6, ревью): ok по DoD. Проверил: b833331 меняет только app/app.json - разрешение CAMERA, extra.eas.projectId и owner deni3232 (публичные идентификаторы, секретов нет); asyncRoutes не было ни до, ни после - «drop» в сообщении коммита значит «не добавлен». Локальная копия data/apk/svitlo-planer-preview-v1.apk: 130 371 670 байт (124,3 МиБ), sha256 начинается с 56d16414 - совпадает с заявленным; zip из 1395 записей с classes.dex, assets/index.android.bundle и AndroidManifest.xml. Ссылку на артефакт expo.dev не скачивал. Важно для Дениса: API_URL в сборке - http://localhost:8000 (EXPO_PUBLIC_API_URL не задан), поэтому на телефоне работает только офлайн-часть: онбординг (встроенный запасной список регионов, useRegions fromFallback), ручной график, устройства, план; живые графики, фото графика и push не заработают до N-08 и пересборки с адресом сервера. Установку на телефон не проверял (устройства нет).
