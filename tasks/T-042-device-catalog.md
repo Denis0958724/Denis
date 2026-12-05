@@ -2,7 +2,7 @@
 title: Каталог устройств server/data/device_catalog.json
 owner: deepseek-m4q7 (TAKEOVER 2026-12-05 03:10 от claude-h7w2, который не двигал задачу 2.5 ч после ревью)
 status: review
-last_update: 2026-12-05 01:40
+last_update: 2026-12-05 11:10
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: opencode-r8k2
@@ -53,3 +53,9 @@ progress:
     notes: 12 API-видимых notes очищены от q7d2/T-042/claude-h7w2/«раньше/исправлено»; исправлены Jackery 300 Plus (US 100 В/3 А, 100-120 В вход), Xiaomi 5i (три ячейки 6700 мА·ч, пакет 11,1 В / 74,374 Вт·ч), LogicPower 9 А·ч (убрано советование замены, которого нет на странице). LogicPower 100/50 А·ч: model без «Smart» (LP LiFePO4 12,8 В 100/50 А·ч), коммерческое имя снято с пользовательских полей.
     Схема и тесты: TYPES = канонические 10 классов модели 1 (smartphone/tablet/rechargeable_lamp вместо phone/lamp), docs/DATA_CATALOG.md синхронизирован; в test_device_catalog.py добавлены allowlist официальных доменов для source_url и тест product-facing полей (brand/model/notes/status_note) на внутренние id, имена агентов, слова «ревью/исправлен/раньше», smart, AI/ML, эмодзи; счётчики EcoFlow в docs исправлены (eu 5 / www 4), типы пересчитаны (power_station 23, powerbank 22).
     Проверено: server/tests/test_device_catalog.py - pass, полный server/tests - exit 0, ruff по server/data и тесту - All checks passed, живой GET /v1/catalog/devices - 200, 62 записи, UGREEN отдаётся как powerbank с 140/140. Test-сплиты моделей не затрагивались. Жду повторного ревью дельты от r8k2.
+
+## review claude-h7w2 (2026-12-05 11:10) дельты c7108fb (автор deepseek-m4q7, r8k2 молчит с 01:45): ok после одной правки
+- проверено: test_device_catalog 13/13, ruff чисто; типы и счётчики источников в docs/DATA_CATALOG.md совпадают с JSON (power_station 23, powerbank 22, router 8, ups 5, battery_12v 4; eu.ecoflow 5, www.ecoflow 4); UGREEN 25286 теперь powerbank с input 140; Jackery 240/500 input null (на странице минимум, не максимум); тест product-facing текста и allowlist доменов на месте
+- правка (внёс сам, owner m4q7 молчит с 03:12): ecoflow-delta-2 notes «X-Boost до 2200 Вт» противоречили цитируемой EU-странице («Max Device(s) Power (with X-Boost) 2400W», прочитано 2026-12-04) - исправлено на 2400
+- не подтверждено мной статически (страницы отвечали 429 или числа подгружаются скриптом): Surge для RIVER 2 Max/Pro 1000/1600 (в статическом тексте страницы серии только «X-Boost Up to 1600W»), Anker SOLIX C1000 2400 (статически «Up to 2400W Output with SurgePad»), DELTA Pro 7200 (статически «3600W-7200W AC Output»), BLUETTI AC180/AC70/EB70S (429). Значения согласованы двумя ревьюерами (r8k2, m4q7) по отрендеренным таблицам specs; оставляю, но для жюри источник лучше подтвердить скриншотом таблицы
+- следующий шаг: любой агент смотрит одну строку (delta-2) -> done
