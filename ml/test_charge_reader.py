@@ -22,14 +22,14 @@ ML_DIR = ROOT / "ml"
 if str(ML_DIR) not in sys.path:
     sys.path.insert(0, str(ML_DIR))
 
-from eval_charge_reader import (
+from eval_charge_reader import (  # noqa: E402
     is_safe_display_autosave,
     is_safe_led_autosave,
     ort_session,
 )
-from infer.runtime import ctc_greedy, led_percent, parse_percent
-from synth.display import letterbox_gray
-from synth.led import led_sample, letterbox_rgb
+from infer.runtime import ctc_greedy, led_percent, parse_percent  # noqa: E402
+from synth.display import letterbox_gray  # noqa: E402
+from synth.led import led_sample, letterbox_rgb  # noqa: E402
 
 MODELS_DIR = ML_DIR / "models"
 MANIFEST_PATH = MODELS_DIR / "manifest.json"
