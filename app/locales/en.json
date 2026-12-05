@@ -491,6 +491,7 @@
     "noteTableNotFound": "Table not found, the text was read",
     "noteCards": "Queue cards found: {{n}}",
     "noteDateYearMissing": "The photo shows no year, so the request date is used",
+    "noteDateImplausible": "The date on the photo could not be read reliably, so the request date is used",
     "error": {
       "network": {
         "title": "No connection to the server",

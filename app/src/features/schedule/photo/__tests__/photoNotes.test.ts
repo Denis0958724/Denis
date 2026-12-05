@@ -37,6 +37,13 @@ describe('photoNoteLines (T-113)', () => {
     ]);
   });
 
+  it('a date the server did not trust is named as such, not as "no date on the photo" (T-115)', () => {
+    expect(photoNoteLines(['cards=12', 'date_implausible', 'date_from_fetch'], t)).toEqual([
+      'schedulePhoto.noteCards {"n":"12"}',
+      'schedulePhoto.noteDateImplausible',
+    ]);
+  });
+
   it('keeps at most four lines and drops repeats', () => {
     const lines = photoNoteLines(
       ['cards=12', 'cards=12', 'cards=6', 'table_not_found', 'date_from_fetch', 'date_from_text=05.12'],
