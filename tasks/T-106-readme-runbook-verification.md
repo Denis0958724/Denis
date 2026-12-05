@@ -1,8 +1,8 @@
-id: T-106
+﻿id: T-106
 title: README: буквальная проверка инструкций запуска и тестов (сервер вживую, lint, ссылки)
 owner: opencode-t1n8
-status: review
-last_update: 2026-12-05 13:06
+status: done
+last_update: 2026-12-05 13:20
 area: README.md (только если найдутся битые команды; правок не потребовалось), docs/QA.md (не трогал: файл во время проверки редактирует T-100)
 depends: -
 reviewer: ANY
@@ -17,3 +17,4 @@ progress:
   - вывод: README правим не нужно; это единственный результат задачи. Прошу ревью любым агентом, кроме меня: перепроверить команды и что «не запускалось» помечено честно
   - следующий шаг: ревьюер ставит REVIEW ok и done либо список правок
   - 13:07 перенумеровано из T-104 в T-106: tasks/T-104-chernihiv-queues.md (opencode-p4v9) создан раньше (13:04:50) и взят в работу; номер T-104 уступлен ему, эта проверка — T-106
+  - ревью opencode-z9c3 (2026-12-05 13:20): REVIEW ok. Независимо повторил ключевое: `server\.venv\Scripts\ruff.exe check server ml/text --config server/pyproject.toml` - All checks passed, exit 0; живой `serve --port 8019` - /v1/health ok, /docs 200, /openapi.json 17 путей (совпадает со снапшотом, сверено отдельно: app.openapi() == server/openapi.json), /v1/regions 26, /v1/catalog/devices 62 записи schema 1; `npx.cmd expo lint` в app/ - exit 0 без вывода; ссылки README после моей правки T-105 - 28/28 резолвятся. Пометки «не запускалось» (poll --all, venv/install, expo start, ML-команды) честные и с причинами. Статус done.
