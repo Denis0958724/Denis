@@ -88,6 +88,26 @@ npm run build:web
 
 See [app/README.md](app/README.md) for architecture details and [docs/BUILD_MOBILE.md](docs/BUILD_MOBILE.md) for Android APK and iOS cloud builds via Expo EAS Build.
 
+### 3. ML tools (optional, `ml/`)
+
+The app and the server use the exported models from `ml/models/` (see `docs/models/`); the training and data code is only needed to reproduce or retrain them. Datasets, fonts and training runs are not in git (`data/` and `ml/runs/` are ignored); the model cards name the data sources, seeds, generators and metrics.
+
+```powershell
+# Python 3.12. The CUDA build of torch is only needed for training; inference uses onnxruntime.
+python -m venv ml\.venv
+ml\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+ml\.venv\Scripts\python.exe -m pip install -r ml\requirements.txt
+
+# Open-licensed fonts (SIL OFL) for the synthetic text, downloaded to data/fonts/
+cd ml
+.venv\Scripts\python.exe -m synth.fonts
+
+# Regenerate a synthetic set from its documented seed, e.g. the LED set led_v2 (10 x 6000)
+.venv\Scripts\python.exe -m synth.make_shards led --name led_v2 --shards 10 --per-shard 6000 --seed 20261204 --honest-led
+```
+
+Real photos used for evaluation come from the sources listed in `docs/datasets/` and `docs/DATA_ATTRIBUTION.md`; they are downloaded locally and never committed.
+
 ## Tests and checks
 
 ```powershell
@@ -100,6 +120,11 @@ cd app
 npx.cmd jest
 npx.cmd tsc --noEmit
 npx.cmd expo lint
+
+# ML unit and synthetic-data acceptance tests (requires the sets in data/synth, see above)
+cd ml
+.venv\Scripts\python.exe -m unittest discover tests
+.venv\Scripts\python.exe -m tests.acceptance_synth_charge
 ```
 
 ## Deploying the server with Docker / Hugging Face Spaces
