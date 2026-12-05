@@ -128,8 +128,8 @@
       "ac_output_peak_w": 600,
       "led_count": null,
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303619145883-Explorer-240-V2-Basic-Information",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная справка Jackery: 256 Wh LiFePO4, AC 300 W (пик 600 W), AC вход макс. 550 W, USB-C 100 W. Страница US (110 V); EU-руководство даёт те же 300 W на 230 V."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная справка Jackery (US): 256 Вт·ч LiFePO4, AC 300 Вт (пик 600 Вт), AC вход макс. 550 Вт, USB-C 100 Вт. Европейская версия не сверена. Страница сейчас отвечает нашему клиенту проверкой защиты от ботов, выходы по портам повторно не прочитаны - output_max_w null."
     },
     {
       "id": "anker-325-powercore-20k",
@@ -143,9 +143,9 @@
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": 4,
-      "source_url": "https://www.anker.com/eu-en/products/a1268",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница: 20 000 mAh, 4 светодиодных индикатора (сказано прямым текстом), выход 5 В / 2,4 A (12 Вт) и 5 В / 3 A (15 Вт суммарно), вход micro-USB 5 В / 2,4 A (12 Вт), USB-C вход-only. Ватт-часы не опубликованы."
+      "source_url": "https://service.anker.com/article-description/Anker-325-Power-Bank-PowerCore-20K-User-Guide-A1268",
+      "source_checked": "2026-12-05",
+      "notes": "Официальное руководство Anker 325 (A1268): 20 000 mAh, вход Micro-USB 5 В 2,4 А и USB-C 5 В 3 А, выход USB-A 5 В 3 А и USB-C 5 В 3 А, Total Output 5 В 3 А (15 Вт макс.) - один порт тоже до 5 В 3 А, поэтому output_max_w 15; input_max_w 12 - вход Micro-USB 5 В x 2,4 А по странице продукта. 4 светодиодных индикатора. Ватт-часы не опубликованы."
     },
     {
       "id": "anker-525-powercore-20k-pd",
@@ -320,8 +320,8 @@
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://www.mi.com/global/product/mi-50w-power-bank-20000/specs",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница specs: 20 000 mAh 3,7 В = 74 Вт·ч, вход Type-C до 45 Вт, выход 50 Вт макс (три порта). Число огоньков не названо - null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница specs: 20 000 mAh 3,7 В = 74 Вт·ч, вход Type-C до 45 Вт (20 В 2,25 А), Output parameters 50W MAX; профиль одного Type-C включает 10 В 5 А = 50 Вт, поэтому output_max_w 50 - это и максимум одного порта. Один USB-A до 9 В 2,23 А. Число огоньков не названо - null."
     },
     {
       "id": "xiaomi-power-bank-4i-20000-33w",
@@ -379,13 +379,13 @@
       "capacity_mah": 20000,
       "capacity_wh": 72,
       "input_max_w": null,
-      "output_max_w": 130,
+      "output_max_w": null,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://uk.ugreen.com/products/ugreen-145w-25000mah-power-bank-for-laptop-3-ports-power-bank",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная таблица сравнения UGREEN UK: 20 000 mAh (72 Вт·ч), суммарно 130 Вт, TFT-дисплей, порты USB-A x1 + USB-C x2, 476 г. Разбивка по портам и вход на этой странице не названа - null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная таблица сравнения UGREEN UK: 20 000 mAh (72 Вт·ч), суммарно 130 Вт на все порты, TFT-дисплей, порты USB-A x1 + USB-C x2, 476 г. Мощность одного порта и вход в этой таблице не названы, поэтому output_max_w и input_max_w null (сумму портов в поле не вносим)."
     },
     {
       "id": "ugreen-portable-power-station-48000-300w",
@@ -411,13 +411,13 @@
       "capacity_mah": 12000,
       "capacity_wh": 44.4,
       "input_max_w": null,
-      "output_max_w": 100,
+      "output_max_w": null,
       "ac_output_w": null,
       "ac_output_peak_w": null,
       "led_count": null,
       "source_url": "https://uk.ugreen.com/products/ugreen-145w-25000mah-power-bank-for-laptop-3-ports-power-bank",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная таблица сравнения UGREEN UK: 12 000 mAh (44,4 Вт·ч), суммарно 100 Вт. Разбивка портов и вход на странице не названы - null."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная таблица сравнения UGREEN UK: 12 000 mAh (44,4 Вт·ч), суммарно 100 Вт. Мощность одного порта и вход в этой таблице не названы, поэтому output_max_w и input_max_w null (сумму портов в поле не вносим)."
     },
     {
       "id": "bluetti-eb3a",
@@ -427,13 +427,13 @@
       "capacity_mah": null,
       "capacity_wh": 268.8,
       "input_max_w": 430,
-      "output_max_w": null,
+      "output_max_w": 120,
       "ac_output_w": 600,
       "ac_output_peak_w": 1200,
       "led_count": null,
       "source_url": "https://www.bluettipower.com/products/bluetti-eb3a-portable-power-station",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница specs: 268,8 Вт·ч (12 А·ч, 22,2 В), AC 600 Вт (пик 1200 Вт), USB-C 100 Вт, USB-A 2 x 5 В/3 A, DC 12 В/10 A; вход: AC 268 Вт (стандарт) / 350 Вт (turbo), solar 200 Вт, суммарно до 430 Вт. LiFePO4 2500+ циклов. mAh 12000 = 268,8 Вт·ч / 22,4 В, на странице не назван - убран."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница specs: 268,8 Вт·ч (12 А·ч, 22,2 В), AC 600 Вт (Surge 1200 Вт), USB-C 1 x 100 Вт, USB-A 2 x 5 В/3 А, автомобильный выход 1 x 12 В/10 А и DC5521 2 x 12 В/10 А; output_max_w 120 = 12 В x 10 А (самый мощный один DC-выход). Вход: AC 268 Вт (стандарт) / 350 Вт (turbo), солнце 200 Вт, суммарно до 430 Вт. LiFePO4 2500+ циклов."
     },
     {
       "id": "bluetti-ac50b",
@@ -496,8 +496,8 @@
       "ac_output_peak_w": 3000,
       "led_count": null,
       "source_url": "https://faq.jackery.com/hc/en-us/articles/52303615153051-Explorer-1000-V2-Basic-Information",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная справка Jackery: 1070 Вт·ч LiFePO4, AC 1500 Вт (пик 3000 Вт), AC вход макс. 1000 Вт (зарядка 1,7 ч), USB-C 100 + 30 Вт. Ёмкость в mAh не названа."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная справка Jackery: 1070 Вт·ч LiFePO4, AC 1500 Вт (пик 3000 Вт), AC вход макс. 1000 Вт (зарядка 1,7 ч), USB-C 100 + 30 Вт. Страница сейчас отвечает нашему клиенту проверкой защиты от ботов, выходы по портам повторно не прочитаны - output_max_w null. Ёмкость в mAh не названа."
     },
     {
       "id": "bluetti-ac180",
@@ -667,13 +667,13 @@
       "capacity_mah": null,
       "capacity_wh": 245,
       "input_max_w": 305,
-      "output_max_w": null,
+      "output_max_w": 126,
       "ac_output_w": 300,
       "ac_output_peak_w": 600,
       "led_count": null,
       "source_url": "https://eu.ecoflow.com/products/river-3-portable-power-station",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница EcoFlow Europe, Specs: 245 Вт·ч LiFePO4 (3000 циклов до 80 %), AC 300 Вт (Surge 600 Вт, X-Boost 600 Вт - на странице это два разных значения, в поле пика внесён Surge), вход AC 200-240 В 305 Вт (0-100 % за 60 мин), солнце 110 Вт, USB-C 100 Вт. Ёмкость в mAh не названа."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница EcoFlow Europe, Specs: 245 Вт·ч LiFePO4 (3000 циклов до 80 %), AC 300 Вт (Surge 600 Вт; X-Boost 600 Вт - режим для нагревателей, в пик не входит), вход AC 200-240 В 305 Вт (0-100 % за 60 мин), солнце 110 Вт; USB-C 1 x 100 Вт, USB-A 2 x 12 Вт, автомобильный выход 12,6 В 10 А 126 Вт макс. (output_max_w - самый мощный один выход). Ёмкость в mAh не названа."
     },
     {
       "id": "ecoflow-delta-3-classic",
@@ -801,7 +801,7 @@
       "led_count": null,
       "source_url": "https://logicpower.ua/akkumulyatornye-batarei-lifepo4/akkumulyator-lp-lifepo4-12-8v-9-ah-115-2wh/specifications",
       "source_checked": "2026-12-05",
-      "notes": "Официальная страница LogicPower: LiFePO4, 9 А·ч (9000 мА·ч), номинал 12 (12,8) В, макс. ток заряда и разряда по 5 А, 7000 циклов; 115,2 Вт·ч - из названия модели. Типичная замена свинцового аккумулятора 12 В 9 А·ч в ИБП для роутера. Ватты не пересчитываем - null."
+      "notes": "Официальная страница LogicPower: LiFePO4, 9 А·ч (9000 мА·ч), номинал 12 (12,8) В, макс. ток заряда и разряда по 5 А, 7000 циклов; 115,2 Вт·ч - из названия модели. Мощность в ваттах страница не называет - input_max_w и output_max_w null."
     },
     {
       "id": "logicpower-lpm-agm-12v-9ah",
@@ -907,13 +907,13 @@
       "capacity_mah": null,
       "capacity_wh": 1024,
       "input_max_w": 1500,
-      "output_max_w": null,
+      "output_max_w": 140,
       "ac_output_w": 1800,
       "ac_output_peak_w": 3600,
       "led_count": null,
       "source_url": "https://eu.ecoflow.com/products/delta-3-series-portable-power-station",
-      "source_checked": "2026-12-04",
-      "notes": "Официальная страница серии DELTA 3 (EcoFlow Europe): 1024 Вт·ч, AC 4 x 1800 Вт (Surge 3600 Вт), X-Boost 2400 Вт (только notes), вход AC 1500 Вт (0-100 % за 56 мин), солнце 2 x 500 Вт, USB-C 2 x 140 Вт. Ёмкость в mAh не названа."
+      "source_checked": "2026-12-05",
+      "notes": "Официальная страница серии DELTA 3 (EcoFlow Europe): 1024 Вт·ч, AC 4 x 1800 Вт (Surge 3600 Вт; X-Boost 2400 Вт - режим для нагревателей, в пик не входит), вход AC 1500 Вт (0-100 % за 56 мин), солнце 2 x 500 Вт, USB-C 2 x 140 Вт макс. (output_max_w - один порт), USB-A 2 x 36 Вт. Ёмкость в mAh не названа."
     },
     {
       "id": "ecoflow-river-3-plus",

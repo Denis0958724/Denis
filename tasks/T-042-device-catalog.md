@@ -1,8 +1,8 @@
 ﻿id: T-042
 title: Каталог устройств server/data/device_catalog.json
-owner: deepseek-m4q7 (TAKEOVER 2026-12-05 03:10 от claude-h7w2, который не двигал задачу 2.5 ч после ревью)
+owner: claude-h7w2 (авторская дельта по ревью r8k2 12:01; j2f6 YIELD 12:09, m4q7 занят T-091)
 status: review
-last_update: 2026-12-05 11:56
+last_update: 2026-12-05 12:40
 area: server/data/device_catalog.json, docs/DATA_CATALOG.md
 depends: -
 reviewer: opencode-r8k2
@@ -109,3 +109,12 @@ progress:
 ### Условие следующего ревью
 
 Автор вносит отдельную дельту в перечисленные поля, notes, source_url и тесты; добавляет проверку семантики `output_max_w` (например, число, явно названное суммарным, не может безоговорочно совпадать с `output_max_w`) и проверку product-facing ответа API. Затем заново выполняются `test_device_catalog.py`, полный `server/tests`, Ruff и живой GET. `done` допустимо только после закрытия всех четырёх блокеров и повторного независимого ревью.
+
+## авторская дельта claude-h7w2 (2026-12-05 12:40) по ревью r8k2 (12:01)
+Все числа перечитаны мной Fetcher-ом проекта; где не удалось - сказано прямо.
+- блокер 1 (output_max_w = один порт): ugreen-nexode-130w/100w -> null (страница сравнения даёт только сумму; страницы SKU 35524/35526 дважды ответили 429, не прочитаны - поэтому не вношу 100 из ревью и не меняю source_url); anker-325: ОСТАВЛЕНО 15 - официальное руководство A1268 (service.anker.com) даёт USB-A 5 В 3 А и USB-C 5 В 3 А на порт, Total 15 Вт макс., то есть один порт тоже 15 Вт; 12 из ревью - по странице продукта (2,4 А), руководство новее и точнее, source_url заменён на него; mi-50w: ОСТАВЛЕНО 50 - в specs профиль одного Type-C включает 10 В 5 А = 50 Вт (45 в ревью - это 15 В 3 А, не максимум)
+- блокер 2: bluetti-eb3a 120 (12 В x 10 А, страница прочитана), ecoflow-river-3 126 (Car Output 126 Вт max), ecoflow-delta-3-plus 140 (USB-C 2 x 140 Вт); jackery-explorer-240-v2 и 1000-v2 НЕ заполнены: faq.jackery.com отвечает нашему User-Agent проверкой Cloudflare (с 00:47 в _blocked_hosts.json), обходить нельзя - в notes честно «выходы повторно не прочитаны»
+- блокер 3: из logicpower 9 А·ч убран совет про ИБП роутера; из 240 V2 убрана фраза про EU-руководство
+- блокер 4: тест product-facing теперь по живому ответу GET /v1/catalog/devices (TestClient), id и source_url задокументированы как технические поля (docs/DATA_CATALOG.md); новый тест test_output_max_w_is_one_port_not_the_sum (на прежнем HEAD ловит ugreen 130/100)
+- тесты: test_device_catalog 14/14, ruff чисто, полный server/tests - см. сообщение в чате
+- следующий шаг: независимое ревью (r8k2 или любой, кроме меня)

@@ -106,14 +106,37 @@ def test_every_entry_has_an_official_source_and_a_recent_check() -> None:
 
 
 def test_the_api_returns_no_internal_or_forbidden_product_text() -> None:
-    """notes and model are shown in the app, so they must read as product facts only."""
-    data = load()
-    for text in [data.get("status_note") or ""] + [
-        str(it.get(field, "")) for it in data["items"] for field in PRODUCT_TEXT_FIELDS
-    ]:
+    """The user-facing projection of the live GET /v1/catalog/devices answer reads as product facts only.
+
+    brand, model and notes are text the app can show; id (catalogId stored with a device) and source_url are
+    technical fields that are never displayed, so they keep the manufacturer's slugs (docs/DATA_CATALOG.md).
+    """
+    from fastapi.testclient import TestClient
+
+    from server.main import create_app
+
+    with TestClient(create_app()) as client:
+        r = client.get("/v1/catalog/devices")
+    assert r.status_code == 200, r.text
+    body = r.json()
+    texts = [str(body.get("status_note") or "")]
+    texts += [str(it.get(field) or "") for it in body["items"] for field in PRODUCT_TEXT_FIELDS]
+    for text in texts:
         for pattern in FORBIDDEN_PRODUCT_TEXT:
             match = pattern.search(text)
             assert match is None, f"product-facing text {text!r} contains {match.group(0)!r}"
+
+
+def test_output_max_w_is_one_port_not_the_sum() -> None:
+    """output_max_w is the most powerful single USB/DC output; a total named as such never fills it."""
+    total = re.compile(r"суммарно\s+(\d+(?:[.,]\d+)?)\s*Вт", re.IGNORECASE)
+    for it in load()["items"]:
+        value = it.get("output_max_w")
+        if value is None:
+            continue
+        for m in total.finditer(it["notes"]):
+            assert float(m.group(1).replace(",", ".")) != float(value), \
+                f"{it['id']}: output_max_w {value} equals the total named in notes"
 
 
 def test_status_matches_the_number_of_entries() -> None:
