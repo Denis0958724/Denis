@@ -42,11 +42,34 @@ function loadOrt(): Promise<Ort> {
   return ortPromise;
 }
 
+/**
+ * The model URL carries its version from the registry (T-132). The service worker caches /models/*
+ * cache-first, so a fixed URL would keep serving an old model to installed web apps after a release;
+ * with the sha in the query a new model is a new address and is fetched once, then cached.
+ */
+export function modelUrl(entry: Pick<ModelEntry, 'file' | 'sha256'>): string {
+  return `${BASE}/models/${entry.file}?v=${entry.sha256.slice(0, 12)}`;
+}
+
+/** sha256 of the bytes as hex, or null where Web Crypto is unavailable (plain http on a LAN address). */
+export async function sha256Hex(bytes: Uint8Array<ArrayBuffer>): Promise<string | null> {
+  const subtle = typeof crypto !== 'undefined' ? crypto.subtle : undefined;
+  if (!subtle) return null;
+  const digest = await subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 async function createSession(entry: ModelEntry): Promise<Session> {
   const ort = await loadOrt();
-  const res = await fetch(`${BASE}/models/${entry.file}`);
+  const res = await fetch(modelUrl(entry));
   if (!res.ok) throw new RuntimeUnavailableError(`model ${entry.file}: HTTP ${res.status}`);
   const bytes = new Uint8Array(await res.arrayBuffer());
+  // A stale or damaged file must not be used as if it were the released model: the app then falls
+  // back to manual input instead of reading with the wrong weights.
+  const actual = await sha256Hex(bytes);
+  if (actual !== null && actual !== entry.sha256) {
+    throw new RuntimeUnavailableError(`model ${entry.file}: sha256 ${actual.slice(0, 12)} != ${entry.sha256.slice(0, 12)}`);
+  }
   const s = await ort.InferenceSession.create(bytes, {
     executionProviders: ['wasm'],
     graphOptimizationLevel: 'all',

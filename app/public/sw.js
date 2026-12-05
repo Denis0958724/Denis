@@ -1,6 +1,8 @@
 const SHELL_CACHE = 'svitlo-shell-v1';
 const DATA_CACHE = 'svitlo-data-v1';
-const ML_CACHE = 'svitlo-ml-v1';
+// v2 (T-132): models are now requested as /models/<file>?v=<sha>; bumping the name makes activate
+// drop the v1 cache, which still held models under the old fixed URLs.
+const ML_CACHE = 'svitlo-ml-v2';
 const ACTIVE_CACHES = [SHELL_CACHE, DATA_CACHE, ML_CACHE];
 
 const PRECACHE_URLS = [
@@ -61,6 +63,19 @@ function isApiPath(pathname) {
   return pathname.startsWith('/v1/');
 }
 
+async function pruneOtherVersions(url) {
+  const cache = await caches.open(ML_CACHE);
+  const keys = await cache.keys();
+  await Promise.all(
+    keys
+      .filter((req) => {
+        const u = new URL(req.url);
+        return u.pathname === url.pathname && u.search !== url.search;
+      })
+      .map((req) => cache.delete(req)),
+  );
+}
+
 async function cacheFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
@@ -116,7 +131,16 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (isMlPath(url.pathname)) {
-    event.respondWith(cacheFirst(request, ML_CACHE));
+    event.respondWith(
+      cacheFirst(request, ML_CACHE).then((response) => {
+        // A new model version is a new ?v= address; drop the older versions of the same file so the
+        // cache keeps one copy per model (T-132).
+        if (url.pathname.startsWith('/models/') && url.search) {
+          pruneOtherVersions(url).catch(() => undefined);
+        }
+        return response;
+      }),
+    );
     return;
   }
 
