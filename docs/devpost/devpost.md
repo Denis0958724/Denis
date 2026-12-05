@@ -35,8 +35,8 @@ offline.
   into a single schedule format with three states per slot (`on`, `off`, `maybe`) and three day
   states (`schedule`, `waiting`, `emergency`). 11 regions (12 official sources) are read
   automatically today; 4 regions publish schedules only as images; 10 regions have no
-  crawlable official source and stay manual; the full table for all 26 regions is in
-  [docs/COVERAGE.md](docs/COVERAGE.md). For manual and image-only regions (or when offline),
+  crawlable official source and stay manual; Crimea is marked unavailable; the full table for
+  all 26 regions is in [docs/COVERAGE.md](docs/COVERAGE.md). For manual and image-only regions (or when offline),
   a 24-hour manual schedule editor lets the user enter outage hours locally, clearly labelled
   as hand-entered so it is never confused with an operator source.
 - **Change detection.** Every published version is hashed over its content, so a rewritten
@@ -125,8 +125,9 @@ light) survive.
 Five models, each with its own model card in [docs/models/](docs/models/); the data the other four
 learn from is described in [docs/datasets/](docs/datasets/) and in the README files under
 `ml/datasets/` (`personal_energy` learns only from the user's own readings). All five are
-measured; Model 3 (schedule photos) runs on the server and is below its target. The numbers below
-are only the ones we actually measured.
+measured; Model 3 (schedule photos) runs on the server and reaches its 97 % cell target on the
+held-out test split, but not for every utility (90.7 % over all 240 tables, 84.3 % on fresh images).
+The numbers below are only the ones we actually measured.
 
 **Model 4 - `outage_text` (server, ONNX).** Classifies a post from an official utility channel
 into five types (`new_schedule`, `schedule_change`, `emergency_outage`, `restoration`,
@@ -326,8 +327,8 @@ logs, and the temporary photo is discarded when leaving the screen. The policy i
 
 ### Tests
 
-As of 2026-12-04: 293 backend tests (`pytest server/tests`, `ruff` clean) and 449 client tests
-across 37 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
+As of 2026-12-05: 306 backend tests (`pytest server/tests`, `ruff` clean) and 481 client tests
+across 41 Jest suites, of which 249 cover the planner, a strict TypeScript configuration
 (`tsc --noEmit` clean) and a clean ESLint run. Schedule parsers are tested against saved
 fixtures, the planner against real schedules, i18n against forbidden terms and tone rules, and
 the models against held-out test splits that are never used for tuning.
