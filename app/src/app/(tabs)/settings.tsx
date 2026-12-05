@@ -15,7 +15,7 @@ import { Text } from '@/components/ui/Text';
 import { cancelAllLocalNotifications, ensureLocalNotificationPermission } from '@/features/notifications/localScheduler';
 import { disablePush, enablePush } from '@/features/notifications/pushManager';
 import { findProvider, regionName, useRegions } from '@/features/schedule/sync/useRegions';
-import { applySettingsDraft, type ApplyDeps } from '@/features/settings/applySettings';
+import { applySettingsDraft, type ApplyDeps, type SaveFailure } from '@/features/settings/applySettings';
 import { clearAllUserData } from '@/features/settings/clearAllData';
 import { isDirty, normalizeDraft, useSettingsDraft, viewOf, type AppliedSettings } from '@/features/settings/draft';
 import { PrivacyCard } from '@/features/settings/PrivacyCard';
@@ -36,6 +36,14 @@ type Phase = 'idle' | 'saving' | 'closing';
 const SAVED_NOTICE_MS = 3000;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+// Words for each kind of failure; the notice shows one of them after "other settings are saved".
+const SAVE_FAILURE_KEYS = {
+  subscribe: 'settings.saveFlow.saveFailedReason.subscribe',
+  unsubscribe: 'settings.saveFlow.saveFailedReason.unsubscribe',
+  network: 'settings.saveFlow.saveFailedReason.network',
+  other: 'settings.saveFlow.saveFailedReason.other',
+} as const satisfies Record<SaveFailure, string>;
 
 function useApplied(): AppliedSettings {
   const themeMode = useSettings((s) => s.themeMode);
@@ -97,7 +105,7 @@ export default function SettingsScreen() {
   const [overlayLabel, setOverlayLabel] = useState('');
   const [fromColors, setFromColors] = useState<ColorTokens>(colors);
   const [savedNotice, setSavedNotice] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<SaveFailure | null>(null);
   const afterSave = useRef<{ ok: boolean; leaveTo: string | null }>({ ok: true, leaveTo: null });
 
   // The tab bar asks before leaving only while there is something unsaved.
@@ -180,7 +188,7 @@ export default function SettingsScreen() {
       }
       stopCrossfade();
       afterSave.current = { ok: res.ok, leaveTo: res.ok ? (opts.leaveTo ?? null) : null };
-      if (!res.ok) setSaveError(res.reason);
+      if (!res.ok) setSaveError(res.failure);
       setPhase('closing');
     },
     [phase, t, colors, reduced, applied, system, scheme, clearDraft, replaceDraft, setPendingLeave],
@@ -235,7 +243,7 @@ export default function SettingsScreen() {
           <Banner
             tone="warning"
             title={t('settings.saveFlow.saveFailedTitle')}
-            body={t('settings.saveFlow.saveFailedBody')}
+            body={t('settings.saveFlow.saveFailedBody', { reason: t(SAVE_FAILURE_KEYS[saveError]) })}
             actionLabel={t('settings.saveFlow.retry')}
             onAction={() => {
               save({ forcePush: true }).catch(() => undefined);

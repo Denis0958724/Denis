@@ -19,9 +19,22 @@ export interface ApplyDeps {
   ensureLocalPermission: () => Promise<string>;
 }
 
+/**
+ * What failed, in words the notice can show (02_ДИЗАЙН.md 6.4б: the notice names the reason):
+ * the server refused the subscription, turning notifications off did not go through, there is no
+ * connection, or something else broke while applying the notification change.
+ */
+export type SaveFailure = 'subscribe' | 'unsubscribe' | 'network' | 'other';
+
 export type ApplyOutcome =
   | { ok: true; notifyStatusKey: string | null }
-  | { ok: false; notifyStatusKey: string | null; reason: string };
+  | { ok: false; notifyStatusKey: string | null; reason: string; failure: SaveFailure };
+
+const NETWORK_ERROR = /fetch|network|timed? ?out|offline|abort/i;
+
+function failureOf(reason: string, fallback: SaveFailure): SaveFailure {
+  return NETWORK_ERROR.test(reason) ? 'network' : fallback;
+}
 
 export interface ApplyOptions {
   /** Re-send the push subscription even if nothing in the draft touches it (the retry after a failure). */
@@ -101,10 +114,12 @@ export async function applySettingsDraft(
       default:
         // Turning on failed: stay off. Re-subscribing after a change failed: keep what was on, report it.
         if (d.notificationsEnabled === true) deps.setNotificationsEnabled(false);
-        return { ok: false, notifyStatusKey: null, reason: res.reason ?? 'error' };
+        const reason = res.reason ?? 'error';
+        return { ok: false, notifyStatusKey: null, reason, failure: failureOf(reason, 'subscribe') };
     }
   } catch (err) {
     if (d.notificationsEnabled === true) deps.setNotificationsEnabled(false);
-    return { ok: false, notifyStatusKey: null, reason: err instanceof Error ? err.message : String(err) };
+    const reason = err instanceof Error ? err.message : String(err);
+    return { ok: false, notifyStatusKey: null, reason, failure: failureOf(reason, wantOn ? 'other' : 'unsubscribe') };
   }
 }

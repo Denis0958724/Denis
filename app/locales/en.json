@@ -33,7 +33,13 @@
       "unsavedDiscard": "Don't save",
       "pendingHint": "Changes apply after you save.",
       "saveFailedTitle": "Could not save notifications",
-      "saveFailedBody": "Other settings are saved. The server did not accept the notification subscription for your queue right now.",
+      "saveFailedBody": "Other settings are saved. {{reason}}",
+      "saveFailedReason": {
+        "subscribe": "The server did not accept the notification subscription for your queue right now.",
+        "unsubscribe": "Notifications are not turned off yet: unsubscribing did not go through right now.",
+        "network": "There is no connection to the server, so notifications were not changed.",
+        "other": "The notification change could not be applied right now."
+      },
       "retry": "Try again"
     },
     "title": "Settings",

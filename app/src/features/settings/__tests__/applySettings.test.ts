@@ -63,10 +63,10 @@ describe('applySettingsDraft (02_ДИЗАЙН.md 6.4б)', () => {
     expect(d.enablePush).toHaveBeenCalledWith(expect.objectContaining({ queue: '20.1' }));
   });
 
-  it('a failed server subscription is a save failure with the reason, local settings stay applied', async () => {
-    const d = deps({ enablePush: jest.fn(async () => ({ status: 'error' as const, reason: 'Failed to fetch' })) });
+  it('a refused server subscription is a save failure with the reason, local settings stay applied', async () => {
+    const d = deps({ enablePush: jest.fn(async () => ({ status: 'error' as const, reason: 'HTTP 500' })) });
     const res = await applySettingsDraft({ notificationsEnabled: true, themeMode: 'dark' }, APPLIED, d);
-    expect(res).toEqual({ ok: false, notifyStatusKey: null, reason: 'Failed to fetch' });
+    expect(res).toEqual({ ok: false, notifyStatusKey: null, reason: 'HTTP 500', failure: 'subscribe' });
     expect(d.setThemeMode).toHaveBeenCalledWith('dark');
     expect(d.setNotificationsEnabled).toHaveBeenCalledWith(false);
   });
@@ -89,6 +89,22 @@ describe('applySettingsDraft (02_ДИЗАЙН.md 6.4б)', () => {
   it('a thrown error is reported, not swallowed', async () => {
     const d = deps({ enablePush: jest.fn(async () => { throw new Error('boom'); }) });
     const res = await applySettingsDraft({ notificationsEnabled: true }, APPLIED, d);
-    expect(res).toEqual({ ok: false, notifyStatusKey: null, reason: 'boom' });
+    expect(res).toEqual({ ok: false, notifyStatusKey: null, reason: 'boom', failure: 'other' });
+  });
+
+  it('no connection is named as such, whether turning on or off', async () => {
+    const on = deps({ enablePush: jest.fn(async () => ({ status: 'error' as const, reason: 'Failed to fetch' })) });
+    const resOn = await applySettingsDraft({ notificationsEnabled: true }, APPLIED, on);
+    expect(resOn).toMatchObject({ ok: false, failure: 'network' });
+    const off = deps({ disablePush: jest.fn(async () => { throw new TypeError('Network request failed'); }) });
+    const resOff = await applySettingsDraft({ notificationsEnabled: false }, { ...APPLIED, notificationsEnabled: true }, off);
+    expect(resOff).toMatchObject({ ok: false, failure: 'network' });
+  });
+
+  it('a failed turn-off is not reported as a refused subscription, and notifications stay on', async () => {
+    const d = deps({ cancelAllLocalNotifications: jest.fn(async () => { throw new Error('scheduler busy'); }) });
+    const res = await applySettingsDraft({ notificationsEnabled: false }, { ...APPLIED, notificationsEnabled: true }, d);
+    expect(res).toEqual({ ok: false, notifyStatusKey: null, reason: 'scheduler busy', failure: 'unsubscribe' });
+    expect(d.setNotificationsEnabled).not.toHaveBeenCalled();
   });
 });
