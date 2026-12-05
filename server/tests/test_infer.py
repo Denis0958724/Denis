@@ -179,7 +179,6 @@ class TestScheduleSeg:
         sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ml"))
         import schedparse.pipeline as pipeline
         from schedparse.parse import ParseResult
-
         from server import infer
 
         def fake_parse(img_rgb, models_dir):

@@ -14,4 +14,5 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 extend-immutable-calls = ["fastapi.Query", "fastapi.Depends", "fastapi.Body", "fastapi.File", "fastapi.Form"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["server"]
+# ml/ modules too, so the import order is the same whether ruff runs from the repo root or from ml/
+known-first-party = ["server", "common", "eval_charge_reader", "eval_schedule_parser", "export_onnx", "nets", "schedparse", "synth", "train_digits", "train_digits_station"]
