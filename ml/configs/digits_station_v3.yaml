@@ -1,0 +1,31 @@
+# T-099: station fine-tune with wrong-aimed panels as training negatives (empty label), so the
+# reader learns to stay silent instead of only being penalised at checkpoint selection (T-091/T-098).
+name: digits_station_v3
+seed: 20261212
+init_from: runs/digits_station-20261205-004602/best.pt
+input: {height: 64, width: 192}
+model: {width: 1.0}
+data:
+  shards: digits_v1
+  shard_limit: 8
+  station_shards: digits_station_v1
+  station_frac: 0.15
+  tonometer_shards: digits_tonometer_1xx_train_v1
+  tonometer_frac: 0.15
+  panel_shards: digits_panel_train_v1   # 20 000 wrong-aimed panels, empty labels
+  panel_frac: 0.15
+  display_fraction: 0.6
+  val_size: 3000
+  val_seed: 777
+  station_val: digits_station_val_v1
+  station_val_select: 2500
+  panel_val: digits_panel_val_v1
+  tonometer_val: digits_tonometer_1xx_val_v1
+  autosave_conf: 0.95
+train:
+  batch_size: 256
+  steps: 8000
+  lr: 0.0003
+  weight_decay: 0.0001
+  amp: true
+  eval_every: 500

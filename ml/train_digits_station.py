@@ -73,11 +73,16 @@ def main() -> None:
     base_x, base_y = load_npz(dcfg["shards"], dcfg.get("shard_limit"))
     st_x, st_y = load_npz(dcfg["station_shards"])
     ton_x, ton_y = load_npz(dcfg["tonometer_shards"]) if dcfg.get("tonometer_shards") else (None, None)
+    pn_tr_x, pn_tr_y = load_npz(dcfg["panel_shards"]) if dcfg.get("panel_shards") else (None, None)
     base_t = [torch.tensor(encode(s), dtype=torch.long) for s in base_y]
     st_t = [torch.tensor(encode(s), dtype=torch.long) for s in st_y]
     ton_t = [torch.tensor(encode(s), dtype=torch.long) for s in ton_y] if ton_y is not None else []
+    # T-099: whole wrong-aimed panels are training negatives with an empty label, so the reader
+    # learns to stay silent on them instead of only being judged on them at checkpoint selection.
+    pn_tr_t = [torch.tensor(encode(s), dtype=torch.long) for s in pn_tr_y] if pn_tr_y is not None else []
     log(event="train_data", base=len(base_y), station=len(st_y), station_frac=dcfg["station_frac"],
-        tonometer=0 if ton_y is None else len(ton_y), tonometer_frac=dcfg.get("tonometer_frac", 0.0))
+        tonometer=0 if ton_y is None else len(ton_y), tonometer_frac=dcfg.get("tonometer_frac", 0.0),
+        panel=0 if pn_tr_y is None else len(pn_tr_y), panel_frac=dcfg.get("panel_frac", 0.0))
     val_x, val_y = build_val(cfg)
     sv_x, sv_y = load_npz(dcfg["station_val"])
     k = dcfg["station_val_select"]
@@ -103,6 +108,7 @@ def main() -> None:
         scaler = torch.amp.GradScaler(enabled=cfg["train"]["amp"])
         n_st = round(bs * dcfg["station_frac"])
         n_ton = round(bs * dcfg.get("tonometer_frac", 0.0))
+        n_pan = round(bs * dcfg.get("panel_frac", 0.0)) if pn_tr_x is not None else 0
 
         def record(step: int) -> float:
             m_ord = evaluate(model, val_x, val_y, device)
@@ -128,7 +134,8 @@ def main() -> None:
         torch.save({"model": model.state_dict(), "cfg": cfg, "step": 0, "score": best}, out / "best.pt")
         t0 = time.time()
         for step in range(1, steps + 1):
-            ib = torch.randint(0, len(base_y), (bs - n_st - n_ton,), generator=cpu_gen)
+            n_base = bs - n_st - n_ton - n_pan
+            ib = torch.randint(0, len(base_y), (n_base,), generator=cpu_gen)
             ist = torch.randint(0, len(st_y), (n_st,), generator=cpu_gen)
             parts_x = [base_x[ib], st_x[ist]]
             parts_t = [base_t[i] for i in ib.tolist()] + [st_t[i] for i in ist.tolist()]
@@ -136,6 +143,10 @@ def main() -> None:
                 it = torch.randint(0, len(ton_y), (n_ton,), generator=cpu_gen)
                 parts_x.append(ton_x[it])
                 parts_t += [ton_t[i] for i in it.tolist()]
+            if pn_tr_x is not None:
+                ip = torch.randint(0, len(pn_tr_y), (n_pan,), generator=cpu_gen)
+                parts_x.append(pn_tr_x[ip])
+                parts_t += [pn_tr_t[i] for i in ip.tolist()]
             x = torch.cat(parts_x)
             tg = parts_t
             x = gpu_augment(normalize(x.to(device, non_blocking=True)), gen)
