@@ -79,6 +79,47 @@ def _card_line_shard(args) -> str:
     return f"ok {out.name}"
 
 
+def _tonometer_shard(args) -> str:
+    """T-091: tonometer-style lines with systolic 100-199 (the leading '1' was being lost)."""
+    name, idx, n, seed, h, w = args
+    from synth.display import letterbox_gray, tonometer_line_sample
+    out = ROOT / "data" / "synth" / name / f"shard_{idx:04d}.npz"
+    if out.exists():
+        return f"skip {out.name}"
+    rng = np.random.default_rng([seed, idx])
+    xs = np.empty((n, h, w), np.uint8)
+    ys = []
+    for i in range(n):
+        img, lab = tonometer_line_sample(rng)
+        xs[i] = letterbox_gray(img, h, w)
+        ys.append(lab)
+    tmp = out.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, x=xs, y=np.array(ys))
+    tmp.replace(out)
+    return f"ok {out.name}"
+
+
+def _panel_shard(args) -> str:
+    """T-091 validation: whole multi-row panels squeezed into the reader frame (wrong aiming).
+    The label is empty - a confident non-empty decode here is a dangerous error."""
+    name, idx, n, seed, h, w = args
+    from synth.display import full_panel_sample, letterbox_gray
+    out = ROOT / "data" / "synth" / name / f"shard_{idx:04d}.npz"
+    if out.exists():
+        return f"skip {out.name}"
+    rng = np.random.default_rng([seed, idx])
+    xs = np.empty((n, h, w), np.uint8)
+    ys = []
+    for i in range(n):
+        img, lab = full_panel_sample(rng)
+        xs[i] = letterbox_gray(img, h, w)
+        ys.append(lab)
+    tmp = out.with_suffix(".tmp.npz")
+    np.savez_compressed(tmp, x=xs, y=np.array(ys))
+    tmp.replace(out)
+    return f"ok {out.name}"
+
+
 def _led_shard(args) -> str:
     name, idx, n, seed, h, w, honest = args
     from synth.led import led_sample, letterbox_rgb
@@ -141,7 +182,8 @@ def _tables_shard(args) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["digits", "led", "tables", "queue_text", "card_line"])
+    ap.add_argument("kind", choices=["digits", "led", "tables", "queue_text", "card_line",
+                                     "tonometer_1xx", "panel_wrong_aim"])
     ap.add_argument("--name", default=None)
     ap.add_argument("--shards", type=int, default=20)
     ap.add_argument("--start", type=int, default=0)
@@ -169,6 +211,12 @@ def main() -> None:
     elif a.kind == "card_line":
         jobs = [(name, i, a.per_shard, a.seed, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
         fn = _card_line_shard
+    elif a.kind == "tonometer_1xx":
+        jobs = [(name, i, a.per_shard, a.seed, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
+        fn = _tonometer_shard
+    elif a.kind == "panel_wrong_aim":
+        jobs = [(name, i, a.per_shard, a.seed, a.h or 64, a.w or 192) for i in range(a.start, a.start + a.shards)]
+        fn = _panel_shard
     elif a.kind == "led":
         jobs = [(name, i, a.per_shard, a.seed, a.h or 80, a.w or 240, a.honest_led)
                 for i in range(a.start, a.start + a.shards)]
