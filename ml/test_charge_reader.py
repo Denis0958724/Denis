@@ -165,6 +165,29 @@ def test_display_autosave_guard_and_hard_negatives() -> None:
             f"Bluetti wide crop falsely autosaved {t_b!r} ({pct_b}) at conf={c_b:.4f}"
         )
 
+        # The bbox+10% crop is the frame the app actually shows (eval_station_digits.bluetti_crops): both
+        # the image (ann["source_image"], the processed copy) and the bbox follow the annotation. A
+        # confident wrong number there would be silently saved: T-109's candidate read "84%" @ 0.9683
+        # (truth 81%), found by t7k3/f5h2/j2f6 on 2026-12-05 (T-123). 81 itself stays allowed.
+        # Decoded with PIL, like the server does ("Pillow only decodes the upload"): cv2's JPEG decoder
+        # reads this crop differently and would miss the dangerous candidate.
+        ann_name = "own_2026-12-03_home__station_bluetti-ac50b_81_01.json"
+        ann_b = ML_DIR / "datasets" / "charge_display" / "annotations" / ann_name
+        if ann_b.is_file():
+            from PIL import Image
+
+            ann_d = json.loads(ann_b.read_text(encoding="utf-8"))
+            src_b = ROOT / ann_d["source_image"]
+            if src_b.is_file():
+                bx, by, bw, bh = ann_d["display_bbox"]
+                m = 0.1
+                pil_img = np.asarray(Image.open(src_b).convert("RGB"))
+                crop_bx = pil_img[int(by - m * bh) : int(by + bh * (1 + m)), int(bx - m * bw) : int(bx + bw * (1 + m))]
+                t_x, c_x, pct_x = run_rgb(crop_bx)
+                assert not is_safe_display_autosave(pct_x, c_x) or pct_x == 81, (
+                    f"Bluetti bbox crop would silently save a wrong charge {t_x!r} ({pct_x}) at conf={c_x:.4f}"
+                )
+
     # Real Gelius 94 display crop must still pass autosave cleanly.
     gelius = ROOT / "data" / "own_photos" / "2026-12-03_home" / "powerbank_gelius_94_01.jpg"
     if gelius.is_file():
