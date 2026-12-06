@@ -76,8 +76,8 @@ def load_rows(cfg) -> list[dict]:
         seen.add(r["file"])
         if r.get("split") == "test" and r.get("is_synthetic") == "1":
             continue  # never evaluate on synthetic images
-        if r.get("split") in ("val", "test") and r.get("license") == "unknown-web":
-            continue  # web images of unknown license are allowed for train only (Denis, 2026-12-03 21:15)
+        if r.get("split") in ("val", "test") and r.get("license") in ("unknown-web", "owner-local-train-only"):
+            continue  # train-only sources (web images or owner local train videos) never enter val/test
         out.append(r)
     return out
 
@@ -166,7 +166,8 @@ class GaussNoise(nn.Module):
         return (x + torch.randn_like(x) * sigma).clamp(0, 1)
 
 
-def transforms(size: int, train: bool, v2: bool = False):
+def transforms(size: int, train: bool, v2: bool | str = False):
+    mode = "v2" if v2 is True else ("v1" if v2 is False else str(v2))
     if train:
         steps = [
             T.ToImage(),
@@ -179,11 +180,13 @@ def transforms(size: int, train: bool, v2: bool = False):
             T.ToDtype(torch.float32, scale=True),
             LowLight(0.2),
         ]
-        if v2:  # T-140: shake, flash, far-away device, grain, partial occlusion
+        if mode == "v2":  # T-140: shake, flash, far-away device, grain, partial occlusion
             steps += [MotionBlur(0.25), Overexpose(0.15), SmallObject(0.2, size), GaussNoise(0.2)]
+        elif mode == "v3":  # T-140 v3: milder phone-photo augs without Overexpose/SmallObject/heavy erasing
+            steps += [MotionBlur(0.20, k_min=5, k_max=9), GaussNoise(0.15)]
         steps += [
             T.Normalize(MEAN, STD),
-            T.RandomErasing(p=0.3 if v2 else 0.2, scale=(0.02, 0.2) if v2 else (0.02, 0.15)),
+            T.RandomErasing(p=0.3 if mode == "v2" else 0.2, scale=(0.02, 0.2) if mode == "v2" else (0.02, 0.15)),
         ]
         return T.Compose(steps)
     return T.Compose([
@@ -338,8 +341,8 @@ def main() -> None:
     counts = {s: dict(Counter(r["class"] for r in v)) for s, v in by_split.items()}
     log(event="data", **{s: len(v) for s, v in by_split.items()}, counts=counts)
     size, side = cfg["input"]["size"], cfg["data"]["cache_side"]
-    v2 = cfg.get("augment", "v1") == "v2"  # T-140: non-ideal-photo augmentation, off by default
-    ds_tr = ManifestDataset(by_split["train"], classes, side, transforms(size, True, v2),
+    aug_mode = str(cfg.get("augment", "v1"))  # v1 default, v2/v3 T-140 augmentations
+    ds_tr = ManifestDataset(by_split["train"], classes, side, transforms(size, True, aug_mode),
                             jpeg_p=float(cfg["train"].get("jpeg_p", 0.0)))
     ds_va = ManifestDataset(by_split["val"], classes, side, transforms(size, False))
     ds_te = ManifestDataset(by_split["test"], classes, side, transforms(size, False))
