@@ -46,10 +46,11 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecol
 def measure_latency(path, shape, runs=30):
     import onnxruntime as ort
 
-    # Unfused QDQ, as on the server (T-138): the latencies are not CPU-dependent (T-142).
-    so = ort.SessionOptions()
-    so.add_session_config_entry("session.disable_quant_qdq", "1")
-    sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
+    # Deliberately the plain (fused) session: the leaderboard's speed column describes the app's
+    # onnxruntime-web runtime on the phone, which runs the INT8 QDQ models fused. The server runs
+    # them unfused (T-138), so server latency is larger (digits ~2,8 -> 6,5 ms, digits_tables
+    # ~2,0 -> 14,3 ms); the leaderboard and Denis's decision keep the app-like number (T-142).
+    sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
     name = sess.get_inputs()[0].name
     x = np.random.default_rng(0).random(shape, dtype=np.float32)
     for _ in range(3):
