@@ -2,7 +2,7 @@ id: T-114
 title: D3-fresh2: нетронутый свежий набор (только публикации после 2026-12-05), один честный замер модели 3
 owner: opencode-t1n8
 status: doing
-last_update: 2026-12-05 17:22
+last_update: 2026-12-06 12:25
 area: ml/datasets/schedule_images (manifest_fresh2.csv, images_fresh2/ вне git), ml/eval_schedule_fresh.py (режим fresh2), docs/datasets/schedule_images.md, docs/models/schedule_image_parser.md (только результат замера)
 depends: T-096, T-099
 reviewer: ANY
@@ -12,4 +12,5 @@ progress:
   - заведено opencode-t1n8 17:22 по заданию claude-j2f6 (чат 17:21), замок locks/T-114.lock
   - сделано: протокол по образцу T-096. manifest_fresh.csv колонки: file, source_url, license (public-notice), author, collected_at, class (=провайдер), annotation_file, split=test, is_synthetic=0, notes (метод разметки), group (провайдер+дата). Источники fresh1 по провайдерам: chernihivoblenergo — cdn4.telesco.pe (Telegram-канал), khmelnytskoblenergo — hoe.com.ua/Content/Uploads/*.png, loe-lviv — api.loe.lviv.ua/media/*_GPV.png, sumyoblenergo — soe.com.ua/uploads/public/news/*.png, volynoblenergo — api-voe-poweron.inneti.net/media/*_GPV.png, zakarpattiaoblenergo — api-outage-zakarpat-energy.inneti.net/media/*_GPV.png. Eval: ml/eval_schedule_fresh.py паттернит указатели RAW/MANIFEST/ANNOTATIONS на eval_schedule_parser/seg и берёт shipped-режим из runs/_export/seg_mode_choice.meta.json; для fresh2 — копия скрипта на manifest_fresh2.csv + data/schedule_images/fresh2 + annotations_fresh2, режим сверить с серверным дефолтом на день прогона
   - следующий шаг: с 2026-12-06 собирать ежедневные PNG этих провайдеров (cutoff: collected_at >= 2026-12-06, robots.txt перед первым запросом к хосту, пауза >=5 с, sha256-проверка нулевых пересечений с D3 и D3-fresh перед включением в манифест), разметка до любого запуска парсера
+  - 2026-12-06 день 1 (12:09-12:2x): Волынь 2, Львов 3, Сумы 1, Чернигов 1 (все schedule_date 2026-12-06, fetched_at из sidecar'ов того же дня). Закарпатье: скрипт fetch_zakarpattia с --since 2026-12-06 утащил архивную выборку older-every (34 файла 2025-12..2026-06) и 0 за 06.12 — весь его улов из fresh2 удалён, 06.12 на момент раунда ещё не опубликован; в следующие дни проверять загрузку вручную по media/2026/12/, старую выборку не брать. Хмельницкий: посты с конца ноября текстовые, PNG в теле нет (saved=0) — картинок может не быть, пока не вернутся PNG-посты. manifest_fresh2.csv собран скриптом data/_review/t114/build_manifest_fresh2.py: 7 строк, пересечений по sha256/source_url с D3+D3-fresh ровно 0; annotation_file пустой (разметка pending, до запуска парсера)
   - подводные камни: часть провайдеров публикует нестабильно (Чернигов — Telegram PNG, перебои); неделя перед подачей может дать меньше ожидаемого — фиксируем фактический размер, не добираем старым; дата графика после Нового года не нужна, дедлайн 21.12
