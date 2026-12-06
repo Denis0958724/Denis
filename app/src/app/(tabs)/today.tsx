@@ -7,6 +7,7 @@ import { NetworkError } from '@/api/client';
 import { Banner, OfflineBanner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { Screen } from '@/components/ui/Screen';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
@@ -178,16 +179,20 @@ export default function TodayScreen() {
 
   const actionsColumn = (
     <>
-      <ActionsCard plan={plan} devices={devices} now={now} lang={lang} onAddDevice={openDevices} />
+      <FadeIn delay={60}>
+        <ActionsCard plan={plan} devices={devices} now={now} lang={lang} onAddDevice={openDevices} />
+      </FadeIn>
       {outage.canReport ? (
-        <OutageReportCard
-          offline={offline}
-          feedback={outage.feedback}
-          localReport={outage.localReport}
-          localReportAt={outage.localReportAt}
-          onReport={outage.report}
-          onClear={outage.clearLocalReport}
-        />
+        <FadeIn delay={120}>
+          <OutageReportCard
+            offline={offline}
+            feedback={outage.feedback}
+            localReport={outage.localReport}
+            localReportAt={outage.localReportAt}
+            onReport={outage.report}
+            onClear={outage.clearLocalReport}
+          />
+        </FadeIn>
       ) : null}
     </>
   );
@@ -201,12 +206,14 @@ export default function TodayScreen() {
         {banners}
         {twoColumns ? (
           <View style={styles.columns}>
-            <View style={styles.column}>{statusColumn}</View>
+            <View style={styles.column}>
+              <FadeIn>{statusColumn}</FadeIn>
+            </View>
             <View style={styles.column}>{actionsColumn}</View>
           </View>
         ) : (
           <>
-            {statusColumn}
+            <FadeIn>{statusColumn}</FadeIn>
             {actionsColumn}
           </>
         )}

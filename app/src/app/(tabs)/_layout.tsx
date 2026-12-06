@@ -9,6 +9,7 @@ import { useBuildingGroupRecheck } from '@/features/onboarding/useBuildingGroupR
 import { useSettingsDraft } from '@/features/settings/draft';
 import { Icon, type IconName } from '@/icons/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
+import { useReducedMotion } from '@/theme/useReducedMotion';
 import { fonts } from '@/theme/tokens';
 
 function AppSyncBridge() {
@@ -31,6 +32,7 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const reducedMotion = useReducedMotion();
 
   return (
     <View style={[styles.root, { backgroundColor: colors.bg }]}>
@@ -54,7 +56,8 @@ export default function TabsLayout() {
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 },
         tabBarItemStyle: { minHeight: 48 },
         sceneStyle: { backgroundColor: colors.bg },
-        animation: 'none',
+        // Calm crossfade between tabs (T-143); the system reduce-motion setting turns it off.
+        animation: reducedMotion ? 'none' : 'fade',
       }}
     >
       {tabs.map((tab) => (
