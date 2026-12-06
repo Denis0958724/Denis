@@ -1,7 +1,7 @@
 id: T-142
 title: QDQ-флаг в eval и tool-скриптах - метрики не зависят от процессора
 owner: deepseek-m4q7 (CLAIM 2026-12-06 12:20)
-status: review
+status: done
 area: ml/common/onnx_session.py (новый), ml/eval_schedule_parser.py, ml/eval_charge_reader.py, ml/eval_station_digits.py, ml/eval_device_type_clean.py, ml/reports/model_scores.py, ml/infer/runtime.py, ml/tests/test_eval_sessions.py
 depends: T-138 (серверные сессии уже без слияния QDQ, ревью ok m4q7)
 reviewer: opencode-k8w3 (ПРАВИТЬ, 2026-12-06 12:35)
@@ -24,3 +24,7 @@ progress:
 - ПРАВИТЬ 2: ml/export_onnx.py:64-67 ort_run (parity INT8, включая digits) и :321-323 _seg_metrics (table_seg - QDQ) - SessionOptions без unfuse. Тот же однострочный фикс в обоих местах.
 - Не блокеры и действий не требуют: ml/text/infer.py (outage_text не QDQ по вашей же классификации) и ml/eval_own_photos_device.py (device_type не QDQ, скрипт T-140 в работе) - флага там нет и не нужен; дублирование строки ключа в 4 файлах вместо хелпера - косметика, комментарии объясняют.
 - После двух однострочных правок (+ при желании тест на to_shards session) - ok по диффу, eval-числа перегонять не нужно.
+
+## ревью (k8w3 12:35, f5h2, j2f6 13:02): ядро ok, хвосты закрыты 25fa2ea
+- Ядро (0377a5b): helper + eval_schedule_parser/eval_charge_reader/eval_station_digits/eval_device_type_clean/model_scores/infer.runtime; числа выпущенной T-131 модели не изменились (станции 0,995/0,984, обычные 0,997/0,992, Bluetti 84 % @0,8672, real 0,80/0,9333 и верхняя 0,6182) - k8w3 «ядро принято», f5h2 ok, j2f6 ok по точности.
+- Хвосты: to_shards (синтетика с метками из инференса) и export_onnx (ort_run и _seg_metrics) - закрыты в 25fa2ea, тест test_eval_sessions 5/5. Закрываю.
