@@ -21,10 +21,10 @@ import json
 from pathlib import Path
 
 import numpy as np
-
 import train_device_type as t
-from common.utils import ML_DIR, ROOT, load_config
 from eval_device_type_clean import train_files
+
+from common.utils import ML_DIR, ROOT, load_config
 
 OWN_MARK = "processed/own/"
 
@@ -46,7 +46,7 @@ def ece(probs: np.ndarray, ys: np.ndarray, bins: int = 15) -> float:
     conf, pred = probs.max(1), probs.argmax(1)
     edges = np.linspace(0, 1, bins + 1)
     e = 0.0
-    for lo, hi in zip(edges[:-1], edges[1:]):
+    for lo, hi in zip(edges[:-1], edges[1:], strict=False):
         m = (conf > lo) & (conf <= hi)
         if m.any():
             e += m.mean() * abs((pred[m] == ys[m]).mean() - conf[m].mean())
@@ -60,7 +60,7 @@ def report(probs: np.ndarray, ys: np.ndarray, threshold: float) -> dict:
     out = {
         "n": int(len(ys)),
         "top1": round(float((pred == ys).mean()), 4),
-        "top3": round(float(np.mean([y in r for y, r in zip(ys, top3)])), 4),
+        "top3": round(float(np.mean([y in r for y, r in zip(ys, top3, strict=False)])), 4),
         "ece": round(ece(probs, ys), 4),
         "confident_wrong": round(float(((conf >= threshold) & (pred != ys)).mean()), 4),
         "bands": {},
@@ -174,7 +174,8 @@ def main() -> None:
     print("\nown photos (test-only, true class from the manifest):")
     for e in res["own_photos"]:
         b, c = e["baseline"], e["calibrated"]
-        print(f"  {e['file'][:44]:44} true={e['true']:13} base={b['top1']} {b['conf']:.2f}  cal={c['top1']} {c['conf']:.2f}")
+        print(f"  {e['file'][:44]:44} true={e['true']:13} "
+              f"base={b['top1']} {b['conf']:.2f}  cal={c['top1']} {c['conf']:.2f}")
 
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
