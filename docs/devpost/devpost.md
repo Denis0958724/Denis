@@ -1,14 +1,15 @@
 # Svitlo-Planer - Arbiter Hacks V1
 
 **Track:** General Track
-**Repository:** `<REPOSITORY_URL>`
+**Repository:** https://github.com/Denis0958724/Denis
 **Demo video:** `<VIDEO_URL>`
-**Live demo:** `<DEMO_URL>`
+**Live demo:** https://svitlo-planer.pages.dev
 **Android build:** `<APK_URL>`
 **API server:** https://svitlo-planer.onrender.com (free hosting plan: the server sleeps after
 15 minutes without requests, so the first request after a pause can take up to about a minute)
 
-The four placeholders above are filled in by the project owner when the submission is created.
+The two placeholders above (video and Android build) are filled in by the project owner when the
+submission is created.
 Everything below is written from the state of the repository.
 
 ---
@@ -80,8 +81,10 @@ TanStack Query with an offline-first policy, and client persistence uses a key-v
 backed by `localStorage` on the web and local device storage on native (schedules, devices,
 charge history, manual days and preferences stay on the device). Notifications are
 expo-notifications (local on mobile, scheduled from the cached schedule) plus Expo Push and
-Web Push with VAPID for schedule changes; the live Web Push path still needs VAPID keys on the
-demo server, so it is not verified end to end yet. On-device ML inference runs through
+Web Push with VAPID for schedule changes. The demo server has its VAPID keys and accepts
+subscriptions from the web app, but delivery of a real notification is not verified end to end
+yet, and on the free hosting plan it is not reliable: an idle server sleeps and does not poll the
+sources meanwhile, and its disk is temporary, so subscriptions are lost when it restarts. On-device ML inference runs through
 `onnxruntime-web` (WASM) in the browser. On native builds the `onnxruntime-react-native` runtime
 is still a stub, because it needs an EAS development build that we have not produced yet, so
 they fall back to manual input or an explicit "Recognize on the server" button. The server path
@@ -439,7 +442,7 @@ OpenCV, Hugging Face datasets, Wikimedia Commons API, Docker, Render (server hos
 
 ## Links to fill in before submitting
 
-- Repository: `<REPOSITORY_URL>`
+- Repository: https://github.com/Denis0958724/Denis
 - Demo video (2-3 minutes): `<VIDEO_URL>`
-- Live web demo: `<DEMO_URL>`
+- Live web demo: https://svitlo-planer.pages.dev
 - Android APK: `<APK_URL>`
