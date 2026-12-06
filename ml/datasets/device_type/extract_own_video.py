@@ -73,7 +73,10 @@ def extract_clip(video_path: Path, out_dir: Path, per_clip: int) -> list[tuple[P
                 best_idx, best_img, best_s = fidx, img, s
         assert best_img is not None
         out_path = out_dir / f"{video_path.stem}_f{best_idx:04d}.jpg"
-        cv2.imwrite(str(out_path), best_img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        ok, buf = cv2.imencode(".jpg", best_img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        if not ok:
+            raise RuntimeError(f"imencode failed for {out_path}")
+        out_path.write_bytes(buf.tobytes())
         saved.append((out_path, best_idx, best_s))
     return saved
 
