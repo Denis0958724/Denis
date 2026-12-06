@@ -16,17 +16,28 @@ import {
   applyCatalog,
   formForKind,
   formFromDevice,
+  parseNumber,
   switchKind,
   switchUnit,
   toDevice,
   validate,
   type DeviceForm,
 } from '@/features/devices/form';
-import { canPowerOthers, catalogFor, catalogName, consumes } from '@/features/devices/presets';
+import {
+  estimateChargeFromHistory,
+  matchCatalog,
+  parseDeviceLabel,
+  QUICK_CHARGE_LEVELS,
+  sizePresetsForKind,
+  type QuickChargeFreshness,
+  type SizePreset,
+} from '@/features/devices/inferSpecs';
+import { canPowerOthers, catalogFor, catalogName, consumes, type CatalogItem } from '@/features/devices/presets';
 import { sampleFromLevelChange, useReadings } from '@/features/devices/readings';
 import { newDeviceId, useDevices } from '@/features/devices/store';
 import { useSchedule } from '@/features/schedule/sync/useSchedule';
 import { useSettings } from '@/features/settings/store';
+import { useMinuteNow } from '@/features/today/useNow';
 import { formatPercent } from '@/i18n/format';
 import { deviceIcon, Icon } from '@/icons/Icon';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -57,6 +68,7 @@ export default function DeviceEditScreen() {
   const addReading = useReadings((s) => s.add);
   const removeReadings = useReadings((s) => s.removeDevice);
   const { days } = useSchedule();
+  const now = useMinuteNow();
   const existing = params.id ? devices.find((d) => d.id === params.id) : undefined;
 
   const [form, setForm] = useState<DeviceForm>(() => {
@@ -71,6 +83,7 @@ export default function DeviceEditScreen() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [pickedSize, setPickedSize] = useState<SizePreset['tier'] | null>(null);
   const errors = validate(form);
   const shownErrors = submitted ? errors : {};
   const set = (patch: Partial<DeviceForm>) => setForm((f) => ({ ...f, ...patch }));
@@ -80,8 +93,98 @@ export default function DeviceEditScreen() {
     [devices, existing?.id],
   );
   const suggestions = catalogFor(form.kind);
+  const sizePresets = sizePresetsForKind(form.kind);
+  const catalogMatches = useMemo(
+    () => matchCatalog(form.name, form.kind).filter((item) => item.id !== form.catalogId),
+    [form.name, form.kind, form.catalogId],
+  );
+  const parsedLabel = useMemo(() => parseDeviceLabel(form.name, form.kind), [form.name, form.kind]);
+  const historyEstimate = useMemo(
+    () => (existing ? estimateChargeFromHistory(existing, devices, days, now) : null),
+    [existing, devices, days, now],
+  );
+
+  const labelSummary = useMemo(() => {
+    const parts: string[] = [];
+    if (parsedLabel.capacityMah !== undefined) {
+      parts.push(`${parsedLabel.capacityMah.toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-US')} ${t('device.unitMah')}`);
+    } else if (parsedLabel.capacityWh !== undefined) {
+      const whText = lang === 'uk' ? String(parsedLabel.capacityWh).replace('.', ',') : String(parsedLabel.capacityWh);
+      parts.push(`${whText} ${t('device.unitWh')}`);
+    }
+    if (parsedLabel.powerW !== undefined) {
+      const wText = lang === 'uk' ? String(parsedLabel.powerW).replace('.', ',') : String(parsedLabel.powerW);
+      parts.push(`${wText} ${t('device.unitW')}`);
+    }
+    return parts.join(' · ');
+  }, [parsedLabel, lang, t]);
+
+  const parsedDiffersFromForm = useMemo(() => {
+    if (!labelSummary) return false;
+    const curCap = parseNumber(form.capacity);
+    const curInW = parseNumber(form.chargeInputW);
+    const wantCap =
+      parsedLabel.unit === 'mah' && parsedLabel.capacityMah !== undefined
+        ? parsedLabel.capacityMah
+        : parsedLabel.capacityWh;
+    const capDiff =
+      wantCap !== undefined && (form.unit !== (parsedLabel.unit ?? 'wh') || curCap === null || Math.abs(curCap - wantCap) > 0.5);
+    const powerDiff = parsedLabel.powerW !== undefined && (curInW === null || Math.abs(curInW - parsedLabel.powerW) > 0.5);
+    return capDiff || powerDiff;
+  }, [labelSummary, form.capacity, form.chargeInputW, form.unit, parsedLabel]);
+
   const kindName = (k: DeviceKind) => t(`device.kind.${k}`);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/devices'));
+
+  const applyCatalogChoice = (item: CatalogItem) => {
+    setPickedSize(null);
+    setForm((f) => {
+      const base = item.type !== f.kind ? switchKind(f, item.type) : f;
+      return applyCatalog(base, item);
+    });
+  };
+
+  const applyParsedLabel = () => {
+    setPickedSize(null);
+    setForm((f) => {
+      const base = parsedLabel.inferredKind && parsedLabel.inferredKind !== f.kind ? switchKind(f, parsedLabel.inferredKind) : f;
+      const next: DeviceForm = { ...base, catalogId: undefined };
+      if (parsedLabel.unit === 'mah' && parsedLabel.capacityMah !== undefined) {
+        next.hasBattery = true;
+        next.unit = 'mah';
+        next.capacity = String(parsedLabel.capacityMah);
+      } else if (parsedLabel.capacityWh !== undefined) {
+        next.hasBattery = true;
+        next.unit = 'wh';
+        next.capacity = String(parsedLabel.capacityWh);
+      }
+      if (parsedLabel.powerW !== undefined) {
+        next.chargeInputW = String(parsedLabel.powerW);
+        if (next.kind === 'powerbank' || next.kind === 'power_station' || next.kind === 'ups') {
+          next.outputW = String(parsedLabel.powerW);
+        }
+      }
+      return next;
+    });
+  };
+
+  const applySizePreset = (preset: SizePreset) => {
+    setPickedSize(preset.tier);
+    setForm((f) => ({
+      ...f,
+      hasBattery: true,
+      catalogId: undefined,
+      unit: preset.displayMah ? 'mah' : 'wh',
+      capacity: String(preset.displayMah ?? preset.capacityWh),
+      chargeInputW: String(preset.chargeInputW),
+      outputW: preset.outputW !== undefined ? String(preset.outputW) : f.outputW,
+      drawW: preset.drawW !== undefined ? String(preset.drawW) : f.drawW,
+    }));
+  };
+
+  const applyQuickFreshness = (freshness: QuickChargeFreshness) => {
+    set({ level: QUICK_CHARGE_LEVELS[freshness], levelSource: 'estimate' });
+  };
 
   const save = () => {
     setSubmitted(true);
@@ -102,7 +205,15 @@ export default function DeviceEditScreen() {
 
   const changeKind = (kind: DeviceKind) => {
     if (kind === form.kind) return;
+    setPickedSize(null);
     setForm((f) => switchKind(f, kind));
+  };
+
+  const formatSizeValue = (preset: SizePreset) => {
+    if (preset.displayMah) {
+      return `${preset.displayMah.toLocaleString(lang === 'uk' ? 'uk-UA' : 'en-US')} ${t('device.unitMah')}`;
+    }
+    return `${preset.capacityWh} ${t('device.unitWh')}`;
   };
 
   return (
@@ -132,13 +243,78 @@ export default function DeviceEditScreen() {
           value={form.name}
           onChangeText={(name) => set({ name })}
           placeholder={kindName(form.kind)}
-          maxLength={40}
+          hint={t('device.nameHint')}
+          maxLength={60}
         />
+        {catalogMatches.length > 0 ? (
+          <View style={styles.block}>
+            <Text variant="caption" tone="text2">
+              {t('device.catalogFound')}
+            </Text>
+            <View style={styles.wrap}>
+              {catalogMatches.map((c) => (
+                <Chip
+                  key={c.id}
+                  role="button"
+                  lines={2}
+                  label={
+                    c.capacityWh === null
+                      ? t('device.catalogItemNoWh', { name: catalogName(c) })
+                      : t('device.catalogItem', {
+                          name: catalogName(c),
+                          wh: lang === 'uk' ? String(c.capacityWh).replace('.', ',') : String(c.capacityWh),
+                        })
+                  }
+                  onPress={() => applyCatalogChoice(c)}
+                />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        {parsedDiffersFromForm ? (
+          <Button
+            variant="secondary"
+            label={t('device.applyFromText', { summary: labelSummary })}
+            onPress={applyParsedLabel}
+            style={styles.start}
+          />
+        ) : null}
       </Card>
 
       {form.hasBattery ? (
         <Card>
           <Text variant="h3">{t('device.battery')}</Text>
+          {sizePresets.length > 0 ? (
+            <View style={styles.block}>
+              <Text variant="caption" tone="text2">
+                {t('device.sizeTitle')}
+              </Text>
+              <View style={styles.wrap}>
+                {sizePresets.map((preset) => {
+                  const key =
+                    preset.tier === 'small'
+                      ? 'device.sizeSmall'
+                      : preset.tier === 'medium'
+                        ? 'device.sizeMedium'
+                        : 'device.sizeLarge';
+                  return (
+                    <Chip
+                      key={preset.tier}
+                      role="button"
+                      selected={pickedSize === preset.tier && !form.catalogId}
+                      label={t(key, { value: formatSizeValue(preset) })}
+                      onPress={() => applySizePreset(preset)}
+                    />
+                  );
+                })}
+              </View>
+              {pickedSize !== null ? (
+                <Text variant="caption" tone="text2">
+                  {t('device.sizeApproxNote')}
+                </Text>
+              ) : null}
+            </View>
+          ) : null}
           {suggestions.length > 0 ? (
             <View style={styles.block}>
               <Text variant="caption" tone="text2">
@@ -160,7 +336,7 @@ export default function DeviceEditScreen() {
                             wh: lang === 'uk' ? String(c.capacityWh).replace('.', ',') : String(c.capacityWh),
                           })
                     }
-                    onPress={() => setForm((f) => applyCatalog(f, c))}
+                    onPress={() => applyCatalogChoice(c)}
                   />
                 ))}
               </View>
@@ -173,7 +349,10 @@ export default function DeviceEditScreen() {
           <TextField
             label={t('device.capacity')}
             value={form.capacity}
-            onChangeText={(capacity) => set({ capacity, catalogId: undefined })}
+            onChangeText={(capacity) => {
+              setPickedSize(null);
+              set({ capacity, catalogId: undefined });
+            }}
             keyboardType="decimal-pad"
             suffix={form.unit === 'wh' ? t('device.unitWh') : t('device.unitMah')}
             hint={form.unit === 'mah' ? t('device.mahHint') : t('device.typicalHint')}
@@ -185,7 +364,9 @@ export default function DeviceEditScreen() {
                 {t('device.level')}
               </Text>
               <Text variant="h2" tabular>
-                {formatPercent(form.level, lang)}
+                {form.levelSource === 'estimate'
+                  ? t('device.levelApprox', { level: formatPercent(form.level, lang) })
+                  : formatPercent(form.level, lang)}
               </Text>
             </View>
             <Slider
@@ -194,6 +375,44 @@ export default function DeviceEditScreen() {
               accessibilityLabel={t('device.level')}
               valueText={formatPercent(form.level, lang)}
             />
+            <Text variant="caption" tone="text2">
+              {t('device.dontKnowCharge')}
+            </Text>
+            <View style={styles.wrap}>
+              {historyEstimate !== null ? (
+                <Chip
+                  role="button"
+                  selected={form.levelSource === 'estimate' && Math.abs(form.level - historyEstimate.level) < 0.001}
+                  label={t('device.estimateFromHistory', { level: formatPercent(historyEstimate.level, lang) })}
+                  onPress={() => set({ level: historyEstimate.level, levelSource: 'estimate' })}
+                />
+              ) : null}
+              <Chip
+                role="button"
+                selected={form.levelSource === 'estimate' && Math.abs(form.level - QUICK_CHARGE_LEVELS.recent) < 0.001}
+                label={t('device.quickRecent')}
+                onPress={() => applyQuickFreshness('recent')}
+              />
+              <Chip
+                role="button"
+                selected={form.levelSource === 'estimate' && Math.abs(form.level - QUICK_CHARGE_LEVELS.half) < 0.001}
+                label={t('device.quickHalf')}
+                onPress={() => applyQuickFreshness('half')}
+              />
+              <Chip
+                role="button"
+                selected={form.levelSource === 'estimate' && Math.abs(form.level - QUICK_CHARGE_LEVELS.longAgo) < 0.001}
+                label={t('device.quickLongAgo')}
+                onPress={() => applyQuickFreshness('longAgo')}
+              />
+            </View>
+            {historyEstimate !== null && form.levelSource === 'estimate' && Math.abs(form.level - historyEstimate.level) < 0.001 ? (
+              <Text variant="caption" tone="text2" tabular>
+                {t('device.estimateFromHistoryHint', {
+                  hours: lang === 'uk' ? String(historyEstimate.offHours).replace('.', ',') : String(historyEstimate.offHours),
+                })}
+              </Text>
+            ) : null}
             {existing ? (
               <Button
                 label={t('device.photo.updateCharge')}
