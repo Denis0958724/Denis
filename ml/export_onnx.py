@@ -62,7 +62,9 @@ def export(model: torch.nn.Module, sample: torch.Tensor, path: Path, in_name: st
 
 
 def ort_run(path: Path, x: np.ndarray, bs: int = 64) -> np.ndarray:
+    # Unfused QDQ, as on the server (T-138): the ONNX-vs-torch check must not depend on the CPU (T-142).
     so = ort.SessionOptions()
+    so.add_session_config_entry("session.disable_quant_qdq", "1")
     so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     s = ort.InferenceSession(str(path), so, providers=["CPUExecutionProvider"])
     name = s.get_inputs()[0].name
@@ -320,6 +322,7 @@ def _seg_metrics(onnx_path: Path, files: list[Path], h: int, w: int) -> dict:
     """Row/column boundary F1 and in-cell state accuracy, the training score definition."""
     so = ort.SessionOptions()
     so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    so.add_session_config_entry("session.disable_quant_qdq", "1")  # T-142: metrics must not depend on the CPU
     s = ort.InferenceSession(str(onnx_path), so, providers=["CPUExecutionProvider"])
     name = s.get_inputs()[0].name
     tp = np.zeros(2)

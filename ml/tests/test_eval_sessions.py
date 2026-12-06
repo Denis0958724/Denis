@@ -45,6 +45,14 @@ class EvalSessionsAreUnfused(unittest.TestCase):
         session = eval_charge_reader.ort_session(MODELS / "digits.onnx")
         self.assertEqual(session.get_session_options().get_session_config_entry(KEY), "1")
 
+    def test_synthetic_generator_session_is_unfused(self) -> None:
+        # The synthetic-data generator takes its labels from model inference: a CPU-dependent answer
+        # would silently change the training data (T-142 review tail).
+        from synth.blender.to_shards import session
+
+        session_ = session("digits")
+        self.assertEqual(session_.get_session_options().get_session_config_entry(KEY), "1")
+
     def test_dev_runtime_session_is_unfused(self) -> None:
         from infer.runtime import Recognizer
 

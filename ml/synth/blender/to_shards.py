@@ -53,7 +53,10 @@ def display_crop(img: np.ndarray, bbox) -> np.ndarray:
 def session(name: str) -> ort.InferenceSession:
     man = json.loads((MODELS / "manifest.json").read_text(encoding="utf-8"))
     entry = next(m for m in man["models"] if m["name"] == name)
-    return ort.InferenceSession((MODELS / entry["file"]).read_bytes(), providers=["CPUExecutionProvider"])
+    # Unfused QDQ, as on the server (T-138): synthetic labels must not depend on the CPU (T-142).
+    so = ort.SessionOptions()
+    so.add_session_config_entry("session.disable_quant_qdq", "1")
+    return ort.InferenceSession((MODELS / entry["file"]).read_bytes(), so, providers=["CPUExecutionProvider"])
 
 
 def ctc(lp: np.ndarray) -> str:
