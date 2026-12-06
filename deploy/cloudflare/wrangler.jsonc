@@ -1,0 +1,13 @@
+// Cloudflare (Workers static assets, formerly Pages) config for the Svitlo-Planer web app.
+// Build first:   cd app ; $env:EXPO_PUBLIC_API_URL="https://svitlo-planer.onrender.com" ; npx expo export --platform web
+// Deploy:        npx wrangler@4 deploy --config deploy/cloudflare/wrangler.jsonc
+// Kept outside app/dist so the config itself is never served as a public file.
+{
+  "name": "svitlo-planer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "../../app/dist",
+    // expo-router "single" output: every route is served by index.html
+    "not_found_handling": "single-page-application"
+  }
+}
