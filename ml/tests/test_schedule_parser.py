@@ -119,7 +119,7 @@ class TextFallbackTests(unittest.TestCase):
         self.assertEqual(date_parts("05.12"), (5, 12, None))
         self.assertIsNone(date_parts("5.12.2026"))  # T-130: a one-digit day here is a lost digit
         self.assertEqual(date_parts("05.12.2026"), (5, 12, 2026))
-        self.assertEqual(date_parts("05.12.26"), (5, 12, 2026))  # two-digit year is this century
+        self.assertIsNone(date_parts("05.12.26"))  # T-136: a two-digit year is never expanded
         self.assertIsNone(date_parts("1.1"))  # a queue label, not a date
         self.assertIsNone(date_parts("13.13"))  # month 13 does not exist
         self.assertIsNone(date_parts("0.12"))  # day 0 does not exist

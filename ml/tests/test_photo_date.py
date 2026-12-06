@@ -48,7 +48,11 @@ class DroppedDot(unittest.TestCase):
         self.assertIsNone(date_parts("9.11.2026"))
         self.assertEqual(date_parts("09.11.2026"), (9, 11, 2026))
         self.assertEqual(date_parts("5.12"), (5, 12, None))  # no year: unchanged, the caller decides
-        self.assertEqual(date_parts("5.12.26"), (5, 12, 2026))  # two-digit year: unchanged
+
+    def test_a_two_digit_year_is_not_a_complete_date(self) -> None:
+        """T-136: "3.12.25" must not be silently expanded and saved as 25 December 2025."""
+        self.assertIsNone(date_parts("3.12.25"))
+        self.assertIsNone(date_parts("05.12.26"))
 
     def test_impossible_parts_stay_rejected(self) -> None:
         self.assertIsNone(date_parts("0011.2026"))  # day 0
@@ -112,6 +116,12 @@ class RowTableDate(unittest.TestCase):
         self.assertIsNone(res.date)
         self.assertIn("date_from_text=05.12", res.notes)
         self.assertIn("date_year_missing", res.notes)
+
+    def test_a_two_digit_year_in_the_title_is_not_saved_as_a_date(self) -> None:
+        res = self._table_under(line(100, 40, "ГПВ на 03.12.25"))
+        assert res is not None
+        self.assertIsNone(res.date)
+        self.assertNotIn("date_from_text=03.12.25", res.notes)
 
     def test_a_yearless_date_does_not_hide_a_later_full_date_in_the_title(self) -> None:
         res = self._table_under(line(100, 40, "ГПВ 05.12 та 04.11.2026"))

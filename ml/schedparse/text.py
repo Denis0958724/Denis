@@ -22,8 +22,9 @@ QUEUE_RE = re.compile(r"^(\d{1,2})[.\-/](\d)$")
 # One outage interval as printed on a card line (T-111): two-digit hours, half-hour minutes
 CLEAN_INTERVAL_RE = re.compile(r"([0-2]\d):([03]0)-([0-2]\d):([03]0)")
 # A date like "05.12" or "05.12.2026": the month is written with two digits, which a queue
-# label ("1.1", "12.2" - CONTRACTS section 1) never has, so the two never collide.
-DATE_RE = re.compile(r"^(\d{1,2})\.(\d{2})(?:\.(\d{2}|\d{4}))?$")
+# label ("1.1", "12.2" - CONTRACTS section 1) never has, so the two never collide. A complete
+# year has four digits; a two-digit year is never expanded to 20xx (T-136).
+DATE_RE = re.compile(r"^(\d{1,2})\.(\d{2})(?:\.(\d{4}))?$")
 # The same date with the dot between day and month dropped by the reader ("2511.2026", T-115).
 # Only with a four-digit year: then neither a queue label nor a time can look like it. Only a
 # two-digit day: "111.2026" means a lost digit of the day ("15.11" -> 01.11 on D3 test), and it is
@@ -182,7 +183,9 @@ def date_parts(text: str) -> tuple[int, int, int | None] | None:
     A queue label ("1.1") is never a date here: its second component is one digit, a date's
     month is two. Day 0 and month 13+ do not exist, so they are rejected, not guessed.
     A date printed without a year keeps year=None: the caller decides what the year is,
-    a missing year is never invented. "2511.2026" is 25.11.2026: the reader drops the first dot
+    a missing year is never invented. A complete printed date has a four-digit year; a
+    two-digit year is not guessed as 20xx ("3.12.25" is not a date, T-136). "2511.2026" is
+    25.11.2026: the reader drops the first dot
     (T-115); without a four-digit year, or with three digits before it ("111.2026", a lost digit
     of the day), such a run of digits is not taken for a date. For the same reason a one-digit day
     before a four-digit year is not a date (T-130): the providers print "05.12.2026", and on D3
@@ -199,8 +202,6 @@ def date_parts(text: str) -> tuple[int, int, int | None] | None:
     if not m.group(3):
         return day, month, None
     year = int(m.group(3))
-    if len(m.group(3)) == 2:
-        year += 2000
     if not 2020 <= year <= 2100:
         return None
     return day, month, year
