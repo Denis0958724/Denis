@@ -135,14 +135,22 @@ def make_digits_reader(models_dir):
         for c in crops:
             g = letterbox(cv2.cvtColor(c, cv2.COLOR_RGB2GRAY))
             xs.append(((g.astype(np.float32) / 255.0 - 0.5) / 0.5)[None, None])
-        x = np.concatenate(xs, 0)
-        logprobs = session.run(None, {iname: x})[0]
         out = []
-        for lp in logprobs:
-            out.append(_decode_ctc(lp, charset))
+        # In small batches: unfused (T-138) the reader runs in float, and one batch of every crop
+        # of a photo (170+ on Chernihiv) took the server to ~900 MB, over the 512 MB of the free
+        # host. Each crop is read on its own, so the batch size does not change any answer (T-146).
+        for i in range(0, len(xs), READER_BATCH):
+            logprobs = session.run(None, {iname: np.concatenate(xs[i:i + READER_BATCH], 0)})[0]
+            for lp in logprobs:
+                out.append(_decode_ctc(lp, charset))
         return out
 
     return reader
+
+
+# Crops per digit-reader call. 16 keeps the whole schedule parse near 270 MB peak (all crops at
+# once: ~920 MB; 8: ~210 MB); measured on Sumy, Chernihiv and Khmelnytskyi photos (T-146).
+READER_BATCH = 16
 
 
 def make_seg_parser(models_dir):
