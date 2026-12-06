@@ -7,9 +7,10 @@ files, a label-vs-picture recount through the shipped ONNX readers (charge_led.o
 digits.onnx), and a perceptual-hash leak check of synth shards against every real
 photo on disk. Covers led_v1/v2, digits_v1/v2/v3 (T-081 added digits_v3 with the
 current default fonts; v1/v2 replay with legacy_fonts=True), the T-080/T-088
-table-text sets queue_text_v1 / chernihiv_lines_v1, and the T-084 Blender renders
+table-text sets queue_text_v1 / chernihiv_lines_v1, the T-084 Blender renders
 blender_v1 (labels cross-checked against the render metadata; leak check includes
-the raw frames).
+the raw frames), and the T-083/T-091/T-112 station domains (digits_station*,
+digits_station_zoom_v1, digits_tonometer_1xx_*, digits_panel_*).
 
 Run from ml/ with the project venv:
     .venv\Scripts\python.exe -m tests.acceptance_synth_charge
@@ -32,7 +33,7 @@ sys.path.insert(0, str(ML))
 
 from synth import chernihiv_cards, queue_text  # noqa: E402
 from synth.display import CHARSET as DIGIT_CHARSET  # noqa: E402
-from synth.display import display_sample, line_sample  # noqa: E402
+from synth.display import display_sample, full_panel_sample, line_sample, station_zoom_sample, tonometer_line_sample  # noqa: E402
 from synth.led import led_sample  # noqa: E402
 from synth.tables import table_sample  # noqa: E402
 
@@ -42,7 +43,17 @@ DIGITS_FRAC = 0.6  # must match synth.make_shards main()
 SHARD_SETS = ("led_v1", "digits_v1", "digits_v2", "led_v2", "digits_v3")
 # T-080/T-088 table-text sets: same npz contract as digits, own samplers and charset
 TEXT_SETS = ("queue_text_v1", "chernihiv_lines_v1")
-ALL_SHARD_SETS = SHARD_SETS + TEXT_SETS
+# T-083/T-091/T-112 station domains: digits_station* are make_station_set shards
+# (display_sample station_p=1.0), the rest are make_shards kinds of their own
+STATION_SETS = ("digits_station_v1", "digits_station_val_v1")
+EXTRA_SETS = STATION_SETS + (
+    "digits_station_zoom_v1",
+    "digits_tonometer_1xx_train_v1",
+    "digits_tonometer_1xx_val_v1",
+    "digits_panel_train_v1",
+    "digits_panel_val_v1",
+)
+ALL_SHARD_SETS = SHARD_SETS + TEXT_SETS + EXTRA_SETS
 _TEXT_CHARSET = {"queue_text": queue_text.CHARSET, "card_line": chernihiv_cards.CHARSET}
 
 
@@ -55,8 +66,8 @@ def test_same_seed_gives_the_same_bytes() -> None:
 
 
 def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = False,
-                honest_led: bool = False):
-    """Replay the first n samples of shard idx exactly as synth.make_shards did."""
+                honest_led: bool = False, station: bool = False):
+    """Replay the first n samples of shard idx exactly as the generator did."""
     rng = np.random.default_rng([seed, idx])
     xs, ys = [], []
     if kind == "led":
@@ -83,11 +94,27 @@ def _regen_rows(kind: str, seed: int, idx: int, n: int, legacy_fonts: bool = Fal
             xs.append(letterbox_gray(img, 64, 192))
             ys.append(lab)
         return np.stack(xs), np.array(ys)
+    if kind in ("tonometer_1xx", "panel_wrong_aim", "station_zoom"):
+        from synth.display import letterbox_gray
+        fn = {"tonometer_1xx": tonometer_line_sample,
+              "panel_wrong_aim": full_panel_sample,
+              "station_zoom": station_zoom_sample}[kind]
+        for _ in range(n):
+            img, lab = fn(rng)
+            xs.append(letterbox_gray(img, 64, 192))
+            ys.append(lab)
+        return np.stack(xs), np.array(ys)
     from synth.display import letterbox_gray
 
     for _ in range(n):
-        # digits_v1/v2 predate T-081 (font choice for Cyrillic lines): replay them with the legacy font list
-        img, lab = display_sample(rng) if rng.random() < DIGITS_FRAC else line_sample(rng, legacy_fonts=legacy_fonts)
+        if station:  # make_station_set (T-083): display_sample(station_p=1.0) only
+            img, lab = display_sample(rng, station_p=1.0)
+        else:
+            # digits_v1/v2 predate T-081 (font choice for Cyrillic lines): replay with the legacy font list
+            if rng.random() < DIGITS_FRAC:
+                img, lab = display_sample(rng)
+            else:
+                img, lab = line_sample(rng, legacy_fonts=legacy_fonts)
         xs.append(letterbox_gray(img, 64, 192))
         ys.append(lab)
     return np.stack(xs), np.array(ys)
@@ -106,6 +133,7 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
         meta = json.loads((SYNTH / name / "meta.json").read_text(encoding="utf-8"))
         kind, seed, per_shard = meta["kind"], meta["seed"], meta["per_shard"]
         charset = _TEXT_CHARSET.get(kind, DIGIT_CHARSET)
+        station = "make_station_set" in meta.get("generator", "")
         shards = sorted((SYNTH / name).glob("shard_*.npz"))
         if len(shards) != meta["shards"]:
             bad_contract.append(f"{name}: meta says {meta['shards']} shards, {len(shards)} on disk")
@@ -124,6 +152,16 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
                     and bool((y[:, 1] >= 0).all() and (y[:, 1] <= y[:, 0]).all())
                     and set(np.unique(y[:, 2]).tolist()) <= {0, 1}
                 )
+            elif kind == "panel_wrong_aim":
+                # wrong-aim validation panels carry an EMPTY label by design (T-091): a confident
+                # non-empty decode there is the dangerous error, so emptiness is the contract
+                labels = [str(v) for v in y]
+                ok = (
+                    x.dtype == np.uint8
+                    and x.shape == (per_shard, 64, 192)
+                    and y.ndim == 1
+                    and all(lbl == "" for lbl in labels)
+                )
             else:
                 labels = [str(v) for v in y]
                 ok = (
@@ -136,7 +174,7 @@ def test_shards_regenerate_from_the_documented_seed_and_match_contract() -> None
                 bad_contract.append(f"{name} shard_{idx:04d}: shape/dtype/label contract violated")
             # reproducibility: first 4 rows must be byte-identical to a fresh replay
             rx, ry = _regen_rows(kind, seed, idx, 4, legacy_fonts=name in ("digits_v1", "digits_v2"),
-                                 honest_led=bool(meta.get("honest_led")))
+                                 honest_led=bool(meta.get("honest_led")), station=station)
             if not (np.array_equal(x[:4], rx) and np.array_equal(y[:4], ry)):
                 stale.append(f"{name} shard_{idx:04d}")
     assert not bad_contract, f"contract violations: {bad_contract[:10]}"
@@ -220,7 +258,9 @@ def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
         else:
             assert not dups, f"{name} has {sum(c - 1 for c in dups.values())} exact duplicate images"
 
-    for name in ("digits_v1", "digits_v2", "digits_v3", *TEXT_SETS):
+    stats_sets = ("digits_v1", "digits_v2", "digits_v3", *TEXT_SETS, *STATION_SETS,
+                  "digits_station_zoom_v1", "digits_tonometer_1xx_train_v1", "digits_tonometer_1xx_val_v1")
+    for name in stats_sets:
         st = stats_digits(name)
         print(f"{name} over all shards: n={st['n']} bad={st['bad_charset_or_range']} empty={st['empty_labels']} "
               f"max_len={st['max_len']} kinds={st['kinds']}")
@@ -284,16 +324,22 @@ def _digits_metrics(model: Path, x: np.ndarray, ys: list[str]) -> tuple[float, f
 def test_digits_labels_recounted_by_shipped_model() -> None:
     """digits.onnx must read back the digit labels from the pictures.
 
-    Fresh display panels (the model's home distribution, card: display char_acc 0.993) are
-    strict. Text lines are looser: current line_sample adds harder kinds (range words,
-    durations, date titles) that the shipped model (trained on the earlier digits_v1) was
-    not trained on; T-034 retrains digits on tables_v1 + digits_v2. Stored shards of both
-    digits sets are recounted as a label-vs-picture check with a looser bound.
+    Model version 2026-12-05 (int8, sha256 cb462fd..., released by T-131 from the T-112
+    training) reads displays, text lines and all stored digits shards; measured on
+    2026-12-06: fresh display char 0.9966 / seq 0.9910, fresh line char 0.9950 / seq 0.9880
+    (the old cdf7e99 model only reached 0.854 char on lines), digits_v1/v2/v3 shard_0000
+    char 0.9970 / 0.9942 / 0.9981. Bounds below sit well under those measurements.
     """
+    import hashlib
+
     from synth.display import letterbox_gray
 
     model = ML / "models" / "digits.onnx"
     assert model.exists(), "ml/models/digits.onnx missing (T-033)"
+    manifest = json.loads((ML / "models" / "manifest.json").read_text(encoding="utf-8"))
+    want = next(m["sha256"] for m in manifest["models"] if m["name"] == "digits")
+    got = hashlib.sha256(model.read_bytes()).hexdigest()
+    assert got == want, f"digits.onnx sha {got[:8]} != manifest {want[:8]} (model file drifted)"
 
     rng = np.random.default_rng(777)
     xs, ys = [], []
@@ -313,8 +359,8 @@ def test_digits_labels_recounted_by_shipped_model() -> None:
         xs.append(letterbox_gray(img, 64, 192))
         ys.append(lab)
     seq, char_acc = _digits_metrics(model, np.stack(xs), ys)
-    print(f"fresh line samples n=500 (report; harder kinds, T-034 retrains): seq_acc {seq:.4f} char_acc {char_acc:.4f}")
-    assert char_acc >= 0.80, f"line char_acc {char_acc:.3f}"
+    print(f"fresh line samples n=500: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+    assert char_acc >= 0.95, f"line char_acc {char_acc:.3f}"
 
     for name in ("digits_v1", "digits_v2", "digits_v3"):
         z = np.load(SYNTH / name / "shard_0000.npz")
@@ -322,9 +368,39 @@ def test_digits_labels_recounted_by_shipped_model() -> None:
         ys = [str(v) for v in z["y"][:3000]]
         seq, char_acc = _digits_metrics(model, x, ys)
         print(f"{name} shard_0000 n=3000: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
-        # digits_v3 adds Cyrillic line glyphs and new LCD fonts the shipped digits.onnx was not
-        # trained on (T-081; retrain is T-091); measured 0.904 on shard_0000, so 0.85 is honest
-        assert char_acc >= 0.85, f"{name}: shipped digits.onnx reads stored labels at char_acc {char_acc:.3f}"
+        assert char_acc >= 0.95, f"{name}: shipped digits.onnx reads stored labels at char_acc {char_acc:.3f}"
+
+
+def test_station_domain_labels_recounted_by_shipped_model() -> None:
+    """T-083/T-091/T-112 station domains, recounted by the shipped digits.onnx.
+
+    Measured 2026-12-06 on shard_0000 n=3000 with the 2026-12-05 int8 model: digits_station_v1
+    seq 0.9957 / char 0.9981, digits_station_zoom_v1 1.0000 / 1.0000, digits_tonometer_1xx_train_v1
+    0.9727 / 0.9870. The panel_wrong_aim sets carry empty labels by design; the safety property
+    (D-017) is that the reader stays silent on them: measured 0.0 non-empty predictions on
+    digits_panel_val_v1, bound 0.05.
+    """
+    model = ML / "models" / "digits.onnx"
+    for name in ("digits_station_v1", "digits_station_zoom_v1", "digits_tonometer_1xx_train_v1"):
+        z = np.load(SYNTH / name / "shard_0000.npz")
+        seq, char_acc = _digits_metrics(model, z["x"][:3000], [str(v) for v in z["y"][:3000]])
+        print(f"{name} shard_0000 n=3000: seq_acc {seq:.4f} char_acc {char_acc:.4f}")
+        assert char_acc >= 0.95, f"{name}: char_acc {char_acc:.3f}"
+        assert seq >= 0.95, f"{name}: seq_acc {seq:.3f}"
+
+    import torch
+
+    from eval_charge_reader import ort_run
+    from nets.crnn import greedy_decode
+
+    z = np.load(SYNTH / "digits_panel_val_v1" / "shard_0000.npz")
+    x = z["x"][:2000]
+    xx = ((x.astype(np.float32) / 255.0 - 0.5) / 0.5)[:, None]
+    lp = ort_run(model, xx, bs=64)
+    preds = [t for t, _c in greedy_decode(torch.from_numpy(lp))]
+    nonempty = float(np.mean([p != "" for p in preds]))
+    print(f"digits_panel_val_v1 n=2000: non-empty predictions on empty-label panels {nonempty:.4f}")
+    assert nonempty <= 0.05, f"reader decodes {nonempty:.3f} of wrong-aim panels (D-017 violation)"
 
 
 def test_table_text_labels_recounted_by_digits_tables_model() -> None:
@@ -522,6 +598,10 @@ def test_no_real_photos_in_synth_shards() -> None:
     z = np.load(SYNTH / "queue_text_v1" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     z = np.load(SYNTH / "chernihiv_lines_v1" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    z = np.load(SYNTH / "digits_station_zoom_v1" / "shard_0000.npz")
+    synth_hashes += [_phash256(x) for x in z["x"][:150]]
+    z = np.load(SYNTH / "digits_tonometer_1xx_train_v1" / "shard_0000.npz")
     synth_hashes += [_phash256(x) for x in z["x"][:150]]
     for png in sorted((SYNTH / "blender_v1" / "frames").glob("*.png"))[::12][:100]:  # T-084 renders
         img = cv2.imdecode(np.fromfile(str(png), np.uint8), cv2.IMREAD_COLOR)
