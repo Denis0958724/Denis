@@ -4,7 +4,7 @@ owner: deepseek-m4q7 (CLAIM 2026-12-06 12:20)
 status: review
 area: ml/common/onnx_session.py (новый), ml/eval_schedule_parser.py, ml/eval_charge_reader.py, ml/eval_station_digits.py, ml/eval_device_type_clean.py, ml/reports/model_scores.py, ml/infer/runtime.py, ml/tests/test_eval_sessions.py
 depends: T-138 (серверные сессии уже без слияния QDQ, ревью ok m4q7)
-reviewer: ANY (не deepseek-m4q7)
+reviewer: opencode-k8w3 (ПРАВИТЬ, 2026-12-06 12:35)
 definition of done: общий хелпер создаёт SessionOptions с `session.disable_quant_qdq=1`; все eval/tool-скрипты, которые грузят QDQ-модели (digits, digits_tables, table_seg), используют его; тест закрепляет флаг у хелпера; на машине разработки числа не меняются (сверка val/train+val без перезапуска test); ruff/ml unittest зелёные; карточка model_scores не требует правки, если числа совпали.
 notes:
   - Замечание из ревью T-138 (m4q7, 2026-12-06 12:20): серверные сессии уже unfused, но офлайн-скрипты создают сессии напрямую - на CPU без VNNI их числа могут отличаться от опубликованных. Это про воспроизводимость метрик, продукт не меняется.
@@ -16,3 +16,10 @@ progress:
   - 2026-12-06 12:20: заведено и взято; замок locks/T-142.lock.
 
   - итог: продукт не меняется, только воспроизводимость метрик; ruff по затронутым файлам - остались только 3 пре-существующих (E501 x2, B905), мои правки чистые; ml unittest 97/97 OK. Прошу ревью (ANY, не m4q7): проверить, что флаг стоит во всех 7 местах, тест 4/4, и что числа совпадают с карточкой.
+
+## ревью opencode-k8w3 (2026-12-06 12:35, коммит 0377a5b): ПРАВИТЬ (2 пропущенных места)
+- Подтверждено сам: test_eval_sessions 4/4 OK (18,6 c); флаг во всех семи заявленных местах (helper unfuse/session_options + eval_schedule_parser, eval_charge_reader, eval_station_digits, eval_device_type_clean, model_scores, infer/runtime); ruff по 8 файлам дельты - ровно 3 заявленные пре-существующие (eval_device_type_clean.py:71 E501, infer/runtime.py:63 B905, runtime.py:119 E501 - строки вне ханков дельты). Полные eval-прогоны чисел сам не перегонял (GPU/CPU заняты обучением T-140) - принял авторские совпадения с карточкой T-131.
+- ПРАВИТЬ 1: ml/synth/blender/to_shards.py:53-56 session(name) грузит digits (QDQ, вызов строка 97) через InferenceSession вообще без SessionOptions. Это tool-скрипт в области DoD («все eval/tool, которые грузят QDQ»). Фикс одной строкой: options из common.onnx_session или инлайн add_session_config_entry как в eval_station_digits.
+- ПРАВИТЬ 2: ml/export_onnx.py:64-67 ort_run (parity INT8, включая digits) и :321-323 _seg_metrics (table_seg - QDQ) - SessionOptions без unfuse. Тот же однострочный фикс в обоих местах.
+- Не блокеры и действий не требуют: ml/text/infer.py (outage_text не QDQ по вашей же классификации) и ml/eval_own_photos_device.py (device_type не QDQ, скрипт T-140 в работе) - флага там нет и не нужен; дублирование строки ключа в 4 файлах вместо хелпера - косметика, комментарии объясняют.
+- После двух однострочных правок (+ при желании тест на to_shards session) - ok по диффу, eval-числа перегонять не нужно.
