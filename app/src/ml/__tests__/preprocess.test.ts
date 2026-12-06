@@ -1,5 +1,5 @@
 import golden from './fixtures/preprocess_golden.json';
-import { crop, grayTensor, imagenetTensor, letterbox, resize, resizeShortCenterCrop, toGray, toRgb } from '../preprocess';
+import { crop, grayTensor, imagenetTensor, letterbox, resize, resizeShortCenterCrop, sharpness, toGray, toRgb } from '../preprocess';
 import type { RgbaImage } from '../types';
 
 // Same smooth test pattern as the Python script that produced fixtures/preprocess_golden.json
@@ -75,5 +75,27 @@ describe('preprocess basics', () => {
     const t = imagenetTensor(new Uint8Array([255, 255, 255]), 1, 1);
     expect(t[0]).toBeCloseTo((1 - 0.485) / 0.229, 5);
     expect(t[2]).toBeCloseTo((1 - 0.406) / 0.225, 5);
+  });
+
+  test('sharpness is 0 for a flat image and higher for crisp edges than for a blurred copy (T-147)', () => {
+    const flat: RgbaImage = { width: 32, height: 32, data: new Uint8Array(32 * 32 * 4).fill(120) };
+    expect(sharpness(flat)).toBe(0);
+
+    const sharpData = new Uint8Array(64 * 64 * 4);
+    const blurryData = new Uint8Array(64 * 64 * 4);
+    for (let y = 0; y < 64; y++) {
+      for (let x = 0; x < 64; x++) {
+        const i = (y * 64 + x) * 4;
+        const vSharp = ((Math.floor(x / 4) + Math.floor(y / 4)) % 2) * 255;
+        const vBlur = Math.round(128 + 20 * Math.sin(x / 8) * Math.cos(y / 8));
+        sharpData[i] = sharpData[i + 1] = sharpData[i + 2] = vSharp;
+        sharpData[i + 3] = 255;
+        blurryData[i] = blurryData[i + 1] = blurryData[i + 2] = vBlur;
+        blurryData[i + 3] = 255;
+      }
+    }
+    const sSharp = sharpness({ width: 64, height: 64, data: sharpData });
+    const sBlur = sharpness({ width: 64, height: 64, data: blurryData });
+    expect(sSharp).toBeGreaterThan(sBlur * 10);
   });
 });

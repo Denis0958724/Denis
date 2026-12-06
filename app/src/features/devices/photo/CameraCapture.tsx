@@ -3,7 +3,7 @@
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import { useEffect, useRef, useState } from 'react';
-import { Linking, Platform, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import { Image, Linking, Platform, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
@@ -15,7 +15,9 @@ import type { Rect } from '@/ml/types';
 import { useTheme } from '@/theme/ThemeProvider';
 import { darkColors, lightColors, radius, space } from '@/theme/tokens';
 
+import { discardPhoto } from './discard';
 import { frameToPhoto, guideFrame } from './result';
+import { SERIES_MAX, seriesStep } from './seriesState';
 
 export interface CapturedPhoto {
   uri: string;
@@ -25,6 +27,10 @@ export interface CapturedPhoto {
 
 export interface CameraCaptureProps {
   onPhoto: (photo: CapturedPhoto) => void;
+  /** Called with 1..5 frames when `series` is enabled (T-147). */
+  onSeries?: (photos: CapturedPhoto[]) => void;
+  /** Capture a series of 3-5 photos from different angles to improve device-type accuracy (T-147). */
+  series?: boolean;
 }
 
 /** Opens the system gallery. Resolves to null when the user cancels. */
@@ -34,7 +40,21 @@ export async function pickFromGallery(): Promise<CapturedPhoto | null> {
   return { uri: result.assets[0].uri };
 }
 
-export function CameraCapture({ onPhoto }: CameraCaptureProps) {
+/** Opens the system gallery allowing 1..SERIES_MAX images for multi-frame recognition (T-147). */
+export async function pickSeriesFromGallery(): Promise<CapturedPhoto[]> {
+  const result = await ImagePicker.launchImageLibraryAsync({
+    mediaTypes: ['images'],
+    quality: 0.9,
+    exif: false,
+    allowsEditing: false,
+    allowsMultipleSelection: true,
+    selectionLimit: SERIES_MAX,
+  });
+  if (result.canceled || result.assets.length === 0) return [];
+  return result.assets.slice(0, SERIES_MAX).map((a) => ({ uri: a.uri }));
+}
+
+export function CameraCapture({ onPhoto, onSeries, series = false }: CameraCaptureProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [permission, requestPermission] = useCameraPermissions();
@@ -42,7 +62,36 @@ export function CameraCapture({ onPhoto }: CameraCaptureProps) {
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [view, setView] = useState<{ width: number; height: number } | null>(null);
+  const [frames, setFrames] = useState<CapturedPhoto[]>([]);
+  const framesRef = useRef<CapturedPhoto[]>([]);
   const camera = useRef<CameraView>(null);
+
+  // Free unsubmitted series frames if the user leaves the camera before pressing "Готово".
+  useEffect(
+    () => () => {
+      for (const f of framesRef.current) discardPhoto(f.uri);
+      framesRef.current = [];
+    },
+    [],
+  );
+
+  const commitSeries = (photos: CapturedPhoto[]) => {
+    framesRef.current = [];
+    setFrames([]);
+    if (photos.length === 1 && !onSeries) {
+      onPhoto(photos[0]);
+    } else if (onSeries) {
+      onSeries(photos);
+    } else if (photos.length > 0) {
+      onPhoto(photos[0]);
+    }
+  };
+
+  const resetSeries = () => {
+    for (const f of framesRef.current) discardPhoto(f.uri);
+    framesRef.current = [];
+    setFrames([]);
+  };
 
   // Web without any camera: go straight to the file picker, as the task asks.
   const [webHasCamera, setWebHasCamera] = useState<boolean | null>(Platform.OS === 'web' ? null : true);
@@ -54,6 +103,13 @@ export function CameraCapture({ onPhoto }: CameraCaptureProps) {
   }, []);
 
   const gallery = async () => {
+    if (series) {
+      const picked = await pickSeriesFromGallery();
+      if (picked.length === 0) return;
+      const combined = [...framesRef.current, ...picked].slice(0, SERIES_MAX);
+      commitSeries(combined);
+      return;
+    }
     const photo = await pickFromGallery();
     if (photo) onPhoto(photo);
   };
@@ -63,7 +119,19 @@ export function CameraCapture({ onPhoto }: CameraCaptureProps) {
     setBusy(true);
     try {
       const pic = await camera.current.takePictureAsync({ quality: 0.85, exif: false, shutterSound: false });
-      if (pic) onPhoto({ uri: pic.uri, frame: frameToPhoto(view, guideFrame(view), pic) });
+      if (!pic) return;
+      const captured: CapturedPhoto = { uri: pic.uri, frame: frameToPhoto(view, guideFrame(view), pic) };
+      if (!series) {
+        onPhoto(captured);
+        return;
+      }
+      const next = [...framesRef.current, captured];
+      if (next.length >= SERIES_MAX) {
+        commitSeries(next);
+      } else {
+        framesRef.current = next;
+        setFrames(next);
+      }
     } catch {
       setCameraFailed(true);
     } finally {
@@ -86,7 +154,7 @@ export function CameraCapture({ onPhoto }: CameraCaptureProps) {
     return (
       <Card>
         <Text variant="h3">{t('device.photo.noCameraTitle')}</Text>
-        <Text tone="text2">{t('device.photo.noCameraBody')}</Text>
+        <Text tone="text2">{t(series ? 'device.photo.noCameraBodySeries' : 'device.photo.noCameraBody')}</Text>
         <Button label={t('device.photo.gallery')} onPress={gallery} style={styles.start} />
       </Card>
     );
@@ -113,6 +181,15 @@ export function CameraCapture({ onPhoto }: CameraCaptureProps) {
   }
 
   const frame = view ? guideFrame(view) : null;
+  const step = seriesStep(frames.length);
+  const hintText = !series
+    ? t('device.photo.aimHint')
+    : step.count === 0
+      ? t('device.photo.seriesHint')
+      : step.ready
+        ? t('device.photo.seriesReady', { count: step.count, max: step.max })
+        : t('device.photo.seriesProgress', { count: step.count, target: step.target });
+
   return (
     <View style={styles.wrap}>
       <View
@@ -137,20 +214,60 @@ export function CameraCapture({ onPhoto }: CameraCaptureProps) {
           </View>
         ) : null}
       </View>
-      <Text tone="text2" align="center">
-        {t('device.photo.aimHint')}
+      <Text tone="text2" align="center" style={styles.tabular}>
+        {hintText}
       </Text>
-      <View style={styles.actions}>
-        <Button
-          label={t('device.photo.shoot')}
-          onPress={shoot}
-          disabled={!ready || !view}
-          busy={busy}
-          icon={<Icon name="camera" size={20} color={colors.onPrimary} />}
-          style={styles.grow}
-        />
-        {galleryButton}
-      </View>
+      {series && frames.length > 0 ? (
+        <View style={styles.strip}>
+          {frames.map((f, i) => (
+            <Image
+              key={`${f.uri}-${i}`}
+              source={{ uri: f.uri }}
+              style={[styles.thumb, { borderColor: colors.border }]}
+              resizeMode="cover"
+              accessibilityIgnoresInvertColors
+            />
+          ))}
+        </View>
+      ) : null}
+      {series && step.ready ? (
+        <View style={styles.actions}>
+          <Button label={t('common.done')} onPress={() => commitSeries(frames)} style={styles.grow} />
+          <Button
+            label={t('device.photo.addFrame')}
+            variant="secondary"
+            onPress={shoot}
+            disabled={!ready || !view}
+            busy={busy}
+          />
+          <Button label={t('device.photo.resetSeries')} variant="text" onPress={resetSeries} />
+        </View>
+      ) : series && step.canFinishEarly ? (
+        <View style={styles.actions}>
+          <Button
+            label={t('device.photo.shootNext', { next: step.nextNumber, target: step.target })}
+            onPress={shoot}
+            disabled={!ready || !view}
+            busy={busy}
+            icon={<Icon name="camera" size={20} color={colors.onPrimary} />}
+            style={styles.grow}
+          />
+          <Button label={t('device.photo.finishNow')} variant="secondary" onPress={() => commitSeries(frames)} />
+          <Button label={t('device.photo.resetSeries')} variant="text" onPress={resetSeries} />
+        </View>
+      ) : (
+        <View style={styles.actions}>
+          <Button
+            label={t('device.photo.shoot')}
+            onPress={shoot}
+            disabled={!ready || !view}
+            busy={busy}
+            icon={<Icon name="camera" size={20} color={colors.onPrimary} />}
+            style={styles.grow}
+          />
+          {galleryButton}
+        </View>
+      )}
     </View>
   );
 }
@@ -160,7 +277,10 @@ const styles = StyleSheet.create({
   preview: { width: '100%', aspectRatio: 3 / 4, maxHeight: 520, borderRadius: radius.card, overflow: 'hidden', borderWidth: 1 },
   frame: { position: 'absolute', borderWidth: 2, borderRadius: radius.sm },
   frameInner: { flex: 1, borderWidth: 1, borderRadius: radius.sm },
-  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
+  strip: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, justifyContent: 'center' },
+  thumb: { width: 52, height: 52, borderRadius: radius.sm, borderWidth: 1 },
+  tabular: { fontVariant: ['tabular-nums'] },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, alignItems: 'center' },
   grow: { flexGrow: 1 },
   start: { alignSelf: 'flex-start' },
 });

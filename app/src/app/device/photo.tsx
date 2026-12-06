@@ -30,6 +30,7 @@ import {
   type ChargeView,
   type PhotoOutcome,
 } from '@/features/devices/photo/result';
+import { pickBestChargeFrame } from '@/features/devices/photo/seriesState';
 import { catalog } from '@/features/devices/presets';
 import { sampleFromLevelChange, useReadings } from '@/features/devices/readings';
 import { useDevices } from '@/features/devices/store';
@@ -41,12 +42,14 @@ import { radius, space } from '@/theme/tokens';
 
 type Phase =
   | { name: 'capture' }
-  | { name: 'working'; uri: string }
+  | { name: 'working'; uri: string; count: number }
   | {
       name: 'result';
       outcome: PhotoOutcome;
       reading: ChargeReading | null;
       guess: DeviceGuess | null;
+      /** How many sharp frames were averaged for the device type (T-147), when > 1. */
+      framesUsed?: number;
       /** The photo, kept only while this screen is open so the user can send it to the server (T-018c). */
       uri: string | null;
       frame?: Rect;
@@ -138,7 +141,11 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
       : null,
   );
   const available = devState ? true : recognizer.available;
-  const pending = useRef<string | null>(null);
+  const pending = useRef<string[]>([]);
+  const discardPending = () => {
+    for (const u of pending.current) discardPhoto(u);
+    pending.current = [];
+  };
   // The device as it was when the screen opened, and the reading this screen last saved. Every save here
   // measures from the original state and replaces the previous one, so a retake or a correction leaves exactly
   // one reading for the personal estimates (T-019), with the level the user ended up with.
@@ -150,15 +157,9 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   // Remounts the sheet so it starts from a new reading (after the server answered).
   const [sheetKey, setSheetKey] = useState(0);
 
-  // The photo is kept only while this screen is open (for "Розпізнати на сервері") and deleted when the user
-  // leaves it, retakes it, or recognition finishes on an existing device and nothing is left to ask.
-  useEffect(
-    () => () => {
-      discardPhoto(pending.current);
-      pending.current = null;
-    },
-    [],
-  );
+  // The photos are kept only while this screen is open (for "Розпізнати на сервері") and deleted when the user
+  // leaves it, retakes them, or recognition finishes on an existing device and nothing is left to ask.
+  useEffect(() => () => discardPending(), []);
 
   const back = () => (router.canGoBack() ? router.back() : router.replace('/devices'));
   const kindName = (k: DeviceKind) => t(`device.kind.${k}`);
@@ -168,7 +169,13 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const knownLeds = existing?.catalogId ? (catalog.find((c) => c.id === existing.catalogId)?.leds ?? undefined) : undefined;
 
   /** Shows a recognition result and applies the rules of 02_ДИЗАЙН.md 6.3 (sheet, auto-save, type choice). */
-  const showResult = (guess: DeviceGuess | null, reading: ChargeReading | null, uri: string | null, frame?: Rect) => {
+  const showResult = (
+    guess: DeviceGuess | null,
+    reading: ChargeReading | null,
+    uri: string | null,
+    frame?: Rect,
+    framesUsed?: number,
+  ) => {
     const outcome = photoOutcome(guess, reading, Boolean(existing));
     setKind(initialKind(outcome));
     setConfirmed(null);
@@ -181,20 +188,43 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
     } else {
       setAutoSaved(null);
     }
-    setPhase({ name: 'result', outcome, reading, guess, uri, frame });
+    setPhase({ name: 'result', outcome, reading, guess, framesUsed, uri, frame });
   };
 
-  const recognize = async ({ uri, frame }: CapturedPhoto) => {
-    discardPhoto(pending.current);
-    pending.current = uri;
+  const recognizeSeries = async (photos: CapturedPhoto[]) => {
+    if (photos.length === 0) return;
+    discardPending();
+    pending.current = photos.map((p) => p.uri);
     setServerMessage(null);
-    setPhase({ name: 'working', uri });
+    setPhase({ name: 'working', uri: photos[0].uri, count: photos.length });
     // Without on-device models (the native build, or none shipped yet) the photo goes straight to the sheet,
     // where the user can still send it to the server on purpose.
-    const guess = existing || !available ? null : await recognizer.device(uri);
-    const reading = available ? await recognizer.charge(uri, frame, knownLeds) : null;
-    showResult(guess, reading, uri, frame);
+    let guess: DeviceGuess | null = null;
+    let framesUsed: number | undefined;
+    if (!existing && available) {
+      if (photos.length > 1) {
+        const multi = await recognizer.deviceFrames(photos.map((p) => p.uri));
+        if (multi) {
+          guess = multi;
+          framesUsed = multi.framesUsed;
+        }
+      } else {
+        guess = await recognizer.device(photos[0].uri);
+      }
+    }
+    const readings: (ChargeReading | null)[] = [];
+    if (available) {
+      for (const photo of photos) {
+        const r = await recognizer.charge(photo.uri, photo.frame, knownLeds);
+        readings.push(r);
+        if (isSureCharge(r)) break;
+      }
+    }
+    const best = pickBestChargeFrame(photos, readings);
+    showResult(guess, best.reading, best.frame.uri, best.frame.frame, framesUsed);
   };
+
+  const recognize = (photo: CapturedPhoto) => recognizeSeries([photo]);
 
   // "Розпізнати на сервері": the only place the photo leaves the device (OBJECT j2f6, docs/PRIVACY.md).
   const recognizeOnServer = async () => {
@@ -259,8 +289,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   };
 
   const retry = () => {
-    discardPhoto(pending.current);
-    pending.current = null;
+    discardPending();
     setKind(null);
     setConfirmed(null);
     setAutoSaved(null);
@@ -285,11 +314,13 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
       ) : phase.name === 'capture' ? (
         // Also without on-device models: the photo then goes to the "Вкажіть заряд" sheet, where the user can
         // send it to the server on purpose or just say what the indicator shows (Denis, 6.3; T-018c).
-        <CameraCapture onPhoto={recognize} />
+        <CameraCapture onPhoto={recognize} onSeries={recognizeSeries} series={!existing} />
       ) : phase.name === 'working' ? (
         <Card accessibilityLabel={t('device.photo.working')}>
           <Image source={{ uri: phase.uri }} style={styles.thumb} resizeMode="cover" accessibilityIgnoresInvertColors />
-          <Text tone="text2">{t('device.photo.working')}</Text>
+          <Text tone="text2">
+            {phase.count > 1 ? t('device.photo.workingSeries', { count: phase.count }) : t('device.photo.working')}
+          </Text>
           <Skeleton height={24} width="70%" />
           <Skeleton height={18} width="45%" />
         </Card>
@@ -318,6 +349,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
           outcome={
             confirmed && phase.outcome.status !== 'failed' ? { ...phase.outcome, charge: confirmed.charge } : phase.outcome
           }
+          framesUsed={phase.framesUsed}
           kind={kind}
           onKind={setKind}
           kindName={kindName}
@@ -341,6 +373,7 @@ function chargeLabel(t: TFunction, charge: ChargeView, lang: 'uk' | 'en'): strin
 
 interface ResultProps {
   outcome: PhotoOutcome;
+  framesUsed?: number;
   kind: DeviceKind | null;
   onKind: (kind: DeviceKind) => void;
   kindName: (kind: DeviceKind) => string;
@@ -354,7 +387,7 @@ interface ResultProps {
   server?: ServerAction;
 }
 
-function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRetry, onFix, server }: ResultProps) {
+function Result({ outcome, framesUsed, kind, onKind, kindName, lang, onNext, onManual, onRetry, onFix, server }: ResultProps) {
   const { t } = useTranslation();
   const retryButton = <Button label={t('device.photo.retry')} variant="text" onPress={onRetry} />;
   // A quiet link, not a button that asks for attention: the result is usually right (Denis, 6.3).
@@ -414,6 +447,11 @@ function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRet
       <Text variant="h2" role="heading">
         {heading}
       </Text>
+      {framesUsed && framesUsed > 1 ? (
+        <Text variant="caption" tone="text2">
+          {t('device.photo.framesUsed', { count: framesUsed })}
+        </Text>
+      ) : null}
       {likely ? <Text tone="text2">{t('device.photo.likelyHint')}</Text> : null}
       {outcome.status === 'unsure' && chargeText ? <Text tone="text2">{t('device.photo.chargeLine', { level: chargeText })}</Text> : null}
       {rangeHint}

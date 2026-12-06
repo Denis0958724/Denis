@@ -69,9 +69,26 @@ export function ledPercent(lit: number, total: number): ChargeReading['percent']
 }
 
 export function deviceGuessFromLogits(logits: ArrayLike<number>, threshold: number, classes?: string[]): DeviceGuess {
+  return deviceGuessFromProbs(softmax(logits), threshold, classes);
+}
+
+/** The guess from class probabilities (one frame's softmax, or the average over several frames). */
+export function deviceGuessFromProbs(p: readonly number[], threshold: number, classes?: string[]): DeviceGuess {
   const names = (classes ?? DEVICE_KINDS) as DeviceKind[];
-  const p = softmax(logits);
   const order = p.map((v, i) => [v, i] as const).sort((a, b) => b[0] - a[0]);
   const top3 = order.slice(0, 3).map(([v, i]) => ({ kind: names[i], confidence: v }));
   return { kind: top3[0].kind, confidence: top3[0].confidence, top3, accepted: top3[0].confidence >= threshold };
+}
+
+/**
+ * Class probabilities averaged over the frames of one device (T-147). The plain mean, not the product: on the
+ * clean D1 test split with three views per photo the product made 17.5 % of answers confidently wrong, the
+ * mean 2.9 % (one frame: 3.8 %), while on Denis's photos the mean of three frames puts the right type first in
+ * 98 % of cases (one frame: 81 %).
+ */
+export function averageProbs(frames: readonly (readonly number[])[]): number[] {
+  if (frames.length === 0) return [];
+  const out = new Array<number>(frames[0].length).fill(0);
+  for (const p of frames) for (let i = 0; i < out.length; i++) out[i] += p[i] / frames.length;
+  return out;
 }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { loadImage } from './image';
-import { readCharge, recognitionAvailable, recognizeDevice } from './recognize';
+import { readCharge, recognitionAvailable, recognizeDevice, recognizeDeviceFrames } from './recognize';
 // Explicit server recognition only: the photo leaves the device solely when the user presses
 // the server recognition button in the manual input dialog (chat OBJECT claude-j2f6, 20:34).
 import { inferChargeOnServer, inferDeviceOnServer } from './serverFallback';
@@ -15,6 +15,8 @@ export interface Recognizer {
   busy: boolean;
   /** Device type from a photo of the whole device. */
   device(uri: string): Promise<DeviceGuess | null>;
+  /** Device type from several photos of the same device: blurred ones dropped, the rest averaged (T-147). */
+  deviceFrames(uris: string[]): Promise<(DeviceGuess & { framesUsed: number }) | null>;
   /** Charge from the part of the photo inside the guide frame (source pixels). */
   charge(uri: string, frame?: Rect, knownTotal?: number): Promise<ChargeReading | null>;
   /** Device type via POST /v1/infer/device. Rethrows ServerInferError: the dialog shows the reason. */
@@ -54,6 +56,12 @@ export function useRecognizer(): Recognizer {
     [guard],
   );
 
+  const deviceFrames = useCallback(
+    (uris: string[]) =>
+      guard(async () => recognizeDeviceFrames(await Promise.all(uris.map((u) => loadImage(u, 640))))),
+    [guard],
+  );
+
   const charge = useCallback(
     (uri: string, frame?: Rect, knownTotal?: number) =>
       guard(async () => readCharge(await loadImage(uri, 480, frame), knownTotal)),
@@ -80,5 +88,5 @@ export function useRecognizer(): Recognizer {
     [guardThrow],
   );
 
-  return { available, busy, device, charge, deviceOnServer, chargeOnServer };
+  return { available, busy, device, deviceFrames, charge, deviceOnServer, chargeOnServer };
 }

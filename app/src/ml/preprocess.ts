@@ -177,6 +177,33 @@ export function imagenetTensor(rgb: Uint8Array, h: number, w: number): Float32Ar
   return out;
 }
 
+/**
+ * Sharpness of a frame: variance of the 4-neighbour Laplacian of its luma, on a copy whose long side is at
+ * most `side` px (so the number does not depend on the camera resolution). A motion-blurred frame scores far
+ * below a sharp one of the same scene; used to drop blurred frames of a series (T-147).
+ */
+export function sharpness(img: RgbaImage, side = 160): number {
+  const s = Math.min(1, side / Math.max(img.width, img.height));
+  const w = Math.max(3, Math.round(img.width * s));
+  const h = Math.max(3, Math.round(img.height * s));
+  const g = resize(toGray(img), img.width, img.height, 1, w, h);
+  let sum = 0;
+  let sumSq = 0;
+  let n = 0;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const lap = g[i - 1] + g[i + 1] + g[i - w] + g[i + w] - 4 * g[i];
+      sum += lap;
+      sumSq += lap * lap;
+      n++;
+    }
+  }
+  if (n === 0) return 0;
+  const mean = sum / n;
+  return sumSq / n - mean * mean;
+}
+
 /** torchvision Resize(size) on the short side followed by CenterCrop(size). Returns packed RGB. */
 export function resizeShortCenterCrop(img: RgbaImage, size: number): Uint8Array {
   const rgb = toRgb(img);

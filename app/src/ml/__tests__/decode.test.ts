@@ -1,4 +1,4 @@
-import { ctcGreedy, deviceGuessFromLogits, ledPercent, parsePercent, softmax } from '../decode';
+import { averageProbs, ctcGreedy, deviceGuessFromLogits, deviceGuessFromProbs, ledPercent, parsePercent, softmax } from '../decode';
 
 const CHARSET = '0123456789%.:-';
 
@@ -63,5 +63,31 @@ describe('deviceGuessFromLogits', () => {
     expect(g.top3.map((x) => x.kind)).toEqual(['power_station', 'other', 'powerbank']);
     expect(g.accepted).toBe(g.confidence >= 0.8);
     expect(softmax(logits).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 6);
+  });
+});
+
+describe('averageProbs & deviceGuessFromProbs (T-147)', () => {
+  test('empty list returns empty array', () => {
+    expect(averageProbs([])).toEqual([]);
+  });
+
+  test('averages probabilities across frames element-wise', () => {
+    const avg = averageProbs([
+      [0.6, 0.3, 0.1],
+      [0.8, 0.1, 0.1],
+      [0.4, 0.5, 0.1],
+    ]);
+    expect(avg[0]).toBeCloseTo(0.6, 6);
+    expect(avg[1]).toBeCloseTo(0.3, 6);
+    expect(avg[2]).toBeCloseTo(0.1, 6);
+  });
+
+  test('deviceGuessFromProbs uses the averaged probabilities and threshold', () => {
+    const p = [0.72, 0.15, 0.05, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01];
+    const g = deviceGuessFromProbs(p, 0.65);
+    expect(g.kind).toBe('powerbank');
+    expect(g.confidence).toBeCloseTo(0.72, 6);
+    expect(g.accepted).toBe(true);
+    expect(g.top3.map((x) => x.kind)).toEqual(['powerbank', 'power_station', 'laptop']);
   });
 });
