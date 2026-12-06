@@ -18,12 +18,18 @@ export function usePressFeedback(disabled = false) {
   const animation = useRef<Animated.CompositeAnimation | null>(null);
   const [focused, setFocused] = useState(false);
 
+  const reset = useCallback(() => {
+    animation.current?.stop();
+    animation.current = null;
+    scale.setValue(1);
+  }, [scale]);
+
   const animateTo = useCallback(
     (pressed: boolean) => {
       animation.current?.stop();
       const target = pressScaleTarget(pressed, reducedMotion);
       if (duration <= 0) {
-        scale.setValue(1);
+        reset();
         return;
       }
       animation.current = Animated.timing(scale, {
@@ -34,21 +40,27 @@ export function usePressFeedback(disabled = false) {
       });
       animation.current.start();
     },
-    [duration, reducedMotion, scale],
+    [duration, reducedMotion, reset, scale],
   );
 
   useEffect(() => () => animation.current?.stop(), []);
 
   useEffect(() => {
-    if (disabled) animateTo(false);
-  }, [animateTo, disabled]);
+    if (disabled) reset();
+  }, [disabled, reset]);
+
+  useEffect(() => {
+    if (reducedMotion) reset();
+  }, [reducedMotion, reset]);
 
   const onPressIn: NonNullable<PressableProps['onPressIn']> = () => {
-    if (!disabled) animateTo(true);
+    if (disabled) reset();
+    else animateTo(true);
   };
 
   const onPressOut: NonNullable<PressableProps['onPressOut']> = () => {
-    animateTo(false);
+    if (disabled) reset();
+    else animateTo(false);
   };
 
   const onFocus: NonNullable<PressableProps['onFocus']> = () => {
