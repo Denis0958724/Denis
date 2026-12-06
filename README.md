@@ -190,9 +190,11 @@ cd ml
 .venv\Scripts\python.exe -m tests.acceptance_synth_charge
 ```
 
-## Deploying the server with Docker / Hugging Face Spaces
+## Deploying the server with Docker
 
-The backend container in [server/Dockerfile](server/Dockerfile) runs as non-root `uid 1000`, listens on `PORT` (default `7860` for Hugging Face Spaces), bundles the pure-Python `outage_text` Model 4 weights (~1.25 MB, zero extra ML packages), starts with background schedule polling enabled (`SVITLO_SCHEDULER=1`), and disables HTTP access logging.
+**Live server:** the public API runs at https://svitlo-planer.onrender.com (health check `/v1/health`) on Render's free plan, built from [server/Dockerfile](server/Dockerfile) with `INSTALL_INFER=1`. On that plan the server sleeps after 15 minutes without requests, so the first request after a pause can take up to about a minute, and its disk is temporary (see the storage note below).
+
+The backend container in [server/Dockerfile](server/Dockerfile) runs as non-root `uid 1000`, listens on `PORT` (default `7860`; hosts such as Render set their own), bundles the pure-Python `outage_text` Model 4 weights (~1.25 MB, zero extra ML packages), starts with background schedule polling enabled (`SVITLO_SCHEDULER=1`), and disables HTTP access logging.
 
 ```bash
 # Build lean default image from the repository root (/v1/infer/* responds 503)
@@ -207,7 +209,7 @@ docker run --rm -p 7860:7860 \
   svitlo-server
 ```
 
-**Storage and persistence note:** If `SVITLO_DB` is not explicitly set, the container automatically stores SQLite at `/data/svitlo.db` when a writable `/data` mount is present, and otherwise falls back to `/tmp/svitlo/svitlo.db`. On Hugging Face Spaces free tier (without paid Persistent Storage mounted at `/data`), `/tmp` is ephemeral and wiped on restart or sleep: schedule caches repopulate automatically on startup via `SVITLO_SCHEDULER=1`, but stored push subscriptions and recent crowd reports are cleared on restart unless persistent `/data` storage (or `-v svitlo-data:/data`) is attached or clients periodically re-register push subscriptions.
+**Storage and persistence note:** If `SVITLO_DB` is not explicitly set, the container automatically stores SQLite at `/data/svitlo.db` when a writable `/data` mount is present, and otherwise falls back to `/tmp/svitlo/svitlo.db`. On a host without persistent storage mounted at `/data` (such as Render's free plan), `/tmp` is ephemeral and wiped on restart or sleep: schedule caches repopulate automatically on startup via `SVITLO_SCHEDULER=1`, but stored push subscriptions and recent crowd reports are cleared on restart unless persistent `/data` storage (or `-v svitlo-data:/data`) is attached or clients periodically re-register push subscriptions.
 
 To enable Web Push or live air-raid alert status, pass `VAPID_PRIVATE_KEY`, `VAPID_PUBLIC_KEY`, `VAPID_SUBJECT`, and `ALERTS_IN_UA_TOKEN` as container secrets.
 

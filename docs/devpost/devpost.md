@@ -5,6 +5,8 @@
 **Demo video:** `<VIDEO_URL>`
 **Live demo:** `<DEMO_URL>`
 **Android build:** `<APK_URL>`
+**API server:** https://svitlo-planer.onrender.com (free hosting plan: the server sleeps after
+15 minutes without requests, so the first request after a pause can take up to about a minute)
 
 The four placeholders above are filled in by the project owner when the submission is created.
 Everything below is written from the state of the repository.
@@ -433,7 +435,7 @@ the models against held-out test splits that are never used for tuning.
 
 TypeScript, React Native, Expo, expo-router, Zustand, TanStack Query, expo-sqlite,
 expo-notifications, ONNX Runtime, Python, FastAPI, SQLite, APScheduler, PyTorch, scikit-learn,
-OpenCV, Hugging Face datasets, Wikimedia Commons API, Docker (prepared for Hugging Face Spaces).
+OpenCV, Hugging Face datasets, Wikimedia Commons API, Docker, Render (server hosting).
 
 ## Links to fill in before submitting
 
