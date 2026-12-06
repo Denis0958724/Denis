@@ -1,10 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 
 import { Text } from './Text';
 import { COMPACT_HEIGHT, hitBandStyle } from './touchArea';
+import { usePressFeedback } from './usePressFeedback';
 
 export interface Segment<T extends string> {
   value: T;
@@ -17,6 +18,50 @@ export interface SegmentedControlProps<T extends string> {
   value: T;
   onChange: (value: T) => void;
   accessibilityLabel: string;
+}
+
+function SegmentItem({
+  label,
+  selected,
+  disabled,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  disabled?: boolean;
+  onPress: () => void;
+}) {
+  const { colors } = useTheme();
+  const feedback = usePressFeedback(Boolean(disabled));
+
+  return (
+    <Pressable
+      role="tab"
+      aria-selected={selected}
+      aria-disabled={disabled}
+      disabled={disabled}
+      onPress={onPress}
+      onPressIn={feedback.onPressIn}
+      onPressOut={feedback.onPressOut}
+      onFocus={feedback.onFocus}
+      onBlur={feedback.onBlur}
+      style={[hitBandStyle, styles.hit]}
+    >
+      <Animated.View
+        style={[
+          styles.segment,
+          selected ? { backgroundColor: colors.surface, borderColor: colors.border } : null,
+          feedback.focused ? { borderColor: colors.text } : null,
+          disabled ? styles.disabled : null,
+          { transform: [{ scale: feedback.scale }] },
+        ]}
+      >
+        <Text variant={selected ? 'bodyStrong' : 'body'} tone={selected ? 'text' : 'text2'} numberOfLines={1}>
+          {label}
+        </Text>
+      </Animated.View>
+    </Pressable>
+  );
 }
 
 export function SegmentedControl<T extends string>({
@@ -32,35 +77,15 @@ export function SegmentedControl<T extends string>({
       accessibilityLabel={accessibilityLabel}
       style={[styles.track, { backgroundColor: colors.surface2, borderColor: colors.border }]}
     >
-      {segments.map((s) => {
-        const selected = s.value === value;
-        return (
-          <Pressable
-            key={s.value}
-            role="tab"
-            aria-selected={selected}
-            aria-disabled={s.disabled}
-            disabled={s.disabled}
-            onPress={() => onChange(s.value)}
-            style={[hitBandStyle, styles.hit]}
-          >
-            {({ focused }: { pressed: boolean; focused?: boolean }) => (
-              <View
-                style={[
-                  styles.segment,
-                  selected ? { backgroundColor: colors.surface, borderColor: colors.border } : null,
-                  focused ? { borderColor: colors.text } : null,
-                  s.disabled ? styles.disabled : null,
-                ]}
-              >
-                <Text variant={selected ? 'bodyStrong' : 'body'} tone={selected ? 'text' : 'text2'} numberOfLines={1}>
-                  {s.label}
-                </Text>
-              </View>
-            )}
-          </Pressable>
-        );
-      })}
+      {segments.map((s) => (
+        <SegmentItem
+          key={s.value}
+          label={s.label}
+          selected={s.value === value}
+          disabled={s.disabled}
+          onPress={() => onChange(s.value)}
+        />
+      ))}
     </View>
   );
 }

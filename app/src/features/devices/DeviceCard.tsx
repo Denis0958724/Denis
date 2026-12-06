@@ -1,10 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { deviceDisplayName } from '@/features/devices/displayName';
 
 import { ChargeBar } from '@/components/ui/ChargeBar';
 import { Text } from '@/components/ui/Text';
+import { usePressFeedback } from '@/components/ui/usePressFeedback';
 import type { Device, PlanForecast } from '@/domain/types';
 import type { Language } from '@/features/settings/store';
 import { formatDuration, formatPercent } from '@/i18n/format';
@@ -63,6 +64,7 @@ export function personalText(
 export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCardProps) {
   const { t } = useTranslation();
   const { colors, scheme } = useTheme();
+  const feedback = usePressFeedback();
   const hasBattery = (device.capacityWh ?? 0) > 0;
   const percent = formatPercent(device.level, lang);
   const line = forecastText((k, p) => t(k, p ?? {}), device, source, forecast, lang);
@@ -72,40 +74,48 @@ export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCa
   return (
     <Pressable
       onPress={onPress}
+      onPressIn={feedback.onPressIn}
+      onPressOut={feedback.onPressOut}
+      onFocus={feedback.onFocus}
+      onBlur={feedback.onBlur}
       role="button"
       accessibilityLabel={[deviceDisplayName(device, t), hasBattery ? percent : null, line, refined].filter(Boolean).join(', ')}
       accessibilityHint={t('device.editHint')}
-      style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => [
-        styles.card,
-        {
-          backgroundColor: pressed ? colors.surface2 : colors.surface,
-          borderColor: focused ? colors.text : scheme === 'dark' ? colors.border : 'transparent',
-        },
-        scheme === 'light' ? [styles.elevated, { shadowColor: colors.text }] : null,
-      ]}
     >
-      <View style={styles.head}>
-        <Icon name={deviceIcon[device.kind]} size={24} color={colors.text2} />
-        <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>
-          {deviceDisplayName(device, t)}
-        </Text>
-        {hasBattery ? (
-          <Text variant="bodyStrong" tabular>
-            {percent}
+      <Animated.View
+        style={[
+          styles.card,
+          {
+            backgroundColor: colors.surface,
+            borderColor: feedback.focused ? colors.text : scheme === 'dark' ? colors.border : 'transparent',
+            transform: [{ scale: feedback.scale }],
+          },
+          scheme === 'light' ? [styles.elevated, { shadowColor: colors.text }] : null,
+        ]}
+      >
+        <View style={styles.head}>
+          <Icon name={deviceIcon[device.kind]} size={24} color={colors.text2} />
+          <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>
+            {deviceDisplayName(device, t)}
+          </Text>
+          {hasBattery ? (
+            <Text variant="bodyStrong" tabular>
+              {percent}
+            </Text>
+          ) : null}
+        </View>
+        {hasBattery ? <ChargeBar level={device.level} accessibilityLabel={percent} /> : null}
+        {line || estimate ? (
+          <Text variant="caption" tone="text2" tabular>
+            {[line, estimate ? t('device.estimated') : null].filter(Boolean).join(' · ')}
           </Text>
         ) : null}
-      </View>
-      {hasBattery ? <ChargeBar level={device.level} accessibilityLabel={percent} /> : null}
-      {line || estimate ? (
-        <Text variant="caption" tone="text2" tabular>
-          {[line, estimate ? t('device.estimated') : null].filter(Boolean).join(' · ')}
-        </Text>
-      ) : null}
-      {refined ? (
-        <Text variant="caption" tone="text2" tabular>
-          {refined}
-        </Text>
-      ) : null}
+        {refined ? (
+          <Text variant="caption" tone="text2" tabular>
+            {refined}
+          </Text>
+        ) : null}
+      </Animated.View>
     </Pressable>
   );
 }

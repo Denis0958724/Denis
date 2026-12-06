@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space } from '@/theme/tokens';
 
 import { Text } from './Text';
 import { COMPACT_HEIGHT, hitBandStyle } from './touchArea';
+import { usePressFeedback } from './usePressFeedback';
 
 export interface ChipProps {
   label: string;
@@ -22,32 +23,36 @@ export interface ChipProps {
 
 export function Chip({ label, selected = false, onPress, icon, accessibilityLabel, role = 'radio', lines = 1 }: ChipProps) {
   const { colors } = useTheme();
+  const feedback = usePressFeedback();
   return (
     <Pressable
       onPress={onPress}
+      onPressIn={feedback.onPressIn}
+      onPressOut={feedback.onPressOut}
+      onFocus={feedback.onFocus}
+      onBlur={feedback.onBlur}
       role={role}
       aria-checked={role === 'button' ? undefined : selected}
       accessibilityLabel={accessibilityLabel ?? label}
       style={[hitBandStyle, styles.hit]}
     >
-      {({ focused }: { pressed: boolean; focused?: boolean }) => (
-        <View
-          style={[
-            styles.chip,
-            {
-              backgroundColor: selected ? colors.primary : colors.surface,
-              borderColor: focused ? colors.text : selected ? colors.primary : colors.border,
-            },
-          ]}
-        >
-          <View style={styles.row}>
-            {icon}
-            <Text variant="bodyStrong" tone={selected ? 'onPrimary' : 'text'} numberOfLines={lines} style={styles.label}>
-              {label}
-            </Text>
-          </View>
+      <Animated.View
+        style={[
+          styles.chip,
+          {
+            backgroundColor: selected ? colors.primary : colors.surface,
+            borderColor: feedback.focused ? colors.text : selected ? colors.primary : colors.border,
+            transform: [{ scale: feedback.scale }],
+          },
+        ]}
+      >
+        <View style={styles.row}>
+          {icon}
+          <Text variant="bodyStrong" tone={selected ? 'onPrimary' : 'text'} numberOfLines={lines} style={styles.label}>
+            {label}
+          </Text>
         </View>
-      )}
+      </Animated.View>
     </Pressable>
   );
 }
