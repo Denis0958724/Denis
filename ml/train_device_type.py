@@ -98,9 +98,77 @@ class LowLight(nn.Module):
         return x.clamp(0, 1)
 
 
-def transforms(size: int, train: bool):
+class MotionBlur(nn.Module):
+    """Hand shake or a moving camera: straight-line blur at a random angle (T-140 v2). Float tensors 0..1."""
+
+    def __init__(self, p: float = 0.25, k_min: int = 5, k_max: int = 13):
+        super().__init__()
+        self.p, self.k_min, self.k_max = p, k_min, k_max
+
+    def forward(self, x):
+        if torch.rand(1).item() > self.p:
+            return x
+        k = int(torch.randint(self.k_min, self.k_max + 1, (1,)).item()) | 1  # odd kernel size
+        c = k // 2
+        angle = float(torch.rand(1).item()) * float(np.pi)
+        kernel = torch.zeros(k, k)
+        for t in torch.linspace(-c, c, steps=4 * k).tolist():
+            kernel[round(c + t * float(np.sin(angle))), round(c + t * float(np.cos(angle)))] = 1.0
+        kernel = (kernel / kernel.sum()).to(x.dtype)
+        w = kernel.expand(x.shape[0], 1, k, k).contiguous()
+        return F.conv2d(x.unsqueeze(0), w, padding=c, groups=x.shape[0]).squeeze(0)
+
+
+class Overexpose(nn.Module):
+    """Flash or a bright window: highlights blown out (T-140 v2)."""
+
+    def __init__(self, p: float = 0.15):
+        super().__init__()
+        self.p = p
+
+    def forward(self, x):
+        if torch.rand(1).item() > self.p:
+            return x
+        return (x * torch.empty(1).uniform_(1.3, 2.2)).clamp(0, 1)
+
+
+class SmallObject(nn.Module):
+    """Device small in the frame: shrink the photo onto a flat random background (T-140 v2)."""
+
+    def __init__(self, p: float = 0.2, size: int = 224, scale: tuple[float, float] = (0.4, 0.7)):
+        super().__init__()
+        self.p, self.size, self.scale = p, size, scale
+
+    def forward(self, x):
+        if torch.rand(1).item() > self.p:
+            return x
+        s = float(torch.empty(1).uniform_(*self.scale).item())
+        n = max(8, int(self.size * s))
+        small = F.interpolate(x.unsqueeze(0), size=(n, n), mode="bilinear", align_corners=False, antialias=True)
+        out = (torch.rand(x.shape[0], 1, 1) * 0.6 + 0.2).expand(x.shape[0], self.size, self.size).clone()
+        oy = int(torch.randint(0, self.size - n + 1, (1,)).item())
+        ox = int(torch.randint(0, self.size - n + 1, (1,)).item())
+        out[:, oy:oy + n, ox:ox + n] = small.squeeze(0)
+        return out
+
+
+class GaussNoise(nn.Module):
+    """Sensor grain on an ordinary photo, not only in the dark (T-140 v2). Float tensors 0..1."""
+
+    def __init__(self, p: float = 0.2):
+        super().__init__()
+        self.p = p
+
+    def forward(self, x):
+        if torch.rand(1).item() > self.p:
+            return x
+        sigma = float(torch.empty(1).uniform_(0.01, 0.05).item())
+        return (x + torch.randn_like(x) * sigma).clamp(0, 1)
+
+
+def transforms(size: int, train: bool, v2: bool = False):
     if train:
-        return T.Compose([
+        steps = [
             T.ToImage(),
             T.RandomResizedCrop(size, scale=(0.35, 1.0), ratio=(0.7, 1.4), antialias=True),
             T.RandomHorizontalFlip(),
@@ -110,9 +178,14 @@ def transforms(size: int, train: bool):
             T.RandomApply([T.GaussianBlur(5, (0.1, 2.0))], p=0.2),
             T.ToDtype(torch.float32, scale=True),
             LowLight(0.2),
+        ]
+        if v2:  # T-140: shake, flash, far-away device, grain, partial occlusion
+            steps += [MotionBlur(0.25), Overexpose(0.15), SmallObject(0.2, size), GaussNoise(0.2)]
+        steps += [
             T.Normalize(MEAN, STD),
-            T.RandomErasing(p=0.2, scale=(0.02, 0.15)),
-        ])
+            T.RandomErasing(p=0.3 if v2 else 0.2, scale=(0.02, 0.2) if v2 else (0.02, 0.15)),
+        ]
+        return T.Compose(steps)
     return T.Compose([
         T.ToImage(),
         T.Resize(size, antialias=True),
@@ -122,14 +195,23 @@ def transforms(size: int, train: bool):
     ])
 
 
+def recompress(img_rgb: np.ndarray, quality: int) -> np.ndarray:
+    """JPEG round trip at a low quality, as messengers and sites deliver photos (T-140 v2)."""
+    ok, buf = cv2.imencode(".jpg", cv2.cvtColor(img_rgb, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, quality])
+    if not ok:
+        return img_rgb
+    return cv2.cvtColor(cv2.imdecode(buf, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
+
+
 class ManifestDataset(Dataset):
-    def __init__(self, rows, classes, side, tf):
+    def __init__(self, rows, classes, side, tf, jpeg_p: float = 0.0):
         self.items = []
         for r in rows:
             c = cached(ROOT / r["file"], side)
             if c is not None:
                 self.items.append((c, classes.index(r["class"]), r))
         self.tf = tf
+        self.jpeg_p = jpeg_p
 
     def __len__(self):
         return len(self.items)
@@ -137,6 +219,8 @@ class ManifestDataset(Dataset):
     def __getitem__(self, i):
         path, y, _ = self.items[i]
         img = read_rgb(path)
+        if self.jpeg_p > 0 and torch.rand(1).item() < self.jpeg_p:
+            img = recompress(img, int(torch.randint(30, 81, (1,)).item()))
         return self.tf(img), y
 
 
@@ -254,7 +338,9 @@ def main() -> None:
     counts = {s: dict(Counter(r["class"] for r in v)) for s, v in by_split.items()}
     log(event="data", **{s: len(v) for s, v in by_split.items()}, counts=counts)
     size, side = cfg["input"]["size"], cfg["data"]["cache_side"]
-    ds_tr = ManifestDataset(by_split["train"], classes, side, transforms(size, True))
+    v2 = cfg.get("augment", "v1") == "v2"  # T-140: non-ideal-photo augmentation, off by default
+    ds_tr = ManifestDataset(by_split["train"], classes, side, transforms(size, True, v2),
+                            jpeg_p=float(cfg["train"].get("jpeg_p", 0.0)))
     ds_va = ManifestDataset(by_split["val"], classes, side, transforms(size, False))
     ds_te = ManifestDataset(by_split["test"], classes, side, transforms(size, False))
     cc = Counter(y for _, y, _ in ds_tr.items)

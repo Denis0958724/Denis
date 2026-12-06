@@ -1,0 +1,29 @@
+# Model 1 v2 (T-140): same backbone, data and split rules as device_type.yaml;
+# only the training augmentation changes (non-ideal phone photos: shake, flash, far-away device,
+# grain, JPEG artefacts, partial occlusion). The v1 config and shipped device_type.onnx are untouched.
+name: device_type_v2
+seed: 20261203
+augment: v2                # v1 = as before, v2 = T-140 modules in ml/train_device_type.py
+classes: [powerbank, power_station, laptop, smartphone, tablet, router, ups, rechargeable_lamp, battery_12v, other]
+data:
+  manifests: [ml/datasets/device_type/manifest.csv, ml/datasets/device_type/manifest_hunter.csv]
+  cache_side: 320          # images are pre-resized once into data/device_type/_cache320/
+  workers: 4
+model:
+  arch: mobilenet_v3_large # same backbone as v1: the change under test is the data, not the network
+  dropout: 0.3
+input: {size: 224}
+train:
+  batch_size: 64
+  head_epochs: 3            # backbone frozen
+  epochs: 30                # full fine-tuning
+  lr_head: 0.003
+  lr: 0.0006
+  weight_decay: 0.02
+  label_smoothing: 0.1
+  balance_power: 0.5        # sampler weight = (1 / class_count) ** balance_power
+  amp: true
+  mixup_cutmix: 0.2         # probability of CutMix on a batch
+  jpeg_p: 0.3               # probability of a low-quality JPEG round trip per train image (v2 only)
+eval:
+  threshold_precision: 0.95 # pick the confidence threshold on val so accepted predictions reach this precision

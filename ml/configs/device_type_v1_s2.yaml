@@ -1,0 +1,26 @@
+# Model 1 v1 control, second seed (T-140): identical to device_type.yaml except the seed and run name.
+# Purpose: the same-seed control for device_type_v2_s2.yaml (augment v1, no JPEG round trip).
+name: device_type_v1_s2
+seed: 20261204
+classes: [powerbank, power_station, laptop, smartphone, tablet, router, ups, rechargeable_lamp, battery_12v, other]
+data:
+  manifests: [ml/datasets/device_type/manifest.csv, ml/datasets/device_type/manifest_hunter.csv]
+  cache_side: 320
+  workers: 4
+model:
+  arch: mobilenet_v3_large
+  dropout: 0.3
+input: {size: 224}
+train:
+  batch_size: 64
+  head_epochs: 3
+  epochs: 30
+  lr_head: 0.003
+  lr: 0.0006
+  weight_decay: 0.02
+  label_smoothing: 0.1
+  balance_power: 0.5
+  amp: true
+  mixup_cutmix: 0.2
+eval:
+  threshold_precision: 0.95
