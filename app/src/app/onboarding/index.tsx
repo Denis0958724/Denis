@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { Banner, OfflineBanner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -124,7 +125,7 @@ export default function OnboardingScreen() {
       </View>
 
       {step === 1 ? (
-        <View style={styles.body}>
+        <FadeIn key="step-1" style={styles.body}>
           <Card>
             <Text variant="h3">{t('app.name')}</Text>
             <Text tone="text2">{t('onboarding.intro')}</Text>
@@ -144,11 +145,11 @@ export default function OnboardingScreen() {
           </Card>
 
           <Button label={t('common.next')} onPress={() => setStep(2)} stretch />
-        </View>
+        </FadeIn>
       ) : null}
 
       {step === 2 ? (
-        <View style={styles.body}>
+        <FadeIn key="step-2" style={styles.body}>
           <TextInput
             value={regionQuery}
             onChangeText={setRegionQuery}
@@ -209,38 +210,40 @@ export default function OnboardingScreen() {
           )}
 
           {selectedRegion && selectedRegion.providers.length > 1 ? (
-            <Card>
-              <Text variant="bodyStrong">{t('onboarding.providerLabel')}</Text>
-              <View style={styles.list}>
-                {selectedRegion.providers.map((prov) => {
-                  const chosen = prov.id === selectedProvider?.id;
-                  const label = language === 'uk' ? prov.name_uk : prov.name_en;
-                  return (
-                    <Pressable
-                      key={prov.id}
-                      role="radio"
-                      aria-checked={chosen}
-                      accessibilityLabel={label}
-                      onPress={() => {
-                        setSelectedProviderId(prov.id);
-                        setQueueModeChoice(null);
-                        setManualQueue(null);
-                        setAddressSelection(null);
-                      }}
-                      style={({ focused }: { pressed: boolean; focused?: boolean }) => [
-                        styles.regionItem,
-                        {
-                          backgroundColor: chosen ? colors.surface2 : colors.surface,
-                          borderColor: focused ? colors.text : chosen ? colors.primary : colors.border,
-                        },
-                      ]}
-                    >
-                      <Text variant={chosen ? 'bodyStrong' : 'body'}>{label}</Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-            </Card>
+            <FadeIn>
+              <Card>
+                <Text variant="bodyStrong">{t('onboarding.providerLabel')}</Text>
+                <View style={styles.list}>
+                  {selectedRegion.providers.map((prov) => {
+                    const chosen = prov.id === selectedProvider?.id;
+                    const label = language === 'uk' ? prov.name_uk : prov.name_en;
+                    return (
+                      <Pressable
+                        key={prov.id}
+                        role="radio"
+                        aria-checked={chosen}
+                        accessibilityLabel={label}
+                        onPress={() => {
+                          setSelectedProviderId(prov.id);
+                          setQueueModeChoice(null);
+                          setManualQueue(null);
+                          setAddressSelection(null);
+                        }}
+                        style={({ focused }: { pressed: boolean; focused?: boolean }) => [
+                          styles.regionItem,
+                          {
+                            backgroundColor: chosen ? colors.surface2 : colors.surface,
+                            borderColor: focused ? colors.text : chosen ? colors.primary : colors.border,
+                          },
+                        ]}
+                      >
+                        <Text variant={chosen ? 'bodyStrong' : 'body'}>{label}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </Card>
+            </FadeIn>
           ) : null}
 
           <View style={styles.actionsRow}>
@@ -260,11 +263,11 @@ export default function OnboardingScreen() {
               style={styles.halfBtn}
             />
           </View>
-        </View>
+        </FadeIn>
       ) : null}
 
       {step === 3 && selectedRegion ? (
-        <View style={styles.body}>
+        <FadeIn key="step-3" style={styles.body}>
           <Card tone="surface2">
             <Text variant="bodyStrong">{regionName(selectedRegion, language)}</Text>
             {selectedProvider ? (
@@ -295,22 +298,26 @@ export default function OnboardingScreen() {
           ) : null}
 
           {queueMode === 'address' && hasAddressLookup ? (
-            <AddressQueuePicker
-              key={`${selectedRegion.id}:${selectedProvider?.id ?? ''}`}
-              regionId={selectedRegion.id}
-              providerId={selectedProvider?.id ?? null}
-              needsCity={requireCity}
-              selected={addressSelection}
-              onSelect={handleAddressSelect}
-              onSwitchToManual={() => setQueueModeChoice('manual')}
-            />
+            <FadeIn key="queue-address">
+              <AddressQueuePicker
+                key={`${selectedRegion.id}:${selectedProvider?.id ?? ''}`}
+                regionId={selectedRegion.id}
+                providerId={selectedProvider?.id ?? null}
+                needsCity={requireCity}
+                selected={addressSelection}
+                onSelect={handleAddressSelect}
+                onSwitchToManual={() => setQueueModeChoice('manual')}
+              />
+            </FadeIn>
           ) : (
-            <ManualQueuePicker
-              queues={selectedProvider?.queues ?? selectedRegion.queues}
-              selectedQueue={manualQueue}
-              sourceUrl={selectedProvider?.source_url}
-              onSelectQueue={setManualQueue}
-            />
+            <FadeIn key="queue-manual">
+              <ManualQueuePicker
+                queues={selectedProvider?.queues ?? selectedRegion.queues}
+                selectedQueue={manualQueue}
+                sourceUrl={selectedProvider?.source_url}
+                onSelectQueue={setManualQueue}
+              />
+            </FadeIn>
           )}
 
           <View style={styles.actionsRow}>
@@ -327,7 +334,7 @@ export default function OnboardingScreen() {
               style={styles.halfBtn}
             />
           </View>
-        </View>
+        </FadeIn>
       ) : null}
     </Screen>
   );

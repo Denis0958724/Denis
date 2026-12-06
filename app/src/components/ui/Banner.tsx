@@ -7,6 +7,7 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radius, space } from '@/theme/tokens';
 
 import { Button } from './Button';
+import { FadeIn } from './FadeIn';
 import { Text } from './Text';
 
 export type BannerTone = 'neutral' | 'warning' | 'danger';
@@ -39,38 +40,40 @@ export function Banner({ tone = 'neutral', title, body, actionLabel, onAction, o
   const frame =
     tone === 'danger' ? withAlpha(colors.danger, 0.6) : tone === 'warning' ? withAlpha(colors.warning, 0.4) : colors.border;
   return (
-    <View
-      role={tone === 'neutral' ? 'status' : 'alert'}
-      aria-live={tone === 'neutral' ? 'polite' : 'assertive'}
-      style={[styles.root, { backgroundColor: colors.surface, borderColor: frame }]}
-    >
-      <View style={styles.row}>
-        <View style={styles.texts}>
-          <Text variant="bodyStrong">{title}</Text>
-          {body ? (
-            <Text variant="caption" tone="text2" tabular>
-              {body}
-            </Text>
+    <FadeIn>
+      <View
+        role={tone === 'neutral' ? 'status' : 'alert'}
+        aria-live={tone === 'neutral' ? 'polite' : 'assertive'}
+        style={[styles.root, { backgroundColor: colors.surface, borderColor: frame }]}
+      >
+        <View style={styles.row}>
+          <View style={styles.texts}>
+            <Text variant="bodyStrong">{title}</Text>
+            {body ? (
+              <Text variant="caption" tone="text2" tabular>
+                {body}
+              </Text>
+            ) : null}
+          </View>
+          {onDismiss ? (
+            <Pressable
+              role="button"
+              accessibilityLabel={t('common.close')}
+              onPress={onDismiss}
+              style={styles.close}
+            >
+              <Svg width={14} height={14} viewBox="0 0 14 14" aria-hidden>
+                <Path d="M2 2l10 10M12 2L2 12" stroke={colors.text3} strokeWidth={1.25} strokeLinecap="round" />
+              </Svg>
+            </Pressable>
           ) : null}
         </View>
-        {onDismiss ? (
-          <Pressable
-            role="button"
-            accessibilityLabel={t('common.close')}
-            onPress={onDismiss}
-            style={styles.close}
-          >
-            <Svg width={14} height={14} viewBox="0 0 14 14" aria-hidden>
-              <Path d="M2 2l10 10M12 2L2 12" stroke={colors.text3} strokeWidth={1.25} strokeLinecap="round" />
-            </Svg>
-          </Pressable>
+        {children}
+        {actionLabel && onAction ? (
+          <Button label={actionLabel} onPress={onAction} variant="secondary" style={styles.action} />
         ) : null}
       </View>
-      {children}
-      {actionLabel && onAction ? (
-        <Button label={actionLabel} onPress={onAction} variant="secondary" style={styles.action} />
-      ) : null}
-    </View>
+    </FadeIn>
   );
 }
 
@@ -78,11 +81,13 @@ export function Banner({ tone = 'neutral', title, body, actionLabel, onAction, o
 export function OfflineBanner({ text }: { text: string }) {
   const { colors } = useTheme();
   return (
-    <View role="status" style={[styles.offline, { backgroundColor: colors.surface2, borderColor: colors.border }]}>
-      <Text variant="caption" tone="text2" align="center">
-        {text}
-      </Text>
-    </View>
+    <FadeIn>
+      <View role="status" style={[styles.offline, { backgroundColor: colors.surface2, borderColor: colors.border }]}>
+        <Text variant="caption" tone="text2" align="center">
+          {text}
+        </Text>
+      </View>
+    </FadeIn>
   );
 }
 
