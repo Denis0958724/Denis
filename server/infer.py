@@ -185,6 +185,9 @@ class Recognizer:
 
             options = ort.SessionOptions()
             options.intra_op_num_threads = 2
+            # INT8 QDQ models fused into integer kernels answer differently on CPUs without VNNI
+            # (u8s8 saturation); unfused they agree with the measured numbers on every CPU (T-138).
+            options.add_session_config_entry("session.disable_quant_qdq", "1")
             path = str(models_dir() / entry["file"])
             self._sessions[name] = ort.InferenceSession(path, options, providers=["CPUExecutionProvider"])
         return np, self._sessions[name], entry

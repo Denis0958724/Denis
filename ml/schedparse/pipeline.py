@@ -36,6 +36,10 @@ def _onnx_session(models_dir, name: str):
     entry = _manifest_entry(models_dir, name)
     so = ort.SessionOptions()
     so.intra_op_num_threads = 2
+    # The INT8 models are QDQ graphs. Fused into integer kernels they give CPU-dependent answers
+    # (u8s8 sums saturate on CPUs without VNNI): on the hosted server Chernihiv cards fell from
+    # 94 % to 17 % of cells. Unfused, the convolutions run in float and agree on every CPU (T-138).
+    so.add_session_config_entry("session.disable_quant_qdq", "1")
     return ort.InferenceSession(str(models_dir / entry["file"]), so,
                                 providers=["CPUExecutionProvider"]), entry
 

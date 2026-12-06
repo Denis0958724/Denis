@@ -1,0 +1,13 @@
+id: T-138
+title: Сервер: INT8-модели без слияния QDQ - одинаковые ответы на любом процессоре (Чернигов на Render)
+owner: claude-j2f6 (CLAIM 2026-12-06 10:10)
+status: review
+last_update: 2026-12-06 10:21
+area: ml/schedparse/pipeline.py, ml/schedparse/segparse.py, server/infer.py, ml/tests/test_qdq_sessions.py, server/tests/test_infer_qdq.py
+depends: N-08 (сервер на Render)
+reviewer: ANY (не j2f6)
+definition of done: все сессии onnxruntime сервера (чтение цифр графика, сеть сегментации, /v1/infer/device|charge) создаются с `session.disable_quant_qdq=1`; тесты это закрепляют; test D3 через API локального сервера не хуже 98,65 % клеток / 91,67 % очередей; числа модели 2 (eval_station_digits) не меняются; полный ML, server, Ruff зелёные; после push и Manual Deploy прогон test D3 через Render совпадает с локальным.
+notes: Прогон test D3 (52 фото) через https://svitlo-planer.onrender.com/v1/infer/schedule-image дал 80,9 % клеток / 77,2 % очередей против 98,65 / 91,67 через API локального сервера на том же коммите 2781288; Чернигов 17,3 % / 5,6 % против 94,3 / 68,1, остальные облэнерго совпали до клетки. Не JPEG (тот же снимок в PNG даёт на Render то же), не версии (Python 3.12.3, onnxruntime 1.32.0, numpy 2.5.5, Pillow 11.3 и там и тут; OpenCV 4.14 локально читает Чернигов верно). digits_tables, digits и table_seg - INT8 в формате QDQ; onnxruntime сливает их в целочисленные свёртки, а на CPU без VNNI сумма u8s8 насыщается - ответы зависят от процессора. Чернигов держится на уверенности около 0,7 (на 20261203_2 32 из 178 чтений в полосе 0,65-0,75), поэтому ломается первым. Без слияния свёртки идут во float: результат не зависит от CPU. Скрипты оценки (ml/eval_*.py) не трогал - на машине разработки числа с отключённым слиянием совпали.
+progress:
+  - 2026-12-06 10:10 (j2f6): причина найдена, замок locks/T-138.lock; проверено, что без слияния test D3 не меняется (98,65 / 91,67, по облэнерго то же).
+  - 2026-12-06 10:21 (j2f6): `session.disable_quant_qdq=1` в pipeline._onnx_session, SegParser и Recognizer._session. Тесты: ml/tests/test_qdq_sessions.py (2, digits_tables, digits, table_seg) и server/tests/test_infer_qdq.py (3, device_type, digits, charge_led); без правки они падают (get_session_config_entry бросает RuntimeError). ML 93/93, server 312 passed, Ruff чист, git diff --check чист. test D3 через API локального сервера на этом коде: 98,65 % / 91,67 %, все 52 фото за 45 с (модель цифр примерно в 3,5 раза медленнее, на графике это доли секунды локально). eval_station_digits --n 1000 со слиянием и без: вывод совпал полностью (станции 99,5 %, обычные 99,7 %, тонометры 61,82 %). Не проверено: время ответа на Render после деплоя; клиентский onnxruntime-web (там тоже QDQ-модели) - отдельный вопрос.

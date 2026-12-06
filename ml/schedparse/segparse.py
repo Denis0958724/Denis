@@ -146,7 +146,10 @@ class SegParser:
         self.model = torch_model
         if onnx_path is not None:
             import onnxruntime as ort
-            self.sess = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+            so = ort.SessionOptions()
+            # INT8 QDQ model: keep it unfused so the answer does not depend on the CPU (T-138).
+            so.add_session_config_entry("session.disable_quant_qdq", "1")
+            self.sess = ort.InferenceSession(str(onnx_path), so, providers=["CPUExecutionProvider"])
 
     def predict(self, img_rgb: np.ndarray):
         im, _ = letterbox_pair(img_rgb, np.zeros(img_rgb.shape[:2] + (3,), np.uint8), self.h, self.w)
