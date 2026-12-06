@@ -7,6 +7,8 @@ import { Modal, Platform, Pressable, StyleSheet, View, useColorScheme } from 're
 import { Banner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FadeIn } from '@/components/ui/FadeIn';
+import { staggerDelay } from '@/components/ui/fadeInPlan';
 import { ListRow } from '@/components/ui/ListRow';
 import { SAVING_FADE_MS, SavingOverlay, THEME_CROSSFADE_MS } from '@/components/ui/SavingOverlay';
 import { Screen } from '@/components/ui/Screen';
@@ -247,29 +249,34 @@ export default function SettingsScreen() {
         </Text>
 
         {saveError !== null ? (
-          <Banner
-            tone="warning"
-            title={t('settings.saveFlow.saveFailedTitle')}
-            body={t('settings.saveFlow.saveFailedBody', { reason: t(SAVE_FAILURE_KEYS[saveError]) })}
-            actionLabel={t('settings.saveFlow.retry')}
-            onAction={() => {
-              save({ forcePush: true }).catch(() => undefined);
-            }}
-            onDismiss={() => setSaveError(null)}
-          />
+          <FadeIn>
+            <Banner
+              tone="warning"
+              title={t('settings.saveFlow.saveFailedTitle')}
+              body={t('settings.saveFlow.saveFailedBody', { reason: t(SAVE_FAILURE_KEYS[saveError]) })}
+              actionLabel={t('settings.saveFlow.retry')}
+              onAction={() => {
+                save({ forcePush: true }).catch(() => undefined);
+              }}
+              onDismiss={() => setSaveError(null)}
+            />
+          </FadeIn>
         ) : null}
 
-        <Card>
-          <ListRow
-            label={t('settings.location')}
-            value={locationValue}
-            description={locationDescription}
-            onPress={() => router.push('/onboarding?mode=change')}
-            last
-          />
-        </Card>
+        <FadeIn delay={staggerDelay(0)}>
+          <Card>
+            <ListRow
+              label={t('settings.location')}
+              value={locationValue}
+              description={locationDescription}
+              onPress={() => router.push('/onboarding?mode=change')}
+              last
+            />
+          </Card>
+        </FadeIn>
 
-        <Card>
+        <FadeIn delay={staggerDelay(1)}>
+          <Card>
           <ListRow
             label={t('settings.notifications')}
             description={Platform.OS === 'web' ? undefined : t('settings.notificationsLeadHint')}
@@ -304,85 +311,102 @@ export default function SettingsScreen() {
               {t('settings.notificationsWebNote')}
             </Text>
           ) : null}
-        </Card>
+          </Card>
+        </FadeIn>
 
-        <Card>
-          <Text variant="bodyStrong">{t('settings.theme')}</Text>
-          <SegmentedControl<ThemeMode>
-            accessibilityLabel={t('settings.theme')}
-            value={view.themeMode}
-            onChange={(themeMode) => patch({ themeMode })}
-            segments={[
-              { value: 'auto', label: t('settings.themeAutoShort') },
-              { value: 'light', label: t('settings.themeLight') },
-              { value: 'dark', label: t('settings.themeDark') },
-            ]}
-          />
-          <Text variant="caption" tone="text2">
-            {t('settings.themeAutoHint')}
-          </Text>
-        </Card>
-
-        <Card>
-          <Text variant="bodyStrong">{t('settings.language')}</Text>
-          <SegmentedControl<Language>
-            accessibilityLabel={t('settings.language')}
-            value={view.language}
-            onChange={(language) => patch({ language })}
-            segments={[
-              { value: 'uk', label: t('settings.languageUk') },
-              { value: 'en', label: t('settings.languageEn') },
-            ]}
-          />
-        </Card>
-
-        {canInstall ? (
+        <FadeIn delay={staggerDelay(2)}>
           <Card>
-            <ListRow
-              label={t('settings.installApp')}
-              description={t('settings.installAppHint')}
-              onPress={() => {
-                promptInstall().catch(() => undefined);
-              }}
-              last
+            <Text variant="bodyStrong">{t('settings.theme')}</Text>
+            <SegmentedControl<ThemeMode>
+              accessibilityLabel={t('settings.theme')}
+              value={view.themeMode}
+              onChange={(themeMode) => patch({ themeMode })}
+              segments={[
+                { value: 'auto', label: t('settings.themeAutoShort') },
+                { value: 'light', label: t('settings.themeLight') },
+                { value: 'dark', label: t('settings.themeDark') },
+              ]}
+            />
+            <Text variant="caption" tone="text2">
+              {t('settings.themeAutoHint')}
+            </Text>
+          </Card>
+        </FadeIn>
+
+        <FadeIn delay={staggerDelay(3)}>
+          <Card>
+            <Text variant="bodyStrong">{t('settings.language')}</Text>
+            <SegmentedControl<Language>
+              accessibilityLabel={t('settings.language')}
+              value={view.language}
+              onChange={(language) => patch({ language })}
+              segments={[
+                { value: 'uk', label: t('settings.languageUk') },
+                { value: 'en', label: t('settings.languageEn') },
+              ]}
             />
           </Card>
+        </FadeIn>
+
+        {canInstall ? (
+          <FadeIn delay={staggerDelay(4)}>
+            <Card>
+              <ListRow
+                label={t('settings.installApp')}
+                description={t('settings.installAppHint')}
+                onPress={() => {
+                  promptInstall().catch(() => undefined);
+                }}
+                last
+              />
+            </Card>
+          </FadeIn>
         ) : iosInstallHint ? (
-          <Card>
-            <ListRow label={t('settings.installApp')} description={t('settings.installIosHint')} last />
-          </Card>
+          <FadeIn delay={staggerDelay(4)}>
+            <Card>
+              <ListRow label={t('settings.installApp')} description={t('settings.installIosHint')} last />
+            </Card>
+          </FadeIn>
         ) : null}
 
-        <Card>
-          <ListRow
-            label={t('settings.privacy')}
-            value={showPrivacy ? t('common.close') : t('settings.open')}
-            onPress={() => setShowPrivacy((prev) => !prev)}
-          />
-          {showPrivacy ? <PrivacyCard /> : null}
-          <ListRow label={t('settings.about')} value={version} description={t('settings.aboutBody')} last />
-        </Card>
+        <FadeIn delay={staggerDelay(4)}>
+          <Card>
+            <ListRow
+              label={t('settings.privacy')}
+              value={showPrivacy ? t('common.close') : t('settings.open')}
+              onPress={() => setShowPrivacy((prev) => !prev)}
+            />
+            {showPrivacy ? (
+              <FadeIn>
+                <PrivacyCard />
+              </FadeIn>
+            ) : null}
+            <ListRow label={t('settings.about')} value={version} description={t('settings.aboutBody')} last />
+          </Card>
+        </FadeIn>
 
         <View style={styles.dangerBlock}>
           {confirmClear ? (
-            <Banner tone="danger" title={t('settings.clearDataConfirmTitle')} body={t('settings.clearDataConfirmBody')}>
-              <View style={styles.confirmRow}>
-                <Button
-                  variant="secondary"
-                  label={t('common.cancel')}
-                  onPress={() => setConfirmClear(false)}
-                  disabled={clearing}
-                  style={styles.confirmBtn}
-                />
-                <Button
-                  variant="primary"
-                  label={t('settings.clearDataConfirmAction')}
-                  onPress={handleConfirmClear}
-                  busy={clearing}
-                  style={styles.confirmBtn}
-                />
-              </View>
-            </Banner>
+            <FadeIn>
+              <Banner tone="danger" title={t('settings.clearDataConfirmTitle')} body={t('settings.clearDataConfirmBody')}>
+                <View style={styles.confirmRow}>
+                  <Button
+                    variant="secondary"
+                    label={t('common.cancel')}
+                    onPress={() => setConfirmClear(false)}
+                    disabled={clearing}
+                    style={styles.confirmBtn}
+                  />
+                  <Button
+                    variant="primary"
+                    label={t('settings.clearDataConfirmAction')}
+                    onPress={handleConfirmClear}
+                    busy={clearing}
+                    style={styles.confirmBtn}
+                  />
+                </View>
+              </Banner>
+            </FadeIn>
           ) : (
             <Button variant="secondary" label={t('settings.clearData')} onPress={() => setConfirmClear(true)} stretch />
           )}
@@ -392,7 +416,9 @@ export default function SettingsScreen() {
       <View style={[styles.saveBar, { backgroundColor: colors.surface, borderTopColor: colors.border }]}>
         <View style={styles.saveInner}>
           {savedNotice ? (
-            <Banner tone="neutral" title={t('settings.saveFlow.saved')} onDismiss={() => setSavedNotice(false)} />
+            <FadeIn>
+              <Banner tone="neutral" title={t('settings.saveFlow.saved')} onDismiss={() => setSavedNotice(false)} />
+            </FadeIn>
           ) : dirty ? (
             <Text variant="caption" tone="text2">
               {t('settings.saveFlow.pendingHint')}

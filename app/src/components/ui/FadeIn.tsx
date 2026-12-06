@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Easing, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Easing, Platform, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useMotionDuration } from '@/theme/useReducedMotion';
 import { fadeInPlan } from './fadeInPlan';
@@ -28,7 +28,7 @@ export function FadeIn({
       duration: plan.duration,
       delay: plan.delay,
       easing: Easing.out(Easing.quad),
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== 'web',
     });
     anim.start();
     return () => anim.stop();

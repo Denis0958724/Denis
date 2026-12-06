@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FadeIn } from '@/components/ui/FadeIn';
+import { staggerDelay } from '@/components/ui/fadeInPlan';
 import { Screen } from '@/components/ui/Screen';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { Text } from '@/components/ui/Text';
@@ -61,21 +63,24 @@ export default function DevicesScreen() {
           <Skeleton height={96} rounded="card" />
         </View>
       ) : sorted.length === 0 ? (
-        <Card>
-          <Text variant="h3">{t('device.emptyTitle')}</Text>
-          <Text tone="text2">{t('device.emptyBody')}</Text>
-        </Card>
+        <FadeIn>
+          <Card>
+            <Text variant="h3">{t('device.emptyTitle')}</Text>
+            <Text tone="text2">{t('device.emptyBody')}</Text>
+          </Card>
+        </FadeIn>
       ) : (
         <View style={styles.list}>
-          {sorted.map((d) => (
-            <DeviceCard
-              key={d.id}
-              device={d}
-              source={d.poweredBy ? (byId.get(d.poweredBy) ?? null) : null}
-              forecast={forecasts.get(d.id) ?? null}
-              lang={lang}
-              onPress={() => router.push({ pathname: '/device/edit', params: { id: d.id } })}
-            />
+          {sorted.map((d, idx) => (
+            <FadeIn key={d.id} delay={staggerDelay(idx)}>
+              <DeviceCard
+                device={d}
+                source={d.poweredBy ? (byId.get(d.poweredBy) ?? null) : null}
+                forecast={forecasts.get(d.id) ?? null}
+                lang={lang}
+                onPress={() => router.push({ pathname: '/device/edit', params: { id: d.id } })}
+              />
+            </FadeIn>
           ))}
           {plan && plan.forecasts.some((f) => !f.idle) ? (
             <Text variant="caption" tone="text2">

@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { Text } from '@/components/ui/Text';
 import type { ScheduleDay, SlotState } from '@/domain/types';
 import {
@@ -74,7 +75,8 @@ export function ManualScheduleCard({
   }
 
   return (
-    <Card tone="surface">
+    <FadeIn>
+      <Card tone="surface">
       <Text variant="h3" role="heading">
         {t('schedule.manualTitle', { day: dayTitle })}
       </Text>
@@ -150,7 +152,8 @@ export function ManualScheduleCard({
           <Button variant="text" label={t('schedule.manualRemove')} onPress={handleRemove} />
         ) : null}
       </View>
-    </Card>
+      </Card>
+    </FadeIn>
   );
 }
 

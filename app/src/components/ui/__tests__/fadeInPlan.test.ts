@@ -1,4 +1,4 @@
-import { fadeInPlan } from '../fadeInPlan';
+import { fadeInPlan, staggerDelay } from '../fadeInPlan';
 
 describe('fadeInPlan', () => {
   it('fades from transparent over the given duration', () => {
@@ -16,5 +16,19 @@ describe('fadeInPlan', () => {
 
   it('clamps a negative delay to zero', () => {
     expect(fadeInPlan(150, -20)).toEqual({ from: 0, duration: 150, delay: 0 });
+  });
+});
+
+describe('staggerDelay', () => {
+  it('steps linearly up to the cap and stops growing for long lists', () => {
+    expect(staggerDelay(0)).toBe(0);
+    expect(staggerDelay(1)).toBe(40);
+    expect(staggerDelay(4)).toBe(160);
+    expect(staggerDelay(12)).toBe(160);
+  });
+
+  it('clamps negative index and negative step to zero', () => {
+    expect(staggerDelay(-3)).toBe(0);
+    expect(staggerDelay(2, -10)).toBe(0);
   });
 });

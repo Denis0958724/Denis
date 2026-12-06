@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { Banner, OfflineBanner } from '@/components/ui/Banner';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { FadeIn } from '@/components/ui/FadeIn';
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -87,11 +88,13 @@ export default function ScheduleScreen() {
         <Text variant="h1" accessibilityRole="header">
           {t('tabs.schedule')}
         </Text>
-        <Card size="block">
-          <Text variant="h2">{t('today.noLocationTitle')}</Text>
-          <Text tone="text2">{t('today.noLocationBody')}</Text>
-          <Button label={t('today.chooseLocation')} onPress={() => router.push('/onboarding')} style={styles.cta} />
-        </Card>
+        <FadeIn>
+          <Card size="block">
+            <Text variant="h2">{t('today.noLocationTitle')}</Text>
+            <Text tone="text2">{t('today.noLocationBody')}</Text>
+            <Button label={t('today.chooseLocation')} onPress={() => router.push('/onboarding')} style={styles.cta} />
+          </Card>
+        </FadeIn>
       </Screen>
     );
   }
@@ -167,16 +170,18 @@ export default function ScheduleScreen() {
           <Skeleton height={220} rounded="card" />
         </View>
       ) : segment === 'week' && !pickedWeekDate ? (
-        <WeekScheduleView
-          days={days}
-          todayIso={todayIso}
-          tomorrowIso={tomorrowIso}
-          lang={lang}
-          nowMinutes={nowMinutes}
-          onSelectDate={handleSelectWeekDate}
-        />
+        <FadeIn key="week">
+          <WeekScheduleView
+            days={days}
+            todayIso={todayIso}
+            tomorrowIso={tomorrowIso}
+            lang={lang}
+            nowMinutes={nowMinutes}
+            onSelectDate={handleSelectWeekDate}
+          />
+        </FadeIn>
       ) : (
-        <View style={styles.dayWrap}>
+        <FadeIn key={`day-${activeDayPick.targetDate}`} style={styles.dayWrap}>
           {segment === 'week' && pickedWeekDate ? (
             <Button
               variant="text"
@@ -201,44 +206,50 @@ export default function ScheduleScreen() {
             onRefresh={schedule.refresh}
             refreshing={schedule.refreshing}
           />
-        </View>
+        </FadeIn>
       )}
 
       {!demoActive && (segment !== 'week' || pickedWeekDate) && activeDayConflict ? (
-        <Banner
-          tone="warning"
-          title={t('schedule.manualDiffersTitle')}
-          body={t('schedule.manualDiffersBody')}
-          actionLabel={t('schedule.returnToOfficial')}
-          onAction={() => removeManualDay(location, activeDayPick.targetDate)}
-        />
+        <FadeIn>
+          <Banner
+            tone="warning"
+            title={t('schedule.manualDiffersTitle')}
+            body={t('schedule.manualDiffersBody')}
+            actionLabel={t('schedule.returnToOfficial')}
+            onAction={() => removeManualDay(location, activeDayPick.targetDate)}
+          />
+        </FadeIn>
       ) : null}
 
       {!demoActive && (segment !== 'week' || pickedWeekDate) ? (
-        <ManualScheduleCard
-          key={activeDayPick.targetDate}
-          location={location}
-          targetDate={activeDayPick.targetDate}
-          dayTitle={
-            segment === 'today'
-              ? t('schedule.segmentToday')
-              : segment === 'tomorrow'
-                ? t('schedule.segmentTomorrow')
-                : formatShortDate(activeDayPick.targetDate, lang)
-          }
-          currentDay={activeDayPick.day}
-          hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate]) && activeDayIsLocal}
-          onSave={(day) => saveManualDay(location, day)}
-          onRemove={() => removeManualDay(location, activeDayPick.targetDate)}
-        />
+        <FadeIn delay={40}>
+          <ManualScheduleCard
+            key={activeDayPick.targetDate}
+            location={location}
+            targetDate={activeDayPick.targetDate}
+            dayTitle={
+              segment === 'today'
+                ? t('schedule.segmentToday')
+                : segment === 'tomorrow'
+                  ? t('schedule.segmentTomorrow')
+                  : formatShortDate(activeDayPick.targetDate, lang)
+            }
+            currentDay={activeDayPick.day}
+            hasManualOverride={Boolean(manualByDate?.[activeDayPick.targetDate]) && activeDayIsLocal}
+            onSave={(day) => saveManualDay(location, day)}
+            onRemove={() => removeManualDay(location, activeDayPick.targetDate)}
+          />
+        </FadeIn>
       ) : null}
 
       {!demoActive ? (
-        <PhotoScheduleCard
-          location={location}
-          offline={offline}
-          onSaveDays={(photoDays) => photoDays.forEach((day) => saveManualDay(location, day))}
-        />
+        <FadeIn delay={80}>
+          <PhotoScheduleCard
+            location={location}
+            offline={offline}
+            onSaveDays={(photoDays) => photoDays.forEach((day) => saveManualDay(location, day))}
+          />
+        </FadeIn>
       ) : null}
 
       {(segment !== 'week' || pickedWeekDate) && localFooterTime ? (
