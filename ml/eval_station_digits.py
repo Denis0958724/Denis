@@ -32,8 +32,10 @@ BLUETTI_ORIG = ROOT / "data/own_photos/2026-12-03_home/station_bluetti-ac50b_81_
 
 def session(path: Path):
     import onnxruntime as ort
+    # Unfused QDQ, as on the server (T-138): the measured numbers must not depend on the CPU (T-142).
     so = ort.SessionOptions()
     so.log_severity_level = 3
+    so.add_session_config_entry("session.disable_quant_qdq", "1")
     return ort.InferenceSession(path.read_bytes(), so, providers=["CPUExecutionProvider"])
 
 

@@ -42,6 +42,8 @@ from onnxruntime.quantization import (
 )
 from onnxruntime.quantization.shape_inference import quant_pre_process
 
+from common.onnx_session import unfuse
+
 ROOT = Path(__file__).resolve().parents[1]
 ML_DIR = ROOT / "ml"
 if str(ML_DIR) not in sys.path:
@@ -153,7 +155,8 @@ def quantize_int8_ascii(
 
 def ort_session(path: Path) -> ort.InferenceSession:
     """Load ONNXRuntime session from bytes so non-ASCII Windows paths work reliably."""
-    so = ort.SessionOptions()
+    # Unfused QDQ, as on the server (T-138): the measured numbers must not depend on the CPU (T-142).
+    so = unfuse(ort.SessionOptions())
     so.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     return ort.InferenceSession(path.read_bytes(), so, providers=["CPUExecutionProvider"])
 
@@ -417,9 +420,10 @@ def export_digits(ckpt_path: Path, max_drop: float, *, val_size: int = 1000) -> 
 
 
 def evaluate_led_real(onnx_path: Path, h: int, w: int) -> dict:
+    from train_charge_led import classical_count, crop_strip, to_input
+
     from nets.led_counter import TOTAL_MIN
     from synth.led import letterbox_rgb
-    from train_charge_led import classical_count, crop_strip, to_input
 
     sess = ort_session(onnx_path)
     in_name = sess.get_inputs()[0].name
@@ -500,8 +504,9 @@ def evaluate_led_real(onnx_path: Path, h: int, w: int) -> dict:
 
 
 def export_charge_led(ckpt_path: Path, max_drop: float) -> dict:
-    from nets.led_counter import TOTAL_MIN, LedCounter, LedCounterExport
     from train_charge_led import load_shards, to_input
+
+    from nets.led_counter import TOTAL_MIN, LedCounter, LedCounterExport
 
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     cfg = ck["cfg"]

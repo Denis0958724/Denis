@@ -25,6 +25,7 @@ import cv2
 import numpy as np
 
 from common import aug
+from common.onnx_session import unfuse
 from common.utils import ROOT
 from schedparse.text import intervals_to_slots
 
@@ -150,7 +151,6 @@ def make_digits_reader(models_dir: Path | None = None, prefer: str | None = None
     models_dir = Path(models_dir) if models_dir else ROOT / "ml" / "models"
     try:
         import onnxruntime as ort
-
         from infer.runtime import ctc_greedy, letterbox
     except Exception:  # noqa: BLE001 - onnxruntime or the model file may be missing; text fallback degrades
         return None
@@ -160,7 +160,8 @@ def make_digits_reader(models_dir: Path | None = None, prefer: str | None = None
     e = next((m for n in names for m in man["models"] if m["name"] == n), None)
     if e is None:
         return None
-    so = ort.SessionOptions()
+    # Unfused QDQ, as on the server (T-138): the measured numbers must not depend on the CPU (T-142).
+    so = unfuse(ort.SessionOptions())
     so.intra_op_num_threads = 2
     sess = ort.InferenceSession(str(models_dir / e["file"]), so, providers=["CPUExecutionProvider"])
     _, _, h, w = e["input"]["shape"]

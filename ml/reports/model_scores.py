@@ -45,7 +45,11 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecol
 
 def measure_latency(path, shape, runs=30):
     import onnxruntime as ort
-    sess = ort.InferenceSession(path, providers=["CPUExecutionProvider"])
+
+    # Unfused QDQ, as on the server (T-138): the latencies are not CPU-dependent (T-142).
+    so = ort.SessionOptions()
+    so.add_session_config_entry("session.disable_quant_qdq", "1")
+    sess = ort.InferenceSession(path, so, providers=["CPUExecutionProvider"])
     name = sess.get_inputs()[0].name
     x = np.random.default_rng(0).random(shape, dtype=np.float32)
     for _ in range(3):

@@ -17,11 +17,10 @@ import csv
 import io
 import json
 import subprocess
-from pathlib import Path
 
 import numpy as np
-
 import train_device_type as t
+
 from common.utils import ML_DIR, ROOT, load_config
 
 MANIFESTS = ["ml/datasets/device_type/manifest.csv", "ml/datasets/device_type/manifest_hunter.csv"]
@@ -85,7 +84,11 @@ def main() -> None:
 
     if a.onnx:
         import onnxruntime as ort
-        s = ort.InferenceSession((ML_DIR / a.onnx).read_bytes(), providers=["CPUExecutionProvider"])
+
+        # Unfused QDQ, as on the server (T-138): numbers must not depend on the CPU (T-142).
+        so = ort.SessionOptions()
+        so.add_session_config_entry("session.disable_quant_qdq", "1")
+        s = ort.InferenceSession((ML_DIR / a.onnx).read_bytes(), so, providers=["CPUExecutionProvider"])
         name = s.get_inputs()[0].name
         for split, ds in data.items():
             probs, ys = [], []

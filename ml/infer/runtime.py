@@ -100,6 +100,8 @@ class Recognizer:
         if name not in self._sessions:
             so = self._ort.SessionOptions()
             so.intra_op_num_threads = 2
+            # Unfused QDQ, as on the server (T-138): answers must not depend on the CPU (T-142).
+            so.add_session_config_entry("session.disable_quant_qdq", "1")
             self._sessions[name] = self._ort.InferenceSession(str(self.dir / self.entries[name]["file"]), so,
                                                               providers=["CPUExecutionProvider"])
         return self._sessions[name]
