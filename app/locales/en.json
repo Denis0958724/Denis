@@ -332,6 +332,8 @@
       "recognizedKind": "Recognized: {{kind}}",
       "recognizedCharge": "Charge recognized: {{level}}",
       "unsure": "Not sure — choose the type",
+      "likely": "Looks like: {{kind}}",
+      "likelyHint": "Check the type: if it is something else, pick it below.",
       "failed": "Could not recognize — enter manually",
       "chargeLine": "Charge: {{level}}",
       "noCharge": "The charge is not visible in the photo, you will enter it next.",

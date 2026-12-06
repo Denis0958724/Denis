@@ -22,8 +22,11 @@ export interface ChargeView {
 export type PhotoOutcome =
   /** The type is confident. `alternatives` are the other two best types for a one-tap correction. */
   | { status: 'recognized'; kind: DeviceKind; alternatives: DeviceKind[]; charge: ChargeView | null }
-  /** The type is not confident: the user picks one of three. */
-  | { status: 'unsure'; options: DeviceKind[]; charge: ChargeView | null }
+  /**
+   * The type is not confident: the user picks one of three. `likely` is the model's first guess when it is still
+   * worth naming ("Схоже на: павербанк", already chosen, one tap to confirm), null when it is not.
+   */
+  | { status: 'unsure'; options: DeviceKind[]; likely: DeviceKind | null; charge: ChargeView | null }
   /** Only the charge was asked for (updating a device that already exists) and it was read. */
   | { status: 'charge'; charge: ChargeView }
   /** Nothing usable: the screen offers manual input. */
@@ -89,10 +92,26 @@ export function photoOutcome(guess: DeviceGuess | null, reading: ChargeReading |
   }
   if (guess && guess.top3.length > 0) {
     const options = unique([...guess.top3.map((g) => g.kind), ...FALLBACK_OPTIONS]).slice(0, 3);
-    return { status: 'unsure', options, charge };
+    const likely = guess.top3[0].confidence >= LIKELY_MIN_CONFIDENCE ? guess.top3[0].kind : null;
+    return { status: 'unsure', options, likely, charge };
   }
-  if (charge) return { status: 'unsure', options: [...FALLBACK_OPTIONS], charge };
+  if (charge) return { status: 'unsure', options: [...FALLBACK_OPTIONS], likely: null, charge };
   return { status: 'failed' };
+}
+
+/**
+ * Below the model threshold the first guess is still worth naming in the middle band (T-139). Measured on the
+ * clean device_type splits (docs/models/device_type.md): with confidence 0.30-0.65 the first guess is right in
+ * 44-75 % of test photos and the right type is among the three in 82-96 %; below 0.30 the first guess is right
+ * in 20-50 %. From this floor the screen says "Схоже на: <type>" with that type already chosen and asks to check.
+ */
+export const LIKELY_MIN_CONFIDENCE = 0.3;
+
+/** The type chosen when the result opens: the recognized one, the likely one, or none (the user must pick). */
+export function initialKind(outcome: PhotoOutcome): DeviceKind | null {
+  if (outcome.status === 'recognized') return outcome.kind;
+  if (outcome.status === 'unsure') return outcome.likely;
+  return null;
 }
 
 function unique<T>(items: T[]): T[] {

@@ -7,8 +7,10 @@ import {
   formParams,
   frameToPhoto,
   guideFrame,
+  initialKind,
   isSureCharge,
   kindInSentence,
+  LIKELY_MIN_CONFIDENCE,
   photoOutcome,
   serverErrorKey,
 } from '../result';
@@ -93,12 +95,46 @@ describe('photoOutcome', () => {
 
   test('an unsure type with fewer than three classes is filled up from the common ones without repeats', () => {
     const o = photoOutcome(guess(false, 'powerbank'), null);
-    expect(o).toEqual({ status: 'unsure', options: ['powerbank', 'power_station', 'ups'], charge: null });
+    expect(o).toEqual({ status: 'unsure', options: ['powerbank', 'power_station', 'ups'], likely: 'powerbank', charge: null });
   });
 
   test('no type but a charge: the user picks the type from the common ones', () => {
     const o = photoOutcome(null, display(40));
-    expect(o).toMatchObject({ status: 'unsure', options: [...FALLBACK_OPTIONS] });
+    expect(o).toMatchObject({ status: 'unsure', options: [...FALLBACK_OPTIONS], likely: null });
+  });
+});
+
+describe('"Схоже на" below the model threshold (T-139)', () => {
+  const below = (confidence: number): DeviceGuess => ({
+    kind: 'powerbank',
+    confidence,
+    accepted: false,
+    top3: [
+      { kind: 'powerbank', confidence },
+      { kind: 'other', confidence: 0.2 },
+      { kind: 'smartphone', confidence: 0.1 },
+    ],
+  });
+
+  test("Denis's photos (0.31-0.40 in the app) name the first guess and choose it already", () => {
+    for (const c of [0.31, 0.36, 0.4]) {
+      const o = photoOutcome(below(c), null);
+      expect(o).toMatchObject({ status: 'unsure', likely: 'powerbank', options: ['powerbank', 'other', 'smartphone'] });
+      expect(initialKind(o)).toBe('powerbank');
+    }
+  });
+
+  test('the floor is inclusive; below it the first guess is not named and nothing is chosen', () => {
+    expect(photoOutcome(below(LIKELY_MIN_CONFIDENCE), null)).toMatchObject({ likely: 'powerbank' });
+    const low = photoOutcome(below(0.29), null);
+    expect(low).toMatchObject({ status: 'unsure', likely: null });
+    expect(initialKind(low)).toBeNull();
+  });
+
+  test('a confident type is still "recognized" and chosen; a charge-only or failed result chooses nothing', () => {
+    expect(initialKind(photoOutcome(guess(true, 'router', 'ups', 'other'), null))).toBe('router');
+    expect(initialKind(photoOutcome(null, display(30), true))).toBeNull();
+    expect(initialKind(photoOutcome(null, null))).toBeNull();
   });
 
   test('nothing recognized means manual input', () => {

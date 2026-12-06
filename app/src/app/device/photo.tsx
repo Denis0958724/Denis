@@ -22,6 +22,7 @@ import { discardPhoto } from '@/features/devices/photo/discard';
 import {
   formatCharge,
   formParams,
+  initialKind,
   isSureCharge,
   kindInSentence,
   photoOutcome,
@@ -67,7 +68,7 @@ function needsSheet(outcome: PhotoOutcome, reading: ChargeReading | null): boole
 }
 
 /**
- * Dev builds only: /device/photo?devState=recognized|range|unsure|charge|failed shows that state without
+ * Dev builds only: /device/photo?devState=recognized|range|likely|unsure|charge|failed shows that state without
  * trained models, for UI review against 02_ДИЗАЙН.md section 11. __DEV__ is false in release builds.
  */
 const DEV_INPUTS: Record<string, { guess: DeviceGuess | null; reading: ChargeReading | null; chargeOnly?: boolean }> = {
@@ -79,8 +80,12 @@ const DEV_INPUTS: Record<string, { guess: DeviceGuess | null; reading: ChargeRea
     guess: { kind: 'power_station', confidence: 0.88, accepted: true, top3: [{ kind: 'power_station', confidence: 0.88 }, { kind: 'ups', confidence: 0.07 }, { kind: 'powerbank', confidence: 0.03 }] },
     reading: { mode: 'led', percent: { value: 65, min: 50, max: 75 }, segments: { total: 4, lit: 3 }, confidence: 0.8 },
   },
+  likely: {
+    guess: { kind: 'powerbank', confidence: 0.38, accepted: false, top3: [{ kind: 'powerbank', confidence: 0.38 }, { kind: 'other', confidence: 0.21 }, { kind: 'smartphone', confidence: 0.12 }] },
+    reading: null,
+  },
   unsure: {
-    guess: { kind: 'ups', confidence: 0.41, accepted: false, top3: [{ kind: 'ups', confidence: 0.41 }, { kind: 'router', confidence: 0.33 }, { kind: 'power_station', confidence: 0.2 }] },
+    guess: { kind: 'ups', confidence: 0.24, accepted: false, top3: [{ kind: 'ups', confidence: 0.24 }, { kind: 'router', confidence: 0.22 }, { kind: 'power_station', confidence: 0.2 }] },
     reading: null,
   },
   charge: { guess: null, reading: { mode: 'led', percent: { value: 65, min: 50, max: 75 }, segments: { total: 4, lit: 3 }, confidence: 0.9 }, chargeOnly: true },
@@ -122,9 +127,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   const existing = deviceId ? devices.find((d) => d.id === deviceId) : undefined;
   const recognizer = useRecognizer();
   const [phase, setPhase] = useState<Phase>(devStart ?? { name: 'capture' });
-  const [kind, setKind] = useState<DeviceKind | null>(
-    devStart?.name === 'result' && devStart.outcome.status === 'recognized' ? devStart.outcome.kind : null,
-  );
+  const [kind, setKind] = useState<DeviceKind | null>(devStart?.name === 'result' ? initialKind(devStart.outcome) : null);
   const [sheetOpen, setSheetOpen] = useState(devStart?.name === 'result' ? needsSheet(devStart.outcome, devStart.reading) : false);
   const [confirmed, setConfirmed] = useState<ConfirmedCharge | null>(null);
   // A confident charge of an existing device is saved at once (Denis, 6.3); shown with a quiet "Виправити".
@@ -167,7 +170,7 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
   /** Shows a recognition result and applies the rules of 02_ДИЗАЙН.md 6.3 (sheet, auto-save, type choice). */
   const showResult = (guess: DeviceGuess | null, reading: ChargeReading | null, uri: string | null, frame?: Rect) => {
     const outcome = photoOutcome(guess, reading, Boolean(existing));
-    setKind(outcome.status === 'recognized' ? outcome.kind : null);
+    setKind(initialKind(outcome));
     setConfirmed(null);
     setSheetOpen(needsSheet(outcome, reading));
     setSheetKey((k) => k + 1);
@@ -396,18 +399,22 @@ function Result({ outcome, kind, onKind, kindName, lang, onNext, onManual, onRet
   }
 
   const choices = outcome.status === 'recognized' ? [outcome.kind, ...outcome.alternatives] : outcome.options;
+  const likely = outcome.status === 'unsure' ? outcome.likely : null;
   const heading =
     outcome.status === 'recognized' && kind
       ? chargeText
         ? t('device.photo.recognized', { kind: kindInSentence(kindName(kind), lang), level: chargeText })
         : t('device.photo.recognizedKind', { kind: kindInSentence(kindName(kind), lang) })
-      : t('device.photo.unsure');
+      : likely
+        ? t('device.photo.likely', { kind: kindInSentence(kindName(likely), lang) })
+        : t('device.photo.unsure');
 
   return (
     <Card>
       <Text variant="h2" role="heading">
         {heading}
       </Text>
+      {likely ? <Text tone="text2">{t('device.photo.likelyHint')}</Text> : null}
       {outcome.status === 'unsure' && chargeText ? <Text tone="text2">{t('device.photo.chargeLine', { level: chargeText })}</Text> : null}
       {rangeHint}
       {outcome.status === 'recognized' && !charge ? (
