@@ -24,6 +24,7 @@ import numpy as np
 import train_device_type as t
 from eval_device_type_clean import train_files
 
+from common.onnx_session import session_options
 from common.utils import ML_DIR, ROOT, load_config
 
 OWN_MARK = "processed/own/"
@@ -114,7 +115,7 @@ def main() -> None:
         data[split] = t.ManifestDataset(clean, classes, cfg["data"]["cache_side"], t.transforms(size, False))
     own_ds = t.ManifestDataset(own, classes, cfg["data"]["cache_side"], t.transforms(size, False))
 
-    sess = ort.InferenceSession(str(ML_DIR / a.onnx), providers=["CPUExecutionProvider"])
+    sess = ort.InferenceSession(str(ML_DIR / a.onnx), session_options(), providers=["CPUExecutionProvider"])
 
     def tensors(ds):
         xs, ys = [], []
