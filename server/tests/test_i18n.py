@@ -57,6 +57,7 @@ def test_no_forbidden_words_emoji_or_shouting(lang: str) -> None:
             assert not re.search(pattern, lowered), f"{lang}:{key} contains forbidden {pattern!r}"
         assert not EMOJI.search(text), f"{lang}:{key} contains an emoji or pictograph"
         assert "!" not in text, f"{lang}:{key} has '!' (no exclamation marks, 02_ДИЗАЙН.md section 8)"
+        assert "\u2014" not in text, f"{lang}:{key} has em-dash (no em-dashes, anti-slop)"
         words = re.findall(r"[^\W\d_]{4,}", text)
         assert not any(word.isupper() for word in words), f"{lang}:{key} has a word in capitals"
 

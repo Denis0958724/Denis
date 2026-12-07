@@ -15,7 +15,8 @@ export interface SliderProps {
   valueText: string;
 }
 
-const THUMB = 28;
+const THUMB_W = 24;
+const THUMB_H = 30;
 
 /** Stepped horizontal slider: drag, tap on the track, arrow keys on the web, swipe actions for screen readers. */
 export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessibilityLabel, valueText }: SliderProps) {
@@ -30,8 +31,8 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessi
     return Math.min(max, Math.max(min, Math.round(stepped * 1000) / 1000));
   };
   const fromX = (x: number) => {
-    const w = Math.max(1, widthRef.current - THUMB);
-    return clampStep(min + ((x - THUMB / 2) / w) * (max - min));
+    const w = Math.max(1, widthRef.current - THUMB_W);
+    return clampStep(min + ((x - THUMB_W / 2) / w) * (max - min));
   };
 
   // Handlers read the latest props through refs, updated after each render (refs are not touched while rendering).
@@ -63,7 +64,7 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessi
   };
 
   const frac = (value - min) / (max - min);
-  const thumbLeft = Math.max(0, (width - THUMB) * frac);
+  const thumbLeft = Math.max(0, (width - THUMB_W) * frac);
 
   const webKeys =
     Platform.OS === 'web'
@@ -104,12 +105,14 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.05, accessi
       {...pan.panHandlers}
     >
       <View pointerEvents="none" style={[styles.track, { backgroundColor: colors.surface2, borderColor: colors.border }]}>
-        <View style={[styles.fill, { width: thumbLeft + THUMB / 2, backgroundColor: colors.primary }]} />
+        <View style={[styles.fill, { width: thumbLeft + THUMB_W / 2, backgroundColor: colors.primary }]} />
       </View>
       <View
         pointerEvents="none"
         style={[styles.thumb, { left: thumbLeft, backgroundColor: colors.surface, borderColor: colors.primary }]}
-      />
+      >
+        <View style={[styles.notch, { backgroundColor: colors.primary }]} />
+      </View>
     </View>
   );
 }
@@ -120,10 +123,13 @@ const styles = StyleSheet.create({
   fill: { height: '100%' },
   thumb: {
     position: 'absolute',
-    top: (layout.minTouchTarget - THUMB) / 2,
-    width: THUMB,
-    height: THUMB,
-    borderRadius: radius.round,
+    top: (layout.minTouchTarget - THUMB_H) / 2,
+    width: THUMB_W,
+    height: THUMB_H,
+    borderRadius: radius.sm,
     borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
+  notch: { width: 2, height: 14 },
 });

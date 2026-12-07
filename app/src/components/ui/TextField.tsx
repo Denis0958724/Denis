@@ -31,8 +31,10 @@ export function TextField({ label, value, onChangeText, placeholder, hint, error
         style={[
           styles.box,
           {
-            backgroundColor: colors.surface2,
-            borderColor: error ? colors.danger : focused ? colors.text : colors.border,
+            backgroundColor: focused ? colors.surface : colors.surface2,
+            borderColor: error ? colors.danger : focused ? colors.primary : colors.border,
+            borderWidth: focused || error ? 2 : 1,
+            paddingHorizontal: focused || error ? space.sm - 1 : space.sm,
           },
         ]}
       >
