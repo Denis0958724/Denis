@@ -5,8 +5,9 @@
 **Demo video:** `<VIDEO_URL>`
 **Live demo:** https://svitlo-planer.pages.dev
 **Android build:** `<APK_URL>`
-**API server:** https://svitlo-planer.onrender.com (free hosting plan: the server sleeps after
-15 minutes without requests, so the first request after a pause can take up to about a minute)
+**API server:** https://svitlo-planer.onrender.com/docs (interactive API docs; health check
+`/v1/health`; free hosting plan: the server sleeps after 15 minutes without requests, so the
+first request after a pause can take up to about a minute)
 
 The two placeholders above (video and Android build) are filled in by the project owner when the
 submission is created.
