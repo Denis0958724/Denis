@@ -9,8 +9,9 @@
 `/v1/health`; free hosting plan: the server sleeps after 15 minutes without requests, so the
 first request after a pause can take up to about a minute)
 
-The two placeholders above (video and Android build) are filled in by the project owner when the
-submission is created.
+The video placeholder above is filled in by the project owner when the recording is ready. The
+Android build link above is a real EAS artifact (versionCode 3, built 2026-12-07, after the visual
+redesign), not a placeholder.
 Everything below is written from the state of the repository.
 
 ---
