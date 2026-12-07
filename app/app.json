@@ -20,7 +20,7 @@
     },
     "android": {
       "package": "ua.svitloplaner.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#1F3A33",
         "foregroundImage": "./assets/android-icon-foreground.png",
