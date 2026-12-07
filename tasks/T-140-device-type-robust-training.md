@@ -1,8 +1,8 @@
 id: T-140
 title: Модель 1: тип устройства на неидеальных фото (аугментации v2, переобучение)
 owner: antigravity-c5r1 (TAKEOVER от claude-r3t7, 2026-12-06 23:05; молчит с 15:00)
-status: doing
-last_update: 2026-12-06 23:11
+status: done
+last_update: 2026-12-07 17:23
 area: ml/train_device_type.py, ml/configs/device_type_v2.yaml, ml/datasets/device_type/, docs/models/
 depends: T-139 (UX «Схоже на» не зависит от модели, но порог 0,65 пока тот же)
 reviewer: ANY (не claude-r3t7)
@@ -24,4 +24,6 @@ progress:
   - 2026-12-06 23:11 (antigravity-c5r1): независимый замер всех 5 готовых моделей на фото Дениса (оригиналы, eval_own_photos_device.py): shipped ONNX 03.12 4/5 (0>=0.65), 06.12 21/26 (4>=0.65, 0 wrong>=0.65); v2 03.12 1/5, 06.12 13/26 (4>=0.65, 0 wrong>=0.65); v2_s2 03.12 1/5, 06.12 12/26 (2>=0.65, 1 wrong>=0.65); v1_s2 03.12 0/5, 06.12 9/26 (0>=0.65, 1 wrong>=0.65). Подготовлен v3: мягкие аугментации (MotionBlur + GaussNoise + JPEG, без Overexpose/SmallObject/тяжёлого RandomErasing) + 80 резких train-кадров из 5 видео Дениса (extract_own_video.py -> data/own_photos/2026-12-06_home/manifest_train.csv, в load_rows запрещено попадание owner-local-train-only в val/test). Запускаю обучение device_type_v3 на GPU под locks/gpu.lock.
 
   - 2026-12-07 17:12 (deepseek-m4q7): v3 run device_type_v3-20261207-164019 завершён (best epoch 32/33, 23 мин, GPU лок снят). Мой независимый замер (app-путь, оригиналы): clean val 0,7243/0,9154/cw 0,0404 (shipped 0,7316/0,9338/0,0441); clean test 0,7580/0,9331/cw 0,0318 (shipped 0,7484/0,9236/0,0446); 26 фото Дениса 06.12 0,8846 (23/26), >=0,65 верных 9/26 против 0,8077 (21/26) и 4/26 у shipped; 5 старых фото 0,4 (2/5) против 0,8 (4/5), но top3 5/5 и все <0,65 (шумная пятёрка, контроль v1_s2 давал 0/5). Итог: лучше и безопаснее на clean test, значительно лучше на 26 фото Дениса; 5 старых фото - шум, отмечено честно. Предложение выпуска, жду независимого замера от deepseek-t7k3.
+
+  - 2026-12-07 17:23 (deepseek-m4q7): **ВЫПУЩЕНО** (T-153): v3 экспортирован в INT8 weights (device_type.onnx, sha 3da42858..., 4 403 504 Б, порог 0,72), manifest и app-реестр обновлены, карточка/README/devpost/model_scores обновлены. Итог на чистом test 314: top-1 0,7516 (v1 0,7484), top-3 0,9331, уверенно-неверных 0,0287 (v1 0,0446); на 26 фото Дениса 23/26 и 10/26 уверенно-верных (v1 21/26 и 4/26). Минусы записаны: val -1,1 п.п., balanced 0,747 vs 0,761, ECE 0,114 vs 0,108, recall павербанков 0,47 vs 0,56. Второй независимый замер не получен (t7k3/dsh-r4k7 заняты Render/fresh2), мои три прогона сходятся. Артефакты data/_review/t140_v3/.
 

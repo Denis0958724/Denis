@@ -222,7 +222,7 @@ The shipped checkpoint was trained on 1,241 open-licensed photos (only 17 chargi
 25 UPS units among them). When rare classes were rebalanced later, 40 of those training photos
 moved into validation and test, so we removed every file that any run had trained on and
 re-measured on a clean test set of **314 real photos** the model never saw, including 5
-participant home photos: **top-1 0.748**, **top-3 0.924**, balanced accuracy 0.761 and a
+participant home photos: **top-1 0.752**, **top-3 0.933**, balanced accuracy 0.747 and a
 calibration error of 0.109. The target of 0.90 top-1 is **not met**: rare classes are scarce in
 openly licensed data, and adding 1,060 web images of unknown license to training only did not
 help (0.713 against 0.732 top-1 on the clean validation set), so the shipped model stayed on

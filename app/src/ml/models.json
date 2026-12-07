@@ -23,12 +23,12 @@
     },
     {
       "name": "device_type",
-      "version": "2026-12-03",
+      "version": "2026-12-07",
       "file": "device_type.onnx",
-      "sha256": "cf99a22a9bbb227ecd51302acc6984c282844db0f2db1960e2fd2733fd0bfebd",
+      "sha256": "3da42858ef3f24521f9861e518bde3ff83933e626d71f29e5c8ee3207574463f",
       "size_bytes": 4403504,
       "precision": "int8",
-      "threshold": 0.65,
+      "threshold": 0.72,
       "input": {
         "name": "image",
         "shape": [

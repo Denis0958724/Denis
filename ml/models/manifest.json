@@ -62,9 +62,9 @@
     },
     {
       "name": "device_type",
-      "version": "2026-12-03",
+      "version": "2026-12-07",
       "file": "device_type.onnx",
-      "sha256": "cf99a22a9bbb227ecd51302acc6984c282844db0f2db1960e2fd2733fd0bfebd",
+      "sha256": "3da42858ef3f24521f9861e518bde3ff83933e626d71f29e5c8ee3207574463f",
       "size_bytes": 4403504,
       "precision": "int8",
       "arch": "mobilenet_v3_large",
@@ -110,17 +110,17 @@
         ],
         "postprocess": "softmax"
       },
-      "threshold": 0.65,
+      "threshold": 0.72,
       "metrics": {
-        "test_top1": 0.7462,
-        "test_top3": 0.9205,
-        "test_balanced_acc": 0.7435,
-        "test_n": 264,
-        "val_top1_fp32": 0.7554,
-        "val_top1_int8": 0.7468,
-        "test_top1_fp32": 0.7576,
-        "test_top1_int8": 0.7462,
-        "onnx_vs_torch_max_abs": 8.702278137207031e-06
+        "test_top1": 0.753,
+        "test_top3": 0.936,
+        "test_balanced_acc": 0.7053,
+        "test_n": 328,
+        "val_top1_fp32": 0.7114,
+        "val_top1_int8": 0.7081,
+        "test_top1_fp32": 0.7591,
+        "test_top1_int8": 0.753,
+        "onnx_vs_torch_max_abs": 4.082918167114258e-06
       },
       "license": "weights: own training (MIT, this repo); backbone pretrained on ImageNet via torchvision (BSD-3-Clause)"
     },

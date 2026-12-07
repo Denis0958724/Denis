@@ -68,7 +68,7 @@ Five models, each with a model card in [docs/models/](docs/models/). Targets are
 
 | Model | Runs | Measured result | Target | Status |
 |---|---|---|---|---|
-| `device_type` | on device | top-1 **0.748**, top-3 **0.924**, balanced 0.761 on 314 clean real photos | 0.90 top-1 | below |
+| `device_type` | on device | top-1 **0.752**, top-3 **0.933**, balanced 0.747 on 314 clean real photos (shipped 2026-12-07) | 0.90 top-1 | below |
 | `charge_reader` | on device | LED bars **13/13** exact on real bars, 17/18 within one segment; digits **0.900** char accuracy on 3 single-line real displays, **0.800** on 55 real seven-segment displays | LED 0.90, digits 0.95 | LED met, digits below |
 | `schedule_image_parser` | server | **98.7 %** of cells and **91.7 %** of whole queues on 52 held-out tables (scored after each of six improvements, so optimistic); **84.3 %** of cells on 25 fresh unseen images, measured once before the last two fixes; 98.1 % over all 240 tables (all splits, server mode) | 97 % of cells | met on the held-out split; gaps in whole queues on Chernihiv cards and Khmelnytskyi grids, and Zakarpattia grid cells |
 | `outage_text` | server | macro-F1 **0.876** on 136 newest posts of known providers, **0.636** on 262 posts of 3 fully held-out providers | 0.9 type, 0.85 queues/time | partially |
