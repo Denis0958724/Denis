@@ -4,7 +4,7 @@
 **Repository:** https://github.com/Denis0958724/Denis
 **Demo video:** `<VIDEO_URL>`
 **Live demo:** https://svitlo-planer.pages.dev
-**Android build:** `<APK_URL>`
+**Android build:** `https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk`
 **API server:** https://svitlo-planer.onrender.com/docs (interactive API docs; health check
 `/v1/health`; free hosting plan: the server sleeps after 15 minutes without requests, so the
 first request after a pause can take up to about a minute)
@@ -112,9 +112,8 @@ supports `--build-arg INSTALL_INFER=1` to bundle the optional ONNX server infere
 
 ### The charging planner
 
-The planner is a deterministic, explainable algorithm in pure TypeScript
-([app/src/planner/](https://github.com/Denis0958724/Denis/tree/main/app/src/planner), specification in [docs/PLANNER.md](https://github.com/Denis0958724/Denis/blob/main/docs/PLANNER.md)), not
-a model. It works on the next 24-48 hours of outage windows, sorts loads by priority
+The planner is a deterministic, rule-based algorithm written in pure TypeScript
+([app/src/planner/](https://github.com/Denis0958724/Denis/tree/main/app/src/planner), specification in [docs/PLANNER.md](https://github.com/Denis0958724/Denis/blob/main/docs/PLANNER.md)). It works on the next 24-48 hours of outage windows, sorts loads by priority
 (connectivity first, then light, then work and study), and greedily assigns charge windows
 while respecting the socket power limit, discharge efficiencies (such as 0.85 for stations and
 UPS units), and power chains. Every action carries a reason key that the UI renders in one
@@ -160,8 +159,7 @@ received a new order, see the schedule on our site" the model falls back to `off
 almost every training example of a schedule change contains a table or a queue number. We
 would rather publish that gap than hide it behind a favorable split.
 
-**Model 5 - `personal_energy` (on device, no training).** A Bayesian update, not a neural
-network: from the user's own measurements ("80 % to 35 % in five hours with the router") it
+**Model 5 - `personal_energy` (on device, no training).** A Bayesian estimator running locally: from the user's own measurements ("80 % to 35 % in five hours with the router") it
 estimates how long the device really lasts and how fast it really charges, and reports its own
 uncertainty. The prior is the device catalog, the posterior is updated in log space with
 Cauchy reweighting so one wrong reading cannot move the estimate, and every measurement loses
@@ -275,8 +273,7 @@ the cause - the grid detector lost four of the twelve sub-queue rows - and we fi
 fix on train and validation only, together with a lightning icon that the digit reader took for a
 digit on Chernihiv cards. On the same fresh set the pipeline now reads 97.5 % of the cells
 (Khmelnytskyi 97.0 %), but since a fresh image showed us the Khmelnytskyi problem, the set is no
-longer untouched for that utility, so 84.3 % stays our only clean number on it. The set is small, so
-the per-utility numbers are a guide, not a precise estimate.
+longer untouched for that utility, so 84.3 % stays our only clean number on it. Because the set is small, treat the per-utility numbers as a rough guide.
 
 The second learned part is a small segmentation network (TableUNet, 1.37 M parameters,
 `table_seg.onnx`, INT8, 1.43 MB) trained only on synthetic tables. On 400 synthetic validation tables
@@ -370,13 +367,13 @@ the models against held-out test splits that are never used for tuning.
   anti-bot challenge. We decided not to work around any of those and instead keep those
   regions usable through manual queue selection and the offline 24-hour schedule editor,
   documented honestly in the coverage table.
-- **A schedule is not a document.** The same queue is published in several shapes, queues are
+- **Schedules change shape and status mid-day.** The same queue is published in several shapes, queues are
   renamed, a day can switch between "schedule published", "not published yet" and "emergency",
   and one utility publishes its photo tables as two grids of 12 hours that have to be joined into
   one day. Every parser ends up with its own edge cases, and the version hash had to include the
   day status, otherwise a switch from "waiting" to "emergency" produced no new version and no
   notification.
-- **The data label is not the data.** Reading the charge level from a photo has three different
+- **Three distinct charge-indicator formats.** Reading the charge level from a photo has three different
   failure modes: counting lit LED segments, reading digits on a seven-segment display, and
   reading a battery percentage from a screenshot. For the display mode we generate synthetic
   seven-segment renders and train a small CRNN, because there are almost no real examples.
@@ -399,27 +396,24 @@ the models against held-out test splits that are never used for tuning.
   and the fixture that proves it.
 - The planner is a pure function with a one-line reason for every action, and it still explains
   itself when the schedule changes under it.
-- The offline path is not a fallback bolted on at the end: the schedule cache, the device list,
+- Offline operation was built into the core from day one: the schedule cache, the device list,
   the local notification scheduler and the planner all work with the network off,
   and the demo mode (`?demo=1`) can show exactly that state.
-- The version history of a schedule is a product feature, not a log: the app shows what
+- Schedule version history is visible directly in the interface: the app shows what
   changed, when, and the previous window struck through once.
-- The model cards state the failures, not just the scores.
+- Every model card documents known failure modes alongside the scores.
 
 ## What we learned
 
-- **Data collection is the hard part, not the model.** Every hour spent on a training script
-  was worth less than the hours spent deciding what counts as a labeled example and whether
-  its license allows us to use it.
+- **Data collection took more time than model tuning.** Reviewing licenses, deduplicating images
+  and verifying labels mattered far more for accuracy than swapping training scripts.
 - **Honest splits change what you can claim.** Splitting by source instead of at random turned
   a good-looking score into a much worse and much more useful one, because it showed exactly
   where the model breaks.
-- **Offline is a different product.** If the network is gone exactly when the user needs the
-  plan, then the cache, the local notifications and the recomputation of the plan are the
-  product, and the server is the part that can be missing.
-- **The user is under stress at 3 a.m.** The design rules (no neon, one clear answer per
-  screen, the source and the time of the last update always visible) are not decoration; they
-  are the difference between a useful app and one that is ignored.
+- **Offline is the primary operating mode.** When the network drops during a blackout,
+  the cache, local notifications and local plan recalculation keep working without the server.
+- **The user is under stress at 3 a.m.** High-contrast typography, sharp readable framing, one
+  clear answer per screen, and visible source timestamps make the app usable in the dark.
 - **Small, explainable estimators can beat big ones on device.** The personalization model is
   a Bayesian update over two per-device scale factors (capacity and charge rate) with their
   uncertainty, and it is accurate enough to be useful while staying auditable and working
@@ -455,4 +449,4 @@ Docker, Render (server hosting), Cloudflare Pages (web hosting).
 - Repository: https://github.com/Denis0958724/Denis
 - Demo video (2-3 minutes): `<VIDEO_URL>`
 - Live web demo: https://svitlo-planer.pages.dev
-- Android APK: `<APK_URL>`
+- Android APK: `https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk`
