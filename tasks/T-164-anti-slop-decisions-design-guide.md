@@ -1,8 +1,8 @@
-id: T-164
+﻿id: T-164
 title: Зафиксировать анти-слоп редизайн в DECISIONS.md и привести prompts/02_ДИЗАЙН.md в соответствие
 owner: deepseek-l8c3 (CLAIM 2026-12-07 19:12)
-status: doing
-last_update: 2026-12-07 19:12
+status: review
+last_update: 2026-12-07 19:13
 area: DECISIONS.md, prompts/02_ДИЗАЙН.md (prompts/ не в git), tasks/T-164
 depends: T-158 (done), T-159 (done), T-161 (done), T-163 (review)
 reviewer: ANY (не автор)
