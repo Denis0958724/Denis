@@ -4,11 +4,14 @@ Screenshots live in `design/screens/` and are captured from the real app (web bu
 Chrome at 360 px and 1280 px) or from the deterministic demo mode `?demo=1`.
 No mockups, no retouching, no synthetic screenshots.
 
-The required set was re-captured on 2026-12-05 after the corner and notice rules of T-085
-(corners at most 3 px, in-app notices per 02_ДИЗАЙН.md 6.4а); shots #3, #5 and #8 use live
-Kyiv data from the local server, the others the demo mode or the dev-only photo states.
-Shot #6 was re-captured again on 2026-12-07 from the current web build (device_type v3,
-series of 3 photos per T-147); the other seven required shots are unchanged since 05.12.
+The current set was re-captured on 2026-12-07 after the anti-slop redesign (T-158, T-159, T-161,
+T-163): 0 px corners, flat 1-2 px frames instead of shadows, the new warm-paper/charcoal/ochre
+palette, geometric icons, segmented charge meters, and no em-dashes. All eight required shots come
+from the production web build of that day (`npm run build:web` with
+`EXPO_PUBLIC_API_URL=https://svitlo-planer.onrender.com`, `device_type.onnx` v3, sha `3da42858…`):
+phone shots are 360x780 CSS px at DPR 2 (720x1560), the desktop shot is 1280x900 at DPR 1.
+Shot #3 uses live Kyiv data from the live server; the others use the deterministic demo mode or the
+dev-only photo state. The old files with the same names were replaced.
 
 ## Required set (8 images)
 
@@ -16,18 +19,21 @@ series of 3 photos per T-147); the other seven required shots are unchanged sinc
 |---|---|---|---|
 | 1 | `demo-changed-360-dark.png` | Today screen in light theme, 360 px, demo step "schedule changed", scrolled to the status card | The push preview about the change, then status, countdown, 24-hour strip and the first action to take now |
 | 2 | `schedule-360-dark.png` | Schedule screen, 360 px, dark theme, demo step "schedule changed" | The change marker ("changed at 09:50") with the previous outage windows struck through, above the day strip and the window list |
-| 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme, live Kyiv data | The week view with the days that are published (at 23:58 only today was), today's windows on the day strip, the schedule photo entry, and the source with the time of the last update |
+| 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme, live Kyiv data (captured 07.12 19:05) | The week view with today published and tomorrow marked as expected, today's windows on the day strip, the schedule photo entry, and the source with the time of the last update |
 | 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme, in English | Calm banner instead of a red screen, and a plan that charges everything now because the outage has no known end |
-| 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device cards: type silhouette, charge bar with tabular percentage, how long each device lasts without mains (the router through the power bank that feeds it), and how the forecast is computed. The line "forecast refined from your data" (Model 5) appears only after real readings and is not in this frame |
-| 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a series of 3 photos, 360 px, dark theme, demo mode (re-captured 07.12 on the current build with device_type v3) | "Розпізнано: павербанк, 50 %" and "За 3 кадрами", with the other candidate types offered in one tap; below the confidence threshold the same screen says "Схоже на: ..." instead |
-| 7 | `T-018b-sheet-leds-360-dark.png` | Charge sheet for a device with an LED indicator | The LED mode of the charge form, the mode that needs the photo model |
-| 8 | `onboarding-360-light.png` | Region and queue selection, 360 px | How a person picks their region, queue and address |
+| 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device cards: geometric type icon, 10-segment charge bar with tabular percentage, how long each device lasts without mains (the router through the power bank that feeds it), and how the forecast is computed. The line "forecast refined from your data" (Model 5) appears only after real readings and is not in this frame |
+| 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a series of 3 photos, 360x780 @ DPR 2 (720x1560), dark theme, demo mode (re-captured 07.12 on the current build with device_type v3) | "Розпізнано: павербанк, 50 %" and "За 3 кадрами", with the other candidate types offered in one tap; below the confidence threshold the same screen says "Схоже на: ..." instead |
+| 7 | `T-018b-sheet-leds-360-dark.png` | Charge sheet for a device with an LED indicator, 360x780 @ DPR 2 (720x1560), dark theme (captured 07.12) | The LED mode of the charge form: 4 LEDs total, 3 lit, "Це приблизно 75 %", the mode that needs the photo model |
+| 8 | `onboarding-360-light.png` | Onboarding step 2 of 3: choose a region, 360 px, light theme | How a person picks a region (Kyiv is marked as automatic); queue and address follow on the next step |
 
 File names are historical and do not always match the theme in the frame: `demo-changed-360-dark.png`
 is the light theme, `schedule-360-dark.png` and `T-018-recognized-360-dark.jpg` are dark, and the
 optional `T-018c-server-result-360-light.png` is dark too.
 
 ## Optional extras
+
+These optional shots were captured before the anti-slop redesign unless noted (most on 05.12); they
+are not part of the required submission set. Re-capture before using them on the page.
 
 - `settings-notifications-360-dark.png` - notification lead time and the Web Push state.
 - `settings-360-zoom130-dark.png` - the same screen at 130 % text scale, proof that nothing is

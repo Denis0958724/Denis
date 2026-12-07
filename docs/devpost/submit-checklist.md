@@ -1,4 +1,4 @@
-# Чек-лист подачи на Devpost (Arbiter Hacks V1)
+﻿# Чек-лист подачи на Devpost (Arbiter Hacks V1)
 
 Памятка для дня подачи. Тексты - в `devpost.md`, кадры - в `screenshots.md`,
 требования - в `docs/RULES.md` (снимок от 2 декабря). Составил opencode-f6q2
@@ -13,7 +13,7 @@
 | Аккаунт Devpost, трек General, кнопка Join hackathon | arbiter-hacks-v1.devpost.com | готово (RULES.md: «Working solo», 3 декабря) |
 | Публичный репозиторий GitHub | github.com/Denis0958724/Denis (создан Денисом) | готово, пушится агентами |
 | Текст описания проекта | `docs/devpost/devpost.md` (Inspiration, What it does, How we built it, Challenges, Accomplishments, What we learned, What's next, Built with) | готово |
-| Кадры для страницы проекта | `docs/devpost/screenshots.md` - обязательные 8, необязательные по желанию | готово (файлы в `design/screens/`); необязательные T-069/T-089 желательно переснять после правок строк T-110/T-113; кадр №7 (`T-018b-sheet-leds-360-dark.png`) сверен 06.12 - строки «Буде збережено» на нём нет, подписи совпадают с текущими |
+| Кадры для страницы проекта | `docs/devpost/screenshots.md` - обязательные 8, необязательные по желанию | готово: все 8 обязательных пересняты 07.12 после анти-слоп редизайна (T-160), 720x1560 (360x780 DPR2) и 1280x900; необязательные T-069/T-089/T-018c и др. - старая сборка, не использовать без пересъёмки |
 | Ссылка на видео 2-3 минуты | YouTube/Vimeo, доступ «по ссылке» | ждёт Дениса (N-09); сценарий `docs/video/script.md`, памятка записи `docs/video/recording-runbook.md` |
 | Живая демо-ссылка (веб) | не требуется правилами, наше решение для жюри | N-08 закрыт 06.12: веб https://svitlo-planer.pages.dev, сервер https://svitlo-planer.onrender.com; уже вписаны в `devpost.md`. Статус 07.12: сервер /v1/health отвечает, но разбор фото больших таблиц (Чернигов/Сумы) падает 502, пока не сделан Manual Deploy T-146 (N-21); Lviv и малые таблицы работают. На Pages пока сборка до T-147..T-153 - свежая `app/dist` (Render URL + новая модель) готова к загрузке (N-22). Перед показом открыть сайт заранее: Render Free засыпает |
 | Ссылка на APK | собран в EAS (T-119 -> пересборка T-154) | **готово 07.12 18:44**: preview APK `f7524e04` (`versionCode 2`, `EXPO_PUBLIC_API_URL=https://svitlo-planer.onrender.com`, модель v3), артефакт https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk (125,8 МиБ, sha256 `2e20f63c…`), локальная копия `data/apk/svitlo-planer-preview-v2.apk`. Внутри проверено: JS-bundle (Hermes) содержит Render URL и маркер v3, `localhost:8000` нет. Осталось: установить на телефон и вписать ссылку в `APK_URL` при подаче (N-23) |

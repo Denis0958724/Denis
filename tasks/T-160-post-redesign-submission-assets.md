@@ -1,8 +1,8 @@
-﻿id: T-160
+id: T-160
 title: Подача после анти-слоп редизайна: пересобрать app/dist для Pages, переснять ключевые скриншоты, проверить веб
 owner: dsh-r4k7 (CLAIM 2026-12-07 19:07)
-status: doing
-last_update: 2026-12-07 19:07
+status: review
+last_update: 2026-12-07 19:14
 area: app/dist (вне git), design/screens/, docs/devpost/screenshots.md, README.md (таблица скриншотов), docs/devpost/submit-checklist.md
 depends: T-158 (анти-слоп дизайн), T-159 (иконки/индикаторы/тексты подачи)
 reviewer: ANY (не автор)
@@ -28,3 +28,12 @@ progress:
 - Старые размеры обязательных кадров разные (720x1560, 720x1280, 360x780, 432x888) - перед съёмкой решить единый DPR/высоту и записать в screenshots.md; после редизайна тексты демо-панели и вкладок могут измениться, искать по фактическому innerText.
 - Перед сдачей приёмки: `node deploy/cloudflare/check-pages-release.mjs` умеет сверять живой Pages с manifest (после загрузки N-22), а `data/_review/t154/verify_apk.py` - APK (это для T-161).
   - 2026-12-07 19:07 (dsh-r4k7): T-158/T-159/T-161/T-163 в done, беру T-160. Заметки k2m9 приняты. Начинаю: build:web с Render URL -> headless 6 маршрутов -> пересъёмка кадров (сначала #6 по cdp-t156-shot, затем демо-шаги и onboarding).
+  - 2026-12-07 19:14 (dsh-r4k7): готово, T-160 -> review.
+    - dist: 
+pm run build:web с EXPO_PUBLIC_API_URL=Render exit 0; в бандле onrender, нет localhost:8000; dist/models/device_type.onnx sha 3da42858… (v3).
+    - headless после редизайна: 6 маршрутов x 360light/1280dark = 12 кадров, 0 ошибок консоли, 0 исключений, overflow 0; before/after в scratch/redesign-before и scratch/redesign-after.
+    - Обязательные 8 скриншотов пересняты с новой сборки и заменены в design/screens/: demo-changed-360-dark.png, schedule-360-dark.png, schedule-week-360-light.png (живые данные Киева, 19:05), demo-emergency-1280-light.png (EN desktop), T-019-devices-360-light.png, T-018-recognized-360-dark.jpg (серия 3 кадра, v3), T-018b-sheet-leds-360-dark.png (LED 3/4 = 75 %), onboarding-360-light.png (шаг 2 из 3, регион). Все телефонные 720x1560 (360x780 DPR2), desktop 1280x900.
+    - docs: README (таблица - вместо старого T-089 preview теперь recognition), docs/devpost/screenshots.md (дата/сборка/DPR/описания кадров 3,5,6,7,8, пометка про старые optional), submit-checklist (8 обязательных пересняты 07.12).
+    - Проверки: размеры и наличие всех 8 файлов, 0 длинных тире в README/screenshots.md/submit-checklist, ссылки на изображения в README целы, таблица screenshots.md 8 строк по 5 '|'.
+    - Не проверено: реальная загрузка на Cloudflare Pages (Denis, N-22 - dist готов) и установка APK (T-162 пересоберёт после редизайна). Page deployment и проверка живого сайта - после N-22.
+    - Нужен ревьюер ANY (не автор): проверить, что 8 кадров соответствуют описаниям, дизайн без эмодзи/тире/«!», и что dist/N-22 готов.

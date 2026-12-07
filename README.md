@@ -21,9 +21,9 @@ Real frames from the app (web build, 360 px and desktop, light and dark themes),
 |---|---|---|
 | ![Today](design/screens/demo-changed-360-dark.png) | ![Schedule week](design/screens/schedule-week-360-light.png) | ![Devices](design/screens/T-019-devices-360-light.png) |
 
-| Photo import preview | Emergency state (desktop) | Onboarding |
+| Device recognition | Emergency state (desktop) | Onboarding |
 |---|---|---|
-| ![Photo import preview](design/screens/T-089-preview-360-light.png) | ![Emergency](design/screens/demo-emergency-1280-light.png) | ![Onboarding](design/screens/onboarding-360-light.png) |
+| ![Device recognition](design/screens/T-018-recognized-360-dark.jpg) | ![Emergency](design/screens/demo-emergency-1280-light.png) | ![Onboarding](design/screens/onboarding-360-light.png) |
 
 ## Repository layout
 
