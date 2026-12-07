@@ -1,7 +1,6 @@
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius } from '@/theme/tokens';
 
 export interface ChargeBarProps {
   /** 0..1 */
@@ -12,6 +11,8 @@ export interface ChargeBarProps {
   accessibilityLabel: string;
 }
 
+const SEGMENTS = 10;
+
 export function chargeTone(level: number): 'success' | 'warning' | 'danger' | 'text2' {
   if (level < 0.1) return 'danger';
   if (level < 0.25) return 'warning';
@@ -19,11 +20,15 @@ export function chargeTone(level: number): 'success' | 'warning' | 'danger' | 't
   return 'text2';
 }
 
-/** Horizontal charge indicator (not a ring), 02_ДИЗАЙН.md 6.3. */
-export function ChargeBar({ level, range, height = 8, accessibilityLabel }: ChargeBarProps) {
+/** 10-cell architectural segmented charge bar (sharp 0 px cells, hardware LCD meter feel). */
+export function ChargeBar({ level, range, height = 10, accessibilityLabel }: ChargeBarProps) {
   const { colors } = useTheme();
   const clamped = Math.min(1, Math.max(0, level));
   const fill = colors[chargeTone(clamped)];
+  const solidLevel = range ? Math.min(1, Math.max(0, range.min)) : clamped;
+  const solidCount = Math.round(solidLevel * SEGMENTS);
+  const maxCount = range ? Math.round(Math.min(1, Math.max(range.min, range.max)) * SEGMENTS) : solidCount;
+
   return (
     <View
       role="progressbar"
@@ -31,21 +36,36 @@ export function ChargeBar({ level, range, height = 8, accessibilityLabel }: Char
       aria-valuemax={100}
       aria-valuenow={Math.round(clamped * 100)}
       accessibilityLabel={accessibilityLabel}
-      style={{ height, borderRadius: radius.sm, backgroundColor: colors.surface2, overflow: 'hidden' }}
+      style={[styles.row, { height }]}
     >
-      {range ? (
-        <View
-          style={{
-            position: 'absolute',
-            left: `${range.min * 100}%`,
-            width: `${Math.max(0, range.max - range.min) * 100}%`,
-            top: 0,
-            bottom: 0,
-            backgroundColor: colors.maybe,
-          }}
-        />
-      ) : null}
-      <View style={{ width: `${(range ? range.min : clamped) * 100}%`, height: '100%', backgroundColor: fill, borderRadius: radius.sm }} />
+      {Array.from({ length: SEGMENTS }, (_, idx) => {
+        const isSolid = idx < solidCount;
+        const isRange = !isSolid && idx < maxCount;
+        return (
+          <View
+            key={idx}
+            style={[
+              styles.cell,
+              {
+                backgroundColor: isSolid ? fill : isRange ? colors.maybe : colors.surface2,
+                borderColor: isSolid ? fill : colors.border,
+              },
+            ]}
+          />
+        );
+      })}
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    gap: 2,
+    alignItems: 'stretch',
+  },
+  cell: {
+    flex: 1,
+    borderWidth: 1,
+  },
+});

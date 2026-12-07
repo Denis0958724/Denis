@@ -11,12 +11,13 @@ export interface IconProps {
   strokeWidth?: number;
 }
 
-export function Icon({ name, size = 24, color, strokeWidth = 1.75 }: IconProps) {
+/** Architectural technical icon set (square caps, miter joins, solid mechanical accents). */
+export function Icon({ name, size = 24, color, strokeWidth = 2 }: IconProps) {
   const common = {
     stroke: color,
     strokeWidth,
-    strokeLinecap: 'round' as const,
-    strokeLinejoin: 'round' as const,
+    strokeLinecap: 'square' as const,
+    strokeLinejoin: 'miter' as const,
     fill: 'none',
   };
   return (
@@ -24,7 +25,7 @@ export function Icon({ name, size = 24, color, strokeWidth = 1.75 }: IconProps) 
       {glyphs[name].map((p, i) => {
         switch (p.t) {
           case 'path':
-            return <Path key={i} d={p.d} {...common} />;
+            return p.filled ? <Path key={i} d={p.d} fill={color} stroke="none" /> : <Path key={i} d={p.d} {...common} />;
           case 'circle':
             return p.dot ? (
               <Circle key={i} cx={p.cx} cy={p.cy} r={p.r} fill={color} />
@@ -32,7 +33,11 @@ export function Icon({ name, size = 24, color, strokeWidth = 1.75 }: IconProps) 
               <Circle key={i} cx={p.cx} cy={p.cy} r={p.r} {...common} />
             );
           case 'rect':
-            return <Rect key={i} x={p.x} y={p.y} width={p.width} height={p.height} rx={p.rx} {...common} />;
+            return p.filled ? (
+              <Rect key={i} x={p.x} y={p.y} width={p.width} height={p.height} rx={p.rx} fill={color} stroke="none" />
+            ) : (
+              <Rect key={i} x={p.x} y={p.y} width={p.width} height={p.height} rx={p.rx} {...common} />
+            );
           case 'line':
             return <Line key={i} x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} {...common} />;
         }

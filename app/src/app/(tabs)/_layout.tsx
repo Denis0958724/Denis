@@ -26,7 +26,7 @@ const tabs: { name: string; icon: IconName; label: string }[] = [
 ];
 
 /** Icon, the full label line and the paddings fit without squeezing the label (BUG-031). */
-const TAB_BAR_HEIGHT = 56;
+const TAB_BAR_HEIGHT = 60;
 
 export default function TabsLayout() {
   const { colors } = useTheme();
@@ -39,52 +39,55 @@ export default function TabsLayout() {
       <AppSyncBridge />
       <DemoControls />
       <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.text2,
-        tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          borderTopWidth: 1,
-          elevation: 0,
-          shadowOpacity: 0,
-          // The default 49 px squeezed the 14 px label line under the icon to 10 px, cutting the tails
-          // of y, g, р, у ("Todau", "Settinas", BUG-031). The bar adds the bottom safe area as padding.
-          height: TAB_BAR_HEIGHT + insets.bottom,
-        },
-        tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 },
-        tabBarItemStyle: { minHeight: 48 },
-        sceneStyle: { backgroundColor: colors.bg },
-        // Calm crossfade between tabs (T-143); the system reduce-motion setting turns it off.
-        animation: reducedMotion ? 'none' : 'fade',
-      }}
-    >
-      {tabs.map((tab) => (
-        <Tabs.Screen
-          key={tab.name}
-          name={tab.name}
-          listeners={({ navigation }) => ({
-            // Unsaved settings are not applied on their own (02_ДИЗАЙН.md 6.4б): leaving Settings asks first.
-            tabPress: (e) => {
-              const state = navigation.getState();
-              const current = state.routes[state.index]?.name;
-              const draft = useSettingsDraft.getState();
-              if (current === 'settings' && tab.name !== 'settings' && draft.dirty) {
-                e.preventDefault();
-                draft.setPendingLeave(tab.name);
-              }
-            },
-          })}
-          options={{
-            title: t(tab.label),
-            tabBarAccessibilityLabel: t(tab.label),
-            tabBarIcon: ({ focused }) => (
-              <Icon name={tab.icon} color={focused ? colors.primary : colors.text2} size={24} />
-            ),
-          }}
-        />
-      ))}
+        screenOptions={{
+          headerShown: false,
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.text2,
+          tabBarStyle: {
+            backgroundColor: colors.surface,
+            borderTopColor: colors.border,
+            borderTopWidth: 1,
+            height: TAB_BAR_HEIGHT + insets.bottom,
+          },
+          tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 },
+          tabBarItemStyle: { minHeight: 48 },
+          sceneStyle: { backgroundColor: colors.bg },
+          animation: reducedMotion ? 'none' : 'fade',
+        }}
+      >
+        {tabs.map((tab) => (
+          <Tabs.Screen
+            key={tab.name}
+            name={tab.name}
+            listeners={({ navigation }) => ({
+              // Unsaved settings are not applied on their own (02_ДИЗАЙН.md 6.4б): leaving Settings asks first.
+              tabPress: (e) => {
+                const state = navigation.getState();
+                const current = state.routes[state.index]?.name;
+                const draft = useSettingsDraft.getState();
+                if (current === 'settings' && tab.name !== 'settings' && draft.dirty) {
+                  e.preventDefault();
+                  draft.setPendingLeave(tab.name);
+                }
+              },
+            })}
+            options={{
+              title: t(tab.label),
+              tabBarAccessibilityLabel: t(tab.label),
+              tabBarIcon: ({ focused }) => (
+                <View style={styles.iconWrap}>
+                  <View
+                    style={[
+                      styles.activeBar,
+                      { backgroundColor: focused ? colors.primary : 'transparent' },
+                    ]}
+                  />
+                  <Icon name={tab.icon} color={focused ? colors.primary : colors.text2} size={22} />
+                </View>
+              ),
+            }}
+          />
+        ))}
       </Tabs>
     </View>
   );
@@ -92,4 +95,6 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   root: { flex: 1 },
+  iconWrap: { alignItems: 'center', justifyContent: 'center', gap: 3 },
+  activeBar: { width: 24, height: 2 },
 });

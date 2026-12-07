@@ -1,54 +1,62 @@
-// The short window shown while Settings are saved (Denis's decision, 02_ДИЗАЙН.md 6.4б): a translucent
-// backdrop in the bg colour, a drawn ring with an easing arc, and one line of text. It lives under a
-// second, so the spinning arc does not break the "no endless animations" rule.
+// The short window shown while Settings are saved (02_ДИЗАЙН.md 6.4б): a matte backdrop in the bg
+// colour, a bespoke 4-cell architectural power-grid meter loader, and one line of text.
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Modal, Platform, StyleSheet, View } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
 
 import type { ColorTokens } from '@/theme/tokens';
 
 import { Text } from './Text';
 
-const SIZE = 40;
-const STROKE = 2;
-const R = (SIZE - STROKE) / 2;
-const CIRC = 2 * Math.PI * R;
 export const SAVING_FADE_MS = 200;
 export const THEME_CROSSFADE_MS = 350;
 const NATIVE = Platform.OS !== 'web';
+const CELLS = [0, 1, 2, 3] as const;
 
 function withAlpha(hex: string, alpha: number): string {
   if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
   return `${hex}${Math.round(alpha * 255).toString(16).padStart(2, '0')}`;
 }
 
-function Layer({ colors, label, spin, decorative = false }: { colors: ColorTokens; label: string; spin: Animated.Value; decorative?: boolean }) {
-  const rotate = spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] });
+function GridMeter({ colors, activeStep }: { colors: ColorTokens; activeStep: number }) {
+  return (
+    <View style={[styles.meterFrame, { borderColor: colors.border, backgroundColor: colors.surface }]} aria-hidden>
+      {CELLS.map((idx) => {
+        const lit = idx <= activeStep;
+        return (
+          <View
+            key={idx}
+            style={[
+              styles.meterCell,
+              {
+                backgroundColor: lit ? colors.primary : colors.surface2,
+                borderColor: lit ? colors.primary : colors.border,
+              },
+            ]}
+          />
+        );
+      })}
+    </View>
+  );
+}
+
+function Layer({
+  colors,
+  label,
+  activeStep,
+  decorative = false,
+}: {
+  colors: ColorTokens;
+  label: string;
+  activeStep: number;
+  decorative?: boolean;
+}) {
   return (
     <View
-      style={[StyleSheet.absoluteFill, styles.center, { backgroundColor: withAlpha(colors.bg, 0.92) }]}
+      style={[StyleSheet.absoluteFill, styles.center, { backgroundColor: withAlpha(colors.bg, 0.94) }]}
       aria-hidden={decorative}
     >
-      <View style={styles.indicator} aria-hidden>
-        <Svg width={SIZE} height={SIZE} style={StyleSheet.absoluteFill}>
-          <Circle cx={SIZE / 2} cy={SIZE / 2} r={R} stroke={colors.border} strokeWidth={STROKE} fill="none" />
-        </Svg>
-        <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ rotate }] }]}>
-          <Svg width={SIZE} height={SIZE}>
-            <Circle
-              cx={SIZE / 2}
-              cy={SIZE / 2}
-              r={R}
-              stroke={colors.primary}
-              strokeWidth={STROKE}
-              strokeLinecap="round"
-              strokeDasharray={`${CIRC * 0.28} ${CIRC}`}
-              fill="none"
-            />
-          </Svg>
-        </Animated.View>
-      </View>
-      <Text variant="body" style={{ color: colors.text2 }}>
+      <GridMeter colors={colors} activeStep={activeStep} />
+      <Text variant="bodyStrong" style={{ color: colors.text }}>
         {label}
       </Text>
     </View>
@@ -71,8 +79,7 @@ export interface SavingOverlayProps {
 export function SavingOverlay({ visible, label, fromColors, toColors, reducedMotion, onHidden }: SavingOverlayProps) {
   const [opacity] = useState(() => new Animated.Value(visible ? 1 : 0));
   const [mix] = useState(() => new Animated.Value(0));
-  const [spin] = useState(() => new Animated.Value(0));
-  // Kept mounted while it fades out; "hidden" turns true when the fade-out has finished.
+  const [step, setStep] = useState(2);
   const [hidden, setHidden] = useState(!visible);
   const [prevVisible, setPrevVisible] = useState(visible);
   if (visible !== prevVisible) {
@@ -100,29 +107,23 @@ export function SavingOverlay({ visible, label, fromColors, toColors, reducedMot
       setHidden(true);
       onHidden?.();
     });
-    // Runs on visibility changes only; onHidden and hidden are read at that moment on purpose.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible, reducedMotion]);
 
-  // The arc turns with ease in and out on every lap; no spinning when motion is reduced.
+  // Stepped 4-cell power meter pulse; steady 3/4 bar when reduce-motion is enabled.
   useEffect(() => {
     if (!mounted || reducedMotion) return;
-    spin.setValue(0);
-    const loop = Animated.loop(
-      Animated.timing(spin, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.cubic), useNativeDriver: NATIVE }),
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [mounted, reducedMotion, spin]);
+    const timer = setInterval(() => {
+      setStep((s) => (s + 1) % CELLS.length);
+    }, 180);
+    return () => clearInterval(timer);
+  }, [mounted, reducedMotion]);
 
-  // When the theme changes under the window, its own colours flow from the old theme to the new one.
+  const activeStep = reducedMotion ? 2 : step;
+
   const themeChanges = fromColors !== toColors;
   useEffect(() => {
-    if (!themeChanges) {
-      mix.setValue(1);
-      return;
-    }
-    if (reducedMotion) {
+    if (!themeChanges || reducedMotion) {
       mix.setValue(1);
       return;
     }
@@ -140,10 +141,9 @@ export function SavingOverlay({ visible, label, fromColors, toColors, reducedMot
         aria-busy
         accessibilityLabel={label}
       >
-        {/* The old-theme copy is only a picture for the crossfade; screen readers hear the label once. */}
-        {themeChanges ? <Layer colors={fromColors} label={label} spin={spin} decorative /> : null}
+        {themeChanges ? <Layer colors={fromColors} label={label} activeStep={activeStep} decorative /> : null}
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: mix }]}>
-          <Layer colors={toColors} label={label} spin={spin} />
+          <Layer colors={toColors} label={label} activeStep={activeStep} />
         </Animated.View>
       </Animated.View>
     </Modal>
@@ -152,5 +152,15 @@ export function SavingOverlay({ visible, label, fromColors, toColors, reducedMot
 
 const styles = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center', gap: 16 },
-  indicator: { width: SIZE, height: SIZE },
+  meterFrame: {
+    flexDirection: 'row',
+    gap: 4,
+    padding: 6,
+    borderWidth: 1,
+  },
+  meterCell: {
+    width: 10,
+    height: 24,
+    borderWidth: 1,
+  },
 });

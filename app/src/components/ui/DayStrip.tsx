@@ -5,7 +5,7 @@ import Svg, { ClipPath, Defs, G, Line, Pattern, Rect } from 'react-native-svg';
 
 import type { ScheduleSlot } from '@/domain/types';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, space } from '@/theme/tokens';
+import { space } from '@/theme/tokens';
 
 import { describeSpans, toSpans } from './slots';
 import { Text } from './Text';
@@ -23,6 +23,7 @@ export interface DayStripProps {
 }
 
 const HOURS = [0, 6, 12, 18, 24];
+const INNER_TICKS = [6, 12, 18];
 
 export function DayStrip({
   slots,
@@ -43,7 +44,6 @@ export function DayStrip({
 
   const onLayout = (e: LayoutChangeEvent) => setWidth(Math.round(e.nativeEvent.layout.width));
   const x = (minute: number) => (minute / 1440) * width;
-  const r = radius.sm;
   const marker = 4;
 
   const strip = (
@@ -53,7 +53,7 @@ export function DayStrip({
           <Svg width={width} height={height + marker * 2} pointerEvents="none" aria-hidden>
             <Defs>
               <ClipPath id={`clip${id}`}>
-                <Rect x={0.5} y={marker + 0.5} width={width - 1} height={height - 1} rx={r} ry={r} />
+                <Rect x={0.5} y={marker + 0.5} width={width - 1} height={height - 1} rx={0} ry={0} />
               </ClipPath>
               <Pattern id={`hatch${id}`} patternUnits="userSpaceOnUse" width={6} height={6} patternTransform="rotate(45)">
                 <Line x1={0} y1={0} x2={0} y2={6} stroke={colors.maybe} strokeWidth={2.5} />
@@ -82,14 +82,29 @@ export function DayStrip({
                   />
                 ),
               )}
+              {INNER_TICKS.map((h) => {
+                const tx = Math.round(x(h * 60)) + 0.5;
+                return (
+                  <Line
+                    key={h}
+                    x1={tx}
+                    y1={marker}
+                    x2={tx}
+                    y2={marker + height}
+                    stroke={colors.bg}
+                    strokeOpacity={0.35}
+                    strokeWidth={1}
+                  />
+                );
+              })}
             </G>
             <Rect
               x={0.5}
               y={marker + 0.5}
               width={width - 1}
               height={height - 1}
-              rx={r}
-              ry={r}
+              rx={0}
+              ry={0}
               fill="none"
               stroke={colors.border}
               strokeWidth={1}
@@ -100,7 +115,7 @@ export function DayStrip({
                 y={0}
                 width={2}
                 height={height + marker * 2}
-                rx={1}
+                rx={0}
                 fill={colors.text}
               />
             ) : null}
@@ -152,7 +167,7 @@ export function DayStrip({
 }
 
 const styles = StyleSheet.create({
-  pressable: { borderRadius: radius.sm, borderWidth: 1, borderColor: 'transparent', minHeight: 48 },
+  pressable: { borderWidth: 1, borderColor: 'transparent', minHeight: 48 },
   labels: { height: 16, marginTop: space.xxs },
   label: { position: 'absolute', top: 0, width: 24, marginLeft: -12, textAlign: 'center' },
   labelStart: { left: 0, marginLeft: 0, textAlign: 'left' },

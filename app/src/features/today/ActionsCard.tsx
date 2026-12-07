@@ -1,20 +1,19 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import Svg, { Path } from 'react-native-svg';
 
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Text } from '@/components/ui/Text';
 import type { Device, Plan, PlanAction } from '@/domain/types';
+import { deviceDisplayName } from '@/features/devices/displayName';
 import type { Language } from '@/features/settings/store';
 import { formatDuration, formatPercent } from '@/i18n/format';
 import { Icon } from '@/icons/Icon';
 import { fmtHm } from '@/planner';
 import { useTheme } from '@/theme/ThemeProvider';
-import { layout, radius, space } from '@/theme/tokens';
+import { layout, space } from '@/theme/tokens';
 
 import { isDone, useDoneMarks } from './doneStore';
-import { deviceDisplayName } from '@/features/devices/displayName';
 
 const MAX_ACTIONS = 3;
 const SOON_MS = 5 * 60_000;
@@ -27,20 +26,20 @@ export interface ActionsCardProps {
   onAddDevice: () => void;
 }
 
-function Check({ checked }: { checked: boolean }) {
+/** Sharp architectural square state indicator (solid inner block when done; no generic checkmarks). */
+function DoneStamp({ checked }: { checked: boolean }) {
   const { colors } = useTheme();
   return (
     <View
       style={[
         styles.box,
-        { borderColor: checked ? colors.success : colors.text2, backgroundColor: checked ? colors.success : 'transparent' },
+        {
+          borderColor: checked ? colors.success : colors.text2,
+          backgroundColor: checked ? colors.surface2 : 'transparent',
+        },
       ]}
     >
-      {checked ? (
-        <Svg width={16} height={16} viewBox="0 0 24 24" aria-hidden>
-          <Path d="M5 12.5l4.5 4.5L19 7.5" stroke={colors.surface} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        </Svg>
-      ) : null}
+      {checked ? <View style={[styles.stampCore, { backgroundColor: colors.success }]} /> : null}
     </View>
   );
 }
@@ -82,7 +81,6 @@ export function ActionsCard({ plan, devices, now, lang, onAddDevice }: ActionsCa
     if (a.kind === 'charge' && a.targetLevel !== undefined)
       details.push(t('plan.detail.chargeTo', { level: formatPercent(a.targetLevel, lang) }));
     if (a.kind === 'charge' && a.durationMin) details.push(t('plan.detail.takes', { duration: formatDuration(a.durationMin, lang) }));
-    // Planner params already carry device names and an optional i18next context ("tomorrow").
     const reason = t(a.reasonKey, a.reasonParams);
     return { title, meta: details.join(', '), reason };
   };
@@ -96,11 +94,26 @@ export function ActionsCard({ plan, devices, now, lang, onAddDevice }: ActionsCa
       {actions.map((a, i) => {
         const d = describe(a);
         const done = isDone(marks, a, now);
+        const stepCode = String(i + 1).padStart(2, '0');
         return (
           <View
             key={a.id}
             style={[styles.action, i < actions.length - 1 ? { borderBottomWidth: 1, borderBottomColor: colors.border } : null]}
           >
+            <View
+              style={[
+                styles.stepBadge,
+                {
+                  borderColor: done ? colors.border : colors.text2,
+                  backgroundColor: done ? 'transparent' : colors.surface2,
+                },
+              ]}
+              aria-hidden
+            >
+              <Text variant="micro" tone={done ? 'text3' : 'text'} tabular>
+                {stepCode}
+              </Text>
+            </View>
             <View style={styles.actionText}>
               <Text variant="bodyStrong" tone={done ? 'text2' : 'text'} style={done ? styles.doneText : null}>
                 {d.title}
@@ -121,13 +134,13 @@ export function ActionsCard({ plan, devices, now, lang, onAddDevice }: ActionsCa
               onPress={() => toggle(a, now)}
               style={styles.checkHit}
             >
-              <Check checked={done} />
+              <DoneStamp checked={done} />
             </Pressable>
           </View>
         );
       })}
       {warning ? (
-        <View style={[styles.warning, { backgroundColor: colors.warningSoft }]}>
+        <View style={[styles.warning, { backgroundColor: colors.warningSoft, borderColor: colors.warning }]}>
           <Text variant="caption">{t(warning.key, warning.params)}</Text>
         </View>
       ) : null}
@@ -137,15 +150,26 @@ export function ActionsCard({ plan, devices, now, lang, onAddDevice }: ActionsCa
 
 const styles = StyleSheet.create({
   cta: { alignSelf: 'flex-start' },
-  action: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingVertical: space.sm },
+  action: { flexDirection: 'row', alignItems: 'flex-start', gap: space.sm, paddingVertical: space.sm },
+  stepBadge: {
+    width: 28,
+    height: 24,
+    marginTop: 2,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   actionText: { flex: 1, gap: space.xxs },
   doneText: { textDecorationLine: 'line-through' },
   checkHit: {
     width: layout.minTouchTarget,
     height: layout.minTouchTarget,
+    marginTop: -space.xs,
+    marginRight: -space.xs,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  warning: { borderRadius: radius.card, paddingVertical: space.xs, paddingHorizontal: space.sm },
-  box: { width: 24, height: 24, borderRadius: radius.sm, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  warning: { borderWidth: 1, paddingVertical: space.xs, paddingHorizontal: space.sm },
+  box: { width: 22, height: 22, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+  stampCore: { width: 10, height: 10 },
 });
