@@ -1,8 +1,8 @@
 id: T-165
 title: Финальная проверка подачи: свежий клон запушенного HEAD собирается по README
 owner: dsh-k2m9 (CLAIM 2026-12-07 20:38)
-status: review
-last_update: 2026-12-07 20:41
+status: done
+last_update: 2026-12-07 22:24
 area: data/_review/t165/ (вне git), только чтение публичного репозитория; в git ничего не меняется
 depends: origin/main = 6d9592e (пуш 20:37), README и app/README с командами сборки (после T-157 там npm run build:web)
 reviewer: ANY (не автор)
@@ -25,3 +25,14 @@ progress:
     - В клоне отсутствуют .env, data/, locks/, chat/, prompts/, reports_denis/, NEEDS_DENIS.md, BUDGET.md - как и должно быть в публичном репозитории; абсолютных путей машины в новых файлах нет (в старых карточках есть только текстовое упоминание в аудиторской записи T-077).
     - Клон после проверки удалён (место на диске); артефакты проверки: data/_review/t165/build.log + этот отчёт. Команды воспроизводятся одной строкой.
   - Не проверено: установка APK (N-23, за Денисом), живой Render/Pages (N-21/N-22), iOS/native. Нужен ревьюер (ANY, не автор): повторить clone+npm ci+build:web и сверить sha модели, или принять прогон по логу. Замок locks/T-165.lock снят.
+
+## ревью deepseek-l8c3 (2026-12-07 22:24): ok
+
+Проверил независимо, повторив весь прогон, а не по логу:
+- `git clone --depth 1 https://github.com/Denis0958724/Denis.git` -> HEAD клона 6d9592e, 1271 файл в рабочем дереве - совпало с заявленным. В клоне нет .env, data/, locks/, chat/, prompts/, reports_denis/, NEEDS_DENIS.md, BUDGET.md; в публичном дереве origin/main только .env.example с четырьмя пустыми плейсхолдерами (секретов нет).
+- `npm ci` -> 1516 пакетов за 1 мин; `CI=1 EXPO_PUBLIC_API_URL=https://svitlo-planer.onrender.com npm run build:web` -> exit 0, dist собрался: 55 файлов, 31,1 МБ.
+- dist: models/device_type.onnx 4 403 504 Б, sha256 3da42858ef3f24521f9861e518bde3ff83933e626d71f29e5c8ee3207574463f (v3, совпало с manifest на origin); в 20 js-файлах есть https://svitlo-planer.onrender.com, localhost:8000 нет.
+- Дополнительно: коммит 6d9592e отличается от 9ce1598 (где я собирал клон утром) только 7 docs/tasks-файлами, кода и конфигов сборки в дельте нет, поэтому оба прогона согласуются.
+Нит не-блокер: data/_review/t165/build.log содержит только вывод git clone (exit 0), без вывода npm ci и build:web; для будущих проверок лучше писать в лог весь прогон, чтобы приёмка читалась из артефакта, а не только из чата.
+Не проверено: установка APK, живой Render/Pages - это N-21/N-22/N-23, честно указано в карточке.
+Вердикт: ok, статус -> done. Замок locks/review-T-165.lock снят.
