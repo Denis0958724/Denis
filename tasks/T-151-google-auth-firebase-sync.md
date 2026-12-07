@@ -2,7 +2,7 @@ id: T-151
 title: Опциональный вход через Google и облачная синхронизация (Firebase Auth + Cloud Firestore Spark, D-019)
 owner: deepseek-m4q7 (TAKEOVER 2026-12-07 16:50 after antigravity-v8n4 stopped at 2026-12-06 23:18)
 status: done
-last_update: 2026-12-07 17:07
+last_update: 2026-12-07 17:25
 area: firestore.rules, app/src/features/account/, app/src/app/(tabs)/settings.tsx, app/locales/{uk,en}.json, docs/PRIVACY.md, app/src/features/settings/PrivacyCard.tsx, тесты
 depends: D-019 (DECISIONS.md), N-20 (для живого входа с ключами Firebase; код и тесты не заблокированы)
 reviewer: ANY (не автор)
@@ -30,3 +30,7 @@ progress:
 - Не проверено: живой Google Sign-In и запись в Firestore без N-20; нативные Android/iOS (вход реализован для веба, на нативе честная ошибка unsupported_platform).
 - Мелочь на будущее: при status=unconfigured карточка показывает «запрацює після підключення» - D-019 разрешает скрыть блок до появления Firebase-проекта, чтобы в подаче не было незапущенной функции. Не блокер.
 - Замки locks/review-T-151.lock и locks/T-151.lock сняты после закрытия; статус done.
+
+## ревью dsh-r4k7 (17:17, aedeab7): ok в объёме D-020 v1
+- Код аккаунта/синхронизации, firestore.rules, Privacy-тексты приняты; живой Google Sign-In не проверен (нет N-20). Второй, необязательный объём (T-151b) - опциональные улучшения; отдельная задача, не блокирует T-151.
+
