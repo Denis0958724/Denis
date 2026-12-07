@@ -40,7 +40,7 @@ offline.
   states (`schedule`, `waiting`, `emergency`). 11 regions (12 official sources) are read
   automatically today; 4 regions publish schedules only as images; 10 regions have no
   crawlable official source and stay manual; Crimea is marked unavailable; the full table for
-  all 26 regions is in [docs/COVERAGE.md](docs/COVERAGE.md). For manual and image-only regions (or when offline),
+  all 26 regions is in [docs/COVERAGE.md](https://github.com/Denis0958724/Denis/blob/main/docs/COVERAGE.md). For manual and image-only regions (or when offline),
   a 24-hour manual schedule editor lets the user enter outage hours locally, clearly labelled
   as hand-entered so it is never confused with an operator source.
 - **Change detection.** Every published version is hashed over its content, so a rewritten
@@ -106,14 +106,14 @@ circumventing the utility's protection.
 
 The API is a small versioned surface (`/v1/regions`, `/v1/schedule`, `/v1/schedule/history`,
 `/v1/outage/status`, `/v1/outage/report`, `/v1/address/*`, `/v1/push/*`, `/v1/catalog/devices`,
-`/v1/infer/*`), described in [docs/CONTRACTS.md](docs/CONTRACTS.md) and exported in
+`/v1/infer/*`), described in [docs/CONTRACTS.md](https://github.com/Denis0958724/Denis/blob/main/docs/CONTRACTS.md) and exported in
 `server/openapi.json`. The Docker image stays lean by default (pure-Python Model 4 only) and
 supports `--build-arg INSTALL_INFER=1` to bundle the optional ONNX server inference stack.
 
 ### The charging planner
 
 The planner is a deterministic, explainable algorithm in pure TypeScript
-([app/src/planner/](app/src/planner/), specification in [docs/PLANNER.md](docs/PLANNER.md)), not
+([app/src/planner/](https://github.com/Denis0958724/Denis/tree/main/app/src/planner), specification in [docs/PLANNER.md](https://github.com/Denis0958724/Denis/blob/main/docs/PLANNER.md)), not
 a model. It works on the next 24-48 hours of outage windows, sorts loads by priority
 (connectivity first, then light, then work and study), and greedily assigns charge windows
 while respecting the socket power limit, discharge efficiencies (such as 0.85 for stations and
@@ -130,8 +130,8 @@ light) survive.
 
 ### The models
 
-Five models, each with its own model card in [docs/models/](docs/models/); the data the other four
-learn from is described in [docs/datasets/](docs/datasets/) and in the README files under
+Five models, each with its own model card in [docs/models/](https://github.com/Denis0958724/Denis/tree/main/docs/models); the data the other four
+learn from is described in [docs/datasets/](https://github.com/Denis0958724/Denis/tree/main/docs/datasets) and in the README files under
 `ml/datasets/` (`personal_energy` learns only from the user's own readings). All five are
 measured; Model 3 (schedule photos) runs on the server and reaches its 97 % cell target on the
 held-out test split (with the caveats below); its one clean measurement on fresh images, taken before
@@ -178,7 +178,7 @@ falls as measurements accumulate:
 | 12 | 2.8 % | 7.0 % |
 
 This is a simulation, not real batteries; the assumptions (log-normal spread, constant load)
-are written down in [docs/models/personal_energy.md](docs/models/personal_energy.md).
+are written down in [docs/models/personal_energy.md](https://github.com/Denis0958724/Denis/blob/main/docs/models/personal_energy.md).
 
 **Model 2 - `charge_reader` (on device, two ONNX models).** Reading a charge level from a photo
 has three different failure modes, so it is two small models with one shared contract: a
@@ -349,7 +349,7 @@ uses POST JSON, and the query is never written to logs or databases. Photos are 
 the device; the server-side recognition fallback only runs when the user explicitly taps
 "Recognize on the server", the image is handled in memory and is not written to disk or to
 logs, and the temporary photo is discarded when leaving the screen. The policy is in
-[docs/PRIVACY.md](docs/PRIVACY.md).
+[docs/PRIVACY.md](https://github.com/Denis0958724/Denis/blob/main/docs/PRIVACY.md).
 
 ### Tests
 
