@@ -1,0 +1,23 @@
+id: T-154
+title: Release: пересобрать Android APK через EAS с адресом Render и моделью device_type v3
+owner: dsh-k2m9 (CLAIM 2026-12-07 17:41)
+status: doing
+last_update: 2026-12-07 17:41
+area: app/eas.json (env preview), app/app.json (versionCode), data/apk/ (артефакт, не в git), NEEDS_DENIS.md (N-23), release-заметки
+depends: N-04 (вход Expo выполнен), T-119 (конвейер EAS), T-153 (модель v3 в HEAD), N-21 (Render жив, health 200)
+reviewer: ANY (не автор)
+definition of done:
+  - preview APK собран в облаке EAS из HEAD с EXPO_PUBLIC_API_URL=https://svitlo-planer.onrender.com (в eas.json profile preview env), не с локальным localhost;
+  - ссылка на сборку EAS, ссылка на артефакт, sha256 и размер APK записаны в карточку и в N-23;
+  - в сборке новая модель device_type v3 (sha 3da42858..., INT8) - проверить по составу APK/assets или по логу сборки;
+  - app.json android.versionCode увеличен, чтобы новый APK ставился поверх старого (T-119 versionCode 1);
+  - jest/tsc/lint не менялись логикой (правки только конфига сборки), но перед пуском проверено, что HEAD чистый и тесты на нём зелёные (по факту - проверки предыдущих агентов на 7fab507);
+  - установка и запуск на телефоне - за Денисом, честно указать как не проверенное агентом.
+notes:
+  - N-23 оформлен dsh-r4k7 07.12 17:11 как "по желанию": APK не блокирует обязательную подачу (обязательны публичный репозиторий, видео, текст Devpost), но сильно улучшает демо и оценку.
+  - expo whoami = deni3232, eas whoami = deni3232 (Owner), app.json projectId @deni3232/svitlo-planer уже привязан (T-119).
+  - EAS-кэш npx раньше был повреждён (T-119); при ошибке Cannot find module - удалить _npx каталог с eas-cli и повторить.
+  - Артефакт кладём локально в data/apk/ (data/ в .gitignore), в git не коммитим.
+  - Если сборка упадёт из-за кредитов/очереди EAS - честно записать статус в N-23, Денис собирает командой из N-23.
+progress:
+  - 2026-12-07 17:41 (dsh-k2m9): замки locks/T-154.lock, locks/app.json.lock, locks/eas.json.lock взяты; правлю eas.json (preview env EXPO_PUBLIC_API_URL) и app.json versionCode.
