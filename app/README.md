@@ -7,11 +7,11 @@ One codebase for Android, iOS and the web (PWA). Expo SDK 58, React Native 0.88,
 ```powershell
 cd app
 npm.cmd install
-$env:CI = '1'; npx.cmd expo start --web --port 8090   # web dev server
+$env:CI = '1'; npm.cmd run web -- --port 8090          # web dev server (runs preweb to copy ONNX + WASM assets)
 npx.cmd tsc --noEmit                                   # typecheck
 npx.cmd expo lint                                      # lint
 npx.cmd jest                                           # tests
-npx.cmd expo export --platform web                     # static web build in dist/
+npm.cmd run build:web                                  # static web build in dist/ (runs prebuild:web)
 ```
 
 On the development machine Metro in watch mode hangs at "Starting Metro Bundler"; with `CI=1` it starts in about a minute, but reloads are off, so restart it after changes. Native modules (camera, onnxruntime) need a development build (`eas build --profile development`), Expo Go is not enough.

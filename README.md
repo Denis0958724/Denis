@@ -129,7 +129,7 @@ OpenAPI docs are served at `http://127.0.0.1:8000/docs` and the schema at `http:
 ```powershell
 cd app
 npm.cmd install
-$env:CI = '1'; npx.cmd expo start --web --port 8090
+$env:CI = '1'; npm.cmd run web -- --port 8090
 ```
 
 On Linux / macOS:
@@ -137,8 +137,10 @@ On Linux / macOS:
 ```bash
 cd app
 npm install
-npx expo start --web --port 8090
+npm run web -- --port 8090
 ```
+
+(`npm run web` and `npm run build:web` run `scripts/copy-ml-assets.mjs` first so on-device ONNX models and the WASM runtime are copied into `public/models` and `public/ort`; calling `npx expo start --web` directly skips that step on a fresh clone.)
 
 Static production web (PWA) build:
 

@@ -227,8 +227,9 @@ trained on and re-measured on a clean test set of **314 real photos** the model 
 including 5 participant home photos: **top-1 0.752**, **top-3 0.933**, balanced accuracy 0.747 and
 a calibration error of 0.121. The target of 0.90 top-1 is **not met**: rare classes are scarce in
 openly licensed data, and adding 1,060 web images of unknown license to training only did not
-help (0.713 against 0.732 top-1 on the clean validation set), so the shipped model stayed on
-open-licensed photos. What the app does with uncertainty matters more than the headline score:
+help (0.713 against 0.732 top-1 for the open-licensed v1 baseline and 0.721 for the shipped v3
+on the clean validation set), so the shipped model stayed on open-licensed photos plus the
+participant's own training-only video frames. What the app does with uncertainty matters more than the headline score:
 at the confidence threshold of 0.72 the model answers on 42 % of the photos and is right on
 97 % of them (at 0.65 it would answer on 49 % and be right on 92 %), and below the threshold the
 screen asks the user to choose from the three most likely types. With top-3 at 0.933 the right
@@ -331,8 +332,9 @@ unknown; after deduplication against all validation/test splits and manual visua
 1,060 clean images remain for training only (`T-068`). They are never used for validation or
 testing and they are not redistributed (not in the repository, not in this submission, not in the
 video). We trained a variant on them and it did not help (clean validation top-1 0.713 against
-0.732 for the shipped model, and studio shots on a white background taught it to call ordinary
-devices charging stations), so the shipped `device_type.onnx` does not use them.
+0.732 for the open-licensed v1 baseline and 0.721 for the shipped v3, and studio shots on a white
+background taught it to call ordinary devices charging stations), so the shipped `device_type.onnx`
+does not use them.
 
 ### Privacy
 
@@ -437,15 +439,16 @@ the models against held-out test splits that are never used for tuning.
 - Add a family mode: one shared set of devices for an apartment.
 - Detect a local outage from the charging behaviour of several users in the same queue, with
   consent, as a hint rather than a fact.
-- Ship signed Android and iOS builds and host the web app publicly.
+- Ship signed Android (Play Store) and iOS (App Store) releases alongside the live web app.
 
 ---
 
 ## Built with
 
 TypeScript, React Native, Expo, expo-router, Zustand, TanStack Query, expo-sqlite,
-expo-notifications, ONNX Runtime, Python, FastAPI, SQLite, APScheduler, PyTorch, scikit-learn,
-OpenCV, Hugging Face datasets, Wikimedia Commons API, Docker, Render (server hosting).
+expo-notifications, ONNX Runtime, Firebase (optional Auth and Cloud Firestore), Python, FastAPI,
+SQLite, APScheduler, PyTorch, scikit-learn, OpenCV, Hugging Face datasets, Wikimedia Commons API,
+Docker, Render (server hosting), Cloudflare Pages (web hosting).
 
 ## Links to fill in before submitting
 

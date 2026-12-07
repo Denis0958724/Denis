@@ -47,7 +47,7 @@ The app runs as a web build, so the shots are reproducible:
 
 ```powershell
 cd app
-$env:CI = '1'; npx.cmd expo start --web --port 8090
+$env:CI = '1'; npm.cmd run web -- --port 8090
 ```
 
 Use the demo mode for the states that are hard to reproduce by hand:
