@@ -68,8 +68,10 @@ offline.
   server.
 - **Offline by design.** The last schedule, manual schedules, the devices, the plan and the
   local notifications are stored on the device and keep working when the network is gone,
-  which is exactly when they matter most. No accounts, no phone numbers, no ads, no
-  third-party analytics.
+  which is exactly when they matter most. No account is required: there are no phone numbers,
+  no ads and no third-party analytics. An optional Google sign-in (Firebase Auth + Cloud
+  Firestore) can sync the device list, queue and settings across the user's own devices;
+  everything still works without it.
 
 ## How we built it
 
@@ -332,9 +334,12 @@ devices charging stations), so the shipped `device_type.onnx` does not use them.
 
 ### Privacy
 
-There are no user accounts. Device data, charge history, manual schedules and personal
+No account is required. Device data, charge history, manual schedules and personal
 estimates stay locally on the user's device (`localStorage` on web, local key-value storage on
-native). Anonymous power-outage crowd reports use a random per-device pseudonym (no hardware
+native). An optional Google sign-in (Firebase Auth + Cloud Firestore) syncs only the device
+list, region/queue, language, theme and reminder lead time to the user's private document; the
+street address, building ID, charge history, manual schedules and photos stay on the device.
+Anonymous power-outage crowd reports use a random per-device pseudonym (no hardware
 ID, no address), stay active locally for 3 hours, are purged on the server within 24 hours,
 and are erased together with all local data by "Delete all data". The backend runs with HTTP
 access logging disabled, so client IP addresses are never written to disk. Address lookup
