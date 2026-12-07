@@ -13,6 +13,7 @@ import { Card } from '@/components/ui/Card';
 import { Chip, ChipGroup } from '@/components/ui/Chip';
 import { Screen } from '@/components/ui/Screen';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { Spinner } from '@/components/ui/Spinner';
 import { Text } from '@/components/ui/Text';
 import type { Device, DeviceKind, LevelSource } from '@/domain/types';
 import { CameraCapture, type CapturedPhoto } from '@/features/devices/photo/CameraCapture';
@@ -318,9 +319,12 @@ function PhotoFlow({ deviceId, devState }: { deviceId?: string; devState?: strin
       ) : phase.name === 'working' ? (
         <Card accessibilityLabel={t('device.photo.working')}>
           <Image source={{ uri: phase.uri }} style={styles.thumb} resizeMode="cover" accessibilityIgnoresInvertColors />
-          <Text tone="text2">
-            {phase.count > 1 ? t('device.photo.workingSeries', { count: phase.count }) : t('device.photo.working')}
-          </Text>
+          <View style={styles.workingRow}>
+            <Spinner size={18} />
+            <Text tone="text2">
+              {phase.count > 1 ? t('device.photo.workingSeries', { count: phase.count }) : t('device.photo.working')}
+            </Text>
+          </View>
           <Skeleton height={24} width="70%" />
           <Skeleton height={18} width="45%" />
         </Card>
@@ -482,5 +486,6 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', marginLeft: -space.sm },
   start: { alignSelf: 'flex-start' },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs, alignItems: 'center' },
+  workingRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
   thumb: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.card },
 });

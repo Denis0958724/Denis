@@ -92,7 +92,7 @@
 | cc_8308186364.jpg | A sleek black rectangular power bank rests atop its retail packaging, positioned | thetechbuzz | CC-BY-2.0 | https://www.flickr.com/photos/40282754@N05/8308186364/ |
 | cc_8423359002.jpg | Powertraveller startmonkey400 has landed | Micky.! | CC-BY-2.0 | https://www.flickr.com/photos/25188498@N03/8423359002/ |
 | cc_8442856163.jpg | Raspberry Pi: UK & China | Marius B | CC-BY-2.0 | https://www.flickr.com/photos/56261505@N00/8442856163/ |
-| cc_8530236199.jpg | A collection of sleek, rectangular portable power banks in vibrant colors—black, | Janitors | CC-BY-2.0 | https://www.flickr.com/photos/65265630@N03/8530236199/ |
+| cc_8530236199.jpg | A collection of sleek, rectangular portable power banks in vibrant colors-black, | Janitors | CC-BY-2.0 | https://www.flickr.com/photos/65265630@N03/8530236199/ |
 | cc_8535729932.jpg | Two black electronic devices rest side by side on a rustic wooden surface: a rec | Cristiano Betta | CC-BY-2.0 | https://www.flickr.com/photos/45488928@N00/8535729932/ |
 | cc_8674066633.jpg | A black HTC smartphone rests diagonally on a smooth white surface, its screen il | Sinchen.Lin | CC-BY-2.0 | https://www.flickr.com/photos/24539319@N07/8674066633/ |
 | cc_8864745386.jpg | A sleek black portable device rests diagonally across a rugged bed of crushed gr | Sinchen.Lin | CC-BY-2.0 | https://www.flickr.com/photos/24539319@N07/8864745386/ |
