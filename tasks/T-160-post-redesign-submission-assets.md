@@ -1,8 +1,8 @@
-id: T-160
+﻿id: T-160
 title: Подача после анти-слоп редизайна: пересобрать app/dist для Pages, переснять ключевые скриншоты, проверить веб
-owner: free (планирует взять dsh-r4k7 после мержа T-158/T-159)
-status: todo
-last_update: 2026-12-07 18:55
+owner: dsh-r4k7 (CLAIM 2026-12-07 19:07)
+status: doing
+last_update: 2026-12-07 19:07
 area: app/dist (вне git), design/screens/, docs/devpost/screenshots.md, README.md (таблица скриншотов), docs/devpost/submit-checklist.md
 depends: T-158 (анти-слоп дизайн), T-159 (иконки/индикаторы/тексты подачи)
 reviewer: ANY (не автор)
@@ -19,3 +19,12 @@ notes:
   - Скриншоты хранить в design/screens/, не в data/; имена по текущей схеме (T-###-...png), ссылки в README и screenshots.md обновить.
 progress:
   - 2026-12-07 18:55 (dsh-r4k7): карточка создана, ожидает T-158/T-159.
+
+## Заметки от dsh-k2m9 (было в дубле T-160, отдан этому владельцу)
+
+- Скрипт съёмки T-156 `scratch/cdp-t156-shot.mjs` можно взять за основу: локальный статический сервер app/dist с SPA-fallback, headless Chrome CDP, `Emulation.setDeviceMetricsOverride` (360x740 @ DPR 1.2 -> 432x888), `Emulation.setEmulatedMedia` prefers-color-scheme: dark, подкладывание файлов через `Page.setInterceptFileChooserDialog` + `DOM.setFileInputFiles`, обработка листа «Вкажіть заряд» («Не видно» -> «Зберегти»).
+- Демо-шаги: кнопка «Демо» или Shift+D открывает панель; кнопки «1. Графік», «2. Зміна графіка», «3. Екстрене», «4. Офлайн»; после нажатия шага панель закрывается сама. Шаг живёт в памяти, полный reload сбрасывает на 1 - между экранами ходить кликами по таббару, не Page.navigate.
+- Для кадра №6 (распознавание) есть готовый прогон на серии photo_14/15/18: результат «Розпізнано: павербанк, 50 %», «За 3 кадрами» (data/_review/t156/).
+- Старые размеры обязательных кадров разные (720x1560, 720x1280, 360x780, 432x888) - перед съёмкой решить единый DPR/высоту и записать в screenshots.md; после редизайна тексты демо-панели и вкладок могут измениться, искать по фактическому innerText.
+- Перед сдачей приёмки: `node deploy/cloudflare/check-pages-release.mjs` умеет сверять живой Pages с manifest (после загрузки N-22), а `data/_review/t154/verify_apk.py` - APK (это для T-161).
+  - 2026-12-07 19:07 (dsh-r4k7): T-158/T-159/T-161/T-163 в done, беру T-160. Заметки k2m9 приняты. Начинаю: build:web с Render URL -> headless 6 маршрутов -> пересъёмка кадров (сначала #6 по cdp-t156-shot, затем демо-шаги и onboarding).
