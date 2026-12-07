@@ -1,7 +1,6 @@
 # Політика конфіденційності / Privacy policy: «Світло-Планер» (робоча назва)
 
-> Версія 3 від 3 грудня 2026 (claude-j2f6: розпізнавання фото на сервері лише за натисканням, відмітки
-> працюють, ручні графіки; версія 2 за ревью T-044). Документ описує, як застосунок працює насправді.
+> Версія 4 від 6 грудня 2026 (antigravity-v8n4: опціональний вхід через Google — Firebase Auth і Cloud Firestore для синхронізації пристроїв та черги без передачі адреси; попередні версії — claude-j2f6). Документ описує, як застосунок працює насправді.
 > Те, чого в застосунку ще немає, позначено «(ще не працює)». Перед кожним релізом звіряємо з кодом.
 > Короткий текст екрана «Про дані» в застосунку має казати те саме, що цей документ.
 
@@ -11,8 +10,9 @@
 
 ### Коротко
 
-- Ми не просимо ім'я, номер телефону, email чи геолокацію і не створюємо облікових записів.
-- Ваші пристрої, їхній заряд та історія заряду зберігаються лише на вашому телефоні або в браузері.
+- Реєстрація не обов'язкова: без входу ми не просимо ім'я, номер телефону, email чи геолокацію, і все працює локально.
+- За бажанням ви можете увійти через Google, щоб синхронізувати список пристроїв, чергу й налаштування між своїми пристроями. Адреса будинку та фото пристроїв у хмару ніколи не передаються.
+- Без входу ваші пристрої, їхній заряд та історія заряду зберігаються лише на вашому телефоні або в браузері.
 - Щоб показати графік, на сервер застосунку передаються регіон, оператор і номер черги.
 - Фото пристроїв розпізнаються на вашому пристрої. На наш сервер фото потрапляє, лише якщо ви самі натиснете
   «Розпізнати на сервері», і там не зберігається.
@@ -60,7 +60,12 @@
 - **Доставка push-сповіщень у вебверсії:** служба сповіщень вашого браузера (Google, Mozilla, Apple,
   Microsoft). Вона бачить лише адресу доставки: текст сповіщення зашифрований ключами вашого браузера.
 - **YASNO:** запити пошуку за адресою, якщо ви ним користуєтеся.
-- **Хостинг сервера:** обробляє запити до нашого сервера. Назву хостингу додамо сюди, коли його оберемо.
+- **Google Firebase (Firebase Authentication та Cloud Firestore, лише якщо ви самі увійшли через Google):**
+  зберігає ідентифікатор вашого облікового запису Google (UID, email, ім'я для відображення) та один ваш документ
+  синхронізації (список пристроїв, регіон, оператор, черга, мова, тема, за скільки хвилин попереджати). Доступ до
+  документа має лише ваш обліковий запис (`request.auth.uid == uid`). Адреса будинку, ідентифікатор будинку та фото
+  пристроїв туди не передаються.
+- **Хостинг сервера:** обробляє запити до нашого сервера (Render для API, Cloudflare Pages для вебверсії).
 
 Ми не продаємо й не передаємо дані з іншою метою, не використовуємо рекламні ідентифікатори, не збираємо
 контакти, список застосунків чи історію браузера.
@@ -78,7 +83,9 @@
 
 - **Налаштування → «Видалити всі дані».** Видаляються пристрої, історія заряду, кеш графіка, ручні графіки,
   позначки, псевдонім для відміток і ваша остання відмітка, обрані регіон і черга, заплановані нагадування,
-  а підписка на push видаляється з сервера.
+  підписка на push видаляється з сервера, а якщо ви увійшли через Google — видаляється ваш документ синхронізації
+  в Cloud Firestore і виконується вихід з акаунту.
+- Якщо просто натиснути «Вийти» в блоці синхронізації, локальні дані залишаться на пристрої.
 - У вебверсії можна також очистити дані сайту в налаштуваннях браузера.
 - Якщо видалити застосунок, усі дані на пристрої буде видалено.
 
@@ -92,8 +99,9 @@
 
 ### Short version
 
-- We do not ask for your name, phone number, email or location and there are no accounts.
-- Your devices, their charge and charge history stay on your phone or in your browser.
+- Sign-in is optional: without signing in, we do not ask for your name, phone number, email or location, and everything works locally.
+- Optionally, you can sign in with Google to sync your device list, queue and preferences across your own devices. Your street address and device photos are never uploaded to the cloud.
+- Without sign-in, your devices, their charge and charge history stay only on your phone or in your browser.
 - To show the schedule, the app server receives your region, grid operator and queue number.
 - Photos of devices are recognized on your device. A photo reaches our server only if you tap "Recognize on
   the server" yourself, and it is not stored there.
@@ -140,7 +148,11 @@ Some features cannot work without these services:
 - **Push delivery on the web:** your browser's push service (Google, Mozilla, Apple, Microsoft). It sees only
   the delivery address: the notification text is encrypted with your browser's keys.
 - **YASNO:** address lookup requests, if you use the lookup.
-- **Server hosting:** processes requests to our server. We will name the provider here once it is chosen.
+- **Google Firebase (Firebase Authentication and Cloud Firestore, only if you choose to sign in with Google):**
+  stores your Google account identifier (UID, email, display name) and one per-user sync document (device list,
+  region, operator, queue, language, theme, reminder lead time). Only your signed-in account can read or write
+  this document (`request.auth.uid == uid`). Street address, operator building ID and device photos are never sent.
+- **Server hosting:** processes requests to our server (Render for the API, Cloudflare Pages for the web app).
 
 We do not sell data or share it for any other purpose, use no advertising identifiers, and do not collect
 contacts, installed apps or browser history.
@@ -157,8 +169,10 @@ contacts, installed apps or browser history.
 ### How to delete your data
 
 - **Settings → "Delete all data".** Removes devices, charge history, schedule cache, hand-entered schedules,
-  marks, the report pseudonym and your last report, the chosen region and queue, scheduled reminders, and
-  deletes the push subscription from the server.
+  marks, the report pseudonym and your last report, the chosen region and queue, scheduled reminders, deletes the
+  push subscription from the server, and if signed in with Google deletes your Cloud Firestore sync document and
+  signs you out.
+- Tapping "Sign out" alone keeps your local data on the device.
 - In the web version you can also clear the site data in your browser settings.
 - Uninstalling the app deletes all data on the device.
 

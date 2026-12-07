@@ -18,6 +18,7 @@ export function PrivacyCard() {
     // Same as docs/PRIVACY.md v3 (T-018c): server photo recognition only by a tap, and the power reports.
     { titleKey: 'settings.privacyPhotoTitle', bodyKey: 'settings.privacyPhotoBody' },
     { titleKey: 'settings.privacyReportsTitle', bodyKey: 'settings.privacyReportsBody' },
+    { titleKey: 'settings.privacyAccountTitle', bodyKey: 'settings.privacyAccountBody' },
     { titleKey: 'settings.privacyDeleteTitle', bodyKey: 'settings.privacyDeleteBody' },
   ];
 

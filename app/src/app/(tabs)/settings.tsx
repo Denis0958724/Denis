@@ -14,6 +14,7 @@ import { SAVING_FADE_MS, SavingOverlay, THEME_CROSSFADE_MS } from '@/components/
 import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Text } from '@/components/ui/Text';
+import { AccountCard } from '@/features/account/AccountCard';
 import { cancelAllLocalNotifications, ensureLocalNotificationPermission } from '@/features/notifications/localScheduler';
 import { disablePush, enablePush } from '@/features/notifications/pushManager';
 import { findProvider, regionName, useRegions } from '@/features/schedule/sync/useRegions';
@@ -368,6 +369,10 @@ export default function SettingsScreen() {
             </Card>
           </FadeIn>
         ) : null}
+
+        <FadeIn delay={staggerDelay(4)}>
+          <AccountCard />
+        </FadeIn>
 
         <FadeIn delay={staggerDelay(4)}>
           <Card>

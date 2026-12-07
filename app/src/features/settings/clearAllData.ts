@@ -1,4 +1,5 @@
 import { DEMO_SNAPSHOT_KEY } from '@/demo/store';
+import { useAccount } from '@/features/account/store';
 import { useReadings } from '@/features/devices/readings';
 import { useDevices } from '@/features/devices/store';
 import { cancelAllLocalNotifications } from '@/features/notifications/localScheduler';
@@ -52,6 +53,7 @@ export async function clearAllUserData(): Promise<void> {
     }
   }
 
+  await useAccount.getState().deleteCloudCopyAndSignOut().catch(() => undefined);
   await disablePush().catch(() => undefined);
   await cancelAllLocalNotifications().catch(() => undefined);
   await clearPwaDataCache();

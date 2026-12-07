@@ -8,6 +8,11 @@ export function formatPercent(share: number, lang: Language): string {
   return lang === 'uk' ? `${value}${NBSP}%` : `${value}%`;
 }
 
+/** Local wall-clock time HH:MM (the "last synced at" line in Settings). */
+export function formatTime(date: Date): string {
+  return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+}
+
 export function pad2(n: number): string {
   return n < 10 ? `0${n}` : String(n);
 }

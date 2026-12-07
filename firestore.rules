@@ -1,0 +1,125 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: users
+// Document ID: {uid} (Firebase Auth UID; single document per signed-in user)
+// Fields:
+//   - schemaVersion: int (required, must equal 1) - schema version identifier
+//   - updatedAt: string (required, 10..40 chars) - ISO 8601 sync timestamp
+//   - settings: map (required, exact 6 keys) - user preferences
+//       - language: string (required, 'uk' or 'en')
+//       - themeMode: string (required, 'auto', 'light', or 'dark')
+//       - region: string or null (required key, max 64 chars if string)
+//       - queue: string or null (required key, max 32 chars if string)
+//       - provider: string or null (required key, max 64 chars if string)
+//       - notifyLeadMinutes: int (required, 0..180)
+//   - devices: list (required, max 50 items) - user device objects
+//
+// Privacy invariant:
+//   Street address and buildingId stay strictly on-device and are rejected
+//   by the strict key whitelists at both document root and settings map.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated user.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user owns the target user document.
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Validate a required string within inclusive length bounds.
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string
+        && val.size() >= minLen
+        && val.size() <= maxLen;
+    }
+
+    // Validate a nullable string with an upper length bound.
+    function isNullableBoundedString(val, maxLen) {
+      return val == null
+        || (val is string && val.size() <= maxLen);
+    }
+
+    // Validate a list with a maximum element count.
+    function isValidList(val, maxSize) {
+      return val is list && val.size() <= maxSize;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    // Validate the settings map with strict key whitelisting.
+    // Rejects extraneous keys including street address and buildingId.
+    function isValidSettings(settings) {
+      let allowedKeys = [
+        'language',
+        'themeMode',
+        'region',
+        'queue',
+        'provider',
+        'notifyLeadMinutes'
+      ];
+      return settings is map
+        && settings.keys().hasOnly(allowedKeys)
+        && settings.keys().hasAll(allowedKeys)
+        && settings.language is string
+        && settings.language in ['uk', 'en']
+        && settings.themeMode is string
+        && settings.themeMode in ['auto', 'light', 'dark']
+        && isNullableBoundedString(settings.region, 64)
+        && isNullableBoundedString(settings.queue, 32)
+        && isNullableBoundedString(settings.provider, 64)
+        && settings.notifyLeadMinutes is int
+        && settings.notifyLeadMinutes >= 0
+        && settings.notifyLeadMinutes <= 180;
+    }
+
+    // Validate the full users/{uid} document on both create and update.
+    function isValidUserDoc(data) {
+      let allowedKeys = [
+        'schemaVersion',
+        'updatedAt',
+        'settings',
+        'devices'
+      ];
+      return data is map
+        && data.keys().hasOnly(allowedKeys)
+        && data.keys().hasAll(allowedKeys)
+        && data.schemaVersion is int
+        && data.schemaVersion == 1
+        && isBoundedString(data.updatedAt, 10, 40)
+        && isValidSettings(data.settings)
+        && isValidList(data.devices, 50);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Single user-owned sync document per authenticated user.
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && isValidUserDoc(request.resource.data);
+    }
+
+    // Default deny for all other documents and subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

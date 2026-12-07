@@ -9,6 +9,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { createQueryClient, wireQueryManagers } from '@/api/queryClient';
 import { reconcileDemoFromUrl } from '@/demo/store';
+import { useAccount } from '@/features/account/store';
 import { useDevices } from '@/features/devices/store';
 import { useSettings } from '@/features/settings/store';
 import i18n from '@/i18n';
@@ -74,7 +75,10 @@ export default function RootLayout() {
   const ready = (fontsLoaded || fontError !== null) && hydrated && demoReady;
 
   useEffect(() => {
-    if (ready) SplashScreen.hide();
+    if (ready) {
+      SplashScreen.hide();
+      useAccount.getState().init();
+    }
   }, [ready]);
 
   if (!ready) return null;
