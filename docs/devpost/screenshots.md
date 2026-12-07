@@ -7,6 +7,8 @@ No mockups, no retouching, no synthetic screenshots.
 The required set was re-captured on 2026-12-05 after the corner and notice rules of T-085
 (corners at most 3 px, in-app notices per 02_ДИЗАЙН.md 6.4а); shots #3, #5 and #8 use live
 Kyiv data from the local server, the others the demo mode or the dev-only photo states.
+Shot #6 was re-captured again on 2026-12-07 from the current web build (device_type v3,
+series of 3 photos per T-147); the other seven required shots are unchanged since 05.12.
 
 ## Required set (8 images)
 
@@ -17,7 +19,7 @@ Kyiv data from the local server, the others the demo mode or the dev-only photo 
 | 3 | `schedule-week-360-light.png` | Week segment of the schedule, 360 px, light theme, live Kyiv data | The week view with the days that are published (at 23:58 only today was), today's windows on the day strip, the schedule photo entry, and the source with the time of the last update |
 | 4 | `demo-emergency-1280-light.png` | Emergency outage state, desktop width, light theme, in English | Calm banner instead of a red screen, and a plan that charges everything now because the outage has no known end |
 | 5 | `T-019-devices-360-light.png` | Devices list, 360 px, light theme | Device cards: type silhouette, charge bar with tabular percentage, how long each device lasts without mains (the router through the power bank that feeds it), and how the forecast is computed. The line "forecast refined from your data" (Model 5) appears only after real readings and is not in this frame |
-| 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a photo | "Recognised: power bank, 75 %" with the other candidate types offered in one tap |
+| 6 | `T-018-recognized-360-dark.jpg` | Recognition result after a series of 3 photos, 360 px, dark theme, demo mode (re-captured 07.12 on the current build with device_type v3) | "Розпізнано: павербанк, 50 %" and "За 3 кадрами", with the other candidate types offered in one tap; below the confidence threshold the same screen says "Схоже на: ..." instead |
 | 7 | `T-018b-sheet-leds-360-dark.png` | Charge sheet for a device with an LED indicator | The LED mode of the charge form, the mode that needs the photo model |
 | 8 | `onboarding-360-light.png` | Region and queue selection, 360 px | How a person picks their region, queue and address |
 
