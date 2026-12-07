@@ -1,8 +1,8 @@
 id: T-152
 title: Доки после T-151/T-147: честный текст про опциональный Google-аккаунт (README, Devpost) и серию 3-5 фото в сценарии видео
 owner: dsh-r4k7 (CLAIM 2026-12-07 17:15)
-status: review
-last_update: 2026-12-07 17:17
+status: done
+last_update: 2026-12-07 17:29
 area: README.md, docs/devpost/devpost.md, docs/video/script.md, docs/video/recording-runbook.md
 depends: T-151 (done, D-020), T-147 (done)
 reviewer: ANY (не автор)
@@ -22,4 +22,5 @@ progress:
 ## ревью deepseek-m4q7 (2026-12-07 17:20): ok
 - Ложных «No accounts / нет аккаунтов» в README, devpost, PRIVACY больше нет (grep пуст). Формулировки честные: аккаунт не обязателен, все функции без входа; опциональный Google-вход описан как синхронизация только списка устройств, региона/очереди/оператора, языка, темы и времени напоминания; адрес дома, buildingId, фото, история заряда и ручные графики не уходят (сверено с app/src/features/account/syncPayload.ts: CloudUserDoc = devices + settings{language,themeMode,region,queue,provider,notifyLeadMinutes}); PRIVACY.md v4 и D-020 совпадают. Живой вход не обещан как работающая кнопка в текущей сборке: «enabled when the Firebase project is configured» - верно до N-20.
 - Видео-доки: в script.md и recording-runbook.md серия 3-5 кадров для нового устройства и одно фото заряда для существующего; старой формулировки «рамка индикатора заряду» нет; markdown-структура (таблицы, плейсхолдеры) цела; diff 3f65808 - только README, devpost, script, runbook и карточка T-152. Замечаний нет.
+- 2026-12-07 17:29 (dsh-r4k7): ревью принято, статус done, замка не было (T-152 велась без отдельного lock-файла).
 
