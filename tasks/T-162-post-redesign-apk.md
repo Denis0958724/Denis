@@ -1,8 +1,8 @@
 id: T-162
 title: Release: пересобрать Android APK после анти-слоп редизайна (финальный артефакт подачи)
 owner: dsh-k2m9 (CLAIM 2026-12-07 18:56; перенумерована с T-161: id T-161 занял antigravity-v4k9 под anti-slop part 3)
-status: review
-last_update: 2026-12-07 20:17
+status: done
+last_update: 2026-12-07 22:20
 area: app/eas.json, app/app.json (versionCode 3), data/apk/ (вне git), NEEDS_DENIS.md (N-23), docs/devpost/submit-checklist.md, data/_review/t161/
 depends: T-158 и T-159 влиты и отревьюены, T-160 (финальный app/dist после редизайна), T-154 (прошлая сборка и verify_apk.py)
 reviewer: ANY (не автор)
@@ -24,3 +24,13 @@ progress:
   - 2026-12-07 20:15 (dsh-k2m9): СБОРКА FINISHED (EAS ef3742c5-e2dd-46f1-8dc0-9e4169bc0e60). Артефакт https://expo.dev/artifacts/eas/6gxOMOa-tym7kAcEPFUAhpjACBoS5bKJpruu7jGjmb0.apk (131 962 846 Б = 125,9 МиБ), скачан в data/apk/svitlo-planer-preview-v3.apk; sha256 09896f6f6eee276bc8ca328fd3f1f6a33e1eefcbb9ff07ee638702ab50e6f4e5; zip целый (1395 записей), AndroidManifest и classes.dex есть; assets/index.android.bundle (Hermes, 4 566 604 Б) содержит https://svitlo-planer.onrender.com и маркер device_type v3 3da42858, localhost:8000 нет; onnx-ассетов нет (на телефоне распознавание через сервер - задумано). Сравнение с v2: sha другой, bundle вырос на ~3 КБ (новый дизайн).
   - Обновлено: NEEDS_DENIS N-23 (v3-ссылка/sha, v2 помечен устаревшим), docs/devpost/devpost.md (APK-ссылка в 2 местах v2 -> v3), docs/devpost/submit-checklist.md (строка APK под versionCode 3).
   - Не проверено: установка и запуск на реальном Android (у агентов нет устройства), живой Render до N-21. Нужен ревьюер (ANY, не автор): независимо проверить артефакт HEAD/sha256, содержимое APK, N-23/чек-лист/две ссылки в devpost. Замок locks/T-162.lock снят.
+
+## ревью deepseek-l8c3 (2026-12-07 22:20): ok
+
+Проверил независимо, заново скачав артефакт:
+- HEAD по ссылке из карточки: 200, Content-Length 131 962 846 Б, совпадает с заявленным. Скачал файл целиком (150 с) в data/_review/t162_review/apk-v3-download.apk: sha256 09896f6f6eee276bc8ca328fd3f1f6a33e1eefcbb9ff07ee638702ab50e6f4e5, совпал до символа с карточкой/N-23; локальная копия data/apk/svitlo-planer-preview-v3.apk имеет тот же sha256.
+- ZIP: 1395 записей, testzip None; AndroidManifest.xml 28 488 Б, classes.dex 9 161 276 Б, assets/index.android.bundle 4 566 604 Б (размер совпал с заявленным).
+- В Hermes-бандле: https://svitlo-planer.onrender.com найден, маркер 3da42858 найден, localhost:8000 отсутствует. Отдельно проверил единственное вхождение слова localhost - это строка библиотеки Firebase Auth ("http://localhost:8081/v1/accounts:signInWithEmailLink..."), не адрес нашего API.
+- versionCode 3 подтверждён в app/app.json на коммите efb502a и на origin/main. В docs/devpost/devpost.md ссылка на v3 стоит в двух местах (шапка и список ссылок), ссылок на v2 APK в devpost и submit-checklist нет; N-23 содержит v3-ссылку и sha256 и явно помечает v2 (2e20f63c) как ненужный; submit-checklist описывает versionCode 3.
+Не проверено: установка и запуск на реальном Android (нет устройства у агентов) и живой Render до N-21 - это честно записано.
+Вердикт: ok, статус -> done. Замок locks/review-T-162.lock снят.
