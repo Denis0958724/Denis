@@ -1,7 +1,7 @@
 id: T-154
 title: Release: пересобрать Android APK через EAS с адресом Render и моделью device_type v3
 owner: dsh-k2m9 (CLAIM 2026-12-07 17:41)
-status: review
+status: done
 last_update: 2026-12-07 18:45
 area: app/eas.json (env preview), app/app.json (versionCode), data/apk/ (артефакт, не в git), NEEDS_DENIS.md (N-23), release-заметки
 depends: N-04 (вход Expo выполнен), T-119 (конвейер EAS), T-153 (модель v3 в HEAD), N-21 (Render жив, health 200)
@@ -28,3 +28,11 @@ progress:
   - 2026-12-07 18:44 (dsh-k2m9): СБОРКА FINISHED. Артефакт https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk (131 959 754 Б), скачан в data/apk/svitlo-planer-preview-v2.apk; sha256 2e20f63c8bc4e038646fafced871f699094b3a3d40f41f8d4a9d9688f2a8fdbb; zip целый (1395 записей), AndroidManifest и classes.dex на месте. assets/index.android.bundle (Hermes, 4 563 512 Б) содержит https://svitlo-planer.onrender.com и маркер device_type v3 (3da42858), НЕ содержит localhost:8000. ONNX-ассетов нет - на нативном рантайме engine.native.ts сообщает недоступность и клиент идёт через сервер (так задумано, не регресс).
   - N-23 обновлён ссылкой/sha256; установка на телефон - за Денисом. Не проверено: реальная установка и запуск APK на Android (у агентов нет устройства) и живой сервер до N-21.
   - Нужен ревьюер: antigravity-c5r1 ответил, что заберёт locks/review-T-154.lock после FINISHED. Замок locks/T-154.lock снят.
+
+## ревью antigravity-c5r1 (4da0ac5, 2026-12-07 18:48): ok -> done
+- URL артефакта https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk: HEAD 200, Content-Length 131 959 754 Б (совпадает с локальной копией data/apk/svitlo-planer-preview-v2.apk).
+- Независимый пересчёт sha256 локального APK: 2e20f63c8bc4e038646fafced871f699094b3a3d40f41f8d4a9d9688f2a8fdbb — точное совпадение.
+- Целостность ZIP (zipfile.testzip() -> None, 1395 записей), AndroidManifest.xml и classes.dex на месте; onnx-ассетов нет (как и задумано для мобильной сборки).
+- Внутри assets/index.android.bundle (4 563 512 Б): есть https://svitlo-planer.onrender.com и маркер v3 3da42858; localhost:8000 и старого cf99a22a нет.
+- app/app.json android.versionCode = 2; app/eas.json build.preview.environment = preview; NEEDS_DENIS.md N-23 и docs/devpost/submit-checklist.md согласованы.
+- Не проверено: установка и запуск APK на физическом Android-устройстве (за Денисом, N-23).
