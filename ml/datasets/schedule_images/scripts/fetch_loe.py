@@ -38,7 +38,9 @@ def text_norm(html: str) -> str:
 
 
 def collect(doc: dict) -> list[dict]:
-    items = doc["hydra:member"][0]["menuItems"]
+    # The API answered {"hydra:member": [...]} until 2026-12-07 and a plain list afterwards; accept both.
+    menus = doc["hydra:member"] if isinstance(doc, dict) else doc
+    items = menus[0]["menuItems"]
     arch = [i for i in items if i.get("name") == "Arhiv"]
     out = []
     for c in (arch[0].get("children", []) if arch else []):
