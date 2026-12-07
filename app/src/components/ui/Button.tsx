@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Animated, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useTheme } from '@/theme/ThemeProvider';
 import { layout, radius, space } from '@/theme/tokens';
 
+import { Spinner } from './Spinner';
 import { Text } from './Text';
 import { usePressFeedback } from './usePressFeedback';
 
@@ -35,7 +36,7 @@ export function Button({
   style,
   stretch,
 }: ButtonProps) {
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const inactive = disabled || busy;
   const feedback = usePressFeedback(inactive);
 
@@ -69,11 +70,10 @@ export function Button({
             opacity: inactive ? 0.5 : 1,
             transform: [{ scale: feedback.scale }],
           },
-          variant === 'secondary' && scheme === 'light' ? styles.lightElevation : null,
         ]}
       >
         <View style={styles.row}>
-          {busy ? <ActivityIndicator size="small" color={variant === 'primary' ? colors.onPrimary : colors.text} /> : icon}
+          {busy ? <Spinner size={18} color={variant === 'primary' ? colors.onPrimary : colors.text} /> : icon}
           <Text variant="bodyStrong" tone={fg} numberOfLines={2} align="center">
             {label}
           </Text>
@@ -96,5 +96,4 @@ const styles = StyleSheet.create({
   textVariant: { paddingHorizontal: space.sm },
   stretch: { alignSelf: 'stretch' },
   row: { flexDirection: 'row', alignItems: 'center', gap: space.xs },
-  lightElevation: { elevation: 1 },
 });

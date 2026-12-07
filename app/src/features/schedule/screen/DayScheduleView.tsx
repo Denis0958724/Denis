@@ -117,7 +117,7 @@ export function DayScheduleView({
 
   return (
     <View style={styles.stack}>
-      <Card accentLeft={hasChange ? 'warning' : undefined}>
+      <Card highlight={hasChange ? 'warning' : undefined}>
         <View style={styles.headerRow}>
           <Text variant="h3">{`${dayTitle} · ${formatShortDate(day.date, lang)}`}</Text>
           {changedTime ? (
@@ -265,7 +265,7 @@ const styles = StyleSheet.create({
     paddingVertical: space.sm,
     minHeight: 48,
   },
-  swatch: { width: 8, height: 32, borderRadius: radius.sm },
+  swatch: { width: 12, height: 12, borderRadius: radius.sm },
   windowMain: { flex: 1, gap: space.xxs },
   historyList: { gap: space.xs },
   historyRow: {

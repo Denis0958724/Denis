@@ -50,13 +50,13 @@ function SegmentItem({
       <Animated.View
         style={[
           styles.segment,
-          selected ? { backgroundColor: colors.surface, borderColor: colors.border } : null,
+          selected ? { backgroundColor: colors.primary, borderColor: colors.primary } : null,
           feedback.focused ? { borderColor: colors.text } : null,
           disabled ? styles.disabled : null,
           { transform: [{ scale: feedback.scale }] },
         ]}
       >
-        <Text variant={selected ? 'bodyStrong' : 'body'} tone={selected ? 'text' : 'text2'} numberOfLines={1}>
+        <Text variant={selected ? 'bodyStrong' : 'body'} tone={selected ? 'onPrimary' : 'text2'} numberOfLines={1}>
           {label}
         </Text>
       </Animated.View>

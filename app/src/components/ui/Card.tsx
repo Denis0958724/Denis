@@ -5,19 +5,26 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { radius, space, type ColorTokens } from '@/theme/tokens';
 
 export interface CardProps extends PropsWithChildren, Pick<ViewProps, 'accessibilityLabel' | 'role'> {
-  /** 'block' is the large rounded block on the Today screen. */
+  /** 'block' is the large primary block on the Today screen. */
   size?: 'card' | 'block';
   tone?: Extract<keyof ColorTokens, 'surface' | 'surface2' | 'powerOnSoft' | 'powerOffSoft' | 'dangerSoft' | 'warningSoft'>;
   style?: StyleProp<ViewStyle>;
-  /** Soft 1 px accent on the left edge, for example a changed schedule. */
-  accentLeft?: Extract<keyof ColorTokens, 'warning' | 'danger' | 'success'>;
+  /** Full-frame semantic border (flat architectural framing, no left-side accent stripe; T-158). */
+  highlight?: Extract<keyof ColorTokens, 'warning' | 'danger' | 'success' | 'powerOn' | 'powerOff'>;
+  /** Thicker 2 px frame for the main hero block. */
+  emphasized?: boolean;
 }
 
-export function Card({ children, size = 'card', tone = 'surface', style, accentLeft, ...rest }: CardProps) {
-  const { colors, scheme } = useTheme();
-  // Light theme: soft elevation on white cards. Dark theme: 1 px border instead of shadows.
-  const plain = tone === 'surface';
-  const borderColor = plain && scheme === 'dark' ? colors.border : 'transparent';
+export function Card({ children, size = 'card', tone = 'surface', style, highlight, emphasized = false, ...rest }: CardProps) {
+  const { colors } = useTheme();
+  const borderColor = highlight
+    ? colors[highlight]
+    : tone === 'dangerSoft'
+      ? colors.danger
+      : tone === 'warningSoft'
+        ? colors.warning
+        : colors.border;
+
   return (
     <View
       {...rest}
@@ -27,10 +34,9 @@ export function Card({ children, size = 'card', tone = 'surface', style, accentL
           backgroundColor: colors[tone],
           borderRadius: size === 'block' ? radius.block : radius.card,
           borderColor,
+          borderWidth: emphasized ? 2 : 1,
           padding: size === 'block' ? space.xl : space.md,
         },
-        plain && scheme === 'light' ? [styles.elevated, { shadowColor: colors.text }] : null,
-        accentLeft ? { borderLeftColor: colors[accentLeft] } : null,
         style,
       ]}
     >
@@ -40,11 +46,5 @@ export function Card({ children, size = 'card', tone = 'surface', style, accentL
 }
 
 const styles = StyleSheet.create({
-  base: { borderWidth: 1, gap: space.sm },
-  elevated: {
-    elevation: 1,
-    shadowOpacity: 0.06,
-    shadowRadius: 2,
-    shadowOffset: { width: 0, height: 1 },
-  },
+  base: { gap: space.sm },
 });

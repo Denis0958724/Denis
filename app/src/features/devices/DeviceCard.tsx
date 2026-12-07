@@ -63,7 +63,7 @@ export function personalText(
 
 export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCardProps) {
   const { t } = useTranslation();
-  const { colors, scheme } = useTheme();
+  const { colors } = useTheme();
   const feedback = usePressFeedback();
   const hasBattery = (device.capacityWh ?? 0) > 0;
   const percent = formatPercent(device.level, lang);
@@ -87,10 +87,9 @@ export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCa
           styles.card,
           {
             backgroundColor: colors.surface,
-            borderColor: feedback.focused ? colors.text : scheme === 'dark' ? colors.border : 'transparent',
+            borderColor: feedback.focused ? colors.text : colors.border,
             transform: [{ scale: feedback.scale }],
           },
-          scheme === 'light' ? [styles.elevated, { shadowColor: colors.text }] : null,
         ]}
       >
         <View style={styles.head}>
@@ -122,7 +121,6 @@ export function DeviceCard({ device, source, forecast, lang, onPress }: DeviceCa
 
 const styles = StyleSheet.create({
   card: { borderRadius: radius.card, borderWidth: 1, padding: space.md, gap: space.sm, minHeight: 48 },
-  elevated: { elevation: 1, shadowOpacity: 0.06, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } },
   head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
   name: { flex: 1 },
 });

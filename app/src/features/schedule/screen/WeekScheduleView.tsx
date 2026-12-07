@@ -75,7 +75,7 @@ export function WeekScheduleView({
               focused ? { borderColor: colors.text } : null,
             ]}
           >
-            <Card accentLeft={changedTime ? 'warning' : undefined}>
+            <Card highlight={changedTime ? 'warning' : undefined}>
               <View style={styles.row}>
                 <Text variant="bodyStrong">{heading}</Text>
                 {manual ? (

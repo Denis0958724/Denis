@@ -121,6 +121,14 @@ describe('i18n dictionaries', () => {
     }
   });
 
+  it('no em-dashes in any value (T-158)', () => {
+    for (const dict of [ukFlat, enFlat]) {
+      for (const [key, value] of Object.entries(dict)) {
+        expect({ key, hasEmDash: value.includes('—') }).toEqual({ key, hasEmDash: false });
+      }
+    }
+  });
+
   it('no AI-related wording from the product rules', () => {
     for (const dict of [ukFlat, enFlat]) {
       for (const [key, value] of Object.entries(dict)) {

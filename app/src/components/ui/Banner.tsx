@@ -23,22 +23,15 @@ export interface BannerProps {
   children?: ReactNode;
 }
 
-/** Hex colour with an alpha byte (RN supports #RRGGBBAA on web and native). */
-function withAlpha(hex: string, alpha: number): string {
-  if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
-  return `${hex}${Math.round(alpha * 255).toString(16).padStart(2, '0')}`;
-}
-
 /**
- * The in-app notice of 02_ДИЗАЙН.md 6.4а (Denis's reference «Графік для черги 19.1 змінено»):
- * surface background, 1 px warm amber frame (danger for an emergency), soft shadow, 3 px corners,
- * bold title, one or two lines of text-2, a thin cross on the right, no icon on the left.
+ * Flat architectural notice banner (T-158): surface fill, crisp 1 px border, 0 px corners,
+ * bold title, tabular body, thin close cross on the right, zero drop shadow.
  */
 export function Banner({ tone = 'neutral', title, body, actionLabel, onAction, onDismiss, children }: BannerProps) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const frame =
-    tone === 'danger' ? withAlpha(colors.danger, 0.6) : tone === 'warning' ? withAlpha(colors.warning, 0.4) : colors.border;
+    tone === 'danger' ? colors.danger : tone === 'warning' ? colors.warning : colors.border;
   return (
     <FadeIn>
       <View
@@ -97,9 +90,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     padding: space.md,
     gap: space.sm,
-    // The soft shadow of the reference. boxShadow works on web and on native (RN 0.76+); the old
-    // shadow* props are ignored by react-native-web.
-    boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.08)',
   },
   row: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start' },
   texts: { flex: 1, gap: space.xxs },

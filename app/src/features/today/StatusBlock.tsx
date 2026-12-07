@@ -100,13 +100,14 @@ export function StatusBlock({
           ? t('today.statusMaybe')
           : t('today.statusUnknown');
   const tone = display.state === 'on' ? 'powerOnSoft' : display.state === 'unknown' ? 'surface' : 'powerOffSoft';
+  const frameHighlight = display.state === 'on' ? 'powerOn' : display.state === 'off' ? 'powerOff' : undefined;
 
   const minutesLeft = timer ? Math.max(0, Math.round((timer.at - now) / 60_000)) : 0;
   const timerLabel = timer ? t(timer.labelKey) : '';
 
   return (
-    <Card size="block" tone={tone}>
-      <View style={styles.head} role="heading" aria-live="polite">
+    <Card size="block" tone={tone} highlight={frameHighlight} emphasized>
+      <View style={[styles.head, { borderBottomColor: colors.border }]} role="heading" aria-live="polite">
         <Icon name={display.state === 'on' ? 'power-on' : 'power-off'} size={32} color={colors.text} />
         <View style={styles.headText}>
           <Text variant="h1">{title}</Text>
@@ -165,8 +166,8 @@ export function StatusBlock({
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  head: { flexDirection: 'row', alignItems: 'center', gap: space.sm, paddingBottom: space.sm, borderBottomWidth: 1 },
   headText: { flex: 1, gap: space.xxs },
-  timer: { gap: space.xxs },
+  timer: { gap: space.xxs, paddingTop: space.xxs },
   timerRow: { flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' },
 });

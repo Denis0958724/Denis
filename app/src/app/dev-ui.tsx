@@ -66,7 +66,7 @@ export default function DevUi() {
         <Text variant="h2">{t('power.off')}</Text>
         <DayStrip slots={sample} nowMinutes={15 * 60} />
       </Card>
-      <Card accentLeft="warning">
+      <Card highlight="warning">
         <Text variant="h3">{t('tabs.schedule')}</Text>
         <DayStrip slots={sample} showLabels={false} height={20} />
       </Card>

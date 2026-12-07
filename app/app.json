@@ -7,7 +7,7 @@
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F6F4EF",
+    "backgroundColor": "#EDE7DC",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ua.svitloplaner.app",
@@ -39,7 +39,7 @@
       "shortName": "Світло",
       "lang": "uk",
       "themeColor": "#1F3A33",
-      "backgroundColor": "#F6F4EF"
+      "backgroundColor": "#EDE7DC"
     },
     "plugins": [
       "expo-router",
@@ -51,9 +51,9 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
-          "backgroundColor": "#F6F4EF",
+          "backgroundColor": "#EDE7DC",
           "dark": {
-            "backgroundColor": "#111312"
+            "backgroundColor": "#121210"
           }
         }
       ],

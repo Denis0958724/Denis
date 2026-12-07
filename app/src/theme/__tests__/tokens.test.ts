@@ -72,6 +72,15 @@ describe('color tokens', () => {
   it('spacing is a multiple of 4', () => {
     for (const v of Object.values(space)) expect(v % 4).toBe(0);
   });
+
+  it('avoids pure white surfaces and uses sharp 0 px architectural corners (T-158)', () => {
+    expect(lightColors.bg.toUpperCase()).not.toBe('#FFFFFF');
+    expect(lightColors.surface.toUpperCase()).not.toBe('#FFFFFF');
+    expect(lightColors.onPrimary.toUpperCase()).not.toBe('#FFFFFF');
+    expect(radius.sm).toBe(0);
+    expect(radius.card).toBe(0);
+    expect(radius.block).toBe(0);
+  });
 });
 
 describe('resolveScheme', () => {

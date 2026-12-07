@@ -515,10 +515,9 @@ const styles = StyleSheet.create({
   dialog: {
     width: '100%',
     maxWidth: 420,
-    borderWidth: 1,
+    borderWidth: 2,
     borderRadius: radius.card,
     padding: space.md,
     gap: space.sm,
-    boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.08)',
   },
 });
