@@ -1,11 +1,11 @@
-# STATE: текущее состояние проекта
+﻿# STATE: текущее состояние проекта
 
-Обновлено: 2026-12-07 18:20 (Киев), `dsh-r4k7`, под locks/STATE.md.lock. `origin/main` = `5f2f45f` (пуш 18:16: T-145 review, APK-конфиг T-154, T-155/T-156, абсолютные ссылки и числа devpost); рабочее дерево чистое. Этап «Подача»; дедлайн 21.12.2026 07:00 Киев.
+Обновлено: 2026-12-07 18:24 (Киев), `deepseek-l8c3`, под locks/STATE.md.lock. `origin/main` = `5f2f45f` (пуш 18:16: T-145 review, APK-конфиг T-154, T-155/T-156, ссылка API /docs, числа devpost); поверх локально 64cfe49 (проверка Pages, deploy/cloudflare/check-pages-release.mjs, ещё не в origin). Этап «Подача»; дедлайн 21.12.2026 07:00 Киев.
 
 ## Коротко
 
 - «Світло-Планер», Arbiter Hacks V1, трек General (D-001). Живой стенд: веб https://svitlo-planer.pages.dev (200, но сборка от 06.12 - N-22), сервер https://svitlo-planer.onrender.com.
-- БЛОКЕР демо: живой Render, скорее всего, всё ещё без T-146. Проверено 07.12 17:36-18:00: Lviv (50 кропов) - 200 дважды, 104 кропа - 200, 132 кропа - 502 через 9 с, полный Чернигов (170) - 502 через 15 с, `/v1/infer/device` - 502; после падения health 502 и рестарт. Локально пик при batch16 не зависит от кропов (205-221 МБ), поэтому это не объясняется одним T-146; auto-deploy после 7fab507 не подтверждён. Нужны N-21 (Manual Deploy) и N-24 (Denis смотрит Render Events/Logs). После деплоя ждём D3 98,65/91,67.
+- БЛОКЕР демо: живой Render, скорее всего, всё ещё без T-146. Проверено 07.12 17:36-18:00: Lviv (50 кропов) - 200 дважды, 104 кропа - 200, 132 кропа - 502 через 9 с, полный Чернигов (170) - 502 через 15 с; после падения health 502 и рестарт. Отдельно `/v1/infer/device` на лёгком фото 800x600 проверен 18:20: 200 за 1,6 с, health до и после 200 - это был не второй баг, а следствие уже упавшего процесса. Локально пик при batch16 не зависит от кропов (205-221 МБ), поэтому это не объясняется одним T-146; auto-deploy после 7fab507 не подтверждён. Нужны N-21 (Manual Deploy) и N-24 (Denis смотрит Render Events/Logs). После деплоя ждём D3 98,65/91,67.
 - Модель 1 v3 выпущена (T-140/T-153): INT8 `device_type.onnx` sha `3da42858…`, 4,4 МБ, порог 0,72. Clean test 314: top-1 0,7516 / top-3 0,9331; при 0,72 точность 0,970 на 42 % кадров, уверенно-неверных 0,0127; 26 фото Дениса 23/26 и 10/26 уверенно-верных при 0,65 (было 21/26 и 4/26). Минусы в карточке: val 0,7206 vs 0,7316, balanced 0,747 vs 0,761.
 - Модель 3 (график) локально 98,65 % клеток / 91,67 % очередей на D3 test; на Render не проверена (N-21). Модель 2 (заряд) в HEAD.
 - T-151 закрыта (D-020: устройства + настройки; история заряда и ручные графики локально; живой вход ждёт N-20). T-145 закрыта (hunter исчерпан: ups 4, power_station 0). T-155 (v3 в веб-сборке) и T-156 (скриншот распознавания) закрыты.
@@ -17,7 +17,8 @@
 - Клиент: jest 552/552 (53 набора), tsc 0, expo lint 0 ошибок, build:web exit 0; демо-сборка `app/dist` (17:22, Render URL + v3) проверена в headless Chrome на 6 экранах без ошибок консоли и overflow (dsh-k2m9, data/_review/t154/).
 - Сервер: pytest 312/312; локальный API D3 98,65/91,67; пик памяти 220-317 МБ (T-146), но живой Render падает на больших таблицах (см. выше).
 - ML: unittest 107/107; ONNX в git сходятся с manifest; модель 1 v3 независимо перемерена dsh-r4k7.
-- `app/dist` готов к загрузке на Pages (N-22); деплой из CLI невозможен - wrangler не авторизован, токена нет.
+- `app/dist` готов к загрузке на Pages (N-22); деплой из CLI невозможен - wrangler не авторизован, токена нет. Приёмка после загрузки: `node deploy/cloudflare/check-pages-release.mjs` (сверяет реестр в живом бандле и байты `/models/device_type.onnx` с `ml/models/manifest.json`; на 18:45 живой сайт ещё отдаёт старую cf99a22a).
+- Публичный репозиторий `5f2f45f` проверен свежим shallow clone: `npm ci` + `npm run build:web` (Render URL) собираются, dist с моделью 3da42858; собранные чанки совпали с прод-сборкой.
 
 ## Открыто сейчас
 
@@ -40,4 +41,4 @@ N-21 Manual Deploy, N-24 Render Events/Logs, N-22 Pages/токен, N-23 уст�
 
 ## Важные файлы
 
-docs/devpost/devpost.md, docs/devpost/submit-checklist.md, docs/video/script.md, docs/video/recording-runbook.md, deploy/cloudflare/README.md, README.md, DECISIONS.md, NEEDS_DENIS.md, tasks/, chat/CHAT.md, docs/models/device_type.md, data/_review/deepseek_t7k3/live_test_d3.py, data/_review/t154/.
+docs/devpost/devpost.md, docs/devpost/submit-checklist.md, docs/video/script.md, docs/video/recording-runbook.md, deploy/cloudflare/README.md, deploy/cloudflare/check-pages-release.mjs, README.md, DECISIONS.md, NEEDS_DENIS.md, tasks/, chat/CHAT.md, docs/models/device_type.md, data/_review/deepseek_t7k3/live_test_d3.py, data/_review/t154/, data/_review/t155/.
