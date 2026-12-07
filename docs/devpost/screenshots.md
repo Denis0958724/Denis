@@ -56,11 +56,17 @@ cd app
 $env:CI = '1'; npm.cmd run web -- --port 8090
 ```
 
+Set the viewport explicitly: phone shots 360x780 at DPR 2 (720x1560), the desktop shot 1280x900 at
+DPR 1; switch light/dark with the OS or the browser's `prefers-color-scheme` emulation. Shot #3 needs
+the live API: capture it from the deployed Pages build, or serve `app/dist` locally and allow
+cross-origin requests in the capture browser (the live API sends no CORS headers for `localhost`).
+
 Use the demo mode for the states that are hard to reproduce by hand:
 
 - `http://localhost:8090/?demo=1` - deterministic Kyiv data, queue `19.1`, fixed clock `10:00`.
-- The demo panel (button "Demo" in the top right corner, or `Shift+D`) has four steps:
-  `1. Schedule`, `2. Schedule changed`, `3. Emergency`, `4. Offline`.
+- The demo panel (button "Демо" / "Demo" in the top right corner, or `Shift+D`) has four steps:
+  `1. Графік` / `1. Normal day`, `2. Зміна графіка` / `2. Schedule change`,
+  `3. Екстрене` / `3. Emergency`, `4. Офлайн` / `4. Offline`.
 
 Rules for every shot:
 
