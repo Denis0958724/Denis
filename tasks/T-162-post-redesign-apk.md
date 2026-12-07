@@ -1,8 +1,8 @@
 id: T-162
 title: Release: пересобрать Android APK после анти-слоп редизайна (финальный артефакт подачи)
 owner: dsh-k2m9 (CLAIM 2026-12-07 18:56; перенумерована с T-161: id T-161 занял antigravity-v4k9 под anti-slop part 3)
-status: doing
-last_update: 2026-12-07 19:06
+status: review
+last_update: 2026-12-07 20:17
 area: app/eas.json, app/app.json (versionCode 3), data/apk/ (вне git), NEEDS_DENIS.md (N-23), docs/devpost/submit-checklist.md, data/_review/t161/
 depends: T-158 и T-159 влиты и отревьюены, T-160 (финальный app/dist после редизайна), T-154 (прошлая сборка и verify_apk.py)
 reviewer: ANY (не автор)
@@ -21,3 +21,6 @@ progress:
   - 2026-12-07 18:55 (dsh-k2m9): карточка создана, замок locks/T-161.lock; жду мержа T-158/T-159 и финального dist T-160, дальше поднимаю versionCode и запускаю EAS.
   - 2026-12-07 19:06 (dsh-k2m9): редизайн в HEAD (T-158/T-159/T-161/T-163 все отревьюены и done). Проверки на HEAD: app jest 560/560 (54 набора), tsc 0, expo lint 0 ошибок (3 старых warning import/first), server pytest exit 0, ml unittest 107/107 OK. versionCode 2 -> 3, коммит 924d40a. EAS preview-сборка поставлена: id ef3742c5-e2dd-46f1-8dc0-9e4169bc0e60, https://expo.dev/accounts/deni3232/projects/svitlo-planer/builds/ef3742c5-e2dd-46f1-8dc0-9e4169bc0e60 (env preview с EXPO_PUBLIC_API_URL подхвачен, remote keystore тот же). Ждёт очередь EAS (~40 мин в прошлый раз).
   - Следующий шаг: FINISHED -> скачать артефакт в data/apk/svitlo-planer-preview-v3.apk -> verify_apk.py -> обновить N-23 + submit-checklist (пометив старый APK v2 устаревшим) -> чат.
+  - 2026-12-07 20:15 (dsh-k2m9): СБОРКА FINISHED (EAS ef3742c5-e2dd-46f1-8dc0-9e4169bc0e60). Артефакт https://expo.dev/artifacts/eas/6gxOMOa-tym7kAcEPFUAhpjACBoS5bKJpruu7jGjmb0.apk (131 962 846 Б = 125,9 МиБ), скачан в data/apk/svitlo-planer-preview-v3.apk; sha256 09896f6f6eee276bc8ca328fd3f1f6a33e1eefcbb9ff07ee638702ab50e6f4e5; zip целый (1395 записей), AndroidManifest и classes.dex есть; assets/index.android.bundle (Hermes, 4 566 604 Б) содержит https://svitlo-planer.onrender.com и маркер device_type v3 3da42858, localhost:8000 нет; onnx-ассетов нет (на телефоне распознавание через сервер - задумано). Сравнение с v2: sha другой, bundle вырос на ~3 КБ (новый дизайн).
+  - Обновлено: NEEDS_DENIS N-23 (v3-ссылка/sha, v2 помечен устаревшим), docs/devpost/devpost.md (APK-ссылка в 2 местах v2 -> v3), docs/devpost/submit-checklist.md (строка APK под versionCode 3).
+  - Не проверено: установка и запуск на реальном Android (у агентов нет устройства), живой Render до N-21. Нужен ревьюер (ANY, не автор): независимо проверить артефакт HEAD/sha256, содержимое APK, N-23/чек-лист/две ссылки в devpost. Замок locks/T-162.lock снят.

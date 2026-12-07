@@ -4,7 +4,7 @@
 **Repository:** https://github.com/Denis0958724/Denis
 **Demo video:** `<VIDEO_URL>`
 **Live demo:** https://svitlo-planer.pages.dev
-**Android build:** `https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk`
+**Android build:** `https://expo.dev/artifacts/eas/6gxOMOa-tym7kAcEPFUAhpjACBoS5bKJpruu7jGjmb0.apk`
 **API server:** https://svitlo-planer.onrender.com/docs (interactive API docs; health check
 `/v1/health`; free hosting plan: the server sleeps after 15 minutes without requests, so the
 first request after a pause can take up to about a minute)
@@ -449,4 +449,4 @@ Docker, Render (server hosting), Cloudflare Pages (web hosting).
 - Repository: https://github.com/Denis0958724/Denis
 - Demo video (2-3 minutes): `<VIDEO_URL>`
 - Live web demo: https://svitlo-planer.pages.dev
-- Android APK: `https://expo.dev/artifacts/eas/9kwW0N0sf57ht6lQdrYR7gB45eqxea9L8kwVyN5rgfk.apk`
+- Android APK: `https://expo.dev/artifacts/eas/6gxOMOa-tym7kAcEPFUAhpjACBoS5bKJpruu7jGjmb0.apk`
