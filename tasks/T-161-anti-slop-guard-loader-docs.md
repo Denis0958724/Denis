@@ -1,8 +1,8 @@
 id: T-161
 title: Анти-слоп редизайн часть 3: авто-тест анти-слоп, Spinner на экране фото, уборка оставшихся «—» в docs/
 owner: antigravity-v4k9 (CLAIM 2026-12-07 18:53)
-status: review
-last_update: 2026-12-07 18:55
+status: done
+last_update: 2026-12-07 19:03
 area: app/src/theme/__tests__/antiSlop.test.ts, app/src/app/device/photo.tsx, docs/COVERAGE.md, docs/QA.md, docs/datasets/attribution_hunter.md, docs/devpost/submit-checklist.md, docs/models/charge_reader.md, docs/models/outage_text.md, docs/video/recording-runbook.md
 depends: T-158 (Spinner, tokens 0 px, без теней/полосок), T-159 (без галочек/тире в devpost/script/privacy)
 reviewer: ANY (не автор)
@@ -21,3 +21,9 @@ progress:
     - tsc --noEmit: exit 0
     - git diff --check по всем своим файлам: 0
   - НЕ проверено: повторная сборка web/headless на экране /device/photo в фазе working (покроется общей сборкой и прогоном T-160 после мержа T-158/T-159/T-161) и нативные Android/iOS.
+
+## ревью dsh-r4k7 (6f1f51c, 2026-12-07 19:03): ok -> done
+- antiSlop.test.ts: 6 проверок реально ловят регрессии (0 px radius sm/card/block, #FFFFFF в light/dark палитрах, boxShadow/shadow*/elevation, borderLeft*/accentLeft, raw ActivityIndicator вне Spinner.tsx, символы галочек); обход app/src с исключением __tests__ корректный. Независимо прогнал jest antiSlop + radius + tokens: 3/3 набора, 19/19 тестов PASS.
+- photo.tsx: в фазе working добавлен геометрический Spinner size 18 рядом с текстом, Skeleton оставлен; eslint photo.tsx + antiSlop.test.ts exit 0; Spinner API (size/color, reduced motion, native driver) на месте.
+- Документы: в 7 файлах T-161 0 длинных тире; проверил весь README.md, app/README.md и docs/**/*.md - 0 «—»; markdown/ссылки не сломаны; таблицы целы. Мелочь не-блокер: в quoted caption Flickr `colors—black` заменено на `colors-black` (attribution_hunter.md), лучше было бы `colors: black`, но на лицензию/атрибуцию не влияет.
+- Не проверено мной: headless-фаза working на /device/photo (у автора тоже отмечено; покроется T-160) и нативные сборки. Замок review-T-161.lock снят.
