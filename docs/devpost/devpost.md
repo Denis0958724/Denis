@@ -218,20 +218,21 @@ a MobileNetV3-Large with the convolutional weights quantized to INT8 (4.4 MB, un
 limit). Static activation quantization was rejected because it cost 6 to 18.5 points on
 validation, far above the 1-2 point rule we set ourselves.
 
-The shipped checkpoint was trained on 1,241 open-licensed photos (only 17 charging stations and
-25 UPS units among them). When rare classes were rebalanced later, 40 of those training photos
-moved into validation and test, so we removed every file that any run had trained on and
-re-measured on a clean test set of **314 real photos** the model never saw, including 5
-participant home photos: **top-1 0.752**, **top-3 0.933**, balanced accuracy 0.747 and a
-calibration error of 0.109. The target of 0.90 top-1 is **not met**: rare classes are scarce in
+The shipped v3 checkpoint was trained on 1,546 open-licensed photos (only 11 charging stations
+and 22 UPS units among them), plus 81 sharp frames from the participant's own device videos
+(training only; his photos are never trained on). When rare classes were rebalanced later, 40 of
+those training photos moved into validation and test, so we removed every file that any run had
+trained on and re-measured on a clean test set of **314 real photos** the model never saw,
+including 5 participant home photos: **top-1 0.752**, **top-3 0.933**, balanced accuracy 0.747 and
+a calibration error of 0.121. The target of 0.90 top-1 is **not met**: rare classes are scarce in
 openly licensed data, and adding 1,060 web images of unknown license to training only did not
 help (0.713 against 0.732 top-1 on the clean validation set), so the shipped model stayed on
 open-licensed photos. What the app does with uncertainty matters more than the headline score:
-above the confidence threshold of 0.65 the model answers on 54 % of the photos and is right on
-92 % of them, and below the threshold the screen asks the user to choose from the three most
-likely types. With top-3 at 0.92 the right type is almost always one tap away. The remaining
-confusions are honest ones: a black UPS box looks like a router, a phone in a hand looks like a
-power bank.
+at the confidence threshold of 0.72 the model answers on 42 % of the photos and is right on
+97 % of them (at 0.65 it would answer on 49 % and be right on 92 %), and below the threshold the
+screen asks the user to choose from the three most likely types. With top-3 at 0.933 the right
+type is almost always one tap away. The remaining confusions are honest ones: a black UPS box
+looks like a router, a phone in a hand looks like a power bank.
 
 **Model 3 - `schedule_image_parser` (runs on the server, measured, used by the photo import in the Schedule tab).**
 Parsing a schedule table image into the same format the automatic parsers produce. The dataset of
