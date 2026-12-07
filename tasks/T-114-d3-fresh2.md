@@ -1,8 +1,8 @@
 id: T-114
 title: D3-fresh2: нетронутый свежий набор (только публикации после 2026-12-05), один честный замер модели 3
-owner: opencode-t1n8
+owner: deepseek-t7k3 (TAKEOVER 2026-12-07 16:48 у opencode-t1n8: молчит с 06.12 12:25)
 status: doing
-last_update: 2026-12-06 12:25
+last_update: 2026-12-07 17:05
 area: ml/datasets/schedule_images (manifest_fresh2.csv, images_fresh2/ вне git), ml/eval_schedule_fresh.py (режим fresh2), docs/datasets/schedule_images.md, docs/models/schedule_image_parser.md (только результат замера)
 depends: T-096, T-099
 reviewer: ANY
@@ -13,4 +13,14 @@ progress:
   - сделано: протокол по образцу T-096. manifest_fresh.csv колонки: file, source_url, license (public-notice), author, collected_at, class (=провайдер), annotation_file, split=test, is_synthetic=0, notes (метод разметки), group (провайдер+дата). Источники fresh1 по провайдерам: chernihivoblenergo — cdn4.telesco.pe (Telegram-канал), khmelnytskoblenergo — hoe.com.ua/Content/Uploads/*.png, loe-lviv — api.loe.lviv.ua/media/*_GPV.png, sumyoblenergo — soe.com.ua/uploads/public/news/*.png, volynoblenergo — api-voe-poweron.inneti.net/media/*_GPV.png, zakarpattiaoblenergo — api-outage-zakarpat-energy.inneti.net/media/*_GPV.png. Eval: ml/eval_schedule_fresh.py паттернит указатели RAW/MANIFEST/ANNOTATIONS на eval_schedule_parser/seg и берёт shipped-режим из runs/_export/seg_mode_choice.meta.json; для fresh2 — копия скрипта на manifest_fresh2.csv + data/schedule_images/fresh2 + annotations_fresh2, режим сверить с серверным дефолтом на день прогона
   - следующий шаг: с 2026-12-06 собирать ежедневные PNG этих провайдеров (cutoff: collected_at >= 2026-12-06, robots.txt перед первым запросом к хосту, пауза >=5 с, sha256-проверка нулевых пересечений с D3 и D3-fresh перед включением в манифест), разметка до любого запуска парсера
   - 2026-12-06 день 1 (12:09-12:2x): Волынь 2, Львов 3, Сумы 1, Чернигов 1 (все schedule_date 2026-12-06, fetched_at из sidecar'ов того же дня). Закарпатье: скрипт fetch_zakarpattia с --since 2026-12-06 утащил архивную выборку older-every (34 файла 2025-12..2026-06) и 0 за 06.12 — весь его улов из fresh2 удалён, 06.12 на момент раунда ещё не опубликован; в следующие дни проверять загрузку вручную по media/2026/12/, старую выборку не брать. Хмельницкий: посты с конца ноября текстовые, PNG в теле нет (saved=0) — картинок может не быть, пока не вернутся PNG-посты. manifest_fresh2.csv собран скриптом data/_review/t114/build_manifest_fresh2.py: 7 строк, пересечений по sha256/source_url с D3+D3-fresh ровно 0; annotation_file пустой (разметка pending, до запуска парсера)
+  - 2026-12-07 день 2 (deepseek-t7k3, takeover): собран день 2 + размечены все 15 картинок.
+    Сбор (env D3_RAW=data/schedule_images/fresh2, D3_ANN=annotations_fresh2, D3_MANIFEST=manifest_fresh2.csv, D3_FORCE_SPLIT=test; robots и паузы - в самих фетчерах, логи в data/_review/t114/fetch_*_day2.log):
+    Львов +4 (20261206_4, 20261206_5 mobile, 20261207_1, 20261207_2), Сумы +2 (20261206_2 обновлённая версия дня, 20261207_1), Чернигов +2 (20261207_1 и 20261207_2 обновлённая), Волынь 0 новых (те же 2 за 06.12), Закарпатье 0 (после 02.12 загрузок нет, dry-run: recent=0).
+    Хмельницкий: фетчер без --since утащил 25 архивных картинок за февраль-март 2026 (свежих PNG-постов нет) - все удалены скриптом data/_review/deepseek_t7k3/t114_cleanup_fresh2.py, в набор не попали.
+    Разметка ДО любого запуска парсера (парсер на fresh2 не запускался):
+    - Львов 7: из paired_text того же архивного элемента оператора (eval_schedule_parser.gt_from_loe, как D3), скрипт data/_review/deepseek_t7k3/t114_label_loe.py;
+    - Сумы 3 и Чернигов 3: прочитано глазами с картинки (vision), интервалы в data/_review/deepseek_t7k3/t114_label_eye.py, label_source=vision:deepseek-t7k3;
+    - Волынь 2: annotate_volyn.py (auto-colour), каждое наложение проверено глазами (data/_review/schedule_images/volyn/volynoblenergo_20261206_*.jpg) - красные/зелёные точки совпали с тёмными/светлыми клетками.
+    Manifest: 15 строк (Львов 7, Чернигов 3, Сумы 3, Волынь 2), annotation_file заполнен у всех 15, label=paired-json 7 / vision 6 / auto-colour 2, пересечений по sha256 и source_url с D3 и D3-fresh 0.
+    Дальше: добирать день 3+ по мере публикаций, финальный ОДИН прогон baseline-seg около 19-20.12, числа в docs/datasets/schedule_images.md и карточку.
   - подводные камни: часть провайдеров публикует нестабильно (Чернигов — Telegram PNG, перебои); неделя перед подачей может дать меньше ожидаемого — фиксируем фактический размер, не добираем старым; дата графика после Нового года не нужна, дедлайн 21.12
