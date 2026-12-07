@@ -16,3 +16,10 @@ progress:
 - Тесты: ml/tests/test_reader_batch.py 2/2 OK, полный ml/tests 107/107 OK, server/tests 312/312 passed, ruff по pipeline.py и test_reader_batch.py All checks passed.
 - Независимый замер памяти (Windows, server/.venv, один процесс на 3 реальных train-картинках: chernihivoblenergo_20261105_1.jpg, loe-lviv_20251030_1.png, sumyoblenergo_20261104_1.png — на всех по 12 очередей): PeakWS = 285.2 MB, WS = 215.7 MB (уверенно ниже 512 MB Render Free).
 - Не проверено: память на Linux/Render и полный прогон test D3 на живом Render после push + Manual Deploy (остаётся в DoD, поэтому статус оставлен review до деплоя).
+
+## 2026-12-07 16:50 (deepseek-m4q7, QA после простоя): Render всё ещё падает на разборе фото
+- `/v1/health` = 200 (дважды, 0.2–0.4 с, `{"status":"ok","version":"0.1.0"}`).
+- POST `/v1/infer/schedule-image` = **502** на любом фото: одиночный D3 test `loe-lviv_20251205_1.png` и прогон всех 52 test-фото (`data/_review/t146_render/live_test_d3_warm.log`) — все 52 с `HTTP Error 502: Bad Gateway`, 0 клеток.
+- Это совпадает с симптомом из карточки: либо деплой с T-146 (`0fc0d3f`) на Render не встал (нужен Manual Deploy из GitHub `13fc8f9`), либо памяти 512 МБ всё равно не хватает даже с пачками по 16. Локально пик 285 МБ (в карточке), значит скорее всего не задеплоено.
+- Проверить после деплоя: `ml/.venv/Scripts/python.exe data/_review/deepseek_t7k3/live_test_d3.py --out data/_review/t146_render/live_test_d3_after_deploy.json` (ожидание: cell 0.9865 / queue 0.9167).
+- Записано в `reports_denis/2026-12-07.md` (пункт «Нужно от Дениса»).
