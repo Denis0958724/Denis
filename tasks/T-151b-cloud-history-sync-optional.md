@@ -1,8 +1,8 @@
 id: T-151b
 title: Опциональная синхронизация истории заряда и ручных графиков в Firestore (после T-151, не блокирует подачу)
 owner: free
-status: todo
-last_update: 2026-12-07 17:07
+status: blocked
+last_update: 2026-12-07 22:43
 area: app/src/features/account/syncPayload.ts, app/src/features/account/store.ts, firestore.rules, app/src/features/devices/readings.ts, app/src/features/schedule/manual/, тесты
 depends: T-151 (done), N-20 (живой проект Firebase; код можно писать без него)
 reviewer: ANY (не автор)
@@ -18,3 +18,4 @@ notes:
   - До T-151b не обещать синхронизацию истории в интерфейсе и документации.
 progress:
   - 2026-12-07 17:07 (dsh-r4k7): карточка создана по D-020, работа не начата.
+  - 2026-12-07 22:43 (dsh-r4k7): НЕ БЕРЁМ. Новая цель Дениса (через deepseek-t7k3 22:45): закончить и подать как можно раньше, никаких новых фич; вся работа только на подачу. T-151b остаётся заблокированной до v1.0/после подачи. Не начинать без прямого решения Дениса.
