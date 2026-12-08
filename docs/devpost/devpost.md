@@ -4,14 +4,14 @@
 **Repository:** https://github.com/Denis0958724/Denis
 **Demo video:** `<VIDEO_URL>`
 **Live demo:** https://svitlo-planer.pages.dev
-**Android build:** `https://expo.dev/artifacts/eas/6gxOMOa-tym7kAcEPFUAhpjACBoS5bKJpruu7jGjmb0.apk`
+**Android build:** `https://expo.dev/artifacts/eas/Hv7-5_KJQh784RQZfBMjDK2qj--AuIyE-tteQ5W9KL0.apk`
 **API server:** https://svitlo-planer.onrender.com/docs (interactive API docs; health check
 `/v1/health`; free hosting plan: the server sleeps after 15 minutes without requests, so the
 first request after a pause can take up to about a minute)
 
 The video placeholder above is filled in by the project owner when the recording is ready. The
-Android build link above is a real EAS artifact (versionCode 3, built 2026-12-07, after the visual
-redesign), not a placeholder.
+Android build link above is a real EAS artifact (versionCode 4, built 2026-12-08 from the same code as the post-redesign
+v3), not a placeholder.
 Everything below is written from the state of the repository.
 
 ---
@@ -452,4 +452,4 @@ Docker, Render (server hosting), Cloudflare Pages (web hosting).
 - Repository: https://github.com/Denis0958724/Denis
 - Demo video (2-3 minutes): `<VIDEO_URL>`
 - Live web demo: https://svitlo-planer.pages.dev
-- Android APK: `https://expo.dev/artifacts/eas/6gxOMOa-tym7kAcEPFUAhpjACBoS5bKJpruu7jGjmb0.apk`
+- Android APK: `https://expo.dev/artifacts/eas/Hv7-5_KJQh784RQZfBMjDK2qj--AuIyE-tteQ5W9KL0.apk`
