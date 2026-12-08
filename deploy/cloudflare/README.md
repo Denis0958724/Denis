@@ -38,3 +38,18 @@ Never put a wrangler config inside `app/dist`: everything in that folder becomes
 
 Render env `SVITLO_CORS_ORIGINS=https://svitlo-planer.pages.dev`. Native apps (APK) are not affected by CORS.
 If the site address changes, update this variable in Render -> Environment.
+
+## Keep the server awake
+
+Render Free sleeps after 15 minutes without requests and needs about 50 s to wake up, while the app
+gives up after 10 s (`REQUEST_TIMEOUT_MS`). The Worker in `keepalive/` (Cloudflare account of the
+project owner, deployed 2026-12-08 as `svitlo-planer-keepalive`) has a cron trigger `*/10 * * * *` that
+calls `GET /v1/health`. One awake service uses about 744 of the 750 free Render hours a month.
+
+```powershell
+cd deploy/cloudflare/keepalive
+npx wrangler@4 deploy      # redeploy after a change
+npx wrangler@4 delete      # stop the pings
+```
+
+Opening the Worker URL runs one ping and returns `{"status":200,"ms":...}`.
