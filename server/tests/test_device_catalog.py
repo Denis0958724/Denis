@@ -1,4 +1,4 @@
-"""Checks for the device catalog (T-042, owner opencode-v3k8 from 2026-12-03).
+"""Checks for the device catalog (T-042, owner v3k8 from 2026-12-03).
 
 The catalog is served to the app through GET /catalog/devices and feeds the priors of
 personal_energy, so the rules from docs/DATA_CATALOG.md are enforced here: every entry needs a

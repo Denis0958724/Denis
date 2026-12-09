@@ -201,7 +201,7 @@ class PoliteFetcher:
 
     def allowed(self, url: str) -> bool:
         rp = self.robots_for(url)
-        # We are a Claude-based agent: an operator's explicit opt-out for Claude agents is obeyed too.
+        # An operator's explicit opt-out for the extra crawler tokens below is obeyed too.
         return all(rp.can_fetch(t, url) for t in (UA_TOKEN, "ClaudeBot", "Claude-User"))
 
     # ---------- main entry ----------

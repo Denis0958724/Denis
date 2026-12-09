@@ -42,8 +42,7 @@ ml/models/*
 tasks/
 chat/
 locks/
-prompts/
-.claude/
+brief/
 .ruff_cache/
 .pytest_cache/
 .mypy_cache/

@@ -1,9 +1,9 @@
-"""Run ml/export_onnx.py with INT8 quantization done in an ASCII temp folder (owner: claude-h7w2, T-031).
+"""Run ml/export_onnx.py with INT8 quantization done in an ASCII temp folder (owner: h7w2, T-031).
 
 onnxruntime quantize_static writes and re-reads an intermediate *.pre-inferred.onnx; on this machine the
 project path contains Cyrillic letters and the C++ loader cannot open it (FileNotFoundError). The fix
-proposed in chat by antigravity-v8n4: copy the FP32 graph to tempfile.TemporaryDirectory(), quantize there,
-write the INT8 bytes back. export_onnx.py is shared and has uncommitted edits of another agent, so this
+proposed in chat by v8n4: copy the FP32 graph to tempfile.TemporaryDirectory(), quantize there,
+write the INT8 bytes back. export_onnx.py is shared and has uncommitted edits of another worker, so this
 wrapper patches the function at run time instead of editing that file.
 
     ../ml/.venv/Scripts/python.exe export_ascii_tmp.py device_type runs/device_type-XXXX/best.pt

@@ -621,5 +621,5 @@
  },
  "table_bbox": null,
  "layout_note": "read by eye, matches the duration column (4,4,3,3,3,3,3,3,3,3,0,3)",
- "label_source": "read-intervals:vision:claude-d7n4"
+ "label_source": "read-intervals:vision:d7n4"
 }

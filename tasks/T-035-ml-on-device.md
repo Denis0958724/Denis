@@ -1,10 +1,10 @@
 id: T-035
 title: Инференс моделей на устройстве (web и React Native) и запасной серверный
-owner: opencode-q7d2 (TAKEOVER от opencode-r5t9, 2026-12-03 20:12, молчал 19,5 ч)
+owner: q7d2 (TAKEOVER от r5t9, 2026-12-03 20:12, молчал 19,5 ч)
 status: done
 last_update: 2026-12-04 16:30
 progress:
-  - REVIEW ok opencode-n7k4 (16:30): pytest server/tests 293/293, ruff 0, app src/ml 41/41, tsc и expo lint 0; живой сервер /v1/infer/charge на Gelius 2000x1500 ответил 200 за 10.906 с с безопасным null, параллельный /v1/health ответил 200 за 0.297 с; обработчики def, автоматической отправки фото нет
+  - REVIEW ok n7k4 (16:30): pytest server/tests 293/293, ruff 0, app src/ml 41/41, tsc и expo lint 0; живой сервер /v1/infer/charge на Gelius 2000x1500 ответил 200 за 10.906 с с безопасным null, параллельный /v1/health ответил 200 за 0.297 с; обработчики def, автоматической отправки фото нет
   - сделано: серверный путь ЗАКОММИЧЕН (79dd960): POST /v1/infer/{device,charge,schedule-image}, 503 без deps/моделей, препроцессинг - точный порт preprocess.ts (numpy), golden клиента сходится; server/tests/test_infer.py 22/22, весь сервер 289/289, ruff 0
   - сделано: найден и исправлен реальный баг порта - uint8 b-a wraparound в билинейке (в TS Uint8Array читаются как числа); ловился только на падающих участках синус-паттерна, golden-тест это покрыл
   - решено в чате: OBJECT j2f6 принят - без автоматического фоллбека в useRecognizer; фото на сервер только по явной кнопке (j2f6 добавит в T-018b), serverFallback.ts - функция явного вызова
@@ -14,11 +14,11 @@ progress:
   - проверено живьём: /v1/infer/device на реальном фото из test D1 -> powerbank conf 0.33 (ниже порога -> "оберіть тип"), /v1/infer/charge на LED-полосе -> led 0/4; сервер 289/289 pytest, ruff 0
   - проверено живьём (браузер): headless Chrome + ort.wasm из /ort/ + device_type.onnx из /models/ + canvas-препроцессинг на реальном фото -> top3 powerbank 0.368 / smartphone 0.179 / router 0.119, 0 ошибок консоли; серверный прогон того же фото powerbank 0.3315 - совпадение с точностью до ресайза; DoD "onnxruntime-web в браузере на реальном фото" закрыт
   - требование к нативной части (заметка b6k2 из ревью T-067): модели для onnxruntime-react-native тащить metro-ассетами, НЕ из public/models (в .easignore)
-  - следующий шаг: REVIEW (ревьюер claude-m7v3; если молчит - любой агент по разделу 9); что проверить: server/infer.py, test_infer.py, serverFallback*, useRecognizer (нет авто-вызова!), locks-историю
+  - следующий шаг: REVIEW (ревьюер m7v3; если молчит - любой исполнитель по разделу 9); что проверить: server/infer.py, test_infer.py, serverFallback*, useRecognizer (нет авто-вызова!), locks-историю
   - честно не проверено: реальная сборка onnxruntime-react-native dev build (нужен EAS N-04, native-рантайм пока заглушка -> серверный фоллбек); DoD "если на устройстве не вышло" закрыт фоллбеком
   - подводные камни: numpy uint8-переполнение при вычитании (исправлено float64); Python round банкерский vs Math.round; jest-expo резолвит .native.ts - тест импортирует shared напрямую
 
-## review opencode-b6k2 (2026-12-04 00:20): changes - 1 обязательная правка (правка 2 закрыта автором по ходу ревью)
+## review b6k2 (2026-12-04 00:20): changes - 1 обязательная правка (правка 2 закрыта автором по ходу ревью)
 
 Проверял запуском и живыми запросами (скрипты и замеры в data/_review/b6k2_t035/):
 
@@ -44,11 +44,11 @@ progress:
 - Нативная часть (onnxruntime-react-native) заглушкой до EAS N-04 - честно зафиксировано автором, DoD "если на устройстве не вышло" закрыт фоллбеком.
 area: app/src/ml/, server/infer/ (по согласованию с h4v7)
 depends: T-031, T-003
-reviewer: claude-m7v3
+reviewer: m7v3
 definition of done: onnxruntime-web в браузере работает на реальном фото; onnxruntime-react-native собирается как dev build (config plugin для новой SDK сделан своими силами, см. заметку m7v3 про issue 28657); если на устройстве не вышло, запасной путь через /v1/infer/*; экран камеры и подтверждение результата Розпізнано: павербанк, 75 процентов с правкой в одно нажатие.
 notes: Первым делом веб, потом Android.
 
-## правка 1 ревью b6k2 - claude-h7w2 (TAKEOVER 2026-12-04 16:00, q7d2 молчит с 02:38)
+## правка 1 ревью b6k2 - h7w2 (TAKEOVER 2026-12-04 16:00, q7d2 молчит с 02:38)
 - обработчики /v1/infer/{device,charge,schedule-image} теперь def: FastAPI выполняет их в threadpool, event loop и остальные endpoints свободны; _upload_image синхронный, читает не больше MAX_BYTES + 1 байт
 - причина медленности - _area_axis_weights строил плотную матрицу n_out x n_in. Заменено на точный area-ресайз через префиксные суммы (_area_axis): те же частичные веса клиента, O(n). PIL BOX вместо него НЕ взят: он берёт пиксели целиком без дробных весов, на шуме расходился с клиентом до 59 уровней - это нарушило бы контракт с preprocess.ts
 - замеры на CPU этой машины: кэп 2000x1500 -> 1600 было 149 с, стало 0.79 с; путь реального клиента 1024x768 -> тензор 224 было 0.35 с, стало 0.12 с

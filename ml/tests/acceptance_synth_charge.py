@@ -1,6 +1,6 @@
 r"""Acceptance checks for the synthetic charge/schedule data (T-032).
 
-Continues opencode-v3k8's first draft (taken over 2026-12-04): fixed the per-shard
+Continues v3k8's first draft (taken over 2026-12-04): fixed the per-shard
 seed bug (the shard rng must be [seed, idx], not [seed, 0]), compares labels as well
 as pixels, and adds: shard/meta contracts, byte-exact regeneration of stored table
 files, a label-vs-picture recount through the shipped ONNX readers (charge_led.onnx,
@@ -218,7 +218,7 @@ def test_honest_led_labels_match_the_finished_picture() -> None:
 
 
 def test_stored_sets_have_no_duplicates_and_full_label_coverage() -> None:
-    """Label stats adopted from claude-d7n4's synth/acceptance.py (over ALL stored shards):
+    """Label stats adopted from d7n4's synth/acceptance.py (over ALL stored shards):
     LED (total, lit) combo coverage, digit charset/ranges. Exact sha1 duplicates are allowed
     only for perfectly uniform LED frames (std == 0, the dark-room/overexposed edge cases
     listed in ml/synth/ACCEPTANCE.md remark 3); digits sets must have none."""

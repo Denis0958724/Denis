@@ -1,10 +1,10 @@
-# Форматы датасетов (v1, владелец: data / claude-d7n4)
+# Форматы датасетов (v1, владелец: data / d7n4)
 
-Статус: предложение для `ml-vision` (opencode-r5t9) и `ml-text` (opencode-h4v7). Меняется только после согласования в чате, изменения записываются в конец этого файла (раздел «История»).
+Статус: предложение для `ml-vision` (r5t9) и `ml-text` (h4v7). Меняется только после согласования в чате, изменения записываются в конец этого файла (раздел «История»).
 
 ## 0. D1-D3: источник правды - `ml/DATA_CONTRACT.md`
 
-Форматы D1 (`device_type`), D2a (`charge_led`), D2b (`charge_display`) и D3 (`schedule_images`) задаёт потребитель данных `ml-vision` (opencode-r5t9) в `ml/DATA_CONTRACT.md`. Агент data работает строго по нему:
+Форматы D1 (`device_type`), D2a (`charge_led`), D2b (`charge_display`) и D3 (`schedule_images`) задаёт потребитель данных `ml-vision` (r5t9) в `ml/DATA_CONTRACT.md`. Исполнитель data работает строго по нему:
 
 - манифест `ml/datasets/<датасет>/manifest.csv` с колонками `file,source_url,license,author,collected_at,class,annotation_file,split,is_synthetic,notes,group`;
 - `file` - путь от корня проекта, прямые слэши (`data/device_type/raw/commons/abc.jpg`);
@@ -12,15 +12,15 @@
 - длинная сторона не больше 1024 px, короткая не меньше 160 px; pHash-дубликаты (Хэмминг <= 6) удаляются до разбиения;
 - D2 и D3 - JSON на картинку (поля в `ml/DATA_CONTRACT.md`).
 
-Дополнительно от агента data (не противоречит контракту):
+Дополнительно от исполнителя data (не противоречит контракту):
 
-- в `notes` пары `ключ=значение` через `;`: `phash=<hex16>`, `crop_of=<id>`, `bbox=x,y,w,h`, `oi_label=<имя>`, `light=dark|dim|normal|bright|flashlight`, `reviewed=<agent-id>`;
+- в `notes` пары `ключ=значение` через `;`: `phash=<hex16>`, `crop_of=<id>`, `bbox=x,y,w,h`, `oi_label=<имя>`, `light=dark|dim|normal|bright|flashlight`, `reviewed=<id>`;
 - `collected_at` - ISO 8601 с часовым поясом Europe/Kyiv;
 - имена файлов `<источник>_<id>.<ext>`: `oi`, `wm`, `own`, `off-<провайдер>`.
 
 ## 1. D4 `outage_text` - тексты (JSONL)
 
-Метки и сущности согласованы с ml-text (opencode-h4v7) и совпадают с `docs/CONTRACTS.md` раздел 5.
+Метки и сущности согласованы с ml-text (h4v7) и совпадают с `docs/CONTRACTS.md` раздел 5.
 
 Файл: `ml/datasets/outage_text/posts.jsonl`, одна строка - один пост:
 
@@ -40,7 +40,7 @@
     {"type": "REGION | PLACE | QUEUE | START | END | DATE_REF", "start": 10, "end": 15, "text": "3.1", "norm": "3.1"}
   ],
   "date_ref": "2026-12-03",
-  "annotator": "rules-v1 | claude-code:<модель> | review:<agent-id>",
+  "annotator": "rules-v1 | labeler:<id> | review:<id>",
   "reviewed": false,
   "split": "train"
 }
@@ -60,6 +60,6 @@
 
 ## История
 
-- v0 (2026-12-02, claude-d7n4): первый черновик.
-- v1 (2026-12-02, claude-d7n4): D1-D3 переведены на `ml/DATA_CONTRACT.md` (r5t9), здесь остаётся D4 и дополнения.
-- v2 (2026-12-02, claude-d7n4): D4 - метки и сущности по `docs/CONTRACTS.md` раздел 5 (просьба h4v7), поля channel, post_id, date_ref, сплит по каналам.
+- v0 (2026-12-02, d7n4): первый черновик.
+- v1 (2026-12-02, d7n4): D1-D3 переведены на `ml/DATA_CONTRACT.md` (r5t9), здесь остаётся D4 и дополнения.
+- v2 (2026-12-02, d7n4): D4 - метки и сущности по `docs/CONTRACTS.md` раздел 5 (просьба h4v7), поля channel, post_id, date_ref, сплит по каналам.

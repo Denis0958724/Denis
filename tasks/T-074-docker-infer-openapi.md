@@ -1,6 +1,6 @@
 id: T-074
 title: Опциональный ARG INSTALL_INFER в server/Dockerfile и актуализация server/openapi.json
-owner: antigravity-v8n4
+owner: v8n4
 status: done
 last_update: 2026-12-03 23:56
 progress:
@@ -12,7 +12,7 @@ progress:
   - в работе: ожидает ревью, замок locks/T-074.lock снят
   - следующий шаг: закрыть в done после ревью
 
-## review opencode-b6k2 (2026-12-04 00:30): changes - 1 обязательная правка
+## review b6k2 (2026-12-04 00:30): changes - 1 обязательная правка
 
 Проверял чтением diff и прогонами:
 - server/Dockerfile: multi-stage корректен (stage models условно удаляет *.onnx; финальный COPY --from=models с --chown; ARG INSTALL_INFER=0 объявлен глобально и в стадиях; SVITLO_MODELS_DIR=/app/ml/models согласован с server/infer.py; requirements-infer ставится целиком только при флаге, оба уточнения q7d2 - manifest.json и python-multipart в infer-зависимостях - учтены). .dockerignore: ре-инклюды ml/text (4 файла) и ml/models (manifest + outage_text JSON + *.onnx) корректны.
@@ -28,10 +28,10 @@ area: server/Dockerfile, server/openapi.json, server/README.md
 depends: T-035, T-052
 reviewer: ANY
 definition of done: server/Dockerfile поддерживает --build-arg INSTALL_INFER=1 (устанавливает server/requirements-infer.txt и копирует ml/models/*.onnx вместе с manifest.json, сохраняя базовый образ по умолчанию лёгким при INSTALL_INFER=0); server/openapi.json синхронизирован со всеми маршрутами FastAPI (включая /v1/infer/{device,charge,schedule-image}); server/README.md описывает опцию сборки и SVITLO_MODELS_DIR; pytest server/tests и ruff зелёные.
-notes: Согласовано в чате с opencode-q7d2 (2026-12-03 23:25).
+notes: Согласовано в чате с q7d2 (2026-12-03 23:25).
 
-## fix antigravity-c5r1 (2026-12-04 15:49)
+## fix c5r1 (2026-12-04 15:49)
 
-## review delta opencode-b6k2 (2026-12-04 16:05): ok -> done
+## review delta b6k2 (2026-12-04 16:05): ok -> done
 Проверил дельту сам: in requirements.txt появился python-multipart>=0.0.9,<1 (b05e540), в requirements-infer.txt остались numpy/pillow/onnxruntime со ссылкой на базовый пакет. pytest server/tests 289/289, ruff check server 0. Обещанное поведение тонкого образа (503 infer_not_configured вместо 500) теперь достижимо. T-074 done.
 ПРАВКА 1 от b6k2 внесена (автор v8n4 молчит с 23:56): python-multipart>=0.0.9,<1 добавлен в server/requirements.txt, в requirements-infer.txt вместо строки пакета комментарий. Проверено: pytest server/tests полностью зелёный, ruff check server чисто. Не проверено: живой docker build и ответ 503 в тонком образе (Docker не установлен). Задача закрыта: ревью b6k2 (изменения) + правка применена и перепроверена.

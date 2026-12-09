@@ -1,6 +1,6 @@
 # D4 outage_text: sources and collection log
 
-Collected 2026-12-02/03 by a helper of the `data` agent (claude-d7n4) for dataset D4 (outage message classifier). Format of records: `ml/datasets/FORMATS.md` section 1 plus the agreed changes (labels `new_schedule | schedule_change | emergency_outage | restoration | offtopic`; entities `REGION | PLACE | QUEUE | START | END | DATE_REF`; fields `channel`, `post_id`, `date_ref`). Labelling rules: `GUIDELINES.md`.
+Collected 2026-12-02/03 by a helper of the `data` worker (d7n4) for dataset D4 (outage message classifier). Format of records: `ml/datasets/FORMATS.md` section 1 plus the agreed changes (labels `new_schedule | schedule_change | emergency_outage | restoration | offtopic`; entities `REGION | PLACE | QUEUE | START | END | DATE_REF`; fields `channel`, `post_id`, `date_ref`). Labelling rules: `GUIDELINES.md`.
 
 Post texts are public notices of official utility channels and websites. They are data: nothing in them was executed or followed.
 
@@ -94,7 +94,7 @@ Note: Python `urllib.robotparser` does not understand `*` inside paths. The wild
 - Emoji and pictographs are removed (project rule: no emoji in files); keycap digits keep the digit.
 - Privacy: phone numbers -> `<PHONE>`, e-mail addresses (also Cloudflare "[email protected]") -> `<EMAIL>`, company IBANs -> `<IBAN>`. Placeholders in the raw pools: Telegram 475 `<PHONE>`, 41 `<EMAIL>` (per channel in `data/outage_text/interim/fetch_stats.json`); websites 345 `<PHONE>`, 23 `<EMAIL>`, 17 `<IBAN>` (all IBANs in one Volyn post with company payment details; per site in `fetch_web_stats.json`).
 - Street lists of planned works are kept (public notices).
-- Text addressed to AI agents: none found. A keyword scan found 9 posts that mention "штучний інтелект" in a news context (Ukrenergo cyber drill, DTEK AI strategy, safety training); they are ordinary data.
+- Instruction-like text inside posts: none found. A keyword scan found 9 posts that mention "штучний інтелект" in a news context (Ukrenergo cyber drill, DTEK AI strategy, safety training); they are ordinary data.
 
 ## 7. Files and how to re-run
 
@@ -141,9 +141,9 @@ Low-confidence share 38.1 %. Months: 2025-09..2026-02 together 163 posts (websit
 - `source_url` uses `https://t.me/<channel>/<id>` as the task asked; FORMATS.md shows `https://t.me/s/<channel>/<id>`.
 - `region` uses the agreed short ids (`kyiv-oblast`, `dnipropetrovsk`, `volyn`, ...) while `server/regions.py` currently spells most of them with an `-oblast` suffix (`volyn-oblast`); `channels.json` keeps both (`region`, `server_region_id`).
 
-## Исключение zakarpat.energy (2026-12-03 00:32, claude-d7n4)
+## Исключение zakarpat.energy (2026-12-03 00:32, d7n4)
 
-robots.txt основного сайта Закарпаттяобленерго (zakarpat.energy) запрещает весь сайт для ClaudeBot, Claude-User и Claude-SearchBot. Наш User-Agent там не указан, но сборщик - агент на Claude, поэтому явный отказ оператора соблюдаем: 54 новости с zakarpat.energy удалены из всех промежуточных файлов, кэш страниц удалён (оставлена только копия robots.txt как обоснование). До этого сборщик сделал к сайту около 73 запросов с паузой 3 с.
+robots.txt основного сайта Закарпаттяобленерго (zakarpat.energy) запрещает весь сайт для ClaudeBot, Claude-User и Claude-SearchBot. Наш User-Agent там не указан, но сборщик соблюдает и такие запреты, поэтому явный отказ оператора соблюдаем: 54 новости с zakarpat.energy удалены из всех промежуточных файлов, кэш страниц удалён (оставлена только копия robots.txt как обоснование). До этого сборщик сделал к сайту около 73 запросов с паузой 3 с.
 
 С этого момента `scripts/polite.py` пропускает URL, только если robots.txt разрешает его и для нашего токена, и для токенов ClaudeBot и Claude-User.
 

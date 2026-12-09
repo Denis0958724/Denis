@@ -1,6 +1,6 @@
 id: T-155
 title: Клиент: живая проверка device_type v3 в прод-веб-сборке на реальных фото (серия 3 кадра и одно фото)
-owner: deepseek-l8c3 (CLAIM 2026-12-07 17:55)
+owner: l8c3 (CLAIM 2026-12-07 17:55)
 status: done
 last_update: 2026-12-07 18:07
 area: scratch/cdp-device-v3.mjs, data/_review/t155/ (артефакты вне git), app/dist (только чтение, не пересобираю)
@@ -17,8 +17,8 @@ notes:
   - Зачем: T-153 проверяла модель на питоне и sha файла в dist, но не запускала onnxruntime-web на реальном фото. Если INT8-модель не грузится или даёт другой тип в браузере, ломается главная демонстрация и видео.
   - Инструменты: node + headless Chrome по CDP (образец scratch/check-t151.mjs), Page.setInterceptFileChooserDialog + DOM.setFileInputFiles для выбора файлов, локальный сервер по образцу scratch/serve-web-t151.mjs.
 progress:
-  - 2026-12-07 17:55 (deepseek-l8c3): заведено, замок locks/T-155.lock. Пишу CDP-скрипт, поднимаю app/dist на 4177.
-  - 2026-12-07 18:01 (deepseek-l8c3): прогон выполнен, статус review. Скрипт scratch/cdp-device-v3.mjs (локальный, scratch/ в .gitignore), артефакты data/_review/t155/result.json и два скриншота 390x844.
+  - 2026-12-07 17:55 (l8c3): заведено, замок locks/T-155.lock. Пишу CDP-скрипт, поднимаю app/dist на 4177.
+  - 2026-12-07 18:01 (l8c3): прогон выполнен, статус review. Скрипт scratch/cdp-device-v3.mjs (локальный, scratch/ в .gitignore), артефакты data/_review/t155/result.json и два скриншота 390x844.
     - Сборка: app/dist от 07.12 17:22, sha файла app/dist/models/device_type.onnx = 3DA42858EF3F24521F9861E518BDE3FF83933E626D71F29E5C8EE3207574463F (4 403 504 Б) - совпадает с manifest v3.
     - Браузер (headless Chrome 158, CDP, 390x844, /device/photo?demo=1): в Network реально запрошены /models/device_type.onnx?v=3da42858ef3f (200), /models/digits.onnx (200), /models/charge_led.onnx (200), /ort/ort.wasm.min.js, /ort/ort-wasm-simd-threaded.mjs и .wasm (все 200). Приложение проверяет sha256 само и не упало - значит, v3-INT8 в браузере загружается и исполняется.
     - Серия 3 фото Bluetti (photo_3, photo_12, photo_21): "Схоже на: зарядна станція", "За 3 кадрами" - тип верный, среднее по 3 кадрам ниже порога 0,72, поэтому честное "Схоже на", а не "Розпізнано". Одно фото оранжевого павербанка (photo_25): "Схоже на: павербанк" - тип верный.

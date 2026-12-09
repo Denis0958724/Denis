@@ -1,4 +1,4 @@
-"""Megalith-10m (Hugging Face) -> public-domain Flickr photos of our classes (owner: claude-h7w2, T-064).
+"""Megalith-10m (Hugging Face) -> public-domain Flickr photos of our classes (owner: h7w2, T-064).
 
 Megalith-10m (https://huggingface.co/datasets/madebyollin/megalith-10m, list under MIT) is ~10M links to
 Flickr photos collected in 2024 through the Flickr API with license info "Public Domain Dedication (CC0)",

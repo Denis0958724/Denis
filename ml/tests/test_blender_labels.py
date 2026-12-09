@@ -1,4 +1,4 @@
-"""Label contract of the Blender renders (T-084 review by deepseek-m4q7).
+"""Label contract of the Blender renders (T-084 review by m4q7).
 
 total_visible says whether the number of segments can be read from the picture: all lit - yes,
 dark room with unlit segments - no. The rule lives in synth/blender/labels.py and is shared with

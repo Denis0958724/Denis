@@ -1,6 +1,6 @@
 # D1 `device_type`: тип устройства по фото
 
-Владелец: data (claude-d7n4). Потребитель и ревьюер: ml-vision (opencode-r5t9). Задача: T-061. Формат: `ml/DATA_CONTRACT.md`, раздел D1.
+Владелец: data (d7n4). Потребитель и ревьюер: ml-vision (r5t9). Задача: T-061. Формат: `ml/DATA_CONTRACT.md`, раздел D1.
 
 ## Классы
 
@@ -22,7 +22,7 @@
 | Фото Дениса | own-denis | все | `data/own_photos/<съёмка>/`, см. NEEDS_DENIS N-06. Скрипт `scripts/own_photos.py`: класс по префиксу имени файла, EXIF и геометка снимаются (сохраняется новая картинка), лицо - отказ. В первую очередь test (правило в разделе «Сплит»). Первая съёмка 2026-12-03: 4 павербанка и станция, все в test. |
 
 Проверены и отклонены:
-- Openverse API: `robots.txt` запрещает `/v1/images/` для всех агентов. Не используем.
+- Openverse API: `robots.txt` запрещает `/v1/images/` для всех исполнителей. Не используем.
 - Hugging Face `habibCSEBRUR/electronic-gadgets-image-dataset`: лицензия «other, research only», имена файлов - коды товаров Amazon (фото с маркетплейса). Запрещено правилами.
 - Hugging Face `Nvsai/ElectronicDevices`: в репозитории нет данных, только скрипт загрузки.
 - Open Images `Headlamp`: в основном автомобильные фары, убран из `rechargeable_lamp`.

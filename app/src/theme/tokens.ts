@@ -1,4 +1,4 @@
-// Design tokens. Source: prompts/02_ДИЗАЙН.md, mirrored in design/tokens.json.
+// Design tokens. Source: brief/02_ДИЗАЙН.md, mirrored in design/tokens.json.
 // Components must take colors only from here.
 
 export type ColorTokens = {

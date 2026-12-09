@@ -100,7 +100,7 @@ def d2_rows(rows: list[dict]) -> dict[str, list[dict]]:
             seg["bbox"] = [round(v * k) for v in seg["bbox"]]
         ann["device_class"] = r["class"]
         ann["source_image"] = r["file"]
-        ann["annotator"] = "vision:claude-d7n4"
+        ann["annotator"] = "vision:d7n4"
         stem = Path(r["file"]).stem
         ann_path = ROOT / "ml" / "datasets" / ds / "annotations" / f"own_{stem}.json"
         ann_path.write_text(json.dumps(ann, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -114,7 +114,7 @@ def d2_rows(rows: list[dict]) -> dict[str, list[dict]]:
         out[ds].append({
             **{c: r[c] for c in COLS}, "class": cls, "split": "test",
             "annotation_file": ann_path.relative_to(ROOT).as_posix(),
-            "notes": f"source=own-photo;device_class={r['class']};{extra};annotator=vision:claude-d7n4",
+            "notes": f"source=own-photo;device_class={r['class']};{extra};annotator=vision:d7n4",
         })
     return out
 

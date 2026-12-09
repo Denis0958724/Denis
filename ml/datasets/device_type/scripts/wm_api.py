@@ -112,7 +112,7 @@ class Client:
         if u.netloc == "commons.wikimedia.org" and u.path == API_PATH_ALLOWED_BY_POLICY:
             return True  # Action API, see module docstring
         rp = self.robots(u.netloc)
-        # We are a Claude-based agent: an operator's explicit opt-out for Claude agents is obeyed too.
+        # An operator's explicit opt-out for the extra crawler tokens below is obeyed too.
         return all(rp.can_fetch(t, url) for t in (UA, "ClaudeBot", "Claude-User"))
 
     # ---------------------------------------------------------------- API

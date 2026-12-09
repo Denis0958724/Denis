@@ -2,7 +2,7 @@
 
 Fonts are stored in data/fonts/ (not in git). Every font here is SIL OFL 1.1 or Apache 2.0,
 which allows rendering training images with it. These fonts are only used to make training
-data; the app itself uses Onest (see prompts/02_ДИЗАЙН.md).
+data; the app itself uses Onest (see brief/02_ДИЗАЙН.md).
 
 Usage: python -m synth.fonts   (from the ml/ folder)
 """

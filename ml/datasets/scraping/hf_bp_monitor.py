@@ -1,4 +1,4 @@
-"""Real seven-segment LCD photos for the digit reader test (owner: claude-h7w2, T-064, by request of r5t9).
+"""Real seven-segment LCD photos for the digit reader test (owner: h7w2, T-064, by request of r5t9).
 
 Dataset: https://huggingface.co/datasets/chakibmed/bp-monitor-seven-segment (MIT). Config `readings`:
 55 photos of one home blood-pressure monitor display (53 display crops about 160 px, 2 full photos),
@@ -34,7 +34,7 @@ LANDING = f"https://huggingface.co/datasets/{REPO}"
 OUT_IMG = DATA / "charge_display" / "raw" / "hf_bp_monitor"
 OUT_ANN = ROOT / "ml" / "datasets" / "charge_display" / "annotations" / "hf_bp_monitor"
 MANIFEST = ROOT / "ml" / "datasets" / "charge_display" / "manifest_hunter.csv"
-# Display boxes drawn by hand (claude-h7w2, 2026-12-03) where the frame is not just the display.
+# Display boxes drawn by hand (h7w2, 2026-12-03) where the frame is not just the display.
 MANUAL_BOX = {"reading_044": [29, 23, 75, 74], "reading_054": [412, 520, 488, 598], "reading_055": [437, 555, 493, 600]}
 FIELDS = ["file", "source_url", "license", "author", "collected_at", "class", "annotation_file", "split",
           "is_synthetic", "notes", "group"]
@@ -81,7 +81,7 @@ def main() -> int:
             sha = hashlib.sha256(out.read_bytes()).hexdigest()
             notes = (f"bp monitor, not our device class;source_split={split};image_kind={kind};w={w};h={h};"
                      f"sha256={sha};lines=systolic/diastolic/pulse"
-                     + (";display_bbox=manual claude-h7w2" if rid in MANUAL_BOX else ""))
+                     + (";display_bbox=manual h7w2" if rid in MANUAL_BOX else ""))
             rows_out.append({
                 "file": out.relative_to(ROOT).as_posix(), "source_url": LANDING, "license": "MIT",
                 "author": "chakibmed (BP Log project)", "collected_at": now_kyiv(), "class": "display_percent",

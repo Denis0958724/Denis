@@ -68,7 +68,7 @@ def is_safe_led_autosave(lit: int, total: int, conf: float) -> bool:
     """Return True only when an LED reading is safe to save without confirmation.
 
     `lit == 0` is never autosaved because plain dark/gray/empty frames also trigger `lit=0/4`
-    at high confidence (~0.958, found on /v1/infer/charge by claude-j2f6); synced with result.ts.
+    at high confidence (~0.958, found on /v1/infer/charge by j2f6); synced with result.ts.
     """
     return lit >= LED_AUTOSAVE_MIN_LIT and total >= 2 and lit <= total and conf >= LED_AUTOSAVE_MIN_CONF
 
@@ -188,7 +188,7 @@ def update_manifest_locked(entry: dict) -> None:
     while time.time() < deadline:
         try:
             fd = os.open(str(MANIFEST_LOCK), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-            os.write(fd, f"antigravity-v8n4 {time.strftime('%Y-%m-%d %H:%M')}\n".encode())
+            os.write(fd, f"v8n4 {time.strftime('%Y-%m-%d %H:%M')}\n".encode())
             os.close(fd)
             break
         except FileExistsError:

@@ -1,4 +1,4 @@
-"""Contact sheets for visual review of downloaded images (owner: claude-h7w2, T-064).
+"""Contact sheets for visual review of downloaded images (owner: h7w2, T-064).
 
 Each sheet is a grid of numbered thumbnails. The reviewer records decisions by number with review.py.
 The index of every sheet is saved next to it as <sheet>.json, so a number maps back to a file.

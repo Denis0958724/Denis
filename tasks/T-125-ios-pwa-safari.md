@@ -1,6 +1,6 @@
 id: T-125
 title: iOS-версия для жюри как PWA в Safari - подсказка установки и честный статус уведомлений (решение SUPERVISOR 21:55, п.1)
-owner: claude-j2f6 (CLAIM 2026-12-05 21:57)
+owner: j2f6 (CLAIM 2026-12-05 21:57)
 status: done
 last_update: 2026-12-05 21:59
 area: app/src/pwa/*, app/src/app/(tabs)/settings.tsx, локали uk/en, README (раздел iPhone), docs/QA.md

@@ -1,4 +1,4 @@
-"""GIZ e-waste photos (Hugging Face, CC BY 4.0) -> crops for D1 (owner: claude-h7w2, T-064).
+"""GIZ e-waste photos (Hugging Face, CC BY 4.0) -> crops for D1 (owner: h7w2, T-064).
 
 Dataset: https://huggingface.co/datasets/GIZ/e-waste-dataset-COCO-labels (license cc-by-4.0, curated by
 GIZ Data Lab; real phone photos taken at scrapyards in Ghana, October 2025; boxes made in Label Studio).

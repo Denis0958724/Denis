@@ -61,5 +61,5 @@
  "segment_order": "left_to_right",
  "notes": "laptop battery charge gauge (Dell Latitude XT battery), strip tilted about 10 degrees; segment boxes from colour blobs, checked by overlay",
  "source_image": "data/device_type/raw/commons/powerbank/wm_98889508.jpg",
- "annotator": "claude-d7n4"
+ "annotator": "d7n4"
 }

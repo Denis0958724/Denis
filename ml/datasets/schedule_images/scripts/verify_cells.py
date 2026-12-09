@@ -1,4 +1,4 @@
-﻿"""Independent pixel-level verification of D3 annotations (by opencode-v3k8, review of T-063).
+﻿"""Independent pixel-level verification of D3 annotations (by v3k8, review of T-063).
 
 Every sampled image is re-derived from the pixels with a code path separate from the labelling
 scripts, and compared with the annotation. Grid providers only: card layouts (chernihivoblenergo,

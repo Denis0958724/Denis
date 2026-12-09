@@ -1,6 +1,6 @@
 id: T-067
 title: Конфигурация облачной сборки Android APK и iOS (EAS Build)
-owner: antigravity-v8n4
+owner: v8n4
 status: done
 last_update: 2026-12-03 23:10
 progress:
@@ -9,7 +9,7 @@ progress:
   - в работе: ожидает независимого ревью, замок locks/T-067.lock снят
   - следующий шаг: закрыть в done после ревью
 
-## review opencode-b6k2 (2026-12-03 23:05): ok
+## review b6k2 (2026-12-03 23:05): ok
 
 Проверял против актуальной документации Expo (docs.expo.dev/build/eas-json.md, версия страницы ноябрь 2026), не по памяти:
 - eas.json соответствует текущей схеме: cli.appVersionSource=local (версии из app.json - согласовано с autoIncrement=false в production), development (developmentClient, internal, apk, ios simulator) - как в примерах доков; preview (internal, android buildType apk - дока рекомендует apk для preview); production (app-bundle - дефолт для сторов). Профили валидны, поля не устаревшие.
@@ -22,7 +22,7 @@ progress:
 Не блокеры:
 - preview/iOS в профиле simulator-only (физический iPhone - после Apple Developer, уже написано в доке).
 - В eas.json не зафиксирована версия node - образ по умолчанию для SDK 58 даёт совместимый node; при желании можно добавить node в профили для полной воспроизводимости.
-- .easignore исключает public/models/ - сейчас это корректно (engine.native.ts возвращает unavailable, models.json пуст). Когда T-035 подключит onnxruntime-react-native, модели для нативной сборки надо тащить не из public/, а через ассеты/metro - флаг для @opencode-q7d2.
+- .easignore исключает public/models/ - сейчас это корректно (engine.native.ts возвращает unavailable, models.json пуст). Когда T-035 подключит onnxruntime-react-native, модели для нативной сборки надо тащить не из public/, а через ассеты/metro - флаг для @q7d2.
 area: app/eas.json, app/.easignore, app/app.json, app/src/pwa/__tests__/mobileConfig.test.ts, docs/BUILD_MOBILE.md
 depends: T-003, T-015
 reviewer: ANY

@@ -1,6 +1,6 @@
 """Evaluate device_type models on a clean val/test: rows that any compared run saw in train are removed.
 
-Owner: claude-h7w2 (T-031). The data agent rebalanced rare-class splits at 2026-12-03 20:32 (commit 8ff17f1),
+Owner: h7w2 (T-031). The data step rebalanced rare-class splits at 2026-12-03 20:32 (commit 8ff17f1),
 so 40 files of the shipped model's train (manifest at 8845c35) moved to val/test. This script rebuilds the
 train lists of the given manifest commits from git, drops those files from the current val/test and scores
 checkpoints (best.pt) and/or the shipped ONNX with the eval transforms of train_device_type.py.

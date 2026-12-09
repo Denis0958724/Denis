@@ -1,4 +1,4 @@
-"""Zero-shot CLIP scores for downloaded images (owner: claude-h7w2, T-064).
+"""Zero-shot CLIP scores for downloaded images (owner: h7w2, T-064).
 
 Model: open_clip ViT-B-32, weights laion2b_s34b_b79k (MIT), from the Hugging Face hub, CPU only (the GPU
 is reserved for training under locks/gpu.lock). Scores are a pre-filter for the visual review, never a

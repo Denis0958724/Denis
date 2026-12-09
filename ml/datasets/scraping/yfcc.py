@@ -1,4 +1,4 @@
-"""YFCC15M metadata (Hugging Face) -> CC BY / CC BY-SA Flickr photos of our device classes (owner: claude-h7w2, T-064).
+"""YFCC15M metadata (Hugging Face) -> CC BY / CC BY-SA Flickr photos of our device classes (owner: h7w2, T-064).
 
 Source of metadata: https://huggingface.co/datasets/mehdidc/yfcc15m (file yfcc15m.csv, ~10 GB): the
 15M-photo subset of YFCC100M (Yahoo Flickr Creative Commons 100M, photos uploaded to Flickr up to 2014)

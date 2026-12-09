@@ -19,7 +19,7 @@
  ],
  "table_bbox": null,
  "layout_note": "Sumy blue page, updated version for 08.12 (daytime publication)",
- "label_source": "vision:deepseek-t7k3 read from the image by eye, before any parser run",
+ "label_source": "vision:t7k3 read from the image by eye, before any parser run",
  "label_note": "intervals transcribed by eye; on outside the listed off ranges",
  "cells": {
   "1.1": [

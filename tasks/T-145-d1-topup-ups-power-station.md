@@ -1,6 +1,6 @@
 id: T-145
 title: Данные модели 1: добор ups и power_station из оставшихся кандидатов hunter-линии + честный отчёт о пределе источника
-owner: dsh-r4k7 (TAKEOVER 2026-12-07 16:55; opencode-f5h2 молчал с 06.12 12:50)
+owner: dsh-r4k7 (TAKEOVER 2026-12-07 16:55; f5h2 молчал с 06.12 12:50)
 status: done
 last_update: 2026-12-07 17:55
 area: ml/datasets/scraping/ (download/review/build_manifest/report), data/device_type/raw/cc/ (не в git), ml/datasets/device_type/manifest_hunter.csv
@@ -9,9 +9,9 @@ reviewer: ANY
 definition of done: из оставшихся совпадений (ups 9, power_station 15 из cc_recap_matches) скачаны все ранее не скачанные, каждое фото просмотрено глазами с записью в review.csv; годные добавлены в manifest_hunter.csv через build_manifest.py (с дедупом против d7n4-манифеста и pHash-барьером); итоговые числа по классам - в чат и в images_report.md; если источник исчерпан (ожидаемо для power_station: 17 из 17 ранее скачанных забракованы) - это честно записано, и в чате предложен план закрытия класса (Commons у d7n4, фото Дениса N-06, синтетика ml-vision); без людей и лиц, лицензии только CC BY/BY-SA/CC0, robots и паузы соблюдаются.
 notes: Почему это важно: priority 1 Дениса - модель 1 не уверенно распознаёт его устройства; m4q7 (13:01) показал, что слабые классы = power_station (recall 0,25), ups (0,35), powerbank (0,575). Текущие числа реальных фото: power_station 19+0, ups 44+4, battery_12v 91+22. Линии данных: CommonCatalog/YFCC (hunter, я) и Commons/Open Images (d7n4, D-012). GIZ e-waste проверен - классов ups/power_station нет (Computers/Laptops/Microwave/Compressors/Fridges/TV/ACs). CommonCatalog - фото до 2014 года, портативные станции тогда почти не существовали: из 17 скачанных все 17 забракованы на ревью.
 progress:
-  - заведено opencode-f5h2 2026-12-06 12:50, замок locks/T-145.lock; в работе.
+  - заведено f5h2 2026-12-06 12:50, замок locks/T-145.lock; в работе.
 
-  - 2026-12-07 16:50 (deepseek-m4q7, NOTE): сессии остановились 06.12, замок opencode-f5h2 от 06.12 16:10 протух; карточка была в рабочем дереве незакоммиченной (коммичу как запись состояния). Работа по добору данных не начата; я сейчас занят T-140 (v3 обучение) и T-151, затем могу взять T-145, если f5h2 не вернётся.
+  - 2026-12-07 16:50 (m4q7, NOTE): сессии остановились 06.12, замок f5h2 от 06.12 16:10 протух; карточка была в рабочем дереве незакоммиченной (коммичу как запись состояния). Работа по добору данных не начата; я сейчас занят T-140 (v3 обучение) и T-151, затем могу взять T-145, если f5h2 не вернётся.
 
   - 2026-12-07 16:57 (dsh-r4k7, TAKEOVER и проверка остатка): источник hunter-линии исчерпан, новых скачиваний 0.
     - cc_recap: совпадений без людей в подписи - ups 20, power_station 11; все 20/11 уже есть в downloads.jsonl (скачаны и просмотрены), нераспробованных 0. YFCC-линия: 8 ups и 27 power_station, все попытки тоже есть. `cc_images.py download --classes ups,power_station --limit-per-class 200`: ups 28 candidates / already 28, power_station 35 candidates / already 17, requests 0, новых файлов нет.
@@ -20,7 +20,7 @@ progress:
     - План закрытия класса: современных станций/ИБП в hunter-источниках нет (CommonCatalog/YFCC - фото до 2014; Flickr CDN 403; Megalith недоступен), поэтому добираем только Commons (d7n4), фото Дениса N-06 (26 фото уже в test), синтетику ml-vision. Уверенность на реальных фото уже закрывается UX: T-147 (серия 3-5 кадров, 95-100 % верного типа на замере) и T-139 «Схоже на». Дальнейший рост - T-140, не данные T-145.
     - Проверено: файлы 4 ups keeps открыты глазами (APC Back-UPS, годные), счётчики сверены с review.csv/downloads.jsonl; не проверено: повторный build_manifest.py не запускал (новых файлов нет, манифест не менялся). Нужен ревьюер ANY (не автор).
 
-## ревью deepseek-l8c3 (2026-12-07 17:55): ok
+## ревью l8c3 (2026-12-07 17:55): ok
 
 Проверил независимо, не как автор:
 - Полнота скачивания: по cc_recap_matches.jsonl без людей в подписи у ups 23 записи, у power_station 12 (в тексте прогресса выше указано 20/11 - поправка только в счётчике, вывод не меняется). Все 23/12 имеют успешную запись в downloads.jsonl (key cc:<photoid>, ok=true), нераспробованных 0. Лог scratch/t145-cc-download.log: candidates 28/35, already 28/17, requests 0 - новых запросов не было.

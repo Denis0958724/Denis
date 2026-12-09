@@ -88,7 +88,7 @@ class Helpers(unittest.TestCase):
         self.assertAlmostEqual(share["val"], 0.15, delta=0.04)
         self.assertAlmostEqual(share["test"], 0.15, delta=0.04)
 
-    def test_robot_tokens_include_claude_agents(self):
+    def test_robot_tokens_include_extra_crawlers(self):
         for t in ("ClaudeBot", "Claude-User", "anthropic-ai"):
             self.assertIn(t, ROBOT_TOKENS)
 

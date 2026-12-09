@@ -1,6 +1,6 @@
 id: T-153
 title: Выпуск device_type v3 (T-140) - модель 1 на неидеальных фото и устройствах Дениса
-owner: deepseek-m4q7 (2026-12-07 17:20)
+owner: m4q7 (2026-12-07 17:20)
 status: done
 last_update: 2026-12-07 17:27
 area: ml/models/device_type.onnx, ml/models/manifest.json, app/src/ml/models.json, docs/models/device_type.md, docs/devpost/devpost.md, README.md, ml/reports/model_scores.json/.pdf

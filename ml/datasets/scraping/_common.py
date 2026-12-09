@@ -1,4 +1,4 @@
-"""Shared helpers for the image-hunter scrapers (owner: claude-h7w2, task T-064).
+"""Shared helpers for the image-hunter scrapers (owner: h7w2, task T-064).
 
 Rules enforced for every request:
 - honest User-Agent that names the project and contains no personal data;
@@ -40,8 +40,8 @@ KYIV = ZoneInfo("Europe/Kyiv")
 
 # Exception only by team decision: Wikimedia Action API (D-012). Every other host follows robots.txt.
 API_HOSTS = {"commons.wikimedia.org"}
-# A URL is allowed only if robots.txt allows it for our token and for the Claude agents too
-# (team rule from claude-d7n4, 2026-12-03): we are agents on Claude, so a refusal to them is a refusal to us.
+# A URL is allowed only if robots.txt allows it for our token and for the extra crawler tokens too
+# (team rule from d7n4, 2026-12-03): a refusal to them is a refusal to us.
 ROBOT_TOKENS = (UA, "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai")
 
 LICENSE_CODES = {
@@ -292,7 +292,7 @@ def _laplacian_var(gray) -> float:
 def require_robots(url: str) -> None:
     """For streaming downloads that do not go through Fetcher.get_*: raise Blocked if robots.txt refuses."""
     if not Fetcher().robots_ok(url):
-        raise Blocked(f"robots.txt refuses {url} for our token or for Claude agents")
+        raise Blocked(f"robots.txt refuses {url} for our token or for an extra crawler token")
 
 
 REGISTRY = META / "downloads.jsonl"
@@ -387,7 +387,7 @@ def _with_orientation(im, orient: int):
 
 
 def split_for_group(group: str) -> str:
-    """Deterministic split used by the data agent (ml/datasets/FORMATS.md)."""
+    """Deterministic split used by the data step (ml/datasets/FORMATS.md)."""
     v = int(hashlib.sha1(group.encode("utf-8")).hexdigest(), 16) % 100
     return "train" if v < 70 else ("val" if v < 85 else "test")
 

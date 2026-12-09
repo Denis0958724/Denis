@@ -55,7 +55,7 @@ class Robots:
     """
 
     TOKEN = "svitloplanerdata"
-    # We are a Claude-based agent: an operator's explicit opt-out for Claude agents is obeyed too.
+    # An operator's explicit opt-out for the extra crawler tokens below is obeyed too.
     ALL_TOKENS = ("svitloplanerdata", "claudebot", "claude-user")
 
     def __init__(self, text: str, token: str = "svitloplanerdata") -> None:

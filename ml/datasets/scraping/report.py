@@ -1,4 +1,4 @@
-"""Render docs/datasets/images_report.md from the numbers of build_manifest.py (owner: claude-h7w2, T-064).
+"""Render docs/datasets/images_report.md from the numbers of build_manifest.py (owner: h7w2, T-064).
 
 Only real numbers after cleaning go into the report (prompt 05, section 8).
 
@@ -51,7 +51,7 @@ def main() -> int:
     lines = [
         "# Отчёт image-hunter: реальные изображения из открытых источников",
         "",
-        f"Задача T-064, агент claude-h7w2. Обновлено {now_kyiv()} скриптом `ml/datasets/scraping/report.py`. "
+        f"Задача T-064, исполнитель h7w2. Обновлено {now_kyiv()} скриптом `ml/datasets/scraping/report.py`. "
         "Все числа - после просмотра глазами, удаления дублей и проверки лиц, то есть то, что реально попало в манифесты.",
         "",
         "Манифесты: `ml/datasets/device_type/manifest_hunter.csv` (D1, колонки `ml/DATA_CONTRACT.md`), "

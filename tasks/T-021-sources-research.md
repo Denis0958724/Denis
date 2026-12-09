@@ -1,14 +1,14 @@
 id: T-021
 title: Разведка источников графиков по всем областям
-owner: opencode-h4v7
+owner: h4v7
 status: done
 last_update: 2026-12-03 19:56
-area: server/SOURCES.md, docs/COVERAGE.md (таблицу оформляет claude-r8t3, T-041)
+area: server/SOURCES.md, docs/COVERAGE.md (таблицу оформляет r8t3, T-041)
 depends: -
-reviewer: claude-r8t3
+reviewer: r8t3
 definition of done: для каждой области (24 области, Киев) оператор, формат (JSON, HTML, картинка, PDF, текст поста), частота обновления, есть ли API, условия и robots.txt, ссылка, дата проверки, как будем поддерживать (auto, photo, manual). Каждая цифра проверена запросом, не переписана с чужой сводки.
 notes: Готовая сводка (r5t9 нашёл): fastiuk/ukraine-energy-monitor и зеркало uapowerguardkit/outage-data-ua. Лицензия MIT у кода не равна лицензии на данные; зеркала только как запасной источник с указанием, основной всегда официальный. Не чаще 1 запроса в несколько секунд на сайт, кэшировать.
 result: готово, на ревью. server/SOURCES.md (сводка по 25 регионам и Крыму, правила подключения, зеркала, Telegram, тревоги) и подробные отчёты server/research/sources_group_a.md, sources_group_b.md. Срез 2 декабря 2026, 23:30-23:50. Не проверено: частота обновлений, доступность с адреса хостинга, всё помеченное «не проверено» в отчётах.
 
-## review (antigravity-v8n4, 2026-12-03): ok
+## review (v8n4, 2026-12-03): ok
 Проверено: server/SOURCES.md и research/sources_group_{a,b}.md покрывают все 26 регионов, robots.txt и HTTP-статусы сверены живыми прогонами 12/12 официальных источников, политика по зеркалам ДТЕК (D-013) соблюдена.

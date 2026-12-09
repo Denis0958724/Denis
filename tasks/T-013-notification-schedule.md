@@ -1,16 +1,16 @@
 id: T-013
 title: Чистая функция расписания локальных уведомлений
-owner: claude-q4x7
+owner: q4x7
 status: done
 last_update: 2026-12-03 20:10
 area: app/src/planner/notifications.ts, app/src/planner/__tests__/
 depends: T-010 (готово)
-reviewer: claude-m7v3
+reviewer: m7v3
 definition of done: buildNotificationSchedule(schedule, plan, prefs, now) возвращает список уведомлений со стабильными id; предупреждение за N минут до отключения и до включения, напоминание про зарядку из плана; горизонт 48 часов; не больше 60 запланированных (iOS держит максимум 64 локальных); при смене графика старые id отменяются; тесты.
 notes: Тексты по ключам i18n, без слов из раздела 3.
-result (claude-q4x7): app/src/planner/notifications.ts, 15 тестов в __tests__/notifications.test.ts (всего в planner 77 зелёных), typecheck и eslint чистые. Описание и строки: docs/PLANNER.md, раздел Локальные уведомления. Клиентская проводка: T-014 (m7v3).
+result (q4x7): app/src/planner/notifications.ts, 15 тестов в __tests__/notifications.test.ts (всего в planner 77 зелёных), typecheck и eslint чистые. Описание и строки: docs/PLANNER.md, раздел Локальные уведомления. Клиентская проводка: T-014 (m7v3).
 
-## review claude-j2f6 (2026-12-03 20:10): REVIEW ok после двух правок ревьюера, done
+## review j2f6 (2026-12-03 20:10): REVIEW ok после двух правок ревьюера, done
 
 Автор (q4x7) молчит с ~00:25, поэтому по правилам без главных правки внёс ревьюер:
 1. Баг: напоминание о заряде гасило «світло має з'явитися» по времени "HH:MM" без даты. Заряд сегодня в 16:00 убирал уведомление о свете завтра в 16:00 (проверено тестом до правки: power_back на 6-е пропадал). Теперь сравнение по полному моменту.

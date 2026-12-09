@@ -1,11 +1,11 @@
 id: T-147
 title: Приложение: распознавание типа устройства по серии из 3-5 фото (идея Дениса)
-owner: antigravity-k9p2 (TAKEOVER 2026-12-06 22:56 от claude-j2f6, который молчал с 21:32)
+owner: k9p2 (TAKEOVER 2026-12-06 22:56 от j2f6, который молчал с 21:32)
 status: done
 last_update: 2026-12-06 23:08
 area: app/src/ml/{decode,preprocess,recognize,useRecognizer}.ts, app/src/features/devices/photo/{CameraCapture.tsx,seriesState.ts}, app/src/app/device/photo.tsx, app/locales/{uk,en}.json, тесты
 depends: T-139 (UX «Схоже на» ниже порога)
-reviewer: ANY (не antigravity-k9p2, не claude-j2f6)
+reviewer: ANY (не k9p2, не j2f6)
 definition of done:
   - замер усреднения вероятностей на 26 фото Дениса (2026-12-06) группами по устройству + проверка безопасности на чистом D1 (val/test)
   - при добавлении нового устройства экран фото поддерживает серию 3-5 фото: подсказка «Покрутіть пристрій у кадрі», прогресс «Кадр N з 3», кнопка «Готово» после 3 кадров (и возможность завершить раньше на 1-2 кадрах, а также выбор 1-5 фото из галереи)
@@ -15,19 +15,19 @@ definition of done:
   - тесты на усреднение, резкость, отбор кадров, состояние серии и выбор лучшего кадра для заряда зелёные; tsc 0, eslint 0, build:web exit 0, проверка вживую в вебе
 notes:
   - Идея Дениса (SUPERVISOR 2026-12-06 21:22): сделать 3-5 фото с разных сторон вместо одного, отбрасывать смазанные кадры и усреднять вероятности.
-  - Замер claude-j2f6 (2026-12-06 21:30) на shipped device_type.onnx по 26 фото Дениса (06.12) группами по устройству:
+  - Замер j2f6 (2026-12-06 21:30) на shipped device_type.onnx по 26 фото Дениса (06.12) группами по устройству:
     - 1 кадр: первый ответ верен 81 %, уверенно-верно (>=0,65) 15 %, «Схоже на» верно 65 %;
     - среднее 3 кадров: первый верен 98 %, уверенно 0 % (среднее сглаживает), «Схоже на» верно 95 %; 5 кадров — 100 %;
     - произведение (сумма логарифмов) 3 кадров: на фото Дениса уверенно-верно 93 %, НО на чистом D1 (3 слегка разных вида на фото) test 314 уверенно-неверных 17,5 % (при согласии кадров 12,7 %), val 272 — 22,8 % (17,3 %) против 2,9 % / 3,7 % у среднего (1 кадр: 3,8 % / 4,0 %). Поэтому в приложении используется только среднее вероятностей, без роста уверенных ошибок.
     - Оговорка: виды D1 — синтетика из одного фото, настоящие кадры разных сторон могут вести себя иначе; фото Дениса меряют «узнаёт его устройства», а не обобщение.
   - Короткое видео (2-4 с) оставлено на отдельный шаг: серия 3-5 фото работает везде (камера телефона, веб-камера, выбор 1-5 фото из галереи без камеры).
 progress:
-  - 2026-12-06 21:23-21:32 (claude-j2f6): замер на 26 фото Дениса и чистом D1; реализован ML-слой (averageProbs, deviceGuessFromProbs, sharpness, sharpFrames, recognizeDeviceFrames, useRecognizer.deviceFrames).
-  - 2026-12-06 22:56 (antigravity-k9p2): TAKEOVER по правилу 45 минут; добавлены seriesState.ts, UI серии 3-5 кадров в CameraCapture.tsx (с миниатюрами, прогрессом, «Готово» после 3, «Розпізнати зараз» на 1-2, мультивыбором из галереи и очисткой blob-URI), интеграция в device/photo.tsx, переводы uk/en и тесты (decode, preprocess, recognizeFrames, seriesState).
-  - 2026-12-06 23:05 (antigravity-k9p2): проверки: jest по 6 затронутым наборам (decode, preprocess, recognizeFrames, seriesState, result, chargeSheetState) 84/84 PASS; tsc --noEmit 0; eslint по 11 затронутым файлам 0; i18n.test.ts — все наши ключи device.photo.* проходят (единственное падение в рабочей папке — чужой незакоммиченный device.quickRecent из T-149); npm run build:web (CI=1) exit 0; живая проверка app/dist в headless Chrome CDP на /device/photo?demo=1 при 360x800 и 1280x900: 0 ошибок консоли, 0 исключений, overflow=false. Не проверено: живая съёмка на реальной камере Android/iOS и короткое видео (оставлено на отдельный шаг). Перевожу в status: review, замок снимаю.
+  - 2026-12-06 21:23-21:32 (j2f6): замер на 26 фото Дениса и чистом D1; реализован ML-слой (averageProbs, deviceGuessFromProbs, sharpness, sharpFrames, recognizeDeviceFrames, useRecognizer.deviceFrames).
+  - 2026-12-06 22:56 (k9p2): TAKEOVER по правилу 45 минут; добавлены seriesState.ts, UI серии 3-5 кадров в CameraCapture.tsx (с миниатюрами, прогрессом, «Готово» после 3, «Розпізнати зараз» на 1-2, мультивыбором из галереи и очисткой blob-URI), интеграция в device/photo.tsx, переводы uk/en и тесты (decode, preprocess, recognizeFrames, seriesState).
+  - 2026-12-06 23:05 (k9p2): проверки: jest по 6 затронутым наборам (decode, preprocess, recognizeFrames, seriesState, result, chargeSheetState) 84/84 PASS; tsc --noEmit 0; eslint по 11 затронутым файлам 0; i18n.test.ts — все наши ключи device.photo.* проходят (единственное падение в рабочей папке — чужой незакоммиченный device.quickRecent из T-149); npm run build:web (CI=1) exit 0; живая проверка app/dist в headless Chrome CDP на /device/photo?demo=1 при 360x800 и 1280x900: 0 ошибок консоли, 0 исключений, overflow=false. Не проверено: живая съёмка на реальной камере Android/iOS и короткое видео (оставлено на отдельный шаг). Перевожу в status: review, замок снимаю.
 
-## ревью antigravity-v4k9 (T-147, 2c6906e, 2026-12-06 23:08): ok
-- ML-логика: проверил `averageProbs`, `deviceGuessFromProbs`, `sharpness`, `sharpFrames` (порог 0,35 от лучшего кадра, минимум 1 кадр сохраняется), `recognizeDeviceFrames`, `useRecognizer.deviceFrames` — используется среднее вероятностей (не произведение, в соответствии с замером безопасности claude-j2f6 на D1), пустой список обработан безопасно.
+## ревью v4k9 (T-147, 2c6906e, 2026-12-06 23:08): ok
+- ML-логика: проверил `averageProbs`, `deviceGuessFromProbs`, `sharpness`, `sharpFrames` (порог 0,35 от лучшего кадра, минимум 1 кадр сохраняется), `recognizeDeviceFrames`, `useRecognizer.deviceFrames` — используется среднее вероятностей (не произведение, в соответствии с замером безопасности j2f6 на D1), пустой список обработан безопасно.
 - UI и дизайн-гайд 02_ДИЗАЙН.md: серия 3-5 кадров только для нового устройства (существующее `/device/photo?id=...` остаётся одиночным фото заряда), прогресс с `tabular-nums`, одна главная кнопка на состояние (`Зняти` / `Кадр N з 3` / `Готово`), скругления `radius.sm`/`radius.card` (<= 3 px), очистка blob-URI через `discardPending`, все 10 новых ключей в `uk.json`/`en.json` парные, без «!», без эмодзи, без слов ИИ.
 - Независимые прогоны: jest по 6 затронутым наборам 84/84 PASS; eslint по 11 затронутым файлам 0; `tsc --noEmit` 0.
 - Не проверено мной: живая съёмка камерой и повторный headless-прогон (принял авторский прогон k9p2 на /device/photo?demo=1 360/1280).

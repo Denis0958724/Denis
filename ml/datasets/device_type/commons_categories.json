@@ -26,27 +26,27 @@
     {
       "category": "search:intitle:\"power bank\"",
       "max": 200,
-      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by d7n4"
     },
     {
       "category": "search:intitle:powerbank",
       "max": 200,
-      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by d7n4"
     },
     {
       "category": "search:intitle:\"battery indicator\"",
       "max": 200,
-      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by d7n4"
     },
     {
       "category": "search:intitle:\"charge indicator\"",
       "max": 200,
-      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by d7n4"
     },
     {
       "category": "search:intitle:\"external battery\"",
       "max": 200,
-      "note": "title phrase search for power banks and charge indicators (D2), added by claude-d7n4"
+      "note": "title phrase search for power banks and charge indicators (D2), added by d7n4"
     }
   ],
   "power_station": [
@@ -58,32 +58,32 @@
     {
       "category": "search:EcoFlow",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:Bluetti",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:Jackery",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:Anker Solix",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:Goal Zero Yeti",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:Allpowers",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     }
   ],
   "ups": [
@@ -113,22 +113,22 @@
     {
       "category": "search:APC Back-UPS",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:APC Smart-UPS",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:Eaton UPS",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     },
     {
       "category": "search:CyberPower UPS",
       "max": 300,
-      "note": "file search (namespace 6), added by claude-d7n4 for the weak class"
+      "note": "file search (namespace 6), added by d7n4 for the weak class"
     }
   ],
   "battery_12v": [

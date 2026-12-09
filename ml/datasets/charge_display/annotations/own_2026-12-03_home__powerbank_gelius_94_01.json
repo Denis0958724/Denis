@@ -10,5 +10,5 @@
   "display_type": "seven_segment",
   "device_class": "powerbank",
   "source_image": "data/device_type/processed/own/powerbank/2026-12-03_home__powerbank_gelius_94_01.jpg",
-  "annotator": "vision:claude-d7n4"
+  "annotator": "vision:d7n4"
 }

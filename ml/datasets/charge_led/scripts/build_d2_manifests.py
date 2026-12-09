@@ -4,7 +4,7 @@ Real photos only (Wikimedia Commons, licenses checked per file by wm_collect.py)
 so every real image goes to `test`, except images flagged in REVIEW_TO_VAL (suspected studio retouching),
 which go to `val`. Synthetic data is produced by ml-vision in ml/synth/ and has its own manifests.
 
-Also merges other agents' manifests in the same folder (manifest_*.csv, same columns) into manifest.csv.
+Also merges other workers' manifests in the same folder (manifest_*.csv, same columns) into manifest.csv.
 
 Usage: ml/.venv/Scripts/python.exe -I ml/datasets/charge_led/scripts/build_d2_manifests.py
 """

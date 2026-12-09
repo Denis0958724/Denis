@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadImage } from './image';
 import { readCharge, recognitionAvailable, recognizeDevice, recognizeDeviceFrames } from './recognize';
 // Explicit server recognition only: the photo leaves the device solely when the user presses
-// the server recognition button in the manual input dialog (chat OBJECT claude-j2f6, 20:34).
+// the server recognition button in the manual input dialog (chat OBJECT j2f6, 20:34).
 import { inferChargeOnServer, inferDeviceOnServer } from './serverFallback';
 import type { ChargeReading, DeviceGuess, Rect } from './types';
 

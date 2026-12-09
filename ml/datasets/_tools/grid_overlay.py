@@ -1,4 +1,4 @@
-"""Annotation helpers for agents that label by looking at images.
+"""Annotation helpers for labelling by looking at images.
 
 grid  : draw a labelled coordinate grid over an image so a reviewer can read off pixel boxes.
 check : draw a proposed box (and optional segment boxes) to verify an annotation, plus a zoomed crop.

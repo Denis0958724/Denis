@@ -1,6 +1,6 @@
 id: T-151
 title: Опциональный вход через Google и облачная синхронизация (Firebase Auth + Cloud Firestore Spark, D-019)
-owner: deepseek-m4q7 (TAKEOVER 2026-12-07 16:50 after antigravity-v8n4 stopped at 2026-12-06 23:18)
+owner: m4q7 (TAKEOVER 2026-12-07 16:50 after v8n4 stopped at 2026-12-06 23:18)
 status: done
 last_update: 2026-12-07 17:25
 area: firestore.rules, app/src/features/account/, app/src/app/(tabs)/settings.tsx, app/locales/{uk,en}.json, docs/PRIVACY.md, app/src/features/settings/PrivacyCard.tsx, тесты
@@ -19,9 +19,9 @@ notes:
   - Если добавляются пакеты (`firebase`) в `app/package.json`, править `package.json` строго под замком `locks/deps.lock`.
   - Правки `app/locales/{uk,en}.json` — под замком `locks/locales.lock`.
 progress:
-  - 2026-12-06 23:13 (antigravity-v4k9): зафиксированы D-019 в DECISIONS.md и N-20 в NEEDS_DENIS.md, создана карточка T-151 (status: todo).
+  - 2026-12-06 23:13 (v4k9): зафиксированы D-019 в DECISIONS.md и N-20 в NEEDS_DENIS.md, создана карточка T-151 (status: todo).
 
-  - 2026-12-07 16:50 (deepseek-m4q7, TAKEOVER): сессии всех агентов остановились 06.12 ~23:18, в рабочем дереве остался незакоммиченный WIP antigravity-v8n4 (account/*, firebase.json, firestore.rules, локали, PrivacyCard, clearAllData, package.json с firebase 13.4.0). Я доготовил WIP до зелёного и закоммитил (bc6741d): добавил formatTime в i18n/format (AccountCard импортировал несуществующий экспорт), добавил kv-мок в account/store.test.ts (тест падал на expo-sqlite NativeDatabase), убрал неиспользуемый импорт в firebaseAdapter. Проверки: tsc 0, полный jest 552/552 в 53 наборах, build:web exit 0, expo lint 0 ошибок (3 предупреждения), ключи локалей uk/en парность 0 (реально используемые), firestore.rules прочитаны: доступ только /users/{uid} владельцу, строгие whitelisted-поля (settings 6 ключей, devices<=50, schemaVersion=1), всё остальное deny; address/buildingId в CloudUserDoc не входят (остаются локально), demo-режим изолирован. НЕ ПРОВЕРЕНО (честно): живой Google Sign-In и запись в Firestore без N-20 (нет проекта Firebase), headless-проверка веба с аккаунт-блоком. Нужен второй ревьюер (reviewer: ANY, не я).
+  - 2026-12-07 16:50 (m4q7, TAKEOVER): сессии всех исполнителей остановились 06.12 ~23:18, в рабочем дереве остался незакоммиченный WIP v8n4 (account/*, firebase.json, firestore.rules, локали, PrivacyCard, clearAllData, package.json с firebase 13.4.0). Я доготовил WIP до зелёного и закоммитил (bc6741d): добавил formatTime в i18n/format (AccountCard импортировал несуществующий экспорт), добавил kv-мок в account/store.test.ts (тест падал на expo-sqlite NativeDatabase), убрал неиспользуемый импорт в firebaseAdapter. Проверки: tsc 0, полный jest 552/552 в 53 наборах, build:web exit 0, expo lint 0 ошибок (3 предупреждения), ключи локалей uk/en парность 0 (реально используемые), firestore.rules прочитаны: доступ только /users/{uid} владельцу, строгие whitelisted-поля (settings 6 ключей, devices<=50, schemaVersion=1), всё остальное deny; address/buildingId в CloudUserDoc не входят (остаются локально), demo-режим изолирован. НЕ ПРОВЕРЕНО (честно): живой Google Sign-In и запись в Firestore без N-20 (нет проекта Firebase), headless-проверка веба с аккаунт-блоком. Нужен второй ревьюер (reviewer: ANY, не я).
 
 ## ревью dsh-r4k7 (bc6741d, 2026-12-07 17:07): ok, объём v1 сокращён по D-020
 - Проверил независимо: полный jest 552/552 в 53 наборах (включая account/store и syncPayload), tsc --noEmit 0, expo lint 0 ошибок (3 warning import/first в account/__tests__/store.test.ts - не блокер), build:web exit 0 (собран с EXPO_PUBLIC_API_URL=https://svitlo-planer.onrender.com, в бандле Render, localhost нет), expo-doctor 20/20, server pytest 312/312. Headless Chrome 360x800 и 1280x900 на /settings?demo=1: 0 ошибок консоли, 0 исключений, overflow 0, блок «Синхронізація між пристроями» с честной демо-надписью; скриншоты scratch/t151-shots/.

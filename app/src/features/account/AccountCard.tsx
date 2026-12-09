@@ -1,5 +1,5 @@
 // Calm optional Google sign-in and cloud sync card for Settings (T-151).
-// Follows prompts/02_ДИЗАЙН.md: no emojis, no exclamation marks, radius <= 3 px, honest copy.
+// Follows brief/02_ДИЗАЙН.md: no emojis, no exclamation marks, radius <= 3 px, honest copy.
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

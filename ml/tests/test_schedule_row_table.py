@@ -6,7 +6,7 @@ the operators. Run from ml/:
     .venv/Scripts/python.exe -m unittest tests.test_schedule_row_table
 
 Restored as its own file after b9d7088 (T-099) replaced test_schedule_rows.py with the
-Khmelnytskyi row tests (found on review by opencode-q7d2); the test bodies are unchanged.
+Khmelnytskyi row tests (found on review by q7d2); the test bodies are unchanged.
 """
 from __future__ import annotations
 

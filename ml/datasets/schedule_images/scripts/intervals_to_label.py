@@ -1,11 +1,11 @@
 """Turn read-off outage intervals into D3 label JSON (ml/DATA_CONTRACT.md format).
 
-Input JSONL (one line per image), written by a person or agent who read the image:
+Input JSONL (one line per image), written by whoever read the image:
     {"image": "data/schedule_images/raw/sumyoblenergo/sumyoblenergo_20261203_1.png",
      "queues": {"1.1": [["08:00", "12:00"], ["16:00", "20:00"]], "1.2": [], ...},
      "maybe": {"1.1": [["20:00", "22:00"]]},          # optional
      "unreadable": ["3.2"],                             # optional
-     "reader": "vision:<agent-id>", "notes": "..."}
+     "reader": "vision:<id>", "notes": "..."}
 Intervals are outage intervals (no power), times HH:MM on a 30 min grid, end may be 24:00.
 
 Usage: intervals_to_label.py <input.jsonl> [--provider sumyoblenergo]

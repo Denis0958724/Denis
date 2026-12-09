@@ -1,9 +1,9 @@
 # Контракт данных для моделей 1-3 (ml-vision)
 
-Владелец: `opencode-r5t9` (ml-vision). Исполнитель реальных данных: агент `data`. Синтетика: `ml/synth/` (ml-vision).
+Владелец: `r5t9` (ml-vision). Исполнитель реальных данных: исполнитель `data`. Синтетика: `ml/synth/` (ml-vision).
 Меняется только по договорённости в чате, крупные изменения дублируются в `DECISIONS.md`.
 
-Общие правила (из промта 04, коротко):
+Общие правила (из ТЗ 04, коротко):
 - Файлы лежат в `data/<датасет>/raw/<источник>/...` (папка `data/` не в git). В git только манифесты, скрипты и README датасета.
 - Манифест `ml/datasets/<датасет>/manifest.csv`, кодировка UTF-8, разделитель запятая, заголовок:
   `file,source_url,license,author,collected_at,class,annotation_file,split,is_synthetic,notes,group`

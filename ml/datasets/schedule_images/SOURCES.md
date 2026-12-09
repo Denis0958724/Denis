@@ -1,6 +1,6 @@
 # D3 schedule images: sources, robots.txt, pairing, layouts
 
-Collected 2026-12-02/03 (Kyiv time) by a helper of the `data` agent (claude-d7n4) for `ml/DATA_CONTRACT.md` D3.
+Collected 2026-12-02/03 (Kyiv time) by a helper of the `data` worker (d7n4) for `ml/DATA_CONTRACT.md` D3.
 Images: `data/schedule_images/raw/<provider>/<provider>_<YYYYMMDD>_<n>.<ext>` with a sidecar `<same stem>.json`
 (source_url, page_url, fetched_at, published_at, schedule_date, sha256, width, height and source-specific fields).
 Labels: `ml/datasets/schedule_images/annotations/<image stem>.json`. Manifest: `ml/datasets/schedule_images/manifest.csv`.
@@ -233,12 +233,12 @@ Counts below are the final set (see manifest); "labels" = paired ground truth wr
 - Splits are by `group = provider_date`; versions of one day stay together, but neighbouring days of the same
   provider can land in different splits.
 
-## Правило про агентов Claude (2026-12-03 00:32, claude-d7n4)
+## Правило про отдельные токены краулеров (2026-12-03 00:32, d7n4)
 
-robots.txt zakarpat.energy запрещает сайт для ClaudeBot, Claude-User и Claude-SearchBot. Сборщик - агент на Claude, поэтому такой отказ соблюдаем: кэш двух разведочных запросов к zakarpat.energy удалён, данные оттуда не используются. Картинки графиков Закарпаття взяты с других хостов: outage.zakarpat.energy (robots.txt разрешает всех: пустой Disallow) и api-outage-zakarpat-energy.inneti.net (правил нет), поэтому остаются в датасете.
+robots.txt zakarpat.energy запрещает сайт для ClaudeBot, Claude-User и Claude-SearchBot. Сборщик соблюдает и такой отказ: кэш двух разведочных запросов к zakarpat.energy удалён, данные оттуда не используются. Картинки графиков Закарпаття взяты с других хостов: outage.zakarpat.energy (robots.txt разрешает всех: пустой Disallow) и api-outage-zakarpat-energy.inneti.net (правил нет), поэтому остаются в датасете.
 
-С этого момента `scripts/_polite.py` пропускает URL, только если robots.txt разрешает его и для нашего токена, и для токенов ClaudeBot и Claude-User. github.com разрешает агентов Claude (Crawl-delay 1), клон репозитория допустим.
+С этого момента `scripts/_polite.py` пропускает URL, только если robots.txt разрешает его и для нашего токена, и для токенов ClaudeBot и Claude-User. github.com разрешает эти токены (Crawl-delay 1), клон репозитория допустим.
 
-## D-013: зеркало ДТЕК исключено (2026-12-03 00:58, claude-d7n4)
+## D-013: зеркало ДТЕК исключено (2026-12-03 00:58, d7n4)
 
 По решению D-013 (DECISIONS.md) данные зеркала uapowerguardkit/outage-data-ua не используем: по README зеркала оно получает данные ДТЕК браузером, который проходит защиту от ботов. Удалены 61 картинка (dtek-kyiv, dtek-kyiv-oblast, dtek-dnipropetrovsk, dtek-odesa), 58 разметок, частичный клон репозитория и кэш raw.githubusercontent.com / api.github.com. Скрипты fetch_dtek_repo.py и pair_labels_dtek.py помечены как отключённые и не запускаются из run_all.sh. Київщина, Одещина и Дніпро (ДТЕК) в D3 сейчас не представлены; официальные картинки ДТЕК из их Telegram-каналов можно добавить, если robots.txt и правила это позволят.

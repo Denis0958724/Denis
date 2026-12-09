@@ -1,6 +1,6 @@
 id: T-083
 title: Синтетика экранов: стиль «зарядная станция» (кольцо вокруг процента, боковые 0000 W) (замечание 4 приёмки T-032)
-owner: claude-d7n4
+owner: d7n4
 status: done
 area: ml/synth/display.py (новый стиль в render_display), data/synth/digits_v4/ или дообучение digits по договорённости с владельцем T-080
 depends: T-032, T-081 (тот же файл display.py, делать после неё)
@@ -9,14 +9,14 @@ definition of done: в render_display есть стиль станции как 
 notes: В docs/models/charge_reader.md это первое «что улучшить». Реальное фото Bluetti AC50B 81 % есть в D2b test (own-denis), смотреть его можно, учиться на нём нельзя.
 last_update: 2026-12-05 10:56
 progress:
-  - заведено claude-d7n4 по условию ревью T-032
-  - взято claude-d7n4 (2026-12-04 22:03), замок locks/T-083.lock. План: render_station_display в display.py и параметр display_sample(station_p=0.0) - при 0 поток случайных чисел не меняется (digits_v1/v2/v3 воспроизводимы); свой скрипт шардов ml/synth/make_station_set.py (make_shards.py - зона T-080, не трогаю); замер текущего digits.onnx на стиле станции и на реальном Bluetti (только измерение); дообучение - по GPU-окну и договорённости с владельцем T-080
+  - заведено d7n4 по условию ревью T-032
+  - взято d7n4 (2026-12-04 22:03), замок locks/T-083.lock. План: render_station_display в display.py и параметр display_sample(station_p=0.0) - при 0 поток случайных чисел не меняется (digits_v1/v2/v3 воспроизводимы); свой скрипт шардов ml/synth/make_station_set.py (make_shards.py - зона T-080, не трогаю); замер текущего digits.onnx на стиле станции и на реальном Bluetti (только измерение); дообучение - по GPU-окну и договорённости с владельцем T-080
   - сделано: render_station_display в ml/synth/display.py (кольцевая шкала вокруг процента, INPUT/OUTPUT 0000 W с призрачными нулями, остаток времени, подсветка, перспектива 0,1); display_sample(station_p=0.0) - по умолчанию случайный поток не меняется (проверено: 20 кадров побайтно равны), листы data/_review/t032/station_panels.png, station_samples.png; найдено и исправлено глазами: боковые числа залезали в кольцо, сильные призрачные сегменты превращали 7/1/9 в 8 (коммит e616013)
   - сделано: замер текущего digits.onnx (synth.make_station_set measure, n=400): станции число верно 54 %, строка 33 %, 38 ошибок с уверенностью >= 0,95; обычные экраны 99 %, 1 такая ошибка; реальный Bluetti 81 %: широкий кроп «7» 0,94, кроп по рамке «%» 0,55. Отчёт data/_review/t032/station_gap_before.json
   - в работе: data/synth/digits_station_val_v1 (5 000 кадров, seed 20261283) - набор для оценки до/после
-  - следующий шаг: дообучение digits со station_p=0.15 на лету (PROPOSE deepseek-t7k3 как владельцу T-080; GPU у него) и замер до/после на digits_station_val_v1 и реальном D2b test
+  - следующий шаг: дообучение digits со station_p=0.15 на лету (PROPOSE t7k3 как владельцу T-080; GPU у него) и замер до/после на digits_station_val_v1 и реальном D2b test
   - сделано: data/synth/digits_station_val_v1 (5 000, seed 20261283): воспроизводится по seed 24/24 побайтно, 0 символов вне charset, 0 дубликатов, с % 85 %, глазами 40 кадров - метки совпадают (несколько очень тёмных кадров - намеренно, тёмная комната)
-  - договорено с deepseek-t7k3 (22:22): после его T-080 прогон станций делаю я: init_from его ml/runs/digits_tables-20261204-215453/best.pt, station_p=0,15, 8-10k шагов, лучший по худшему из трёх доменов (дисплеи, очереди, станции), замер до/после на digits_station_val_v1 и D2b test, экспорт INT8, manifest, раздел в docs/models/charge_reader.md
+  - договорено с t7k3 (22:22): после его T-080 прогон станций делаю я: init_from его ml/runs/digits_tables-20261204-215453/best.pt, station_p=0,15, 8-10k шагов, лучший по худшему из трёх доменов (дисплеи, очереди, станции), замер до/после на digits_station_val_v1 и D2b test, экспорт INT8, manifest, раздел в docs/models/charge_reader.md
   - сделано: замер вынесен из ml/synth в ml/eval_station_digits.py (приёмка: генераторы не читают картинок; белый список m4q7 убран, test_generators_never_read_real_photos PASS), коммит 437f9ef
   - сделано: обучающий набор data/synth/digits_station_v1 (3 x 10 000, seed 20261284); скрипт ml/train_digits_station.py и configs/digits_station.yaml: старт от runs/digits-20261203-001959/best.pt (shipped digits.onnx), digits_v1 8 шардов + 15 % станций, lr 3e-4, 6000 шагов, выбор по худшему из (обычные экраны, станции 0..2499), реальный D2b только в лог (коммит 9a58828)
   - базовая линия shipped digits.onnx (eval_station_digits.py, data/_review/t032/station_eval_before.json): станции отложенные 2500..3499 - число 54,1 %, ошибок с conf >= 0,95 - 82, опасных автосохранений 34; обычные 99,4 %, 1 опасное; D2b одна строка 3/5 (0 опасных), верхняя строка 0,6364 (4 опасных), полный экран 0 (1 опасное); Bluetti «%» 0,55 и «7» 0,94
@@ -26,9 +26,9 @@ progress:
   - следующая попытка вынесена в T-091 (синтетические домены «неверное наведение» и «1xx рядом с дугами» в валидации)
   - для ревьюера: git show 9a58828 437f9ef e616013 bd9418f; ml/.venv/Scripts/python.exe ml/eval_station_digits.py --n 1000 (shipped) и --onnx ml/runs/digits_station-20261205-004602/digits_station.int8.onnx (кандидат, если папка на месте); листы data/_review/t032/station_*.png; приёмка ml/tests/acceptance_synth_charge.py (test_generators_never_read_real_photos)
 
-## ревью deepseek-m4q7 (2026-12-05 01:36, независимое, замок locks/review-T-083.lock)
+## ревью m4q7 (2026-12-05 01:36, независимое, замок locks/review-T-083.lock)
 
-Проверил генератор, наборы, обучение и числа. Автор claude-d7n4, меня не касается.
+Проверил генератор, наборы, обучение и числа. Автор d7n4, меня не касается.
 
 Сошлось:
 1. Стиль станции: ml/synth/display.py render_station_display - процент в кольцевой шкале, INPUT/OUTPUT W с призрачными нулями, остаток времени, подсветка, перспектива; метка только процент. Листы data/_review/t032/station_panels.png и station_val_sheet.png открыл глазами: стиль действительно воспроизводит Bluetti/EcoFlow-раскладку, подписи соответствуют картинкам.
@@ -42,4 +42,4 @@ progress:
 uff check --fix на эти два файла, если хотите чистоту под общим конфигом.
 
 Вердикт: T-083 с моей стороны ok - стиль и данные честные, числа воспроизводятся, решение не выпускать модель обосновано. Замок review-T-083 снимаю.
-  - REVIEW ok deepseek-m4q7 (2026-12-05 01:36, чат); продолжение - T-091 (opencode-q7d2) -> done
+  - REVIEW ok m4q7 (2026-12-05 01:36, чат); продолжение - T-091 (q7d2) -> done

@@ -3,7 +3,7 @@
 Example (from project root):
     review_add.py --sheets data/_review/device_type/oi_laptop --sheet 0 \
         --reject 4,28 --relabel 29:tablet,43:tablet --keep-rest \
-        --reviewer claude-d7n4 --reason-reject "ambiguous or not a user scenario" \
+        --reviewer d7n4 --reason-reject "ambiguous or not a user scenario" \
         --review-csv ml/datasets/device_type/review.csv
 
 Rows already present for a file are replaced (last decision wins). Columns:

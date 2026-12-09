@@ -15,7 +15,7 @@ import yaml
 ML_DIR = Path(__file__).resolve().parents[1]
 ROOT = ML_DIR.parent
 LOCK = ROOT / "locks" / "gpu.lock"
-AGENT_ID = os.environ.get("SVITLO_AGENT_ID", "opencode-r5t9")  # who holds locks/gpu.lock
+AGENT_ID = os.environ.get("SVITLO_AGENT_ID", "r5t9")  # who holds locks/gpu.lock
 
 
 def seed_everything(seed: int) -> None:
@@ -52,7 +52,7 @@ class JsonLog:
 
 @contextmanager
 def gpu_lock(task: str, wait_s: int = 0):
-    """Exclusive GPU use across agents (DECISIONS D-006). Creates locks/gpu.lock atomically."""
+    """Exclusive GPU use across workers (DECISIONS D-006). Creates locks/gpu.lock atomically."""
     LOCK.parent.mkdir(exist_ok=True)
     deadline = time.time() + wait_s
     while True:

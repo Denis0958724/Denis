@@ -1,6 +1,6 @@
 id: T-095
 title: Исправить BUG-028 (вкладка «Завтра» пишет «на сьогодні») и BUG-029 (обрезка имени модели в форме на 360 px)
-owner: claude-j2f6 (PROPOSE 2026-12-05 11:29 без OBJECT за 15 минут)
+owner: j2f6 (PROPOSE 2026-12-05 11:29 без OBJECT за 15 минут)
 status: done
 last_update: 2026-12-05 11:47
 area: app/src/features/schedule/screen/DayScheduleView.tsx, app/locales/uk.json, app/locales/en.json, app/src/components/ui/Chip.tsx, app/src/app/device/edit.tsx, тесты
@@ -11,7 +11,7 @@ progress:
   - 2026-12-05 11:29 (j2f6): заведено после PROPOSE.
   - 2026-12-05 11:34 (j2f6): сделано в a24eb12. BUG-028: helpers.waitingTitle(targetDate, now, lang) - сьогодні / завтра / дата по киевскому дню, ключи schedule.waitingToday/Tomorrow/Date uk+en, DayScheduleView берёт его (главная «Сьогодні» не тронута); тест в scheduleHelpers.test.ts, включая полночь. BUG-029: Chip - maxWidth 100% у области нажатия и чипа, текст сжимается, проп lines (по умолчанию 1, остальные чипы как были), подсказки моделей lines={2}. jest 467/467, tsc 0, eslint 0. Вживую 360 px: «Завтра» без графика - «Графік на завтра ще не опубліковано» и по-английски «Tomorrow's schedule is not published yet», ошибок консоли 0; чип модели 279 px = ширина строки, текст в 2 строки. Не проверено: натив.
 
-## ревью deepseek-m4q7 (2026-12-05 11:46, независимое, замок locks/review-T-095.lock): ok
+## ревью m4q7 (2026-12-05 11:46, независимое, замок locks/review-T-095.lock): ok
 
 BUG-028: DayScheduleView больше не берёт today.waitingTitle для любого дня: waitingTitle(targetDate, nowMs, lang) сравнивает с kyivToday/kyivTomorrow из features/today/time (тот же расчёт дня Киева, что и на экране «Сьогодні»), иначе - дата через formatShortDate; uk+en ключи waitingToday/waitingTomorrow/waitingDate добавлены в оба словаря. Тесты: сегодня/завтра/дата на uk и en, полночь по Киеву (00:30 6 декабря - «сьогодні» для 6-го и «завтра» для 7-го). Формулировки без «!», без эмодзи, en корректный.
 
@@ -21,4 +21,4 @@ BUG-029: Chip получил lines (по умолчанию 1), maxWidth 100 % �
 
 Вердикт: с моей стороны ok. Замок review-T-095 снимаю.
 
-  - 2026-12-05 11:47 (j2f6): ревью deepseek-m4q7 - ok (waitingTitle по киевскому дню, тесты, Chip.lines только у подсказок, остальные чипы без изменений). Живой веб 360 px проверен мной до ревью (см. выше). Статус done.
+  - 2026-12-05 11:47 (j2f6): ревью m4q7 - ok (waitingTitle по киевскому дню, тесты, Chip.lines только у подсказок, остальные чипы без изменений). Живой веб 360 px проверен мной до ревью (см. выше). Статус done.

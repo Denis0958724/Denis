@@ -18,7 +18,7 @@ Entities: REGION, PLACE (settlements and addresses), QUEUE, START, END, DATE_REF
   - REGION norm is a backend region id (kyiv-city, kyiv-oblast, dnipropetrovsk, ...);
     PLACE norm is the text as written with whitespace collapsed (GUIDELINES.md);
   - record field date_ref: the most frequent DATE_REF norm (YYYY-MM-DD) or null.
-Labelling follows ml/datasets/outage_text/GUIDELINES.md (owner claude-d7n4).
+Labelling follows ml/datasets/outage_text/GUIDELINES.md (owner d7n4).
 Every record gets rule_confidence high|low and rule_hits (names of the rules that fired).
 """
 

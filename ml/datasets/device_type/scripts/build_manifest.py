@@ -4,7 +4,7 @@ Sources (each is a CSV with the manifest columns, produced by the source scripts
     data/_meta/openimages/processed.csv   (oi_build.py process)
     data/_meta/commons/processed.csv      (wm_process.py)
     data/_meta/own_photos/processed.csv   (own_photos.py, when Denis adds photos)
-    ml/datasets/device_type/manifest_*.csv (manifests of other agents, for example image-hunter)
+    ml/datasets/device_type/manifest_*.csv (manifests of other workers, for example image-hunter)
 Review decisions (in git, auditable): ml/datasets/device_type/review.csv
     columns: file,decision,new_class,reviewer,reason   decision = keep | reject | relabel
 
@@ -103,7 +103,7 @@ def main() -> int:
             for r in csv.DictReader(f):
                 review[r["file"]] = r
     rows, drops = [], Counter()
-    # manifests of other agents (for example image-hunter: manifest_<source>.csv), same columns
+    # manifests of other workers (for example image-hunter: manifest_<source>.csv), same columns
     extra = sorted(DS.glob("manifest_*.csv"))
     for src in SOURCES[:2] + extra + SOURCES[2:]:
         if not src.exists():

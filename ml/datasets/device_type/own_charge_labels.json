@@ -1,5 +1,5 @@
 {
-  "_comment": "Charge labels for Denis's own photos (data/own_photos/), made by eye by claude-d7n4 on 2026-12-03 from crops of the original photos. Boxes are [x, y, w, h] in ORIGINAL photo pixels; own_photos.py scales them to the processed copy. Photos without a visible indicator (boro, unknown 22.5W) have no entry: they are D1 only.",
+  "_comment": "Charge labels for Denis's own photos (data/own_photos/), made by eye by d7n4 on 2026-12-03 from crops of the original photos. Boxes are [x, y, w, h] in ORIGINAL photo pixels; own_photos.py scales them to the processed copy. Photos without a visible indicator (boro, unknown 22.5W) have no entry: they are D1 only.",
   "powerbank_gelius_94_01.jpg": {
     "dataset": "charge_display",
     "display_bbox": [695, 757, 148, 148],

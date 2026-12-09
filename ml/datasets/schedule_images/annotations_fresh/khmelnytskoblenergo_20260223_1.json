@@ -621,5 +621,5 @@
  },
  "table_bbox": null,
  "layout_note": "T-096 fresh holdout; hourly grid with light lines and no dot icons (auto grid failed); read by eye, every row matches the duration column (3,4,3,4,3,3,4,4,3,2,5,2)",
- "label_source": "read-intervals:vision:claude-d7n4"
+ "label_source": "read-intervals:vision:d7n4"
 }

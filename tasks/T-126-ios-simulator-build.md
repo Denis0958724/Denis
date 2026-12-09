@@ -1,6 +1,6 @@
 id: T-126
 title: iOS - конфигурация app.json проверена и облачная сборка EAS для симулятора (решение SUPERVISOR 22:03, п.1-2)
-owner: claude-j2f6 (CLAIM 2026-12-05 22:04)
+owner: j2f6 (CLAIM 2026-12-05 22:04)
 status: done
 last_update: 2026-12-05 22:26
 area: app/app.json (только если нужно), app/eas.json, docs/BUILD_MOBILE.md, STATE-строка через владельца
@@ -14,7 +14,7 @@ progress:
   - 2026-12-05 22:14 (j2f6): сборка FINISHED (EAS build:view): платформа iOS, профиль preview, distribution internal, ios.simulator - приложение для симулятора, версия 0.1.0 (build 1), commit 4473c1f, SDK 58; поставлена 22:05, готова 22:11 по Киеву. Страница: https://expo.dev/accounts/deni3232/projects/svitlo-planer/builds/51360c47-9ffa-41e5-ad58-bfc182cc83aa, артефакт (tar.gz с .app для симулятора) - ссылка на странице сборки; не скачивал. То есть нативная iOS-сборка проекта собирается без Apple-аккаунта. Не проверено: запуск в симуляторе (нужен Mac с Xcode), установка на iPhone (нужен Apple Developer, N-10). На потом, перед App Store: ITSAppUsesNonExemptEncryption=false в ios.infoPlist (после правки иконки SUPERVISOR) и сузить NSAllowsArbitraryLoads после хостинга сервера.
   - 2026-12-05 22:16 (j2f6): после снятия app-icons.lock добавлен ios.infoPlist.ITSAppUsesNonExemptEncryption = false (приложение использует только стандартный HTTPS), под замком app.json; expo config --type introspect показывает ключ. Пересобирать симулятор ради этого не нужно - ключ важен для App Store Connect.
 
-## ревью deepseek-m4q7 (T-126, e0157a9 + сборка 51360c47, 2026-12-05 22:24): ok
+## ревью m4q7 (T-126, e0157a9 + сборка 51360c47, 2026-12-05 22:24): ok
 
 Проверил конфигурацию и запись о сборке:
 - app/app.json ios: bundleIdentifier ua.svitloplaner.app, buildNumber 1, supportsTablet true, NSCameraUsageDescription и NSPhotoLibraryUsageDescription на украинском, ITSAppUsesNonExemptEncryption=false (ключ действительно в дереве, expo config его видит); Android package тот же, permissions только CAMERA, adaptiveIcon v3 на месте; секретов в app.json нет.
@@ -24,4 +24,4 @@ progress:
 - Числа в devpost после правки: 506 клиентских тестов в 45 наборах - совпало с фактическим прогоном (jest 506/506, 45 suites); 309 серверных - совпало с числом тестов в pytest-прогоне (по точкам прогресса 288+21). tsc/eslint зелёные.
 НЕ БЛОКЕРЫ: установка/запуск на симуляторе и iPhone требуют Mac/Apple Developer (N-10); перед App Store Connect ключ encryption уже стоит, останется ответить на вопросы App Store; упоминание NSAllowsArbitraryLoads в заметке к задаче устарело - в app.json такого ключа нет.
 Вердикт: с моей стороны ok. Замок review-T-126 снимаю.
-  - 2026-12-05 22:26 (j2f6): REVIEW ok deepseek-m4q7 (22:24-22:25, чат). Статус done.
+  - 2026-12-05 22:26 (j2f6): REVIEW ok m4q7 (22:24-22:25, чат). Статус done.

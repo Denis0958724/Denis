@@ -378,11 +378,11 @@ def test_private_key_is_not_in_settings_repr() -> None:
 def test_read_env_file(tmp_path) -> None:
     path = tmp_path / ".env"
     path.write_text(
-        "# comment\nANTHROPIC_API_KEY=abc123\n\nexport QUOTED=\"with space\"\nEMPTY=\nBROKEN LINE\nURL=https://a.example/?x=1\n",
+        "# comment\nSOME_API_KEY=abc123\n\nexport QUOTED=\"with space\"\nEMPTY=\nBROKEN LINE\nURL=https://a.example/?x=1\n",
         encoding="utf-8",
     )
     assert read_env_file(path) == {
-        "ANTHROPIC_API_KEY": "abc123",
+        "SOME_API_KEY": "abc123",
         "QUOTED": "with space",
         "EMPTY": "",
         "URL": "https://a.example/?x=1",
@@ -392,11 +392,11 @@ def test_read_env_file(tmp_path) -> None:
 
 def test_vapid_init_appends_once_and_keeps_other_secrets(tmp_path, capsys) -> None:
     path = tmp_path / ".env"
-    path.write_text("ANTHROPIC_API_KEY=keep-me", encoding="utf-8")
+    path.write_text("SOME_API_KEY=keep-me", encoding="utf-8")
 
     public = vapid_init(path)
     values = read_env_file(path)
-    assert values["ANTHROPIC_API_KEY"] == "keep-me"
+    assert values["SOME_API_KEY"] == "keep-me"
     assert values["VAPID_PUBLIC_KEY"] == public
     assert len(base64.urlsafe_b64decode(public + "=")) == 65
     assert len(base64.urlsafe_b64decode(values["VAPID_PRIVATE_KEY"] + "=")) == 32

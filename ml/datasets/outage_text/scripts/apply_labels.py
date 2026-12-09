@@ -1,9 +1,9 @@
-"""Tools for agent labelers of D4: show a batch compactly, then turn compact decisions into records.
+"""Tools for the D4 labelers: show a batch compactly, then turn compact decisions into records.
 
     apply_labels.py show  data/outage_text/batches/batch_003.jsonl [--blind]
         Prints each post: id, date, provider, text (and the rules-v1 draft unless --blind).
     apply_labels.py apply data/outage_text/batches/batch_003.jsonl data/outage_text/decisions/batch_003.jsonl \
-                          --out data/outage_text/labeled/batch_003.jsonl --annotator claude-code:claude-opus-5-5
+                          --out data/outage_text/labeled/batch_003.jsonl --annotator labeler
         Decisions file: one JSON per line
             {"id": "...", "label": "new_schedule", "date_ref": "2026-11-05" | null, "uncertain": false,
              "entities": [{"type": "QUEUE", "text": "3.1", "norm": "3.1", "occ": 0}, ...]}

@@ -13,6 +13,6 @@
  "device_class": "powerbank",
  "label_status": "unknown",
  "unknown_reason": "3 yellow LEDs lit, total segment count unclear (printed marks next to the LEDs)",
- "annotator": "claude-h7w2",
+ "annotator": "h7w2",
  "annotated_at": "2026-12-03T04:43:17+02:00"
 }

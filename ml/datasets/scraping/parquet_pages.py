@@ -1,4 +1,4 @@
-"""Read one value of one row from a remote Parquet file with HTTP Range requests (owner: claude-h7w2, T-064).
+"""Read one value of one row from a remote Parquet file with HTTP Range requests (owner: h7w2, T-064).
 
 CommonCatalog keeps images inside Parquet files on Hugging Face (row groups of ~135 rows, ~130 MB of
 images each). The files have a page index, so a single image can be read with three small requests:

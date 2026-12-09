@@ -621,5 +621,5 @@
  },
  "table_bbox": null,
  "layout_note": "variant with a true half-hour grid (48 boxes); read by eye against the header labels; pixel check confirms run lengths",
- "label_source": "read-intervals:vision:claude-d7n4"
+ "label_source": "read-intervals:vision:d7n4"
 }

@@ -157,7 +157,7 @@ def test_display_autosave_guard_and_hard_negatives() -> None:
             f"cluttered synthetic station falsely autosaved {t_syn!r} ({pct_syn}) at conf={c_syn:.4f}"
         )
 
-    # Real Bluetti AC50B wide LCD crop [950,570,1370,900] (found by opencode-n7k4) must NOT autosave.
+    # Real Bluetti AC50B wide LCD crop [950,570,1370,900] (found by n7k4) must NOT autosave.
     bluetti = ROOT / "data" / "own_photos" / "2026-12-03_home" / "station_bluetti-ac50b_81_01.jpg"
     if bluetti.is_file():
         img = cv2.cvtColor(cv2.imdecode(np.fromfile(str(bluetti), np.uint8), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)

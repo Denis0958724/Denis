@@ -1,7 +1,7 @@
 """Evaluate the schedule image parser on real images (D3) against ground truth.
 
 Ground truth sources, in order of preference:
-1. ml/datasets/schedule_images/labels/<file stem>.json (data agent, contract D3: cells per queue);
+1. ml/datasets/schedule_images/labels/<file stem>.json (data step, contract D3: cells per queue);
 2. the operator's own text published together with the image (`paired_text` in the sidecar json,
    Lviv): an independent source, so this is a true test of reading the picture.
 Images flagged `excluded` in the manifest (D-013) are skipped.

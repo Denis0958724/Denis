@@ -1,4 +1,4 @@
-"""Build the image-hunter manifests, attribution and report numbers (owner: claude-h7w2, T-064).
+"""Build the image-hunter manifests, attribution and report numbers (owner: h7w2, T-064).
 
 Input:  data/_meta/scraping/downloads.jsonl (registry of every source script)
         ml/datasets/scraping/review.csv (visual review: only reviewed "keep" rows are used)
@@ -9,9 +9,9 @@ Output: ml/datasets/device_type/manifest_hunter.csv   (D1, columns of ml/DATA_CO
         data/_meta/scraping/report_numbers.json       (numbers for docs/datasets/images_report.md)
 
 Steps: exact duplicates (sha256) and near duplicates (pHash Hamming <= 6) are removed, also against
-images of other agents' sources already in data/device_type/raw/ (Open Images and Commons); the larger
+images of other workers' sources already in data/device_type/raw/ (Open Images and Commons); the larger
 image of a duplicate group is kept. Split by group (one author or one shooting session = one group),
-sha1(group) mod 100: < 70 train, < 85 val, else test (same rule as the data agent).
+sha1(group) mod 100: < 70 train, < 85 val, else test (same rule as the data step).
 
     ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/build_manifest.py
 """
@@ -45,7 +45,7 @@ FACE_MAX = 0.85  # YuNet score; second privacy barrier after the visual review
 
 
 def face_score_cache():
-    """Face score per file (OpenCV YuNet via ml/datasets/_tools/faces.py of the data agent), cached by sha256."""
+    """Face score per file (OpenCV YuNet via ml/datasets/_tools/faces.py of the data step), cached by sha256."""
     from PIL import Image
 
     sys.path.insert(0, str(ROOT / "ml" / "datasets" / "_tools"))
@@ -82,7 +82,7 @@ def studio_auto(path: Path) -> tuple[int, str]:
 
 
 def foreign_hashes() -> list[tuple[str, str]]:
-    """pHash of images of other agents' sources in data/device_type/{raw,processed} (cached by path and mtime)."""
+    """pHash of images of other workers' sources in data/device_type/{raw,processed} (cached by path and mtime)."""
     import imagehash
     from PIL import Image
 

@@ -1,7 +1,7 @@
 // Shared part of the server fallback: the HTTP call and the response mapping. The platform
 // files (serverFallback.native.ts, serverFallback.web.ts) only build the FormData.
 // The fallback is never called automatically: the photo leaves the device only when the user
-// presses the explicit server recognition button (chat OBJECT claude-j2f6, 2026-12-03 20:34).
+// presses the explicit server recognition button (chat OBJECT j2f6, 2026-12-03 20:34).
 import { API_URL, REQUEST_TIMEOUT_MS } from '@/config';
 
 import type { ChargeReading, DeviceGuess } from './types';

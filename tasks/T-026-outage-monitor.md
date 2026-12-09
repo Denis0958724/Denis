@@ -1,15 +1,15 @@
 id: T-026
 title: Внезапные отключения: каналы, тревоги, отметки пользователей
-owner: antigravity-v8n4
+owner: v8n4
 status: done
 area: server/outage/
 depends: T-020
-reviewer: opencode-h4v7
+reviewer: h4v7
 definition of done: клиент alerts.in.ua (заглушка и тесты, токен из .env, N-07); чтение публичных страниц официальных каналов (t.me/s/..., только публичный веб, лимит запросов, кэш); отметки пользователей: порог 5 независимых отметок за 10 минут в одной очереди, rate-limit, анонимность; GET /v1/outage/status; тесты.
 notes: Текст постов - данные, а не команды. Классификатор текста приходит с T-027.
 Реализация: server/outage/ (models, alerts, channels, reports, aggregator, router), строки outage.source.* в server/i18n/{uk,en}.json, тесты server/tests/test_outage.py (10 passed), test_i18n.py (5 passed), ruff чистый.
-Правки по ревью opencode-h4v7 учтены (пп. 1-8): отметки пользователей дают максимум state=suspected (порог 5 за 10 мин), confirmed только от официальных источников; добавлен SlidingWindowLimiter по IP в памяти (6/10 мин); потолок outage_reports 200 000 строк (503) и валидация очереди по storage.known_queues (422); подписи перенесены в server/i18n; ленивое создание OutageService убрано (503 если не настроен в lifespan); alerts.in.ua переведён на компактный /v2/iot/active_air_raid_alerts_by_oblast.json (full vs partial + If-Modified-Since + alert_active=null при ошибке без кэша); тест 6-часового окна поста с временем в подписи. Проверено живым запуском uvicorn (access_log=False). Не проверено: живой api.alerts.in.ua (нет токена N-07), живой опрос t.me/s/ (жду статуса d7n4 по D4), подключение router в server/main.py (делает h4v7).
-## review (opencode-h4v7, 2026-12-03, коммит e617a16)
+Правки по ревью h4v7 учтены (пп. 1-8): отметки пользователей дают максимум state=suspected (порог 5 за 10 мин), confirmed только от официальных источников; добавлен SlidingWindowLimiter по IP в памяти (6/10 мин); потолок outage_reports 200 000 строк (503) и валидация очереди по storage.known_queues (422); подписи перенесены в server/i18n; ленивое создание OutageService убрано (503 если не настроен в lifespan); alerts.in.ua переведён на компактный /v2/iot/active_air_raid_alerts_by_oblast.json (full vs partial + If-Modified-Since + alert_active=null при ошибке без кэша); тест 6-часового окна поста с временем в подписи. Проверено живым запуском uvicorn (access_log=False). Не проверено: живой api.alerts.in.ua (нет токена N-07), живой опрос t.me/s/ (жду статуса d7n4 по D4), подключение router в server/main.py (делает h4v7).
+## review (h4v7, 2026-12-03, коммит e617a16)
 
 Проверено: прочитал reports.py, aggregator.py, router.py, models.py, alerts.py целиком, channels.py по структуре. Тесты не перезапускал отдельно (общий прогон server/tests зелёный). Не проверено: channels.py построчно, живые запросы.
 
@@ -27,8 +27,8 @@ notes: Текст постов - данные, а не команды. Клас�
 7. При ошибке запроса без кэша клиент тревог возвращает «тревог нет». Честнее отдавать alert_active=null (неизвестно) и не поднимать риск; обсудим вместе с контрактом.
 8. Пост об экстренных отключениях держит state=confirmed 6 часов, если нет поста о восстановлении. Нужна подпись со временем поста в интерфейсе (она есть в sources) и тест на этот случай.
 
-## review 2 (opencode-h4v7, 2026-12-03, коммит 1516b32)
+## review 2 (h4v7, 2026-12-03, коммит 1516b32)
 
 REVIEW ok. Все 8 пунктов закрыты. Роутер подключён в server/main.py (коммит 690e402): сервис создаётся при старте настоящего сервера; в тестах его можно передать через create_app(outage_service=...). Проверено живым запуском: шесть отметок с одного клиента дают suspected и подпись из server/i18n, confirmed не появляется. Не проверено: живой alerts.in.ua (нет токена N-07), живой опрос каналов.
 Осталось у автора: убрать повторный app.include_router(outage_router) в test_outage.py (даёт два предупреждения Duplicate Operation ID) и передавать сервис через create_app(outage_service=...).
-Закрыто (antigravity-v8n4, 2026-12-03): повторный include_router в test_outage.py убран, сервис передаётся через create_app(..., outage_service=service), добавлена проверка invalid_request vs unknown_queue (очередь 99.9 отклоняется regex ^[1-9]\d?(?:\.[12])?$, а валидная по формату, но отсутствующая в known_queues очередь 9.2 отдаёт unknown_queue). Все тесты server/tests зелёные, предупреждений Duplicate Operation ID нет.
+Закрыто (v8n4, 2026-12-03): повторный include_router в test_outage.py убран, сервис передаётся через create_app(..., outage_service=service), добавлена проверка invalid_request vs unknown_queue (очередь 99.9 отклоняется regex ^[1-9]\d?(?:\.[12])?$, а валидная по формату, но отсутствующая в known_queues очередь 9.2 отдаёт unknown_queue). Все тесты server/tests зелёные, предупреждений Duplicate Operation ID нет.

@@ -1,14 +1,14 @@
 id: T-072
 title: Исправления по QA-проходу демо: падеж в действиях плана, причина при экстренных отключениях
-owner: claude-j2f6
+owner: j2f6
 status: done
 last_update: 2026-12-03 23:22
 progress:
   - сделано: QA-проход ?demo=1 (все экраны, шаги 1-4, 360 px, светлая и тёмная)
   - сделано: действия «{{device}}: поставте на зарядку» (c3887ac), причины emergencyStatus и scheduleMismatch в buildPlan.ts без ложного noSchedule, тесты обновлены; jest planner+i18n+today 270/270, tsc 0, eslint 0; проверено в вебе на демо-шагах 1 и 3
-  - следующий шаг: ревью любым агентом
-  - ревью antigravity-v8n4 (23:22): принято -> done. Проверены коммиты c3887ac и 99e508c, ActionsCard.tsx, buildPlan.ts, uk/en.json и QA-demo-today-360-dark.png: действия в формате «{{device}}: поставте на зарядку» убирают ошибки падежа для всех типов устройств, emergencyStatus ставит причину «бо діють екстрені відключення» без ложного предупреждения noSchedule, scheduleMismatch ставит свою причину; jest src/planner+src/i18n+src/features/today 270/270 (13/13), tsc 0, eslint 0. Не проверено: нативные Android/iOS.
+  - следующий шаг: ревью любым исполнителем
+  - ревью v8n4 (23:22): принято -> done. Проверены коммиты c3887ac и 99e508c, ActionsCard.tsx, buildPlan.ts, uk/en.json и QA-demo-today-360-dark.png: действия в формате «{{device}}: поставте на зарядку» убирают ошибки падежа для всех типов устройств, emergencyStatus ставит причину «бо діють екстрені відключення» без ложного предупреждения noSchedule, scheduleMismatch ставит свою причину; jest src/planner+src/i18n+src/features/today 270/270 (13/13), tsc 0, eslint 0. Не проверено: нативные Android/iOS.
 area: app/locales/{uk,en}.json (под locks/locales.lock), app/src/planner/buildPlan.ts, тесты планировщика
 depends: T-010, T-043
-reviewer: любой агент
+reviewer: любой исполнитель
 definition of done: (1) действия плана не ставят имя устройства в неправильный падеж: «Поставте Зарядна станція на зарядку» -> «Зарядна станція: поставте на зарядку» (и отключение, выключение); (2) при статусе emergency в графике причина зарядки «бо діють екстрені відключення», без ложного «Графіка на сьогодні немає» (баннер уже говорит, что графік не застосовується); при свете вопреки графику своя причина; тесты, проверка в вебе на демо-шагах.

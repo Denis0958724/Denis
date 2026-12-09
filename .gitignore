@@ -51,10 +51,10 @@ server/*.sqlite
 server/cache/
 
 # coordination files that contain personal details of the participant
-# (kept locally for the agents, never published)
+# (kept locally for the workers, never published)
 locks/
 chat/
-prompts/
+brief/
 NEEDS_DENIS.md
 BUDGET.md
 
@@ -69,9 +69,8 @@ Thumbs.db
 # personal reports for Denis (supervisor)
 reports_denis/
 
-# local tool state of agent sessions (preview configs, browser test snapshots)
-.claude/
+# local tool state of worker sessions (preview configs, browser test snapshots)
 .playwright-mcp/
 
-# agent scratch experiments (never published)
+# worker scratch experiments (never published)
 scratch/

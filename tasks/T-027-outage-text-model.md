@@ -1,13 +1,13 @@
 id: T-027
 title: Модель 4: классификатор сообщений об отключениях
-owner: antigravity-v8n4
+owner: v8n4
 status: done
 last_update: 2026-12-03 20:04
 area: ml/text/, ml/configs/outage_text.yaml, ml/models/outage_text.*, docs/models/outage_text.md, server/outage/channels.py
 depends: T-060
-reviewer: opencode-r5t9, opencode-h4v7
-definition of done: по разделу 5.4 главного промта; train_outage_text.py с seed и YAML; честный тест по источнику; цели F1 0,9 по типу и 0,85 по очередям и времени (реальные цифры в карточку, даже если ниже); ONNX или sklearn-пакет для сервера; модельная карточка.
-notes: Взято по HANDOFF 2026-12-03 07:39 (opencode-h4v7 оффлайн >7 часов, ml/text/ была пустой, T-060 D4 готов).
+reviewer: r5t9, h4v7
+definition of done: по разделу 5.4 главного ТЗ; train_outage_text.py с seed и YAML; честный тест по источнику; цели F1 0,9 по типу и 0,85 по очередям и времени (реальные цифры в карточку, даже если ниже); ONNX или sklearn-пакет для сервера; модельная карточка.
+notes: Взято по HANDOFF 2026-12-03 07:39 (h4v7 оффлайн >7 часов, ml/text/ была пустой, T-060 D4 готов).
 result: готово, на ревью.
 - Обучение и экспорт: ml/text/{features,entities,infer,train_outage_text,test_outage_text}.py, конфиг ml/configs/outage_text.yaml (seed=20261203).
 - Экспортированы артефакты в ml/models/: outage_text.onnx (320.8 КБ, FP32, opset 17, onnx.checker + onnxruntime CPU проверены), outage_text_vocab.json (482.1 КБ), outage_text_weights.json (765.9 КБ), запись добавлена в ml/models/manifest.json.

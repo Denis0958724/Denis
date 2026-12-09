@@ -35,7 +35,7 @@ $PY $S/pair_labels_loe.py
 # $PY $S/pair_labels_dtek.py
 $PY $S/build_manifest.py
 
-# automatic cell labels for colour grids (claude-d7n4), checked by overlays in data/_review/schedule_images/
+# automatic cell labels for colour grids (d7n4), checked by overlays in data/_review/schedule_images/
 $PY $S/annotate_volyn.py --overlay
 $PY $S/annotate_grid.py --provider khmelnytskoblenergo --overlay
 $PY $S/annotate_grid.py --provider zakarpattiaoblenergo --overlay

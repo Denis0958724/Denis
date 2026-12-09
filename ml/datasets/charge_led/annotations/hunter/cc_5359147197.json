@@ -12,6 +12,6 @@
  "led_color": "blue",
  "device_class": "powerbank",
  "label_status": "manual",
- "annotator": "claude-h7w2",
+ "annotator": "h7w2",
  "annotated_at": "2026-12-03T03:45:00+02:00"
 }

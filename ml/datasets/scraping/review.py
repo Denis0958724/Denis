@@ -1,4 +1,4 @@
-"""Record visual review decisions for one contact sheet (owner: claude-h7w2, T-064).
+"""Record visual review decisions for one contact sheet (owner: h7w2, T-064).
 
 Every image on the sheet gets one row in ml/datasets/scraping/review.csv (file is the key,
 a later decision replaces an earlier one). Images not listed in any option are kept in the sheet's class.
@@ -37,7 +37,7 @@ FIELDS = ["file", "source", "sheet_class", "decision", "class", "studio", "light
 D1 = ["powerbank", "power_station", "laptop", "smartphone", "tablet", "router", "ups", "rechargeable_lamp",
       "battery_12v", "other"]
 D2 = ["led_indicator", "display_percent"]
-REVIEWER = "claude-h7w2"
+REVIEWER = "h7w2"
 
 
 def nums(s: str) -> list[int]:

@@ -1,6 +1,6 @@
 # design/
 
-Source of truth for the visual system is `prompts/02_ДИЗАЙН.md`. This folder holds what is derived from it.
+Source of truth for the visual system is `brief/02_ДИЗАЙН.md`. This folder holds what is derived from it.
 
 | Path | What |
 |---|---|

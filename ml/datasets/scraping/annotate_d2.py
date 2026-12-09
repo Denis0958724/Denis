@@ -1,4 +1,4 @@
-"""Manual D2 annotation by the image-hunter (owner: claude-h7w2, T-064).
+"""Manual D2 annotation by the image-hunter (owner: h7w2, T-064).
 
 1) Look at the image with a coordinate grid (pixel labels every 100 px of the original image):
     ml/.venv/Scripts/python.exe -I -X utf8 ml/datasets/scraping/annotate_d2.py grid data/charge_candidates/yfcc/led_indicator/yfcc_1.jpg
@@ -25,7 +25,7 @@ from _common import DATA, ROOT, Registry, now_kyiv, split_for_group  # noqa: E40
 FIELDS = ["file", "source_url", "license", "author", "collected_at", "class", "annotation_file", "split",
           "is_synthetic", "notes", "group"]
 DS = {"led": "charge_led", "disp": "charge_display"}
-REVIEWER = "claude-h7w2"
+REVIEWER = "h7w2"
 
 
 def grid(file: str) -> Path:

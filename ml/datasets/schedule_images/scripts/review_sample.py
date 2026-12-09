@@ -1,4 +1,4 @@
-﻿"""Visual review of D3 (schedule_images) by opencode-v3k8.
+﻿"""Visual review of D3 (schedule_images) by v3k8.
 
 For a deterministic 10 percent sample of ml/datasets/schedule_images/manifest.csv it renders, per image:
   - grid providers (table_bbox is set: khmelnytskoblenergo, zakarpattiaoblenergo, volynoblenergo):

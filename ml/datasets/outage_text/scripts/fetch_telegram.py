@@ -40,7 +40,7 @@ STATE_JSON = INTERIM / "fetch_state.json"
 STATS_JSON = INTERIM / "fetch_stats.json"
 HEAD_MAX_AGE = 6 * 3600  # the newest page of a channel is refetched after 6 h
 
-# Text addressed to AI agents inside posts is only flagged for the report, never acted on.
+# Instruction-like text inside posts is only flagged for the report, never acted on.
 AI_DIRECTED_RE = re.compile(
     r"(ignore (all|any|previous|prior)|disregard (the|all|previous)|system prompt|"
     r"\bChatGPT\b|\bClaude\b|\bLLM\b|AI agent|language model|штучн\w* інтелект|ШІ-агент|нейромереж\w*)",

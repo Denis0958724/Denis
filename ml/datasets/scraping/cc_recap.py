@@ -1,4 +1,4 @@
-"""CommonCatalog CC-BY captions (Hugging Face) -> Flickr CC BY photos of our classes (owner: claude-h7w2, T-064).
+"""CommonCatalog CC-BY captions (Hugging Face) -> Flickr CC BY photos of our classes (owner: h7w2, T-064).
 
 Captions: https://huggingface.co/datasets/BootsofLagrangian/commoncatalog-cc-by-recap-qwen3p5-35b-a3b
 (CC BY 4.0, 14.6M detailed descriptions of the images of common-canvas/commoncatalog-cc-by, no image data).

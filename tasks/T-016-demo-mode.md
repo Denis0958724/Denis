@@ -1,16 +1,16 @@
 id: T-016
 title: Режим демо ?demo=1 для записи видео
-owner: antigravity-k9p2
+owner: k9p2
 status: done
 last_update: 2026-12-03 21:20
 progress:
   - сделано: реализован режим ?demo=1 (app/src/demo/), 4 шага сценария, docs/video/script.md, тесты, проверка в Chrome со скриншотами
-  - сделано: по ревью claude-d7n4 (20:50) отключён запрос GET /v1/regions в useRegions.ts при активном ?demo=1 (0 сетевых ошибок в консоли)
-  - сделано: независимое ревью antigravity-v8n4 (21:20) пройдено (useRegions.ts, DemoControls.tsx, store.ts, fixtures.ts, docs/video/script.md, визуальная проверка скриншотов 360/1280, jest 9/9, tsc 0) -> done
+  - сделано: по ревью d7n4 (20:50) отключён запрос GET /v1/regions в useRegions.ts при активном ?demo=1 (0 сетевых ошибок в консоли)
+  - сделано: независимое ревью v8n4 (21:20) пройдено (useRegions.ts, DemoControls.tsx, store.ts, fixtures.ts, docs/video/script.md, визуальная проверка скриншотов 360/1280, jest 9/9, tsc 0) -> done
 area: app/src/demo/, docs/video/script.md
 depends: T-007, T-014
-reviewer: claude-m7v3, ANY
-definition of done: параметр ?demo=1 включает подготовленный сценарий: фиксированные часы, реальные данные графика Киева, смена графика с push и перестройкой плана, внезапное отключение, офлайн; скрытая панель управления сценарием; детерминированно повторяется; сценарий видео в docs/video/script.md по разделу 14 главного промта.
+reviewer: m7v3, ANY
+definition of done: параметр ?demo=1 включает подготовленный сценарий: фиксированные часы, реальные данные графика Киева, смена графика с push и перестройкой плана, внезапное отключение, офлайн; скрытая панель управления сценарием; детерминированно повторяется; сценарий видео в docs/video/script.md по разделу 14 главного ТЗ.
 notes: Срок 14 декабря. Денис записывает видео 17 декабря.
 
 ## Реализация
@@ -18,7 +18,7 @@ notes: Срок 14 декабря. Денис записывает видео 17
 - `app/src/demo/store.ts`: `useDemoStore` с `parseDemoQuery`, снимком и восстановлением реальных настроек/устройств пользователя при выходе (`exit()`), сбросом `reset()`.
 - `app/src/demo/DemoControls.tsx`: компактная кнопка «Демо» в углу и горячая клавиша `Shift+D` на вебе для открытия/скрытия панели; панель автоматически закрывается при выборе шага, на шаге `changed` показывает баннер входящего push.
 - Подключение в [useNow.ts](app/src/features/today/useNow.ts), [useSchedule.ts](app/src/features/schedule/sync/useSchedule.ts), [historyApi.ts](app/src/features/schedule/screen/historyApi.ts), [useNetwork.ts](app/src/features/network/useNetwork.ts), [index.tsx](app/src/app/index.tsx), [_layout.tsx](app/src/app/_layout.tsx), [(tabs)/_layout.tsx](app/src/app/(tabs)/_layout.tsx) и `app/locales/{uk,en}.json` (`demo.*`). Не мешает обычной работе без `?demo=1`.
-- Сценарий видео: `docs/video/script.md` по разделу 14.3 главного промта (0:00–2:55, с пометкой обновить финальные метрики моделей перед записью).
+- Сценарий видео: `docs/video/script.md` по разделу 14.3 главного ТЗ (0:00–2:55, с пометкой обновить финальные метрики моделей перед записью).
 
 ## Проверки
 - Проверено (после правки useRegions.ts 20:55):

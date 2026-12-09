@@ -1,4 +1,4 @@
-"""Images of CC BY Flickr photos from CommonCatalog Parquet files on Hugging Face (owner: claude-h7w2, T-064).
+"""Images of CC BY Flickr photos from CommonCatalog Parquet files on Hugging Face (owner: h7w2, T-064).
 
 Why: Flickr's image CDN answers 403 ("forbidden by administrative rules") to our honest User-Agent, and we
 do not change the User-Agent to get around it. CommonCatalog CC-BY (https://huggingface.co/datasets/common-canvas/commoncatalog-cc-by,

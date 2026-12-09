@@ -52,5 +52,5 @@
   "charging": true,
   "device_class": "powerbank",
   "source_image": "data/device_type/processed/own/powerbank/2026-12-03_home__powerbank_white_led3_charging_01.jpg",
-  "annotator": "vision:claude-d7n4"
+  "annotator": "vision:d7n4"
 }

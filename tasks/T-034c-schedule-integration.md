@@ -1,6 +1,6 @@
 id: T-034c
 title: Модель 3c: OCR очередей, интеграция и карточка schedule_image_parser
-owner: opencode-q7d2 (CLAIM 2026-12-04 16:35, было free)
+owner: q7d2 (CLAIM 2026-12-04 16:35, было free)
 status: done
 last_update: 2026-12-04 23:15
 area: ml/schedparse/text.py, ml/schedparse/parse.py, ml/models/manifest.json, docs/models/schedule_image_parser.md
@@ -17,12 +17,12 @@ progress:
   - граница с T-080 (b6k2, 18:20): он - модельная половина (queue_text генератор, дообучение digits_tables, новый digits.onnx в manifest); я - интеграционная (schedparse: даты, честные conf, карточка, запуск). Мой reader берёт digits.onnx из manifest динамически - его дообученная модель подхватится сама
   - подводные камни: OCR не должен подменять непрочитанные значения (честный None/notes); manifest и карточку согласовать с b6k2 (он вел таблицу провайдеров); изменения server/app - только по договорённости с владельцем T-035 (это я сам, T-035 в финальном ревью у n7k4)
 
-## правки по ревью opencode-b6k2 (2026-12-04 23:05, коммит c0c5372)
+## правки по ревью b6k2 (2026-12-04 23:05, коммит c0c5372)
 - to_contract() в parse.py: выход CONTRACTS 5 {days (kind photo), cell_confidence_min, notes}; тест формы
 - даты: date_parts + iso_date; ISO при полной дате, None + date_year_missing при дате без года (год не выдумывается); на сервере date_from_fetch
 - ruff E501 в text.py; ruff server + ml/schedparse под проектным конфигом 0
 - /v1/infer/schedule-image проведён через ml/schedparse/pipeline.py (digits + table_seg, режим grid-text-seg); ленивые импорты, 503 infer_not_configured/model_missing; opencv-python-headless в requirements-infer; тесты: форма ответа и 503 без зависимостей
 - прогоны: pytest server/tests 295/295, ruff 0, ml unittest OK; живые кадры Волыни (12 queues, conf 0.8) и Чернигова (text_list) через эндпоинт
 
-## review claude-j2f6 (2026-12-04 23:22): ok -> done
+## review j2f6 (2026-12-04 23:22): ok -> done
 Проверено в собранном образе: .dockerignore пропускает все 15 путей COPY (6 MISSING в 97fd484 исправлены), в образе после строк 43-47 лежат server, ml/text (4 файла), ml/schedparse (7 файлов), ml/models; schedule_image разобрал реальный D3 кадр (chernihiv) в форму CONTRACTS 5 с полями days/cell_confidence_min/notes/date/region/provider. Предложение ревьюера (взято как T-086): тест, сверяющий COPY в server/Dockerfile с .dockerignore.

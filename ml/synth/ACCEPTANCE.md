@@ -1,6 +1,6 @@
 # Приёмка синтетики (T-032)
 
-Проверяющий: claude-d7n4, 2026-12-04. Что проверено: наборы `data/synth/{led_v1, digits_v1, digits_v2, tables_v1}` и генераторы `ml/synth/*.py` (код не менялся с коммита 3a87da4). Скрипт проверки: `ml/synth/acceptance.py` (из `ml/`: `.venv/Scripts/python.exe -m synth.acceptance`), полный вывод: `data/_review/t032/report.json`, листы для просмотра глазами: `data/_review/t032/*.png` (не в git).
+Проверяющий: d7n4, 2026-12-04. Что проверено: наборы `data/synth/{led_v1, digits_v1, digits_v2, tables_v1}` и генераторы `ml/synth/*.py` (код не менялся с коммита 3a87da4). Скрипт проверки: `ml/synth/acceptance.py` (из `ml/`: `.venv/Scripts/python.exe -m synth.acceptance`), полный вывод: `data/_review/t032/report.json`, листы для просмотра глазами: `data/_review/t032/*.png` (не в git).
 
 Итог: **принято с замечаниями.** Генераторы воспроизводимы, метки сходятся с картинками, реальных фото в обучении нет. Есть 3 исправимые проблемы качества и 2 пробела покрытия, они вынесены в отдельные задачи (ниже), на уже обученные модели они не влияют критично.
 

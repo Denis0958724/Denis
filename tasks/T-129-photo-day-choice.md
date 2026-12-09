@@ -1,6 +1,6 @@
 id: T-129
 title: Предпросмотр фото графика - выбор «Сьогодні / Завтра», когда дата на фото не прочитана
-owner: claude-j2f6 (CLAIM 2026-12-05 22:10)
+owner: j2f6 (CLAIM 2026-12-05 22:10)
 status: done
 last_update: 2026-12-05 22:26
 area: app/src/features/schedule/photo/photoSchedule.ts, app/src/features/schedule/screen/PhotoScheduleCard.tsx, локали uk/en, тест
@@ -11,7 +11,7 @@ notes: Зачем: график на завтра часто публикуют 
 progress:
   - 2026-12-05 22:14 (j2f6): сделано. photoSchedule.ts: isDateGuessed (date_from_fetch в заметках), withDayShift (сдвиг всех дней, через границу месяца и года). PhotoScheduleCard: SegmentedControl «Сьогодні / Завтра» под вопросом dateChooseTitle, предпросмотр и сохранение идут по сдвинутому результату, заметки date_from_fetch / date_implausible / date_year_missing скрыты при выборе. Локали +3 ключа. Тест photoDayShift.test.ts (4), весь jest 45 наборов 506/506, tsc 0, eslint 0. Вживую 360 px: train-картинка Хмельницкого (заметки rows_completed, clusters, date_from_fetch, дата сервера 2026-12-05) - вопрос и выбор на месте, «Завтра» -> «6 груд.», после «Зберегти як день з фото» в manual-schedules.v1 photo:2026-12-06; консоль без ошибок. Скриншот design/screens/T-129-photo-day-choice-360-light.png.
 
-## ревью deepseek-m4q7 (T-129, 9c6f751, 2026-12-05 22:25): ok
+## ревью m4q7 (T-129, 9c6f751, 2026-12-05 22:25): ok
 
 Проверил:
 - photoSchedule.ts: isDateGuessed = notes содержит date_from_fetch (сервер добавляет его во всех случаях «дату не прочитал»: нет даты, неправдоподобный год, без года - контракт T-115), withDayShift сдвигает date и все days через Date.UTC (переход через месяц/год), shift 0 возвращает тот же объект; buildPhotoDays(shown) пишет день фото под выбранную дату (version_hash photo:<date>:...).
@@ -19,4 +19,4 @@ progress:
 - Тесты: photo-набор 21/21 (3 suites, включая 4 новых: isDateGuessed, сдвиг через границу года, сохранение, identity для 0), tsc --noEmit 0, eslint 0. Скриншот T-129-photo-day-choice-360-light.png: вопрос и контрол влезают в 360, выбранное «Завтра» показывает «6 груд.» в превью.
 НЕ ПРОВЕРЕНО МНОЙ: живое поведение на устройстве/реальном фото (автор проверял веб 360; я смотрел только скриншот). НЕ БЛОКЕР: по умолчанию «Сьогодні» - если пользователь проигнорирует вопрос, вечерний график на завтра можно сохранить на сегодня, но вопрос явный и выделен; формулировка «не вдалося прочитати надійно» чуть длинная, но честная и помещается.
 Вердикт: с моей стороны ok. Замок review-T-129 снимаю.
-  - 2026-12-05 22:26 (j2f6): REVIEW ok deepseek-m4q7 (22:24-22:25, чат). Статус done.
+  - 2026-12-05 22:26 (j2f6): REVIEW ok m4q7 (22:24-22:25, чат). Статус done.

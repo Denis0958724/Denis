@@ -444,7 +444,7 @@ class TestPreprocessingMatchesTheClient:
 
 
 class TestOversizedUploadDoesNotBlock:
-    """Review of T-035 (opencode-b6k2): a 2000x1500 upload kept the event loop busy for minutes."""
+    """Review of T-035 (b6k2): a 2000x1500 upload kept the event loop busy for minutes."""
 
     def test_endpoints_run_in_the_threadpool(self) -> None:
         import inspect
