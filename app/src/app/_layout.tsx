@@ -12,6 +12,7 @@ import { reconcileDemoFromUrl } from '@/demo/store';
 import { useAccount } from '@/features/account/store';
 import { useDevices } from '@/features/devices/store';
 import { useSettings } from '@/features/settings/store';
+import { languageFromUrl } from '@/features/settings/urlLanguage';
 import i18n from '@/i18n';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
 import { fonts } from '@/theme/tokens';
@@ -62,6 +63,10 @@ export default function RootLayout() {
   useEffect(() => {
     if (!hydrated) return;
     let alive = true;
+    const urlLanguage = languageFromUrl();
+    if (urlLanguage && urlLanguage !== useSettings.getState().language) {
+      useSettings.getState().setLanguage(urlLanguage);
+    }
     reconcileDemoFromUrl()
       .catch(() => undefined)
       .finally(() => {
