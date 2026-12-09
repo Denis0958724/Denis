@@ -2,7 +2,7 @@
 
 **Track:** General Track
 **Repository:** https://github.com/Denis0958724/Denis
-**Demo video:** `<VIDEO_URL>`
+**Demo video:** https://youtu.be/KNfNNrCvOHk
 **Live demo:** https://svitlo-planer.pages.dev
 **Android build:** `https://expo.dev/artifacts/eas/Hv7-5_KJQh784RQZfBMjDK2qj--AuIyE-tteQ5W9KL0.apk`
 **API server:** https://svitlo-planer.onrender.com/docs (interactive API docs; health check
@@ -450,6 +450,6 @@ Docker, Render (server hosting), Cloudflare Pages (web hosting).
 ## Links to fill in before submitting
 
 - Repository: https://github.com/Denis0958724/Denis
-- Demo video (2-3 minutes): `<VIDEO_URL>`
+- Demo video (2-3 minutes): https://youtu.be/KNfNNrCvOHk
 - Live web demo: https://svitlo-planer.pages.dev
 - Android APK: `https://expo.dev/artifacts/eas/Hv7-5_KJQh784RQZfBMjDK2qj--AuIyE-tteQ5W9KL0.apk`
