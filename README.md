@@ -5,7 +5,7 @@ An offline-first utility app and schedule backend for people in Ukraine dealing 
 Submitted to **Arbiter Hacks V1** (General Track).
 
 - **Demo video (2:30):** https://youtu.be/KNfNNrCvOHk
-- **Live web app:** https://svitlo-planer.pages.dev (add `?demo=1` for the demo data)
+- **Live web app:** https://svitlo-planer.pages.dev/?demo=1&lang=en (demo data, English interface; `lang=uk` for Ukrainian, which is the default)
 - **Android APK:** https://drive.google.com/file/d/1qVS2AenKNjfigIdFhZX0a2-yUlbju4y-/view?usp=sharing (same file on Expo: https://expo.dev/artifacts/eas/Hv7-5_KJQh784RQZfBMjDK2qj--AuIyE-tteQ5W9KL0.apk)
 - **Devpost:** https://devpost.com/software/svitlo-planer
 
